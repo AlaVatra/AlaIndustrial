@@ -4493,6 +4493,173 @@
           ]
         },
         {
+          "id": "quarry_controller",
+          "title": "채석장 제어 헤드",
+          "icon": "alaindustrial:quarry_controller",
+          "pages": [
+            {
+              "type": "text",
+              "title": "채석장 제어 헤드",
+              "text": "문형 채석장: 탑 네 개, 경로 두 개, 다리와 수레로 이루어진 HV 멀티블록으로, 탑 사이의 구덩이를 한 층씩 파고 캐낸 것을 버퍼에 넣습니다."
+            },
+            {
+              "type": "stats",
+              "title": "정보",
+              "lines": [
+                "버퍼: 40 000 EU"
+              ]
+            },
+            {
+              "type": "recipe",
+              "title": "레시피",
+              "recipe_type": "정형 제작",
+              "grid": [
+                "alaindustrial:reinforced_plate_block",
+                "alaindustrial:advanced_circuit",
+                "alaindustrial:reinforced_plate_block",
+                "alaindustrial:advanced_circuit",
+                "alaindustrial:quarry_head",
+                "alaindustrial:advanced_circuit",
+                "alaindustrial:reinforced_plate_block",
+                "alaindustrial:advanced_machine_casing",
+                "alaindustrial:reinforced_plate_block"
+              ],
+              "result_id": "alaindustrial:quarry_controller",
+              "result_count": 1,
+              "variants": [
+                {
+                  "grid": [
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:quarry_head",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:advanced_machine_casing",
+                    "alaindustrial:reinforced_plate_block"
+                  ],
+                  "recipe_type": "정형 제작",
+                  "result_id": "alaindustrial:quarry_controller",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:iron_gear",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_plate_block"
+                  ],
+                  "recipe_type": "정형 제작",
+                  "result_id": "alaindustrial:quarry_head",
+                  "result_count": 2
+                },
+                {
+                  "grid": [
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_bearing",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:plate_rail_beam",
+                    "alaindustrial:plate_rail_beam",
+                    "alaindustrial:plate_rail_beam",
+                    "",
+                    "",
+                    ""
+                  ],
+                  "recipe_type": "정형 제작",
+                  "result_id": "alaindustrial:quarry_bridge_beam",
+                  "result_count": 3
+                },
+                {
+                  "grid": [
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_bearing",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:iron_gear",
+                    "alaindustrial:copper_coil",
+                    "alaindustrial:iron_gear",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_bearing",
+                    "alaindustrial:tempered_iron_plate"
+                  ],
+                  "recipe_type": "정형 제작",
+                  "result_id": "alaindustrial:quarry_cart",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "",
+                    "minecraft:diamond",
+                    "",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:iron_gear",
+                    "alaindustrial:tempered_iron_plate",
+                    "",
+                    "alaindustrial:tempered_iron_plate",
+                    ""
+                  ],
+                  "recipe_type": "정형 제작",
+                  "result_id": "alaindustrial:quarry_drill_bit",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "",
+                    "minecraft:diamond",
+                    "",
+                    "minecraft:diamond",
+                    "alaindustrial:quarry_drill_bit",
+                    "minecraft:diamond",
+                    "",
+                    "minecraft:diamond",
+                    ""
+                  ],
+                  "recipe_type": "정형 제작",
+                  "result_id": "alaindustrial:diamond_quarry_drill_bit",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "minecraft:lapis_lazuli",
+                    "minecraft:emerald",
+                    "minecraft:lapis_lazuli",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:module_blank",
+                    "alaindustrial:advanced_circuit",
+                    "minecraft:lapis_lazuli",
+                    "minecraft:emerald",
+                    "minecraft:lapis_lazuli"
+                  ],
+                  "recipe_type": "정형 제작",
+                  "result_id": "alaindustrial:quarry_fortune_module",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "minecraft:string",
+                    "minecraft:amethyst_shard",
+                    "minecraft:string",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:module_blank",
+                    "alaindustrial:advanced_circuit",
+                    "minecraft:string",
+                    "minecraft:amethyst_shard",
+                    "minecraft:string"
+                  ],
+                  "recipe_type": "정형 제작",
+                  "result_id": "alaindustrial:quarry_silk_module",
+                  "result_count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": "trellis",
           "title": "지지대",
           "icon": "alaindustrial:trellis",
@@ -5346,7 +5513,7 @@
             {
               "type": "text",
               "title": "채석장 토대",
-              "text": "세 단계의 채석장 토대, 담금질된 철 비계, 콘크리트 레일 들보와 판 레일 들보, 반 블록과 계단이 딸린 강화 판 블록, 경고 줄무늬 블록: 나중에 채석장을 지을 블록이며, 그때까지는 튼튼한 산업용 장식입니다."
+              "text": "세 단계의 채석장 토대, 담금질된 철 비계, 콘크리트 레일 들보와 판 레일 들보, 반 블록과 계단이 딸린 강화 판 블록, 경고 줄무늬 블록: 채석장을 짓는 블록이며, 튼튼한 산업용 장식으로도 쓰입니다."
             },
             {
               "type": "recipe",

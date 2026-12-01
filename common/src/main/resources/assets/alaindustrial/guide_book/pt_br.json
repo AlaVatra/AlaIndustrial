@@ -4493,6 +4493,173 @@
           ]
         },
         {
+          "id": "quarry_controller",
+          "title": "Cabeça de Controle da Pedreira",
+          "icon": "alaindustrial:quarry_controller",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Cabeça de Controle da Pedreira",
+              "text": "Uma pedreira de pórtico: um multibloco HV de quatro torres, dois trilhos, uma ponte e um carrinho que escava a cava entre suas torres camada por camada e guarda o que extrai no seu buffer."
+            },
+            {
+              "type": "stats",
+              "title": "Estatísticas",
+              "lines": [
+                "Buffer: 40 000 EU"
+              ]
+            },
+            {
+              "type": "recipe",
+              "title": "Receita",
+              "recipe_type": "Fabricação com forma",
+              "grid": [
+                "alaindustrial:reinforced_plate_block",
+                "alaindustrial:advanced_circuit",
+                "alaindustrial:reinforced_plate_block",
+                "alaindustrial:advanced_circuit",
+                "alaindustrial:quarry_head",
+                "alaindustrial:advanced_circuit",
+                "alaindustrial:reinforced_plate_block",
+                "alaindustrial:advanced_machine_casing",
+                "alaindustrial:reinforced_plate_block"
+              ],
+              "result_id": "alaindustrial:quarry_controller",
+              "result_count": 1,
+              "variants": [
+                {
+                  "grid": [
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:quarry_head",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:advanced_machine_casing",
+                    "alaindustrial:reinforced_plate_block"
+                  ],
+                  "recipe_type": "Fabricação com forma",
+                  "result_id": "alaindustrial:quarry_controller",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:iron_gear",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_plate_block"
+                  ],
+                  "recipe_type": "Fabricação com forma",
+                  "result_id": "alaindustrial:quarry_head",
+                  "result_count": 2
+                },
+                {
+                  "grid": [
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_bearing",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:plate_rail_beam",
+                    "alaindustrial:plate_rail_beam",
+                    "alaindustrial:plate_rail_beam",
+                    "",
+                    "",
+                    ""
+                  ],
+                  "recipe_type": "Fabricação com forma",
+                  "result_id": "alaindustrial:quarry_bridge_beam",
+                  "result_count": 3
+                },
+                {
+                  "grid": [
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_bearing",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:iron_gear",
+                    "alaindustrial:copper_coil",
+                    "alaindustrial:iron_gear",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_bearing",
+                    "alaindustrial:tempered_iron_plate"
+                  ],
+                  "recipe_type": "Fabricação com forma",
+                  "result_id": "alaindustrial:quarry_cart",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "",
+                    "minecraft:diamond",
+                    "",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:iron_gear",
+                    "alaindustrial:tempered_iron_plate",
+                    "",
+                    "alaindustrial:tempered_iron_plate",
+                    ""
+                  ],
+                  "recipe_type": "Fabricação com forma",
+                  "result_id": "alaindustrial:quarry_drill_bit",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "",
+                    "minecraft:diamond",
+                    "",
+                    "minecraft:diamond",
+                    "alaindustrial:quarry_drill_bit",
+                    "minecraft:diamond",
+                    "",
+                    "minecraft:diamond",
+                    ""
+                  ],
+                  "recipe_type": "Fabricação com forma",
+                  "result_id": "alaindustrial:diamond_quarry_drill_bit",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "minecraft:lapis_lazuli",
+                    "minecraft:emerald",
+                    "minecraft:lapis_lazuli",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:module_blank",
+                    "alaindustrial:advanced_circuit",
+                    "minecraft:lapis_lazuli",
+                    "minecraft:emerald",
+                    "minecraft:lapis_lazuli"
+                  ],
+                  "recipe_type": "Fabricação com forma",
+                  "result_id": "alaindustrial:quarry_fortune_module",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "minecraft:string",
+                    "minecraft:amethyst_shard",
+                    "minecraft:string",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:module_blank",
+                    "alaindustrial:advanced_circuit",
+                    "minecraft:string",
+                    "minecraft:amethyst_shard",
+                    "minecraft:string"
+                  ],
+                  "recipe_type": "Fabricação com forma",
+                  "result_id": "alaindustrial:quarry_silk_module",
+                  "result_count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": "trellis",
           "title": "Treliça",
           "icon": "alaindustrial:trellis",
@@ -5346,7 +5513,7 @@
             {
               "type": "text",
               "title": "Base de Pedreira",
-              "text": "Bases de pedreira em três níveis, andaime de ferro temperado, uma viga de trilhos de concreto e uma de placas, um bloco de placas reforçado com lajes e escadas e um bloco de faixas de alerta: os blocos com que a pedreira será construída depois e, até lá, decoração industrial resistente."
+              "text": "Bases de pedreira em três níveis, andaime de ferro temperado, uma viga de trilhos de concreto e uma de placas, um bloco de placas reforçado com lajes e escadas e um bloco de faixas de alerta: os blocos com que a pedreira é construída e, também, decoração industrial resistente."
             },
             {
               "type": "recipe",

@@ -562,11 +562,11 @@ public final class Config {
 
 	@Knob(section = Section.MACHINES, min = 1,
 			doc = "Ticks a quarry drills one block of stone; other blocks take time in proportion to their hardness.")
-	public static int quarryStoneDrillTicks = 40;
+	public static int quarryStoneDrillTicks = 20;
 
 	@Knob(section = Section.MACHINES, min = 1,
 			doc = "Least ticks a quarry drills one block.")
-	public static int quarryDrillMinTicks = 10;
+	public static int quarryDrillMinTicks = 5;
 
 	@Knob(section = Section.MACHINES, min = 1,
 			doc = "Blocks a second the quarry's bridge and cart travel to the next cell.")
@@ -587,6 +587,26 @@ public final class Config {
 	@Knob(section = Section.MACHINES, min = 1,
 			doc = "Blocks a quarry drill bit breaks before it wears out.")
 	public static int quarryDrillBitDurability = 1000;
+
+	@Knob(section = Section.MACHINES, min = 1,
+			doc = "Blocks a diamond quarry drill bit breaks before it wears out.")
+	public static int quarryDiamondBitDurability = 5000;
+
+	@Knob(section = Section.MACHINES, min = 0.0, exclusive = true,
+			doc = "Share of the drilling time a diamond quarry drill bit needs (0.75 = a quarter faster).")
+	public static float quarryDiamondBitDrillFactor = 0.75f;
+
+	@Knob(section = Section.MACHINES, min = 1.0,
+			doc = "Energy multiplier of a quarry with the fortune module: its blocks drop as under Fortune III.")
+	public static float quarryFortuneEuFactor = 3.0f;
+
+	@Knob(section = Section.MACHINES, min = 1.0,
+			doc = "Energy multiplier of a quarry with the silk touch module: its blocks drop themselves.")
+	public static float quarrySilkEuFactor = 2.0f;
+
+	@Knob(section = Section.MACHINES, min = 0,
+			doc = "Experience points a quarry controller keeps from the ores it digs until a player takes them.")
+	public static int quarryExperienceMax = 2000;
 
 	@Knob(section = Section.MACHINES, min = 0,
 			doc = "Deepest pit, in layers, of a quarry on tempered iron foundations (tier 1); 0 is down to the bottom.")

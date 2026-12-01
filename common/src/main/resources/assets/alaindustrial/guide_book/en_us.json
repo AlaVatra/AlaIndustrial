@@ -4493,6 +4493,173 @@
           ]
         },
         {
+          "id": "quarry_controller",
+          "title": "Quarry Controller Head",
+          "icon": "alaindustrial:quarry_controller",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Quarry Controller Head",
+              "text": "A portal quarry: an HV multiblock of four towers, two paths, a bridge and a cart that digs the pit between its towers layer by layer and puts what it digs into its buffer."
+            },
+            {
+              "type": "stats",
+              "title": "Stats",
+              "lines": [
+                "Buffer: 40 000 EU"
+              ]
+            },
+            {
+              "type": "recipe",
+              "title": "Recipe",
+              "recipe_type": "Shaped Crafting",
+              "grid": [
+                "alaindustrial:reinforced_plate_block",
+                "alaindustrial:advanced_circuit",
+                "alaindustrial:reinforced_plate_block",
+                "alaindustrial:advanced_circuit",
+                "alaindustrial:quarry_head",
+                "alaindustrial:advanced_circuit",
+                "alaindustrial:reinforced_plate_block",
+                "alaindustrial:advanced_machine_casing",
+                "alaindustrial:reinforced_plate_block"
+              ],
+              "result_id": "alaindustrial:quarry_controller",
+              "result_count": 1,
+              "variants": [
+                {
+                  "grid": [
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:quarry_head",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:advanced_machine_casing",
+                    "alaindustrial:reinforced_plate_block"
+                  ],
+                  "recipe_type": "Shaped Crafting",
+                  "result_id": "alaindustrial:quarry_controller",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:iron_gear",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_plate_block"
+                  ],
+                  "recipe_type": "Shaped Crafting",
+                  "result_id": "alaindustrial:quarry_head",
+                  "result_count": 2
+                },
+                {
+                  "grid": [
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_bearing",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:plate_rail_beam",
+                    "alaindustrial:plate_rail_beam",
+                    "alaindustrial:plate_rail_beam",
+                    "",
+                    "",
+                    ""
+                  ],
+                  "recipe_type": "Shaped Crafting",
+                  "result_id": "alaindustrial:quarry_bridge_beam",
+                  "result_count": 3
+                },
+                {
+                  "grid": [
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_bearing",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:iron_gear",
+                    "alaindustrial:copper_coil",
+                    "alaindustrial:iron_gear",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_bearing",
+                    "alaindustrial:tempered_iron_plate"
+                  ],
+                  "recipe_type": "Shaped Crafting",
+                  "result_id": "alaindustrial:quarry_cart",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "",
+                    "minecraft:diamond",
+                    "",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:iron_gear",
+                    "alaindustrial:tempered_iron_plate",
+                    "",
+                    "alaindustrial:tempered_iron_plate",
+                    ""
+                  ],
+                  "recipe_type": "Shaped Crafting",
+                  "result_id": "alaindustrial:quarry_drill_bit",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "",
+                    "minecraft:diamond",
+                    "",
+                    "minecraft:diamond",
+                    "alaindustrial:quarry_drill_bit",
+                    "minecraft:diamond",
+                    "",
+                    "minecraft:diamond",
+                    ""
+                  ],
+                  "recipe_type": "Shaped Crafting",
+                  "result_id": "alaindustrial:diamond_quarry_drill_bit",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "minecraft:lapis_lazuli",
+                    "minecraft:emerald",
+                    "minecraft:lapis_lazuli",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:module_blank",
+                    "alaindustrial:advanced_circuit",
+                    "minecraft:lapis_lazuli",
+                    "minecraft:emerald",
+                    "minecraft:lapis_lazuli"
+                  ],
+                  "recipe_type": "Shaped Crafting",
+                  "result_id": "alaindustrial:quarry_fortune_module",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "minecraft:string",
+                    "minecraft:amethyst_shard",
+                    "minecraft:string",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:module_blank",
+                    "alaindustrial:advanced_circuit",
+                    "minecraft:string",
+                    "minecraft:amethyst_shard",
+                    "minecraft:string"
+                  ],
+                  "recipe_type": "Shaped Crafting",
+                  "result_id": "alaindustrial:quarry_silk_module",
+                  "result_count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": "trellis",
           "title": "Trellis",
           "icon": "alaindustrial:trellis",
@@ -5346,7 +5513,7 @@
             {
               "type": "text",
               "title": "Quarry Foundation",
-              "text": "Foundations in three tiers, tempered iron scaffolding, a concrete and a plate rail beam, a reinforced plate block with slabs and stairs, and a hazard stripe block: the blocks the quarry will later be built from, and solid industrial decor until then."
+              "text": "Foundations in three tiers, tempered iron scaffolding, a concrete and a plate rail beam, a reinforced plate block with slabs and stairs, and a hazard stripe block: the blocks the quarry is built from, and solid industrial decor too."
             },
             {
               "type": "recipe",

@@ -4,6 +4,7 @@
     "#alaindustrial:upgrade/mute",
     "#alaindustrial:upgrade/overclock",
     "#alaindustrial:upgrade/stats",
-    "#alaindustrial:upgrade/cistern"
+    "#alaindustrial:upgrade/cistern",
+    "#alaindustrial:upgrade/quarry_module"
   ]
 }

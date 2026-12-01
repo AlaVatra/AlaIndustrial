@@ -1,27 +1,30 @@
 {
   "variants": {
     "facing=north": {
-      "model": "alaindustrial:block/steam_nozzle"
+      "model": "alaindustrial:block/steam_nozzle",
+      "x": 90
     },
     "facing=east": {
       "model": "alaindustrial:block/steam_nozzle",
+      "x": 90,
       "y": 90
     },
     "facing=south": {
       "model": "alaindustrial:block/steam_nozzle",
+      "x": 90,
       "y": 180
     },
     "facing=west": {
       "model": "alaindustrial:block/steam_nozzle",
+      "x": 90,
       "y": 270
     },
     "facing=up": {
-      "model": "alaindustrial:block/steam_nozzle",
-      "x": 270
+      "model": "alaindustrial:block/steam_nozzle"
     },
     "facing=down": {
       "model": "alaindustrial:block/steam_nozzle",
-      "x": 90
+      "x": 180
     }
   }
 }

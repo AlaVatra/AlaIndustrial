@@ -1,6 +1,7 @@
 package dev.alaindustrial.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import dev.alaindustrial.compat.client.TranslucentTypes;
 import com.mojang.math.Axis;
 import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.block.entity.QuarryControllerBlockEntity;
@@ -79,6 +80,13 @@ public final class QuarryFrameRenderer
 	/** The top of the pipe's block-long section in the model, pixels: under the mount plate. */
 	private static final float SECTION_TOP = 96.0F;
 
+	/**
+	 * The saddle drawn a hair narrower about its centre (a tenth of a pixel at its outer side). Its sides lie in the
+	 * planes of the tower head's beam, and while the bridge rides under the beam the two flickered through each other
+	 * (owner, 2026-12-01).
+	 */
+	private static final float SADDLE_SQUEEZE = 0.996F;
+
 
 	private static final SpriteId SPRITE = Sheets.BLOCK_ENTITIES_MAPPER.apply(Industrialization.id("quarry/frame"));
 	/** The stub of cable into the socket foundation ({@link QuarryCableJoint}). */
@@ -115,6 +123,9 @@ public final class QuarryFrameRenderer
 		float glow;
 		float socketY;
 		int socketLight;
+		/** The frame ghost of a loose controller (Quarry 1.0), or none. */
+		@Nullable
+		HallSchematicGhosts ghosts;
 	}
 
 	@Override
@@ -128,6 +139,7 @@ public final class QuarryFrameRenderer
 		BlockEntityRenderer.super.extractRenderState(entity, state, partialTicks, cameraPosition, breakProgress);
 		state.placements.clear();
 		state.cableFaces = 0;
+		state.ghosts = QuarryProjectionGhosts.of(entity);
 		state.drill = entity.hasDrillBit();
 		state.glow = Math.max(0.0F, Math.min(1.0F, (entity.cooling.syncedHeatPermille() - 500) / 500.0F));
 		QuarryFrameLayout layout = entity.layout();
@@ -210,6 +222,12 @@ public final class QuarryFrameRenderer
 
 	@Override
 	public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+		HallSchematicGhosts ghosts = state.ghosts;
+		Vec3 eye = camera.pos;
+		if (ghosts != null && eye != null) {
+			collector.submitCustomGeometry(poseStack, TranslucentTypes.blockSheetNoDepthWrite(),
+					(pose, consumer) -> ghosts.emit(pose, consumer, eye));
+		}
 		if (state.placements.isEmpty()) {
 			return;
 		}
@@ -225,6 +243,9 @@ public final class QuarryFrameRenderer
 					|| part == QuarryFramePlacements.Part.CART || part == QuarryFramePlacements.Part.DRILL;
 			poseStack.translate(placement.x(), placement.y() - (riding ? RIDE_LOWER : 0.0F), placement.z());
 			Poses.rotate(poseStack, Axis.YP.rotationDegrees(placement.yaw()));
+			if (part == QuarryFramePlacements.Part.SADDLE) {
+				poseStack.scale(SADDLE_SQUEEZE, 1.0F, SADDLE_SQUEEZE);
+			}
 			poseStack.translate(-part.localX() * PIXEL, 0.0F, -part.localZ() * PIXEL);
 			if (part == QuarryFramePlacements.Part.DRILL) {
 				drill(state, poseStack, collector, sprite, placement.light());
@@ -315,7 +336,10 @@ public final class QuarryFrameRenderer
 	public AABB getRenderBoundingBox(QuarryControllerBlockEntity blockEntity) {
 		QuarryFrameLayout layout = blockEntity.layout();
 		if (layout == null) {
-			return new AABB(blockEntity.getBlockPos());
+			// A loose controller draws its frame ghost, if it shows one (Quarry 1.0).
+			HallSchematicGhosts ghosts = QuarryProjectionGhosts.of(blockEntity);
+			AABB own = new AABB(blockEntity.getBlockPos());
+			return ghosts == null || ghosts.bounds() == null ? own : own.minmax(ghosts.bounds());
 		}
 		// Down to the bottom of the world: the drill goes into the pit as deep as the quarry digs.
 		Level level = blockEntity.getLevel();

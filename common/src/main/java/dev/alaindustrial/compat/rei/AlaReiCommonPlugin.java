@@ -8,12 +8,16 @@ import dev.alaindustrial.recipe.AlloyingRecipe;
 import dev.alaindustrial.recipe.PolymerizingRecipe;
 import dev.alaindustrial.recipe.SmeltingChoiceIndex;
 import dev.alaindustrial.recipe.VanillaSmeltingMirror;
+import dev.alaindustrial.registry.ItemSubtypes;
 import dev.alaindustrial.registry.ModRecipes;
 import dev.architectury.utils.GameInstance;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import me.shedaniel.rei.api.common.display.DisplaySerializerRegistry;
+import me.shedaniel.rei.api.common.entry.comparison.ItemComparatorRegistry;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -41,6 +45,20 @@ import me.shedaniel.rei.api.common.registry.display.ServerDisplayRegistry;
  * server and reads the server's own {@code Config}, which no class under {@code client..} may do.
  */
 public class AlaReiCommonPlugin implements REICommonPlugin {
+
+	/**
+	 * MOD-1036: the items the mod tab shows as variants are told apart by the value of their one data component,
+	 * declared in {@link ItemSubtypes} — the list JEI replays as subtypes. REI compares the components of an item
+	 * only in an exact comparison by default, so without this a recipe lookup mixed the recipes of all variants.
+	 * Only that component, not all of them, so REI and JEI tell the same stacks apart.
+	 */
+	@Override
+	public void registerItemComparators(ItemComparatorRegistry registry) {
+		for (ItemSubtypes.Subtype subtype : ItemSubtypes.SUBTYPES) {
+			DataComponentType<?> component = subtype.component().get();
+			registry.register((context, stack) -> Objects.hashCode(stack.get(component)), subtype.item().get());
+		}
+	}
 
 	@Override
 	public void registerDisplaySerializer(DisplaySerializerRegistry registry) {

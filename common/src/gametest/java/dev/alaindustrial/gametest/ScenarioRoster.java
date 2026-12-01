@@ -206,6 +206,7 @@ public final class ScenarioRoster {
 			QuarryDigScenarios.Roster.ENTRIES,
 			QuarryFrameScenarios.Roster.ENTRIES,
 			QuarryLifeScenarios.Roster.ENTRIES,
+			QuarryUpgradeScenarios.Roster.ENTRIES,
 			RadiationEmitterScenarios.Roster.ENTRIES,
 			RadiationHolderScenarios.Roster.ENTRIES,
 			RadiationIconScenarios.Roster.ENTRIES,

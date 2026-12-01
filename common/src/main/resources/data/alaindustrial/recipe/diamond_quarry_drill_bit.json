@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " D ",
+    "DBD",
+    " D "
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "B": "alaindustrial:quarry_drill_bit"
+  },
+  "result": {
+    "id": "alaindustrial:diamond_quarry_drill_bit",
+    "count": 1
+  }
+}

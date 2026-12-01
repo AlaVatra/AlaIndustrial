@@ -52,7 +52,12 @@ public enum UpgradeSlotKind {
 	 * that free arm takes the cistern chip, which doubles the lava tank. One arm, so one cistern per generator.
 	 * Declared after {@link #OVERCLOCK_UNSUPPORTED} for the same reason: {@link #byIndex} never returns it.
 	 */
-	CISTERN(ModTags.Items.UPGRADE_CISTERN);
+	CISTERN(ModTags.Items.UPGRADE_CISTERN),
+	/**
+	 * What arm 3 becomes on the quarry controller (MOD-952, Quarry 1.0): the fortune or the silk touch module. One arm,
+	 * so one module. Declared last, like the two before it.
+	 */
+	QUARRY_MODULE(ModTags.Items.UPGRADE_QUARRY_MODULE);
 
 	@Nullable
 	private final TagKey<Item> accepted;

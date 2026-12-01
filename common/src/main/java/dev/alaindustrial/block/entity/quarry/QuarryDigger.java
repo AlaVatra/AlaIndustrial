@@ -8,6 +8,7 @@ import dev.alaindustrial.core.quarry.QuarryMotion.Leg;
 import dev.alaindustrial.core.quarry.QuarryMotion.Phase;
 import dev.alaindustrial.core.quarry.QuarryRates;
 import dev.alaindustrial.core.structure.QuarryFrameScan;
+import dev.alaindustrial.core.world.BlockExperience;
 import dev.alaindustrial.core.world.FakePlayers;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,7 +22,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -43,7 +43,8 @@ import org.jspecify.annotations.Nullable;
  * its four phases: travel, lower, drill, raise. The block breaks at the end of the drilling, as the owner breaking
  * it with a pickaxe: through {@code ServerPlayerGameMode.destroyBlock} on the owner's fake player, the way the block
  * breaker breaks (a land-claim mod may refuse), and its drops go straight into the buffer ({@link #drill}). An
- * operation whose drops would not fit does not start, so nothing is left lying in the pit. Experience is not dropped.
+ * operation whose drops would not fit does not start, so nothing is left lying in the pit. The experience an ore gives
+ * is kept by the controller (Quarry 1.0).
  *
  * <p><b>The parts move</b> (MOD-952): each phase starts at a game time the client is told, with the way of the
  * operation ({@link QuarryMotion.Leg}), and the renderer draws the bridge, the cart and the drill from the phase's
@@ -82,9 +83,36 @@ public final class QuarryDigger {
 		/** Whether the drill stands to cool (MOD-952). */
 		boolean overheated();
 
-		/** A block was drilled: the drill heats up. */
-		void drilled();
+		/** A block was drilled: the drill heats up, unless the drill works in water. */
+		void drilled(boolean inWater);
+
+		/** The size of the energy buffer: an operation never asks for more than a full buffer holds. */
+		long capacity();
+
+		/** Gives back energy paid for a cell that would not break (a land claim refused it). */
+		void refund(long eu);
+
+		/** The tool the blocks break with: a pickaxe, with the fortune or silk touch of the module (Quarry 1.0). */
+		ItemStack tool();
+
+		/** An operation's energy after the module and the overclocker chips. */
+		long scaleEu(long eu);
+
+		/** Drilling ticks after the bit and the overclocker chips. */
+		int scaleDrillTicks(int ticks);
+
+		/** Travel and rope ticks after the overclocker chips. */
+		int scaleMoveTicks(int ticks);
+
+		/** Whether the junk filter throws {@code stack} away instead of keeping it. */
+		boolean junk(ItemStack stack);
+
+		/** Experience the broken blocks gave, kept for a player to take. */
+		void experience(int points);
 	}
+
+	/** Ticks a quarry waits before it prices the next tile again after it found no power or no room. */
+	private static final int RETRY_TICKS = 10;
 
 	private static final int TICKS_PER_PHASE_NONE = 0;
 
@@ -114,6 +142,15 @@ public final class QuarryDigger {
 	/** Whether {@link #leg} belongs to a frame: false until the first frame, and on a world saved before stage C. */
 	private boolean placed;
 	private boolean alongX;
+	/** Ticks left before the next tile is priced again; not saved, a reload simply looks at once. */
+	private int retry;
+	/** Whether the last tile drilled had water against it: the drill is cooled by the water it works in. */
+	private boolean inWater;
+
+	/** Whether the drill works in water - the last tile it drilled touched some. */
+	public boolean inWater() {
+		return inWater;
+	}
 
 	public QuarryWorkStatus status() {
 		return status;
@@ -280,6 +317,8 @@ public final class QuarryDigger {
 				Config.quarryRopeBlocksPerSecond, Config.quarryRopeEuPerBlock);
 	}
 
+	// size-justified: one pass from the search to the payment - the skipped cells, the bit, the heat, the haul and its
+	// room, the price and its ceiling; split, the tile, its targets and its haul would be handed from method to method.
 	/**
 	 * Finds the next tile with something to drill and, when everything it needs is there, pays for all of it and sets
 	 * off (MOD-952: the drill takes a 2 x 2 tile at once). Every cell is priced as a block of its own - drilling by its
@@ -287,6 +326,11 @@ public final class QuarryDigger {
 	 * once.
 	 */
 	private void start(ServerLevel level, QuarryDigOrder pit, Host host) {
+		if (retry > 0) {
+			// Waiting for power or room: pricing a tile rolls its loot tables, which is not done every tick.
+			retry--;
+			return;
+		}
 		int budget = Math.max(1, Config.quarryCellsPerTick);
 		for (int looked = 0; looked < budget; looked++) {
 			if (pit.done(layer, index)) {
@@ -315,28 +359,35 @@ public final class QuarryDigger {
 			List<ItemStack> haul = new ArrayList<>();
 			long drillEu = 0L;
 			int drillSum = 0;
+			ItemStack tool = host.tool();
 			for (BlockPos pos : targets) {
 				BlockState state = level.getBlockState(pos);
-				haul.addAll(Block.getDrops(state, level, pos, null, null, new ItemStack(Items.NETHERITE_PICKAXE)));
+				haul.addAll(Block.getDrops(state, level, pos, null, null, tool));
 				float hardness = state.getDestroySpeed(level, pos);
 				drillEu += rates.drillEu(hardness);
 				drillSum += rates.drillTicks(hardness);
 			}
+			haul.removeIf(host::junk);
 			if (!host.fits(haul)) {
 				status = QuarryWorkStatus.OUTPUT_FULL;
+				retry = RETRY_TICKS;
 				return;
 			}
 			int alongPaths = tile.t() - restT;
 			int alongBridge = tile.u() - restU;
 			int down = Math.max(0, restY - tile.y());
-			long price = rates.travelEu(alongPaths, alongBridge) + rates.ropeEu(down + 1) + drillEu;
-			if (host.energy() < price) {
+			long price = host.scaleEu(rates.travelEu(alongPaths, alongBridge) + rates.ropeEu(down + 1) + drillEu);
+			// Never more than a full buffer: a tile of blocks harder than the buffer can pay for would stand forever.
+			long payable = Math.min(price, Math.max(1L, host.capacity()));
+			if (host.energy() < payable) {
 				status = QuarryWorkStatus.NO_POWER;
+				retry = RETRY_TICKS;
 				return;
 			}
-			host.spend(price);
-			setOff(level, tile, rates.travelTicks(alongPaths, alongBridge), rates.ropeTicks(down), drillSum,
-					rates.ropeTicks(1), host);
+			host.spend(payable);
+			setOff(level, tile, host.scaleMoveTicks(rates.travelTicks(alongPaths, alongBridge)),
+					host.scaleMoveTicks(rates.ropeTicks(down)), host.scaleDrillTicks(drillSum),
+					host.scaleMoveTicks(rates.ropeTicks(1)), host);
 			return;
 		}
 	}
@@ -449,6 +500,8 @@ public final class QuarryDigger {
 		};
 	}
 
+	// size-justified: the break of one tile as the owner - its drops rolled first, the room checked, each cell broken,
+	// paid back if refused, its experience and the bit's wear - with the fake player set up and put back around it.
 	/**
 	 * Breaks the tile's cells as the owner and puts their drops into the buffer; whether the step is over. Each cell
 	 * is read again: whatever the world did to it during the operation, a cell that is skipped now is passed over.
@@ -457,8 +510,9 @@ public final class QuarryDigger {
 	 * into the buffer; the break itself is made by the owner's fake player in creative mode, so the world drops
 	 * nothing of its own. Picking up item entities instead lost the haul whenever the world would not take a new
 	 * entity — a chunk at the edge of loading — and a quarry must not lose what it digs. The break still runs
-	 * through {@code ServerPlayerGameMode.destroyBlock}, so land-claim mods see it and may refuse; experience is not
-	 * dropped. A haul that no longer fits holds the drilling, already paid, until the buffer has room; a bit that
+	 * through {@code ServerPlayerGameMode.destroyBlock}, so land-claim mods see it and may refuse (the cell's price
+	 * comes back); the ore's experience and what falls loose are gathered after the break ({@code QuarryLoose}). A
+	 * haul that no longer fits holds the drilling, already paid, until the buffer has room; a bit that
 	 * wears out on one cell holds the rest of the tile for a new bit, the cells it already took being air by then.
 	 */
 	private boolean drill(ServerLevel level, QuarryDigOrder pit, Host host) {
@@ -479,12 +533,14 @@ public final class QuarryDigger {
 			return false;
 		}
 		ServerPlayer player = FakePlayers.get().get(level, new GameProfile(owner, host.ownerName()));
-		ItemStack pickaxe = new ItemStack(Items.NETHERITE_PICKAXE);
+		ItemStack pickaxe = host.tool();
 		List<List<ItemStack>> hauls = new ArrayList<>(targets.size());
 		List<ItemStack> all = new ArrayList<>();
 		for (BlockPos pos : targets) {
 			player.setPos(pos.getX() + 0.5D, pos.getY() + 1.5D, pos.getZ() + 0.5D);
-			List<ItemStack> haul = Block.getDrops(level.getBlockState(pos), level, pos, null, player, pickaxe);
+			List<ItemStack> haul = new ArrayList<>(Block.getDrops(level.getBlockState(pos), level, pos, null, player,
+					pickaxe));
+			haul.removeIf(host::junk);
 			hauls.add(haul);
 			all.addAll(haul);
 		}
@@ -501,21 +557,39 @@ public final class QuarryDigger {
 					return false;
 				}
 				BlockPos pos = targets.get(i);
+				BlockState before = level.getBlockState(pos);
 				player.setPos(pos.getX() + 0.5D, pos.getY() + 1.5D, pos.getZ() + 0.5D);
 				if (player.gameMode.destroyBlock(pos)) {
 					for (ItemStack stack : hauls.get(i)) {
 						host.store(stack.copy());
 					}
+					// A creative break drops no experience: the ore's is spawned here and taken in at once.
+					BlockExperience.get().drop(level, pos, before, pickaxe);
 					wear(level, pos, host);
-					host.drilled();
+					inWater = touchesWater(level, pos);
+					host.drilled(inWater);
+				} else {
+					// Refused (a land claim): the cell stays, and so does the energy its drilling was paid.
+					host.refund(host.scaleEu(rates().drillEu(before.getDestroySpeed(level, pos))));
 				}
 			}
+			QuarryLoose.gather(level, tile, host);
 		} finally {
 			player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
 			// The block breaker shares this fake player and expects it in survival.
 			player.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
 		}
 		return true;
+	}
+
+	/** Whether water stands in a cell beside {@code pos} or above it: a drill working there is bathed. */
+	private static boolean touchesWater(ServerLevel level, BlockPos pos) {
+		for (Direction side : Direction.values()) {
+			if (side != Direction.DOWN && level.getFluidState(pos.relative(side)).is(FluidTags.WATER)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** One point of wear on the bit; a bit that wears out breaks with a sound and leaves the slot empty. */

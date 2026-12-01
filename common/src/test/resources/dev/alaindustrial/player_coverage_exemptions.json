@@ -18,6 +18,12 @@
       ],
       "reason": "MOD-518: a creative-only tool that survival cannot obtain; the book is a survival walkthrough, while the wiki keeps the page as a reference (gen_guide_book.BOOK_EXCLUDE)."
     },
+    "diamond_quarry_drill_bit": {
+      "surfaces": [
+        "blueprint"
+      ],
+      "reason": "MOD-952: the book and the wiki cover the quarry since Quarry 1.0; its blueprint scene is stage D of MOD-637 (a frame of hundreds of blocks needs its own scene)."
+    },
     "guide_book": {
       "surfaces": [
         "blueprint"
@@ -38,43 +44,45 @@
     },
     "quarry_bridge_beam": {
       "surfaces": [
-        "book",
-        "wiki",
         "blueprint"
       ],
-      "reason": "MOD-963, owner decision 2026-11-13: the mechanic is not yet open to the player, so it has no OKF spec and no book or wiki page yet. Remove the row when its spec is written. The blueprint (MOD-935) waits for the same decision."
+      "reason": "MOD-952: the book and the wiki cover the quarry since Quarry 1.0; its blueprint scene is stage D of MOD-637 (a frame of hundreds of blocks needs its own scene)."
     },
     "quarry_cart": {
       "surfaces": [
-        "book",
-        "wiki",
         "blueprint"
       ],
-      "reason": "MOD-963, owner decision 2026-11-13: the mechanic is not yet open to the player, so it has no OKF spec and no book or wiki page yet. Remove the row when its spec is written. The blueprint (MOD-935) waits for the same decision."
+      "reason": "MOD-952: the book and the wiki cover the quarry since Quarry 1.0; its blueprint scene is stage D of MOD-637 (a frame of hundreds of blocks needs its own scene)."
     },
     "quarry_controller": {
       "surfaces": [
-        "book",
-        "wiki",
         "blueprint"
       ],
-      "reason": "MOD-963, owner decision 2026-11-13: the mechanic is not yet open to the player, so it has no OKF spec and no book or wiki page yet. Remove the row when its spec is written. The blueprint (MOD-935) waits for the same decision."
+      "reason": "MOD-952: the book and the wiki cover the quarry since Quarry 1.0; its blueprint scene is stage D of MOD-637 (a frame of hundreds of blocks needs its own scene)."
     },
     "quarry_drill_bit": {
       "surfaces": [
-        "book",
-        "wiki",
         "blueprint"
       ],
-      "reason": "MOD-963, owner decision 2026-11-13: the mechanic is not yet open to the player, so it has no OKF spec and no book or wiki page yet. Remove the row when its spec is written. The blueprint (MOD-935) waits for the same decision."
+      "reason": "MOD-952: the book and the wiki cover the quarry since Quarry 1.0; its blueprint scene is stage D of MOD-637 (a frame of hundreds of blocks needs its own scene)."
+    },
+    "quarry_fortune_module": {
+      "surfaces": [
+        "blueprint"
+      ],
+      "reason": "MOD-952: the book and the wiki cover the quarry since Quarry 1.0; its blueprint scene is stage D of MOD-637 (a frame of hundreds of blocks needs its own scene)."
     },
     "quarry_head": {
       "surfaces": [
-        "book",
-        "wiki",
         "blueprint"
       ],
-      "reason": "MOD-963, owner decision 2026-11-13: the mechanic is not yet open to the player, so it has no OKF spec and no book or wiki page yet. Remove the row when its spec is written. The blueprint (MOD-935) waits for the same decision."
+      "reason": "MOD-952: the book and the wiki cover the quarry since Quarry 1.0; its blueprint scene is stage D of MOD-637 (a frame of hundreds of blocks needs its own scene)."
+    },
+    "quarry_silk_module": {
+      "surfaces": [
+        "blueprint"
+      ],
+      "reason": "MOD-952: the book and the wiki cover the quarry since Quarry 1.0; its blueprint scene is stage D of MOD-637 (a frame of hundreds of blocks needs its own scene)."
     },
     "storm_wind_mill": {
       "surfaces": [

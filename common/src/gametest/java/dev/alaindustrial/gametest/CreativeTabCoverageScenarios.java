@@ -2,17 +2,24 @@ package dev.alaindustrial.gametest;
 
 import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.registry.ContentManifest;
+import dev.alaindustrial.registry.CreativeTabContent;
+import dev.alaindustrial.registry.ItemSubtypes;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 
 /**
@@ -39,7 +46,10 @@ public final class CreativeTabCoverageScenarios {
 		public static final List<RosterEntry> ENTRIES = List.of(
 				RosterEntry.of(CreativeTabCoverageScenarios::everyEntryIsShownOrHiddenWithAReason,
 								"creative_tab_every_entry_shown_or_hidden")
-						.fabricId("CreativeTabCoverageGameTest", "everyEntryIsShownOrHiddenWithAReason").ticks(20, 40));
+						.fabricId("CreativeTabCoverageGameTest", "everyEntryIsShownOrHiddenWithAReason").ticks(20, 40),
+				RosterEntry.of(CreativeTabCoverageScenarios::variantsAreDeclaredAsViewerSubtypes,
+								"creative_tab_variants_are_viewer_subtypes")
+						.ticks(20, 40));
 
 		private Roster() {}
 	}
@@ -66,6 +76,74 @@ public final class CreativeTabCoverageScenarios {
 			return;
 		}
 		helper.succeed();
+	}
+
+	/**
+	 * MOD-1036: an item the mod tab shows as two or more stacks is declared in {@link ItemSubtypes}, and the declared
+	 * component tells every shown stack apart; an entry of that list the tab does not show as variants is stale.
+	 * Without the list JEI keeps one stack of each such item and REI mixes the recipes of all its variants.
+	 */
+	public static void variantsAreDeclaredAsViewerSubtypes(GameTestHelper helper) {
+		Map<Item, List<ItemStack>> stacks = new LinkedHashMap<>();
+		CreativeTabContent.main(new CreativeTabContent.Sink() {
+			@Override
+			public void accept(ItemLike item) {
+				stacks.computeIfAbsent(item.asItem(), key -> new ArrayList<>()).add(new ItemStack(item));
+			}
+
+			@Override
+			public void accept(ItemStack stack) {
+				stacks.computeIfAbsent(stack.getItem(), key -> new ArrayList<>()).add(stack.copy());
+			}
+		});
+		List<String> problems = variantProblems(stacks);
+		if (!problems.isEmpty()) {
+			helper.fail("MOD-1036: " + problems.size() + " recipe-viewer subtype finding(s): "
+					+ String.join("; ", problems)
+					+ ". Declare the item and the component that tells its variants apart in ItemSubtypes.SUBTYPES.");
+			return;
+		}
+		helper.succeed();
+	}
+
+	/** The findings of {@link #variantsAreDeclaredAsViewerSubtypes} for the stacks the mod tab shows, by item. */
+	static List<String> variantProblems(Map<Item, List<ItemStack>> stacks) {
+		Map<Item, DataComponentType<?>> declared = new HashMap<>();
+		List<String> problems = new ArrayList<>();
+		for (ItemSubtypes.Subtype subtype : ItemSubtypes.SUBTYPES) {
+			Item item = subtype.item().get();
+			if (declared.put(item, subtype.component().get()) != null) {
+				problems.add(BuiltInRegistries.ITEM.getKey(item) + " is declared twice in ItemSubtypes");
+			}
+		}
+		for (Map.Entry<Item, List<ItemStack>> entry : stacks.entrySet()) {
+			String id = String.valueOf(BuiltInRegistries.ITEM.getKey(entry.getKey()));
+			int shown = entry.getValue().size();
+			DataComponentType<?> component = declared.remove(entry.getKey());
+			if (shown < 2) {
+				if (component != null) {
+					problems.add(id + " is declared in ItemSubtypes but the mod tab shows it once");
+				}
+				continue;
+			}
+			if (component == null) {
+				problems.add(id + " is shown as " + shown + " stacks but is not declared in ItemSubtypes");
+				continue;
+			}
+			Set<Object> values = new HashSet<>();
+			for (ItemStack stack : entry.getValue()) {
+				values.add(Objects.requireNonNullElse(stack.get(component), "absent"));
+			}
+			if (values.size() != shown) {
+				problems.add(id + ": its " + shown + " stacks carry only " + values.size() + " distinct values of "
+						+ BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(component));
+			}
+		}
+		for (Item item : declared.keySet()) {
+			problems.add(BuiltInRegistries.ITEM.getKey(item) + " is declared in ItemSubtypes but the mod tab never"
+					+ " shows it");
+		}
+		return problems;
 	}
 
 	/** Ids of every item some tab entry point shows, appended or inserted after a vanilla anchor. */

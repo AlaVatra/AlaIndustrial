@@ -1230,6 +1230,10 @@ public final class ModContent {
 	public static Supplier<BlockItem> QUARRY_BRIDGE_BEAM_ITEM = unbound("QUARRY_BRIDGE_BEAM_ITEM");
 	public static Supplier<BlockItem> QUARRY_CART_ITEM = unbound("QUARRY_CART_ITEM");
 	public static Supplier<Item> QUARRY_DRILL_BIT = unbound("QUARRY_DRILL_BIT");
+	/** MOD-952 (Quarry 1.0): the diamond drill bit and the quarry's two modules. */
+	public static Supplier<Item> DIAMOND_QUARRY_DRILL_BIT = unbound("DIAMOND_QUARRY_DRILL_BIT");
+	public static Supplier<Item> QUARRY_FORTUNE_MODULE = unbound("QUARRY_FORTUNE_MODULE");
+	public static Supplier<Item> QUARRY_SILK_MODULE = unbound("QUARRY_SILK_MODULE");
 	public static Supplier<BlockItem> REINFORCED_PLATE_BLOCK_ITEM = unbound("REINFORCED_PLATE_BLOCK_ITEM");
 	public static Supplier<BlockItem> ELEVATOR_WINCH_ITEM = unbound("ELEVATOR_WINCH_ITEM");
 	public static Supplier<BlockItem> ELEVATOR_SHAFT_ITEM = unbound("ELEVATOR_SHAFT_ITEM");

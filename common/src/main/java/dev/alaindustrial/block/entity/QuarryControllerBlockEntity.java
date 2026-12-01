@@ -8,6 +8,7 @@ import dev.alaindustrial.block.entity.quarry.QuarryCooling;
 import dev.alaindustrial.block.entity.quarry.QuarryDigger;
 import dev.alaindustrial.block.entity.quarry.QuarryDrillBodies;
 import dev.alaindustrial.block.entity.quarry.QuarryDrillEffects;
+import dev.alaindustrial.block.entity.quarry.QuarryExtras;
 import dev.alaindustrial.block.entity.quarry.QuarryFrameLayout;
 import dev.alaindustrial.block.entity.quarry.QuarryFrameShapes;
 import dev.alaindustrial.block.entity.quarry.QuarryFrameWorld;
@@ -16,6 +17,7 @@ import dev.alaindustrial.core.energy.EnergyRole;
 import dev.alaindustrial.core.energy.EnergyTier;
 import dev.alaindustrial.core.fluid.FluidPort;
 import dev.alaindustrial.core.fluid.FluidPortHost;
+import dev.alaindustrial.core.quarry.QuarryProjection;
 import dev.alaindustrial.core.structure.QuarryFrameScan.Status;
 import dev.alaindustrial.core.structure.QuarryFrameScan;
 import dev.alaindustrial.menu.QuarryControllerMenu;
@@ -67,7 +69,7 @@ import org.jspecify.annotations.Nullable;
  * scan, or at once when this block goes. The rest of the frame turns into the designer's model later (stages C/D).
  */
 public class QuarryControllerBlockEntity extends MachineBlockEntity
-		implements MenuProvider, NoUpgradePanel, FluidPortHost {
+		implements MenuProvider, Overclockable, FluidPortHost {
 
 	/** The drill bit's slot. */
 	public static final int BIT_SLOT = 0;
@@ -81,12 +83,23 @@ public class QuarryControllerBlockEntity extends MachineBlockEntity
 	public enum Channel {
 		ENERGY, CAPACITY, PROGRESS, MAX_PROGRESS, STATUS, FRAME_STATUS, LAYER, LAYERS, LAYER_PERMILLE,
 		/** MOD-952: the drill's heat and the water tank, per mille of their scale; the redstone mode. */
-		HEAT_PERMILLE, WATER_PERMILLE, REDSTONE
+		HEAT_PERMILLE, WATER_PERMILLE, REDSTONE,
+		/**
+		 * Quarry 1.0: the water in mB, the frame's spans and tier, the layer's height, the minutes left at the
+		 * present speed (an upper bound: air costs nothing) and the experience kept.
+		 */
+		WATER_MB, SPAN_X, SPAN_Z, TIER, LAYER_Y, MINUTES_LEFT, EXPERIENCE,
+		/** Quarry 1.0: where the frame's first broken rule is, for the status row. */
+		PROBLEM_X, PROBLEM_Y, PROBLEM_Z,
+		/** Quarry 1.0: the frame ghost - shown or not, its spans and its turn. */
+		PROJECTION_SHOWN, PROJECTION_ALONG, PROJECTION_ACROSS, PROJECTION_TURN
 	}
 
 	public static final int DATA_COUNT = Channel.values().length;
 
 	private final QuarryDigger digger = new QuarryDigger();
+	/** The module, the junk filter and the experience (Quarry 1.0). */
+	public final QuarryExtras extras = new QuarryExtras(this::setChanged);
 	/** The drill's solid bodies (MOD-952): a player bumps into the drill, which is otherwise only drawn. */
 	private final QuarryDrillBodies bodies = new QuarryDrillBodies();
 
@@ -131,7 +144,7 @@ public class QuarryControllerBlockEntity extends MachineBlockEntity
 			rescan(level, pos, state);
 		}
 		if (level instanceof ServerLevel server && layout != null && result.formed()) {
-			boolean steaming = cooling.tick();
+			boolean steaming = cooling.tick(digger.inWater());
 			if (!Config.quarryDiggingEnabled) {
 				digger.switchedOff();
 			} else if (!redstoneMode.allows(powered)) {
@@ -228,10 +241,80 @@ public class QuarryControllerBlockEntity extends MachineBlockEntity
 		}
 
 		@Override
-		public void drilled() {
-			cooling.drilled();
+		public void drilled(boolean inWater) {
+			cooling.drilled(inWater);
+		}
+
+		@Override
+		public long capacity() {
+			return energy.getCapacity();
+		}
+
+		@Override
+		public void refund(long eu) {
+			// Not a delivery: the quarry takes back its own payment, so no transfer hook fires (EnergyBuffer).
+			energy.receiveInternal(eu);
+		}
+
+		@Override
+		public ItemStack tool() {
+			return QuarryExtras.tool(level == null ? null : level.registryAccess(), module());
+		}
+
+		@Override
+		public long scaleEu(long eu) {
+			return Math.round(eu * module().euFactor() * overclockEnergyRatio());
+		}
+
+		@Override
+		public int scaleDrillTicks(int ticks) {
+			float bit = items.get(BIT_SLOT).is(ModContent.DIAMOND_QUARRY_DRILL_BIT.get())
+					? Config.quarryDiamondBitDrillFactor : 1.0F;
+			return effectiveDuration(Math.max(1, Math.round(ticks * bit)));
+		}
+
+		@Override
+		public int scaleMoveTicks(int ticks) {
+			return ticks <= 0 ? 0 : effectiveDuration(ticks);
+		}
+
+		@Override
+		public boolean junk(ItemStack stack) {
+			return extras.junk(stack);
+		}
+
+		@Override
+		public void experience(int points) {
+			extras.addExperience(points);
 		}
 	};
+
+	/** The module in the panel's bottom arm. */
+	public QuarryExtras.Module module() {
+		return QuarryExtras.Module.of(getUpgradeStack(BOTTOM_ARM));
+	}
+
+	/** The panel arm the quarry's module goes in. */
+	public static final int BOTTOM_ARM = 3;
+
+	/** A reference length the chips' energy trade is read at: an operation's EU is draw x duration. */
+	private static final int RATIO_PROBE = 1000;
+
+	/**
+	 * How much more an operation costs with the chips in: their draw over their time, read through the base's helpers
+	 * (the global speed multiplier cancels out, as it is energy-neutral).
+	 */
+	private double overclockEnergyRatio() {
+		double ratio = (double) effectiveEuPerTick(RATIO_PROBE) * effectiveDuration(RATIO_PROBE)
+				/ ((double) RATIO_PROBE * RATIO_PROBE);
+		return Math.max(1.0D, ratio);
+	}
+
+	/** The per-tick draw of a block of stone, the base the overclocker cap is read against. */
+	@Override
+	public int baseEuPerTick() {
+		return (int) stonePerTick();
+	}
 
 	/** The water tank on every face: the socket lends it ({@code FluidHostRedirect}); it takes water only. */
 	@Override
@@ -278,6 +361,7 @@ public class QuarryControllerBlockEntity extends MachineBlockEntity
 		result = QuarryFrameWorld.scan(level, pos);
 		boolean formed = result.formed();
 		boolean wasFormed = layout != null;
+		QuarryFrameLayout before = layout;
 		QuarryFrameLayout now = formed ? QuarryFrameLayout.of(result, pos.getY()) : null;
 		if (layout != null && !layout.equals(now)) {
 			QuarryFrameWorld.paint(level, layout, shapesOf(level, pos, layout), false, null);
@@ -304,7 +388,14 @@ public class QuarryControllerBlockEntity extends MachineBlockEntity
 		if (!formed && current.getValue(QuarryControllerBlock.FORMED)) {
 			level.setBlock(pos, current.setValue(QuarryControllerBlock.FORMED, false), Block.UPDATE_ALL);
 		}
-		setPort(level, QuarryFoundationBlock.foundationBelow(pos), formed);
+		if (before != null && !Objects.equals(before, now)) {
+			setPorts(level, pos, before, false); // the old frame's foot; the new one opens below
+		}
+		if (now != null) {
+			setPorts(level, pos, now, true);
+		} else {
+			setPort(level, QuarryFoundationBlock.foundationBelow(pos), pos, false);
+		}
 		powered = formed && QuarryFrameWorld.mainTowerPowered(level, now, pos);
 		if (level instanceof ServerLevel server) {
 			if (formed && !wasFormed) {
@@ -342,13 +433,44 @@ public class QuarryControllerBlockEntity extends MachineBlockEntity
 	 * Opens or closes the foundation's port. Written with neighbour updates, so the cable next to it re-draws its arm
 	 * and the energy network re-reads the endpoint on the same tick.
 	 */
-	private static void setPort(Level level, BlockPos foundation, boolean open) {
+	private static void setPort(Level level, BlockPos foundation, BlockPos controller, boolean open) {
 		if (!level.isLoaded(foundation)) {
 			return;
 		}
 		BlockState state = level.getBlockState(foundation);
-		if (state.getBlock() instanceof QuarryFoundationBlock && state.getValue(QuarryFoundationBlock.PORT) != open) {
-			level.setBlock(foundation, state.setValue(QuarryFoundationBlock.PORT, open), Block.UPDATE_ALL);
+		if (!(state.getBlock() instanceof QuarryFoundationBlock)) {
+			return;
+		}
+		int to = QuarryFoundationBlock.toController(controller.getX() - foundation.getX(),
+				controller.getZ() - foundation.getZ());
+		BlockState wanted = open ? state.setValue(QuarryFoundationBlock.PORT, true)
+				.setValue(QuarryFoundationBlock.TO_CONTROLLER, to) : state.setValue(QuarryFoundationBlock.PORT, false);
+		if (!wanted.equals(state)) {
+			level.setBlock(foundation, wanted, Block.UPDATE_ALL);
+		}
+	}
+
+	/**
+	 * Opens or closes the ports of the main tower's foot - the tower the controller stands on (Quarry 1.0 round 2): a
+	 * cable, a pipe or a water line takes its four corner foundations from any open side, and the foundation straight
+	 * under the controller, the socket a world saved before keeps its cable on. Only the corners: the model's corner
+	 * posts are whole blocks flush with the cell, while the middle of each side is set back two pixels, and a pipe
+	 * there hung in the air (owner, 2026-12-01). Closing reaches all nine, whatever an earlier build opened.
+	 */
+	private static void setPorts(Level level, BlockPos controller, QuarryFrameLayout frame, boolean open) {
+		for (int[] tower : frame.towers()) {
+			if (controller.getX() < tower[0] || controller.getX() >= tower[0] + QuarryFrameScan.TOWER
+					|| controller.getZ() < tower[1] || controller.getZ() >= tower[1] + QuarryFrameScan.TOWER) {
+				continue;
+			}
+			for (int dx = 0; dx < QuarryFrameScan.TOWER; dx++) {
+				for (int dz = 0; dz < QuarryFrameScan.TOWER; dz++) {
+					BlockPos foundation = new BlockPos(tower[0] + dx, frame.baseY(), tower[1] + dz);
+					boolean corner = dx != QuarryFrameScan.TOWER / 2 && dz != QuarryFrameScan.TOWER / 2;
+					boolean socket = foundation.getX() == controller.getX() && foundation.getZ() == controller.getZ();
+					setPort(level, foundation, controller, open && (corner || socket));
+				}
+			}
 		}
 	}
 
@@ -373,8 +495,9 @@ public class QuarryControllerBlockEntity extends MachineBlockEntity
 	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
 		bodies.clear();
 		if (level != null) {
-			setPort(level, QuarryFoundationBlock.foundationBelow(pos), false);
+			setPort(level, QuarryFoundationBlock.foundationBelow(pos), pos, false);
 			if (layout != null) {
+				setPorts(level, pos, layout, false);
 				// The rest of the frame comes back as blocks; this cell is on its way out and is not touched.
 				QuarryFrameWorld.paint(level, layout, shapesOf(level, pos, layout), false, pos);
 				QuarryFrameShapes.unregister(level, pos);
@@ -390,6 +513,9 @@ public class QuarryControllerBlockEntity extends MachineBlockEntity
 			output.putIntArray("Frame", layout.toArray());
 		}
 		digger.save(output);
+		extras.save(output);
+		output.putBoolean("ProjectionShown", projectionShown);
+		output.putIntArray("Projection", new int[] {projectionAlong, projectionAcross, projectionTurn});
 		cooling.save(output);
 		output.putInt("RedstoneMode", redstoneMode.ordinal());
 	}
@@ -398,6 +524,14 @@ public class QuarryControllerBlockEntity extends MachineBlockEntity
 	protected void loadMachineData(ValueInput input) {
 		super.loadMachineData(input);
 		digger.load(input);
+		extras.load(input);
+		projectionShown = input.getBooleanOr("ProjectionShown", false);
+		int[] projection = input.getIntArray("Projection").orElse(null);
+		if (projection != null && projection.length == 3) {
+			projectionAlong = projection[0];
+			projectionAcross = projection[1];
+			projectionTurn = projection[2];
+		}
 		cooling.load(input);
 		redstoneMode = BlockBreakerBlockEntity.RedstoneMode.byOrdinal(input.getIntOr("RedstoneMode", 0));
 		layout = QuarryFrameLayout.fromArray(input.getIntArray("Frame").orElse(null));
@@ -453,7 +587,12 @@ public class QuarryControllerBlockEntity extends MachineBlockEntity
 	/** Only a drill bit goes in, into an empty bit slot; the buffer takes nothing from outside. */
 	@Override
 	public boolean canPlaceItem(int slot, ItemStack stack) {
-		return slot == BIT_SLOT && items.get(BIT_SLOT).isEmpty() && stack.is(ModContent.QUARRY_DRILL_BIT.get());
+		return slot == BIT_SLOT && items.get(BIT_SLOT).isEmpty() && isDrillBit(stack);
+	}
+
+	/** Whether {@code stack} is a drill bit the quarry takes: the plain one or the diamond one (Quarry 1.0). */
+	public static boolean isDrillBit(ItemStack stack) {
+		return stack.is(ModContent.QUARRY_DRILL_BIT.get()) || stack.is(ModContent.DIAMOND_QUARRY_DRILL_BIT.get());
 	}
 
 	/** Automation takes the haul from the buffer, never the bit. */
@@ -474,11 +613,26 @@ public class QuarryControllerBlockEntity extends MachineBlockEntity
 				.read(Channel.WATER_PERMILLE,
 						() -> SyncChannels.permille(cooling.waterTank.amount, cooling.waterTank.capacity))
 				.read(Channel.REDSTONE, () -> redstoneMode.ordinal())
+				.read(Channel.WATER_MB, () -> short16(cooling.waterTank.amount))
+				.read(Channel.SPAN_X, () -> layout == null ? 0 : result.spanX())
+				.read(Channel.SPAN_Z, () -> layout == null ? 0 : result.spanZ())
+				.read(Channel.TIER, () -> layout == null ? 0 : result.tier())
+				.read(Channel.LAYER_Y, () -> layout == null ? 0 : layout.baseY() - Math.max(0, digger.layerShown() - 1))
+				.read(Channel.MINUTES_LEFT, this::minutesLeft)
+				.read(Channel.EXPERIENCE, () -> short16(extras.experience()))
+				.read(Channel.PROBLEM_X, () -> short16(result.x()))
+				.read(Channel.PROBLEM_Y, () -> short16(result.y()))
+				.read(Channel.PROBLEM_Z, () -> short16(result.z()))
+				.read(Channel.PROJECTION_SHOWN, () -> projectionShown ? 1 : 0)
+				.read(Channel.PROJECTION_ALONG, () -> projectionAlong)
+				.read(Channel.PROJECTION_ACROSS, () -> projectionAcross)
+				.read(Channel.PROJECTION_TURN, () -> projectionTurn)
 				.build();
 	}
 
 	@Override
 	public AbstractContainerMenu createMenu(int syncId, Inventory inventory, Player player) {
+		claimIfOwnerless(player);
 		ContainerLevelAccess access = ContainerLevelAccess.create(getLevel(), getBlockPos());
 		return new QuarryControllerMenu(syncId, inventory, this, access);
 	}
@@ -489,9 +643,105 @@ public class QuarryControllerBlockEntity extends MachineBlockEntity
 	 */
 	@Override
 	public long perTickDemand() {
+		return Math.max(1L, Math.round(effectiveEuPerTick(baseEuPerTick()) * module().euFactor()));
+	}
+
+	/** A block of stone's drilling energy spread over its ticks, before any chip: the overclocker's base. */
+	private static long stonePerTick() {
 		int ticks = Math.max(1, Config.quarryStoneDrillTicks);
 		long stone = Math.max(Config.quarryDrillMinEu, Math.round(Config.quarryDrillEuPerHardness * 1.5D));
 		return Math.max(1L, stone / ticks);
+	}
+
+	/**
+	 * Minutes the rest of the pit takes at the present speed, every cell counted as stone - an upper bound, since air
+	 * and skipped cells cost nothing; 0 when there is no pit or it is done.
+	 */
+	private int minutesLeft() {
+		if (layout == null || digger.layers() <= 0 || digger.status() == QuarryWorkStatus.DONE) {
+			return 0;
+		}
+		long area = (long) result.spanX() * result.spanZ();
+		double layersLeft = digger.layers() - digger.layerShown() + (1000 - digger.layerPermille()) / 1000.0D;
+		long cells = Math.max(0L, Math.round(area * layersLeft));
+		// Four cells a tile: the tile's travel and rope are shared by them.
+		double perCell = host.scaleDrillTicks(Math.max(1, Config.quarryStoneDrillTicks))
+				+ host.scaleMoveTicks(Math.max(1, 20 / Math.max(1, Config.quarryTravelBlocksPerSecond))) / 4.0D;
+		return short16(Math.round(cells * perCell / 1200.0D));
+	}
+
+	// --- the frame ghost (Quarry 1.0) ---
+
+	/** Whether this loose controller shows the ghost of a frame; the spans and the turn of that frame. */
+	private boolean projectionShown;
+	private int projectionAlong = 9;
+	private int projectionAcross = 9;
+	private int projectionTurn;
+
+	/** What the screen's ghost buttons ask for. */
+	public enum ProjectionChange {
+		TOGGLE, ALONG_LESS, ALONG_MORE, ACROSS_LESS, ACROSS_MORE, TURN
+	}
+
+	/**
+	 * Changes the ghost as the screen asks: the spans stay within the smallest span and the largest any tier allows;
+	 * the client is told, because its renderer draws the ghost.
+	 */
+	public void changeProjection(ProjectionChange change) {
+		int least = Math.max(1, Config.quarryMinSpan);
+		int most = Math.max(least, Config.quarryMaxSpanTier3);
+		switch (change) {
+			case TOGGLE -> projectionShown = !projectionShown;
+			case ALONG_LESS -> projectionAlong = Math.max(least, projectionAlong - 1);
+			case ALONG_MORE -> projectionAlong = Math.min(most, projectionAlong + 1);
+			case ACROSS_LESS -> projectionAcross = Math.max(least, projectionAcross - 1);
+			case ACROSS_MORE -> projectionAcross = Math.min(most, projectionAcross + 1);
+			case TURN -> projectionTurn = (projectionTurn + 1) % QuarryProjection.TURNS;
+		}
+		setChanged();
+		syncBlockEntityToClient();
+	}
+
+	public boolean projectionShown() {
+		return projectionShown;
+	}
+
+	public int projectionAlong() {
+		return projectionAlong;
+	}
+
+	public int projectionAcross() {
+		return projectionAcross;
+	}
+
+	public int projectionTurn() {
+		return projectionTurn;
+	}
+
+	/** {@code value} clamped into the signed 16 bits a menu channel carries (SyncChannels). */
+	private static int short16(long value) {
+		return (int) Math.max(Short.MIN_VALUE, Math.min(Short.MAX_VALUE, value));
+	}
+
+	/** The drilling ticks of {@code ticks} after the bit and the chips in now: for gametests. */
+	public int drillTicks(int ticks) {
+		return host.scaleDrillTicks(ticks);
+	}
+
+	/** Gives the experience kept to {@code player}, from the screen's button. */
+	public boolean giveExperience(Player player) {
+		return extras.giveExperience(player);
+	}
+
+	/**
+	 * A controller with no owner (set by a machine, not a player) is claimed by the first player who opens it: the
+	 * quarry breaks as its owner, and without one it would stand for good (Quarry 1.0, audit defect 6).
+	 */
+	public void claimIfOwnerless(Player player) {
+		if (getOwner() == null && !player.level().isClientSide()) {
+			setOwner(player.getUUID(), player.getName().getString());
+			setChanged();
+		}
 	}
 
 	/**

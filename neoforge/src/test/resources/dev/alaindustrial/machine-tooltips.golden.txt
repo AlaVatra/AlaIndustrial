@@ -534,7 +534,15 @@ tooltip.alaindustrial.hold_shift(<"Shift" {#AAAAAA}>) {#555555}
 "▶ " {#FFC15A} + tooltip.alaindustrial.key.open_machine {#AAAAAA}
 tooltip.alaindustrial.hold_shift(<"Shift" {#FFFFFF}>) {#555555}
 == alaindustrial:concentrator_section plain : none
-== alaindustrial:concrete_rail_beam plain : none
+== alaindustrial:concrete_rail_beam plain
+-- plain eu
+"ℹ " {#AAAAAA} + tooltip.alaindustrial.concrete_rail_beam.purpose {#AAAAAA}
+-- shift eu
+"ℹ " {#AAAAAA} + tooltip.alaindustrial.concrete_rail_beam.purpose {#AAAAAA}
+-- plain no-eu
+"ℹ " {#AAAAAA} + tooltip.alaindustrial.concrete_rail_beam.purpose {#AAAAAA}
+-- shift no-eu
+"ℹ " {#AAAAAA} + tooltip.alaindustrial.concrete_rail_beam.purpose {#AAAAAA}
 == alaindustrial:construction_drone plain
 -- plain eu
 "ℹ " {#AAAAAA} + tooltip.alaindustrial.construction_drone.purpose {#AAAAAA}
@@ -678,6 +686,19 @@ tooltip.alaindustrial.hold_shift(<"Shift" {#AAAAAA}>) {#555555}
 "ℹ " {#AAAAAA} + tooltip.alaindustrial.storage_slots_double(<"216" {#FFFFFF}>) {#AAAAAA}
 tooltip.alaindustrial.hold_shift(<"Shift" {#FFFFFF}>) {#555555}
 == alaindustrial:diamond_dust plain : none
+== alaindustrial:diamond_quarry_drill_bit plain
+-- plain eu
+"ℹ A quarry bit that drills faster" {#AAAAAA}
+"and lasts five times longer" {#AAAAAA}
+-- shift eu
+"ℹ A quarry bit that drills faster" {#AAAAAA}
+"and lasts five times longer" {#AAAAAA}
+-- plain no-eu
+"ℹ A quarry bit that drills faster" {#AAAAAA}
+"and lasts five times longer" {#AAAAAA}
+-- shift no-eu
+"ℹ A quarry bit that drills faster" {#AAAAAA}
+"and lasts five times longer" {#AAAAAA}
 == alaindustrial:diesel_bucket plain : none
 == alaindustrial:distillation_column plain
 -- plain eu
@@ -2768,7 +2789,19 @@ tooltip.alaindustrial.hold_shift(<"Shift" {#FFFFFF}>) {#555555}
 == alaindustrial:invar_block plain : none
 == alaindustrial:invar_ingot plain : none
 == alaindustrial:invar_plate plain : none
-== alaindustrial:invar_quarry_foundation plain : none
+== alaindustrial:invar_quarry_foundation plain
+-- plain eu
+"ℹ Bottom of a quarry" {#AAAAAA}
+"tower. Allows a larger pit" {#AAAAAA}
+-- shift eu
+"ℹ Bottom of a quarry" {#AAAAAA}
+"tower. Allows a larger pit" {#AAAAAA}
+-- plain no-eu
+"ℹ Bottom of a quarry" {#AAAAAA}
+"tower. Allows a larger pit" {#AAAAAA}
+-- shift no-eu
+"ℹ Bottom of a quarry" {#AAAAAA}
+"tower. Allows a larger pit" {#AAAAAA}
 == alaindustrial:invar_reinforced_plate plain : none
 == alaindustrial:invar_slab plain : none
 == alaindustrial:invar_stairs plain : none
@@ -3252,7 +3285,19 @@ tooltip.alaindustrial.hold_shift(<"Shift" {#FFFFFF}>) {#555555}
 == alaindustrial:mute_chip plain : none
 == alaindustrial:netherite_alloy_block plain : none
 == alaindustrial:netherite_alloy_ingot plain : none
-== alaindustrial:netherite_alloy_quarry_foundation plain : none
+== alaindustrial:netherite_alloy_quarry_foundation plain
+-- plain eu
+"ℹ Bottom of a quarry tower. Allows" {#AAAAAA}
+"the largest pit, down to bedrock" {#AAAAAA}
+-- shift eu
+"ℹ Bottom of a quarry tower. Allows" {#AAAAAA}
+"the largest pit, down to bedrock" {#AAAAAA}
+-- plain no-eu
+"ℹ Bottom of a quarry tower. Allows" {#AAAAAA}
+"the largest pit, down to bedrock" {#AAAAAA}
+-- shift no-eu
+"ℹ Bottom of a quarry tower. Allows" {#AAAAAA}
+"the largest pit, down to bedrock" {#AAAAAA}
 == alaindustrial:netherite_alloy_slab plain : none
 == alaindustrial:netherite_alloy_stairs plain : none
 == alaindustrial:netherite_alloy_wall plain : none
@@ -3396,7 +3441,15 @@ tooltip.alaindustrial.hold_shift(<"Shift" {#AAAAAA}>) {#555555}
 "ℹ " {#AAAAAA} + tooltip.alaindustrial.piezo_plate_connect {#AAAAAA}
 "ℹ " {#AAAAAA} + tooltip.alaindustrial.piezo_plate_wrench {#AAAAAA}
 tooltip.alaindustrial.hold_shift(<"Shift" {#FFFFFF}>) {#555555}
-== alaindustrial:plate_rail_beam plain : none
+== alaindustrial:plate_rail_beam plain
+-- plain eu
+"ℹ " {#AAAAAA} + tooltip.alaindustrial.plate_rail_beam.purpose {#AAAAAA}
+-- shift eu
+"ℹ " {#AAAAAA} + tooltip.alaindustrial.plate_rail_beam.purpose {#AAAAAA}
+-- plain no-eu
+"ℹ " {#AAAAAA} + tooltip.alaindustrial.plate_rail_beam.purpose {#AAAAAA}
+-- shift no-eu
+"ℹ " {#AAAAAA} + tooltip.alaindustrial.plate_rail_beam.purpose {#AAAAAA}
 == alaindustrial:polymerizer plain
 -- plain eu
 "ℹ " {#AAAAAA} + tooltip.alaindustrial.polymerizer.purpose {#AAAAAA}
@@ -3439,12 +3492,106 @@ tooltip.alaindustrial.hold_shift(<"Shift" {#AAAAAA}>) {#555555}
 tooltip.alaindustrial.hold_shift(<"Shift" {#FFFFFF}>) {#555555}
 == alaindustrial:quantum_lunar_panel plain : none
 == alaindustrial:quantum_solar_panel plain : none
-== alaindustrial:quarry_bridge_beam plain : none
-== alaindustrial:quarry_cart plain : none
-== alaindustrial:quarry_controller plain : none
-== alaindustrial:quarry_drill_bit plain : none
-== alaindustrial:quarry_foundation plain : none
-== alaindustrial:quarry_head plain : none
+== alaindustrial:quarry_bridge_beam plain
+-- plain eu
+"ℹ The quarry's bridge," {#AAAAAA}
+"laid from path to path" {#AAAAAA}
+-- shift eu
+"ℹ The quarry's bridge," {#AAAAAA}
+"laid from path to path" {#AAAAAA}
+-- plain no-eu
+"ℹ The quarry's bridge," {#AAAAAA}
+"laid from path to path" {#AAAAAA}
+-- shift no-eu
+"ℹ The quarry's bridge," {#AAAAAA}
+"laid from path to path" {#AAAAAA}
+== alaindustrial:quarry_cart plain
+-- plain eu
+"ℹ Rides the quarry's bridge" {#AAAAAA}
+"and carries the drill" {#AAAAAA}
+-- shift eu
+"ℹ Rides the quarry's bridge" {#AAAAAA}
+"and carries the drill" {#AAAAAA}
+-- plain no-eu
+"ℹ Rides the quarry's bridge" {#AAAAAA}
+"and carries the drill" {#AAAAAA}
+-- shift no-eu
+"ℹ Rides the quarry's bridge" {#AAAAAA}
+"and carries the drill" {#AAAAAA}
+== alaindustrial:quarry_controller plain
+-- plain eu
+"ℹ The quarry's brain. Goes into" {#AAAAAA}
+"the bottom head layer of a tower" {#AAAAAA}
+-- shift eu
+"ℹ The quarry's brain. Goes into" {#AAAAAA}
+"the bottom head layer of a tower" {#AAAAAA}
+-- plain no-eu
+"ℹ The quarry's brain. Goes into" {#AAAAAA}
+"the bottom head layer of a tower" {#AAAAAA}
+-- shift no-eu
+"ℹ The quarry's brain. Goes into" {#AAAAAA}
+"the bottom head layer of a tower" {#AAAAAA}
+== alaindustrial:quarry_drill_bit plain
+-- plain eu
+"ℹ Goes into the quarry. Wears" {#AAAAAA}
+"a little with every block" {#AAAAAA}
+-- shift eu
+"ℹ Goes into the quarry. Wears" {#AAAAAA}
+"a little with every block" {#AAAAAA}
+-- plain no-eu
+"ℹ Goes into the quarry. Wears" {#AAAAAA}
+"a little with every block" {#AAAAAA}
+-- shift no-eu
+"ℹ Goes into the quarry. Wears" {#AAAAAA}
+"a little with every block" {#AAAAAA}
+== alaindustrial:quarry_fortune_module plain
+-- plain eu
+"ℹ Quarry module. Blocks drop as" {#AAAAAA}
+"with Fortune III, for more energy" {#AAAAAA}
+-- shift eu
+"ℹ Quarry module. Blocks drop as" {#AAAAAA}
+"with Fortune III, for more energy" {#AAAAAA}
+-- plain no-eu
+"ℹ Quarry module. Blocks drop as" {#AAAAAA}
+"with Fortune III, for more energy" {#AAAAAA}
+-- shift no-eu
+"ℹ Quarry module. Blocks drop as" {#AAAAAA}
+"with Fortune III, for more energy" {#AAAAAA}
+== alaindustrial:quarry_foundation plain
+-- plain eu
+"ℹ Bottom of a quarry tower. Its" {#AAAAAA}
+"metal sets the size of the pit" {#AAAAAA}
+-- shift eu
+"ℹ Bottom of a quarry tower. Its" {#AAAAAA}
+"metal sets the size of the pit" {#AAAAAA}
+-- plain no-eu
+"ℹ Bottom of a quarry tower. Its" {#AAAAAA}
+"metal sets the size of the pit" {#AAAAAA}
+-- shift no-eu
+"ℹ Bottom of a quarry tower. Its" {#AAAAAA}
+"metal sets the size of the pit" {#AAAAAA}
+== alaindustrial:quarry_head plain
+-- plain eu
+"ℹ " {#AAAAAA} + tooltip.alaindustrial.quarry_head.purpose {#AAAAAA}
+-- shift eu
+"ℹ " {#AAAAAA} + tooltip.alaindustrial.quarry_head.purpose {#AAAAAA}
+-- plain no-eu
+"ℹ " {#AAAAAA} + tooltip.alaindustrial.quarry_head.purpose {#AAAAAA}
+-- shift no-eu
+"ℹ " {#AAAAAA} + tooltip.alaindustrial.quarry_head.purpose {#AAAAAA}
+== alaindustrial:quarry_silk_module plain
+-- plain eu
+"ℹ Quarry module. Blocks drop" {#AAAAAA}
+"themselves, for more energy" {#AAAAAA}
+-- shift eu
+"ℹ Quarry module. Blocks drop" {#AAAAAA}
+"themselves, for more energy" {#AAAAAA}
+-- plain no-eu
+"ℹ Quarry module. Blocks drop" {#AAAAAA}
+"themselves, for more energy" {#AAAAAA}
+-- shift no-eu
+"ℹ Quarry module. Blocks drop" {#AAAAAA}
+"themselves, for more energy" {#AAAAAA}
 == alaindustrial:radiant_solar_panel plain : none
 == alaindustrial:raw_nickel plain : none
 == alaindustrial:raw_palladium plain : none
@@ -4203,7 +4350,15 @@ tooltip.alaindustrial.hold_shift(<"Shift" {#FFFFFF}>) {#555555}
 == alaindustrial:tempered_iron_pickaxe plain : none
 == alaindustrial:tempered_iron_plate plain : none
 == alaindustrial:tempered_iron_plate_block plain : none
-== alaindustrial:tempered_iron_scaffold plain : none
+== alaindustrial:tempered_iron_scaffold plain
+-- plain eu
+"ℹ " {#AAAAAA} + tooltip.alaindustrial.tempered_iron_scaffold.purpose {#AAAAAA}
+-- shift eu
+"ℹ " {#AAAAAA} + tooltip.alaindustrial.tempered_iron_scaffold.purpose {#AAAAAA}
+-- plain no-eu
+"ℹ " {#AAAAAA} + tooltip.alaindustrial.tempered_iron_scaffold.purpose {#AAAAAA}
+-- shift no-eu
+"ℹ " {#AAAAAA} + tooltip.alaindustrial.tempered_iron_scaffold.purpose {#AAAAAA}
 == alaindustrial:tempered_iron_shovel plain : none
 == alaindustrial:tempered_iron_slab plain : none
 == alaindustrial:tempered_iron_stairs plain : none

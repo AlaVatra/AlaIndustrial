@@ -66,28 +66,23 @@ public class SteamNozzleBlock extends BaseEntityBlock {
 	}
 
 	/**
-	 * A stub sticking out of a surface, ten pixels long — not a cube.
+	 * The designer's smoke filter (MOD-1038): twelve pixels square and the whole block long, its collar on the surface
+	 * behind it and its cap at the far face. Not a cube: a player walking past an exhaust bank must not snag on the
+	 * four empty pixels round it, which the BLOCK_STANDARDS sweep checks for a {@code noOcclusion} block.
 	 *
-	 * <p>Without this the nozzle kept the default full-block shape: it looked like a small flange and
-	 * collided like a crate, and a player walking past an exhaust bank would snag on thin air. The
-	 * BLOCK_STANDARDS sweep catches exactly this pairing (a full-cube shape declared
-	 * {@code noOcclusion}) because it is invisible in a screenshot and obvious the moment you try to
-	 * walk through it.
+	 * <p>FACING is the clicked face, so the filter always grows away from the surface it was placed against; the
+	 * collar's pixel inside that surface is drawn only, never collided with.
 	 */
 	private static final VoxelShape[] SHAPES = new VoxelShape[Direction.values().length];
 
 	static {
-		// UP and DOWN were the wrong way round. FACING is the clicked face, so the stub always grows AWAY
-		// from the surface it was placed against: facing=up means it stands on a floor and rises from
-		// y=0, facing=down means it hangs from a ceiling and reaches to y=16. The horizontal four had
-		// this right, which is exactly why the mistake survived — it only shows on a vertical nozzle,
-		// where the model and the hitbox sat six pixels apart.
-		SHAPES[Direction.DOWN.ordinal()] = Block.box(3, 6, 3, 13, 16, 13);
-		SHAPES[Direction.UP.ordinal()] = Block.box(3, 0, 3, 13, 10, 13);
-		SHAPES[Direction.NORTH.ordinal()] = Block.box(3, 3, 6, 13, 13, 16);
-		SHAPES[Direction.SOUTH.ordinal()] = Block.box(3, 3, 0, 13, 13, 10);
-		SHAPES[Direction.WEST.ordinal()] = Block.box(6, 3, 3, 16, 13, 13);
-		SHAPES[Direction.EAST.ordinal()] = Block.box(0, 3, 3, 10, 13, 13);
+		VoxelShape vertical = Block.box(2, 0, 2, 14, 16, 14);
+		SHAPES[Direction.DOWN.ordinal()] = vertical;
+		SHAPES[Direction.UP.ordinal()] = vertical;
+		SHAPES[Direction.NORTH.ordinal()] = Block.box(2, 2, 0, 14, 14, 16);
+		SHAPES[Direction.SOUTH.ordinal()] = SHAPES[Direction.NORTH.ordinal()];
+		SHAPES[Direction.WEST.ordinal()] = Block.box(0, 2, 2, 16, 14, 14);
+		SHAPES[Direction.EAST.ordinal()] = SHAPES[Direction.WEST.ordinal()];
 	}
 
 	@Override

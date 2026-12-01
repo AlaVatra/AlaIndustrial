@@ -361,7 +361,12 @@ public final class ProcessingContent {
 			blockItem("quarry_cart", s -> ModContent.QUARRY_CART_ITEM = s),
 			// MOD-951 - the quarry's drill bit: it wears one point a block; the ceiling is read at registration.
 			item("quarry_drill_bit", p -> new Item(p.durability(Config.quarryDrillBitDurability)),
-					s -> ModContent.QUARRY_DRILL_BIT = s));
+					s -> ModContent.QUARRY_DRILL_BIT = s),
+			// MOD-952 (Quarry 1.0) - the diamond bit and the two modules of the panel's bottom arm; at the tail.
+			item("diamond_quarry_drill_bit", p -> new Item(p.durability(Config.quarryDiamondBitDurability)),
+					s -> ModContent.DIAMOND_QUARRY_DRILL_BIT = s),
+			item("quarry_fortune_module", p -> new Item(p.stacksTo(1)), s -> ModContent.QUARRY_FORTUNE_MODULE = s),
+			item("quarry_silk_module", p -> new Item(p.stacksTo(1)), s -> ModContent.QUARRY_SILK_MODULE = s));
 
 	// MOD-858 - constants, because the capability roster names them (no energy: BlockCapabilityRoster).
 	public static final BlockEntityDef<TownDispatcherBlockEntity> TOWN_DISPATCHER_BE =
@@ -531,6 +536,9 @@ public final class ProcessingContent {
 	/** MOD-951 — the quarry's drill bit, after its frame in the mod's tab only: an item, not a building block. */
 	public static void quarryDrillBit(Sink out) {
 		show(out, ModContent.QUARRY_DRILL_BIT);
+		show(out, ModContent.DIAMOND_QUARRY_DRILL_BIT);
+		show(out, ModContent.QUARRY_FORTUNE_MODULE);
+		show(out, ModContent.QUARRY_SILK_MODULE);
 	}
 
 

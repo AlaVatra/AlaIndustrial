@@ -1,7 +1,11 @@
 package dev.alaindustrial.block;
 
 import dev.alaindustrial.block.entity.QuarryControllerBlockEntity;
+import dev.alaindustrial.chat.ModChat;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -109,5 +113,19 @@ public class QuarryControllerBlock extends AbstractMachineBlock {
 	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
 		return QuarryFramePart.shape(state, level, pos, super.getShape(state, level, pos, context));
+	}
+
+	/**
+	 * A right click on the controller of a frame that does not stand also names, in the chat, the first broken rule and
+	 * where it is (Quarry 1.0: the message existed, nothing sent it), then opens the screen as every machine does.
+	 */
+	@Override
+	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
+			BlockHitResult hit) {
+		if (!level.isClientSide() && !state.getValue(FORMED)
+				&& level.getBlockEntity(pos) instanceof QuarryControllerBlockEntity controller) {
+			player.sendSystemMessage(ModChat.line(controller.describeStatus()));
+		}
+		return super.useWithoutItem(state, level, pos, player, hit);
 	}
 }

@@ -31,6 +31,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -41,8 +42,11 @@ import org.jspecify.annotations.Nullable;
  * A quarry foundation, one of three tiers (MOD-927 shipped them as building blocks; MOD-950 gives them their part in
  * the frame). The tier is the frame's size rule: the weakest of the four foundations sets how wide the pit may be.
  *
- * <p><b>One foundation of the main tower is the quarry's power socket</b>: the one in the bottom layer straight under
- * the controller, which sits on the edge of its tower's head (owner rounds 6 and 7 of MOD-681). The spec runs the cable
+ * <p><b>The main tower's bottom layer is the quarry's socket</b> (Quarry 1.0 round 2, MOD-952: the owner could not
+ * find the one cell that took a pipe, and a cable, a pipe and a water line all want the foot of the tower). Before it,
+ * only the foundation straight under the controller lent its ports (owner rounds 6 and 7 of MOD-681); now each of the
+ * nine does, and {@link #TO_CONTROLLER} says where the controller's column is from it. A world saved before keeps
+ * its socket: the property's default is the column straight above. The spec runs the cable
  * to the ground rather than up to the controller {@value QuarryFrameScan#HEAD_HEIGHT} blocks above, so while the frame
  * stands this foundation lends the controller's energy port through its four sides and its bottom ({@link
  * EnergyHostRedirect}). {@link #PORT} says so, and only the controller sets it — on that one cell, on a successful scan
@@ -62,15 +66,38 @@ import org.jspecify.annotations.Nullable;
 public class QuarryFoundationBlock extends Block
 		implements EnergyHostRedirect, ItemHostRedirect, FluidHostRedirect, WorldlyContainerHolder, BlockEntityByState {
 
-	/** Whether this foundation stands under the controller of a formed frame and lends its energy port. */
+	/** Whether this foundation is in the bottom layer of a formed frame's main tower and lends its ports. */
 	public static final BooleanProperty PORT = BooleanProperty.create("port");
+
+	/** How far the controller's column is from a lending foundation, at most this many cells on either axis. */
+	public static final int REACH = QuarryFrameScan.TOWER - 1;
+
+	/**
+	 * Where the controller's column is, {@code (dx + REACH) * (2 * REACH + 1) + (dz + REACH)}; the default, the middle
+	 * value, is the column straight above - the one socket a world saved before Quarry 1.0 round 2 knows.
+	 */
+	public static final IntegerProperty TO_CONTROLLER = IntegerProperty.create("to_controller", 0,
+			(2 * REACH + 1) * (2 * REACH + 1) - 1);
+
+	/** The value of {@link #TO_CONTROLLER} for the controller {@code dx} east and {@code dz} south of the cell. */
+	public static int toController(int dx, int dz) {
+		return (dx + REACH) * (2 * REACH + 1) + (dz + REACH);
+	}
+
+	/** The controller of a lending foundation at {@code pos}: its column, {@value QuarryFrameScan#HEAD_HEIGHT} up. */
+	public static BlockPos controllerOf(BlockState state, BlockPos pos) {
+		int code = state.getValue(TO_CONTROLLER);
+		int side = 2 * REACH + 1;
+		return pos.offset(code / side - REACH, QuarryFrameScan.HEAD_HEIGHT, code % side - REACH);
+	}
 
 	private final int tier;
 
 	public QuarryFoundationBlock(int tier, Properties properties) {
 		super(properties);
 		this.tier = tier;
-		registerDefaultState(defaultBlockState().setValue(PORT, false).setValue(QuarryFramePart.FORMED, false));
+		registerDefaultState(defaultBlockState().setValue(PORT, false).setValue(QuarryFramePart.FORMED, false)
+				.setValue(TO_CONTROLLER, toController(0, 0)));
 	}
 
 	@Override
@@ -102,12 +129,12 @@ public class QuarryFoundationBlock extends Block
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(PORT, QuarryFramePart.FORMED);
+		builder.add(PORT, QuarryFramePart.FORMED, TO_CONTROLLER);
 	}
 
 	/**
-	 * The controller stands straight above, {@value QuarryFrameScan#HEAD_HEIGHT} blocks up. The top face lends nothing:
-	 * the foundation above it is no cable's place to be.
+	 * The controller, {@value QuarryFrameScan#HEAD_HEIGHT} blocks up in the column {@link #TO_CONTROLLER} names. The
+	 * top face lends nothing: the foundation above it is no cable's place to be.
 	 */
 	@Override
 	@Nullable
@@ -115,7 +142,7 @@ public class QuarryFoundationBlock extends Block
 		if (!state.getValue(PORT) || face == Direction.UP) {
 			return null;
 		}
-		return pos.above(QuarryFrameScan.HEAD_HEIGHT);
+		return controllerOf(state, pos);
 	}
 
 	/** The same host and faces as the energy port: the controller's inventory, through every face but the top. */
@@ -125,7 +152,7 @@ public class QuarryFoundationBlock extends Block
 		if (!state.getValue(PORT) || face == Direction.UP) {
 			return null;
 		}
-		return pos.above(QuarryFrameScan.HEAD_HEIGHT);
+		return controllerOf(state, pos);
 	}
 
 	/** The vanilla hopper's way in: the controller's inventory while this is the socket, nothing otherwise. */
@@ -152,8 +179,7 @@ public class QuarryFoundationBlock extends Block
 		if (!stack.is(Items.WATER_BUCKET) || !state.getValue(PORT)) {
 			return super.useItemOn(stack, state, level, pos, player, hand, hit);
 		}
-		if (!(level.getBlockEntity(pos.above(QuarryFrameScan.HEAD_HEIGHT))
-				instanceof QuarryControllerBlockEntity controller)) {
+		if (!(level.getBlockEntity(controllerOf(state, pos)) instanceof QuarryControllerBlockEntity controller)) {
 			return super.useItemOn(stack, state, level, pos, player, hand, hit);
 		}
 		if (level.isClientSide()) {
