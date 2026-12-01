@@ -52,8 +52,8 @@ public final class QuarryDrillBodies {
 		}
 	}
 
-	/** The turning head hurts every creature standing in or just under it. */
-	private static void hurtUnder(ServerLevel level, double x, float tip, double z) {
+	/** The turning head hurts every creature standing in or just under it; public for the gametest of the hurt. */
+	public static void hurtUnder(ServerLevel level, double x, float tip, double z) {
 		double half = HEAD_WIDTH / 2.0D;
 		AABB under = new AABB(x - half, tip - 1.0D, z - half, x + half, tip + 0.5D, z + half);
 		for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, under, LivingEntity::isAlive)) {

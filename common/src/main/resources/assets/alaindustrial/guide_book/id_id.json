@@ -4493,6 +4493,173 @@
           ]
         },
         {
+          "id": "quarry_controller",
+          "title": "Kepala Kendali Tambang",
+          "icon": "alaindustrial:quarry_controller",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Kepala Kendali Tambang",
+              "text": "Tambang portal: multiblok HV dari empat menara, dua jalur, sebuah jembatan dan sebuah kereta yang menggali lubang di antara menaranya lapis demi lapis dan menyimpan hasilnya di penyangganya."
+            },
+            {
+              "type": "stats",
+              "title": "Statistik",
+              "lines": [
+                "Bufer: 40 000 EU"
+              ]
+            },
+            {
+              "type": "recipe",
+              "title": "Resep",
+              "recipe_type": "Pembuatan Berpola",
+              "grid": [
+                "alaindustrial:reinforced_plate_block",
+                "alaindustrial:advanced_circuit",
+                "alaindustrial:reinforced_plate_block",
+                "alaindustrial:advanced_circuit",
+                "alaindustrial:quarry_head",
+                "alaindustrial:advanced_circuit",
+                "alaindustrial:reinforced_plate_block",
+                "alaindustrial:advanced_machine_casing",
+                "alaindustrial:reinforced_plate_block"
+              ],
+              "result_id": "alaindustrial:quarry_controller",
+              "result_count": 1,
+              "variants": [
+                {
+                  "grid": [
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:quarry_head",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:advanced_machine_casing",
+                    "alaindustrial:reinforced_plate_block"
+                  ],
+                  "recipe_type": "Pembuatan Berpola",
+                  "result_id": "alaindustrial:quarry_controller",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:iron_gear",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_plate_block"
+                  ],
+                  "recipe_type": "Pembuatan Berpola",
+                  "result_id": "alaindustrial:quarry_head",
+                  "result_count": 2
+                },
+                {
+                  "grid": [
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_bearing",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:plate_rail_beam",
+                    "alaindustrial:plate_rail_beam",
+                    "alaindustrial:plate_rail_beam",
+                    "",
+                    "",
+                    ""
+                  ],
+                  "recipe_type": "Pembuatan Berpola",
+                  "result_id": "alaindustrial:quarry_bridge_beam",
+                  "result_count": 3
+                },
+                {
+                  "grid": [
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_bearing",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:iron_gear",
+                    "alaindustrial:copper_coil",
+                    "alaindustrial:iron_gear",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_bearing",
+                    "alaindustrial:tempered_iron_plate"
+                  ],
+                  "recipe_type": "Pembuatan Berpola",
+                  "result_id": "alaindustrial:quarry_cart",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "",
+                    "minecraft:diamond",
+                    "",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:iron_gear",
+                    "alaindustrial:tempered_iron_plate",
+                    "",
+                    "alaindustrial:tempered_iron_plate",
+                    ""
+                  ],
+                  "recipe_type": "Pembuatan Berpola",
+                  "result_id": "alaindustrial:quarry_drill_bit",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "",
+                    "minecraft:diamond",
+                    "",
+                    "minecraft:diamond",
+                    "alaindustrial:quarry_drill_bit",
+                    "minecraft:diamond",
+                    "",
+                    "minecraft:diamond",
+                    ""
+                  ],
+                  "recipe_type": "Pembuatan Berpola",
+                  "result_id": "alaindustrial:diamond_quarry_drill_bit",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "minecraft:lapis_lazuli",
+                    "minecraft:emerald",
+                    "minecraft:lapis_lazuli",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:module_blank",
+                    "alaindustrial:advanced_circuit",
+                    "minecraft:lapis_lazuli",
+                    "minecraft:emerald",
+                    "minecraft:lapis_lazuli"
+                  ],
+                  "recipe_type": "Pembuatan Berpola",
+                  "result_id": "alaindustrial:quarry_fortune_module",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "minecraft:string",
+                    "minecraft:amethyst_shard",
+                    "minecraft:string",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:module_blank",
+                    "alaindustrial:advanced_circuit",
+                    "minecraft:string",
+                    "minecraft:amethyst_shard",
+                    "minecraft:string"
+                  ],
+                  "recipe_type": "Pembuatan Berpola",
+                  "result_id": "alaindustrial:quarry_silk_module",
+                  "result_count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": "trellis",
           "title": "Rambatan",
           "icon": "alaindustrial:trellis",
@@ -5346,7 +5513,7 @@
             {
               "type": "text",
               "title": "Fondasi Tambang",
-              "text": "Fondasi tambang tiga tingkat, perancah besi temper, balok rel beton dan balok rel pelat, blok pelat diperkuat dengan lempeng dan tangga, serta blok garis peringatan: blok yang kelak menjadi bahan tambang, dan sampai saat itu dekorasi industri yang kokoh."
+              "text": "Fondasi tambang tiga tingkat, perancah besi temper, balok rel beton dan balok rel pelat, blok pelat diperkuat dengan lempeng dan tangga, serta blok garis peringatan: blok bahan tambang, sekaligus dekorasi industri yang kokoh."
             },
             {
               "type": "recipe",

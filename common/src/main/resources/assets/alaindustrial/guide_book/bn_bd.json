@@ -4493,6 +4493,173 @@
           ]
         },
         {
+          "id": "quarry_controller",
+          "title": "খাদানের নিয়ন্ত্রণ মাথা",
+          "icon": "alaindustrial:quarry_controller",
+          "pages": [
+            {
+              "type": "text",
+              "title": "খাদানের নিয়ন্ত্রণ মাথা",
+              "text": "পোর্টাল খাদান: চার টাওয়ার, দুটি পথ, একটি সেতু আর একটি গাড়ি নিয়ে HV মাল্টিব্লক, যা টাওয়ারের মাঝের গর্ত স্তরে স্তরে খোঁড়ে আর খোঁড়া জিনিস নিজের বাফারে রাখে।"
+            },
+            {
+              "type": "stats",
+              "title": "পরিসংখ্যান",
+              "lines": [
+                "বাফার: 40 000 EU"
+              ]
+            },
+            {
+              "type": "recipe",
+              "title": "রেসিপি",
+              "recipe_type": "আকৃতিসম্পন্ন ক্রাফটিং",
+              "grid": [
+                "alaindustrial:reinforced_plate_block",
+                "alaindustrial:advanced_circuit",
+                "alaindustrial:reinforced_plate_block",
+                "alaindustrial:advanced_circuit",
+                "alaindustrial:quarry_head",
+                "alaindustrial:advanced_circuit",
+                "alaindustrial:reinforced_plate_block",
+                "alaindustrial:advanced_machine_casing",
+                "alaindustrial:reinforced_plate_block"
+              ],
+              "result_id": "alaindustrial:quarry_controller",
+              "result_count": 1,
+              "variants": [
+                {
+                  "grid": [
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:quarry_head",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:advanced_machine_casing",
+                    "alaindustrial:reinforced_plate_block"
+                  ],
+                  "recipe_type": "আকৃতিসম্পন্ন ক্রাফটিং",
+                  "result_id": "alaindustrial:quarry_controller",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:iron_gear",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_plate_block",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_plate_block"
+                  ],
+                  "recipe_type": "আকৃতিসম্পন্ন ক্রাফটিং",
+                  "result_id": "alaindustrial:quarry_head",
+                  "result_count": 2
+                },
+                {
+                  "grid": [
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_bearing",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:plate_rail_beam",
+                    "alaindustrial:plate_rail_beam",
+                    "alaindustrial:plate_rail_beam",
+                    "",
+                    "",
+                    ""
+                  ],
+                  "recipe_type": "আকৃতিসম্পন্ন ক্রাফটিং",
+                  "result_id": "alaindustrial:quarry_bridge_beam",
+                  "result_count": 3
+                },
+                {
+                  "grid": [
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_bearing",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:iron_gear",
+                    "alaindustrial:copper_coil",
+                    "alaindustrial:iron_gear",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:reinforced_bearing",
+                    "alaindustrial:tempered_iron_plate"
+                  ],
+                  "recipe_type": "আকৃতিসম্পন্ন ক্রাফটিং",
+                  "result_id": "alaindustrial:quarry_cart",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "",
+                    "minecraft:diamond",
+                    "",
+                    "alaindustrial:tempered_iron_plate",
+                    "alaindustrial:iron_gear",
+                    "alaindustrial:tempered_iron_plate",
+                    "",
+                    "alaindustrial:tempered_iron_plate",
+                    ""
+                  ],
+                  "recipe_type": "আকৃতিসম্পন্ন ক্রাফটিং",
+                  "result_id": "alaindustrial:quarry_drill_bit",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "",
+                    "minecraft:diamond",
+                    "",
+                    "minecraft:diamond",
+                    "alaindustrial:quarry_drill_bit",
+                    "minecraft:diamond",
+                    "",
+                    "minecraft:diamond",
+                    ""
+                  ],
+                  "recipe_type": "আকৃতিসম্পন্ন ক্রাফটিং",
+                  "result_id": "alaindustrial:diamond_quarry_drill_bit",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "minecraft:lapis_lazuli",
+                    "minecraft:emerald",
+                    "minecraft:lapis_lazuli",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:module_blank",
+                    "alaindustrial:advanced_circuit",
+                    "minecraft:lapis_lazuli",
+                    "minecraft:emerald",
+                    "minecraft:lapis_lazuli"
+                  ],
+                  "recipe_type": "আকৃতিসম্পন্ন ক্রাফটিং",
+                  "result_id": "alaindustrial:quarry_fortune_module",
+                  "result_count": 1
+                },
+                {
+                  "grid": [
+                    "minecraft:string",
+                    "minecraft:amethyst_shard",
+                    "minecraft:string",
+                    "alaindustrial:advanced_circuit",
+                    "alaindustrial:module_blank",
+                    "alaindustrial:advanced_circuit",
+                    "minecraft:string",
+                    "minecraft:amethyst_shard",
+                    "minecraft:string"
+                  ],
+                  "recipe_type": "আকৃতিসম্পন্ন ক্রাফটিং",
+                  "result_id": "alaindustrial:quarry_silk_module",
+                  "result_count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": "trellis",
           "title": "মাচা",
           "icon": "alaindustrial:trellis",
@@ -5346,7 +5513,7 @@
             {
               "type": "text",
               "title": "খাদানের ভিত্তি",
-              "text": "তিন স্তরের ভিত্তি, টেম্পার্ড লোহার ভারা, কংক্রিটের ও পাতের রেল বিম, স্ল্যাব আর সিঁড়িসহ মজবুত পাতের ব্লক এবং সতর্কতা ডোরার ব্লক: যে ব্লক দিয়ে পরে খাদান তৈরি হবে, আর ততদিন এগুলো মজবুত শিল্প সজ্জা।"
+              "text": "তিন স্তরের ভিত্তি, টেম্পার্ড লোহার ভারা, কংক্রিটের ও পাতের রেল বিম, স্ল্যাব আর সিঁড়িসহ মজবুত পাতের ব্লক এবং সতর্কতা ডোরার ব্লক: যে ব্লক দিয়ে খাদান তৈরি হয়, আর এগুলো মজবুত শিল্প সজ্জাও।"
             },
             {
               "type": "recipe",

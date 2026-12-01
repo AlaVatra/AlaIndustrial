@@ -239,8 +239,9 @@ public final class QuarryFrameScenarios {
 	// --- scenarios -----------------------------------------------------------------------------------------------
 
 	/**
-	 * A complete massive frame — either rail beam in its paths — lights the controller and opens the one foundation
-	 * under it, and only that one: every other foundation of the 72 stays a plain block.
+	 * A complete massive frame — either rail beam in its paths — lights the controller and opens the corners of its
+	 * main tower's bottom layer as the socket (Quarry 1.0 round 2: not only the cell under the controller); the middle
+	 * of a side, the layer above and the other towers' foundations stay plain blocks.
 	 *
 	 * @implements MOD-950 — the frame is read from its blocks, the controller lights, the cell under it is the socket
 	 */
@@ -252,15 +253,17 @@ public final class QuarryFrameScenarios {
 			helper.fail("a complete 5 x 5 frame did not form: " + status + ", panel lit " + rig.formed());
 			return;
 		}
-		if (!rig.port(rig.socket())) {
-			helper.fail("the foundation under the controller did not open its port");
-			return;
+		for (BlockPos foot : List.of(rig.socket(), rig.at(T - 1, BASE, 0), rig.at(T - 1, BASE, T - 1))) {
+			if (!rig.port(foot)) {
+				helper.fail("the foundation at " + foot + " of the main tower's foot did not open its port");
+				return;
+			}
 		}
 		for (BlockPos other : List.of(rig.at(1, BASE, 0), rig.at(0, BASE + 1, 0), rig.at(FAR, BASE, 0),
 				rig.at(FAR + T - 1, BASE, FAR + T - 1))) {
 			if (rig.port(other)) {
-				helper.fail("the foundation at " + other + " opened a port, but only the cell under the controller"
-						+ " is the socket");
+				helper.fail("the foundation at " + other + " opened a port, but only the main tower's foot corners"
+						+ " are the socket");
 				return;
 			}
 		}
@@ -329,11 +332,13 @@ public final class QuarryFrameScenarios {
 	}
 
 	/**
-	 * The cable goes to the ground, to the one cell under the controller. Before the frame forms (no cart yet) a
-	 * cable there draws no arm and moves nothing; once the cart completes the frame the arm appears and energy reaches
-	 * the controller. A cable at another tower's foundation stays unconnected throughout.
+	 * The cable goes to the ground, to the foot of the main tower. Before the frame forms (no cart yet) a cable there
+	 * draws no arm and moves nothing; once the cart completes the frame the arm appears and energy reaches the
+	 * controller - and a cable at another corner of the main tower's bottom layer joins it too (Quarry 1.0 round 2). A
+	 * cable at another tower's foundation stays unconnected throughout.
 	 *
 	 * @implements MOD-950 — the socket foundation lends the controller's energy port, only while formed
+	 * @implements MOD-952 — the corner foundations of the main tower's foot lend the controller's ports
 	 */
 	public static void onlyTheSocketOfAFormedFrameTakesPower(GameTestHelper helper) {
 		Rig rig = rig(helper, false);
@@ -343,6 +348,9 @@ public final class QuarryFrameScenarios {
 		chargedBox(rig, box, 10_000L);
 		BlockPos otherCable = rig.at(FAR + T, BASE, FAR);
 		rig.set(otherCable, ModContent.COPPER_CABLE.get().defaultBlockState());
+		// West of the main tower's other corner on the same side: not the cell under the controller.
+		BlockPos sideCable = rig.at(-1, BASE, T - 1);
+		rig.set(sideCable, ModContent.COPPER_CABLE.get().defaultBlockState());
 		rig.scanNow();
 		driveLine(rig, 10, box, cable, otherCable);
 		long early = rig.controller().getEnergyStorage().getAmount();
@@ -361,6 +369,10 @@ public final class QuarryFrameScenarios {
 		long got = rig.controller().getEnergyStorage().getAmount();
 		if (got <= 0L) {
 			helper.fail("the formed frame's controller got no energy through its socket (" + got + " EU)");
+			return;
+		}
+		if (!armToward(rig, sideCable, Direction.EAST)) {
+			helper.fail("a cable at another corner of the main tower's foot must join the frame too");
 			return;
 		}
 		if (armToward(rig, otherCable, Direction.WEST)) {

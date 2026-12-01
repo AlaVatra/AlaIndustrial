@@ -63,8 +63,14 @@ public final class QuarryCooling {
 		return savedPermille;
 	}
 
-	/** A block was drilled: the drill heats up. */
-	public void drilled() {
+	/**
+	 * A block was drilled: the drill heats up - unless it works in water, which carries the heat away as it comes
+	 * (Quarry 1.0 round 2: an overheated drill at the bottom of the sea made no sense to the owner).
+	 */
+	public void drilled(boolean inWater) {
+		if (inWater) {
+			return;
+		}
 		scale().drilled(gauge);
 		changed.run();
 	}
@@ -73,8 +79,14 @@ public final class QuarryCooling {
 	 * One tick of cooling: the water the heat needs is spent from the tank, then the drill's own cooling. Whether
 	 * water took heat this tick, for the steam.
 	 */
-	public boolean tick() {
+	public boolean tick(boolean inWater) {
 		int before = gauge.heat();
+		if (inWater && before > 0) {
+			// The sea around the drill is a tank that never runs dry: it cools as a full tank would, for free.
+			scale().cool(gauge, Integer.MAX_VALUE);
+			changed.run();
+			return false;
+		}
 		int water = (int) Math.min(Integer.MAX_VALUE, waterTank.amount);
 		int used = scale().cool(gauge, water);
 		if (used > 0) {

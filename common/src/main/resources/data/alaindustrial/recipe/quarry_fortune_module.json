@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LEL",
+    "CMC",
+    "LEL"
+  ],
+  "key": {
+    "L": "minecraft:lapis_lazuli",
+    "E": "minecraft:emerald",
+    "C": "alaindustrial:advanced_circuit",
+    "M": "alaindustrial:module_blank"
+  },
+  "result": {
+    "id": "alaindustrial:quarry_fortune_module",
+    "count": 1
+  }
+}

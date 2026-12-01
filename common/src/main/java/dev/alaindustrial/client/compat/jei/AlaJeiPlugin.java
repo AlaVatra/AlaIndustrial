@@ -14,6 +14,7 @@ import dev.alaindustrial.client.screen.IronFurnaceScreen;
 import dev.alaindustrial.menu.IronFurnaceMenu;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 import dev.alaindustrial.recipe.VanillaSmeltingMirror;
+import dev.alaindustrial.registry.ItemSubtypes;
 import dev.alaindustrial.registry.ModContent;
 import dev.alaindustrial.registry.ModRecipes;
 import java.lang.reflect.Method;
@@ -32,6 +33,7 @@ import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.registration.ISubtypeRegistration;
 import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
@@ -66,6 +68,17 @@ public class AlaJeiPlugin implements IModPlugin {
 	@Override
 	public Identifier getPluginUid() {
 		return Industrialization.id("jei");
+	}
+
+	/**
+	 * MOD-1036: the items the mod tab shows as variants (plan sheets, town hall and house plans) are told apart by
+	 * their data component, declared once in {@link ItemSubtypes} — REI replays the same list.
+	 */
+	@Override
+	public void registerItemSubtypes(ISubtypeRegistration registration) {
+		for (ItemSubtypes.Subtype subtype : ItemSubtypes.SUBTYPES) {
+			registration.registerFromDataComponentTypes(subtype.item().get(), subtype.component().get());
+		}
 	}
 
 	@Override

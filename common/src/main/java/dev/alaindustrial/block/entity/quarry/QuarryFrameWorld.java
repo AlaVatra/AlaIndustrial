@@ -145,7 +145,7 @@ public final class QuarryFrameWorld {
 	 * What one block is to the frame. Either rail beam makes a path, and the two may be mixed: both shipped as the
 	 * quarry's rails (MOD-927), and a rule that counted only one of them is one no player would guess.
 	 */
-	static Kind kindOf(BlockState state) {
+	public static Kind kindOf(BlockState state) {
 		Block block = state.getBlock();
 		if (block instanceof QuarryFoundationBlock foundation) {
 			return switch (foundation.tier()) {

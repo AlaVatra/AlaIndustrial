@@ -248,6 +248,8 @@ public final class ModTags {
 
 		/** Upgrades that belong in the geothermal generator's cistern arm — the cistern chip (MOD-996). */
 		public static final TagKey<Item> UPGRADE_CISTERN = key("upgrade/cistern");
+		/** MOD-952: the quarry's modules, the bottom arm of its panel. */
+		public static final TagKey<Item> UPGRADE_QUARRY_MODULE = key("upgrade/quarry_module");
 
 		/**
 		 * Fibre the Galvanic Bath plates with silver to make flux thread (MOD-127): vanilla string and

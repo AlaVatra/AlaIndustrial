@@ -42,6 +42,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
+// size-justified: the NeoForge entry point wires every seam, registry and event of the mod in one place; its twins on
+// Fabric and Forge are the same list, and split it would hide the order the loader needs them in.
 /**
  * NeoForge {@code @Mod} entrypoint. Mirrors the Fabric {@code dev.alaindustrial.IndustrializationFabric}
  * entrypoint; loader-neutral constants live in {@link Industrialization} (common), and the content itself
@@ -114,9 +116,12 @@ public final class IndustrializationNeoForge {
 		// MOD-084: install the item-energy bridge seam, so the worn Energy Pack can charge other mods'
 		// powered items through Capabilities.Energy.ITEM without common code importing NeoForge types.
 		ItemEnergyBridge.install(new dev.alaindustrial.core.neoforge.NeoForgeItemEnergyBridge());
-		// MOD-787, MOD-871: the breaker's fake player and a slingshot torch's place event, so claim mods can refuse.
+		// MOD-787, MOD-871: the breaker's fake player and a slingshot torch's place event, so claim mods can refuse;
+		// MOD-952: a block's experience, which NeoForge keeps in getExpDrop rather than in spawnAfterBreak.
 		dev.alaindustrial.core.world.FakePlayers.install(new dev.alaindustrial.core.neoforge.NeoForgeFakePlayers());
 		dev.alaindustrial.core.world.PlaceEvents.install(new dev.alaindustrial.core.neoforge.NeoForgePlaceEvents());
+		dev.alaindustrial.core.world.BlockExperience.install(
+				new dev.alaindustrial.core.neoforge.NeoForgeBlockExperience());
 		// MOD-107: install the item-fluid bridge seam, so a machine's own slots can exchange a bucket with
 		// whatever fluid container sits in them — vanilla bucket, our capsule, or another mod's cell — via
 		// Capabilities.Fluid.ITEM, without common code importing NeoForge transfer types.

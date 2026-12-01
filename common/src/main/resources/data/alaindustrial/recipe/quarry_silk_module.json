@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SAS",
+    "CMC",
+    "SAS"
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "A": "minecraft:amethyst_shard",
+    "C": "alaindustrial:advanced_circuit",
+    "M": "alaindustrial:module_blank"
+  },
+  "result": {
+    "id": "alaindustrial:quarry_silk_module",
+    "count": 1
+  }
+}
