@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-02T03:34:59Z",
+ "generated": "2026-12-02T21:57:02Z",
  "totals": {
-  "modrinth": 17207,
-  "curseforge": 15593,
+  "modrinth": 17374,
+  "curseforge": 15684,
   "followers": 25,
-  "version": "0.1.241-mc26.2",
+  "version": "0.1.242-mc26.2",
   "loaders": {
-   "fabric": 9515,
-   "neoforge": 7261,
-   "forge": 428
+   "fabric": 9631,
+   "neoforge": 7299,
+   "forge": 448
   },
   "curseforge_source": "curseforge-site"
  },
