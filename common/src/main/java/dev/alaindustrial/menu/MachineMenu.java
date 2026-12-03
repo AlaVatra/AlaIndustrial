@@ -6,6 +6,7 @@ import dev.alaindustrial.block.entity.machine.MachineChannels;
 import dev.alaindustrial.block.entity.machine.SlotLayout;
 import dev.alaindustrial.core.environment.FuelRuntime;
 import dev.alaindustrial.core.environment.LavaBurnTally;
+import dev.alaindustrial.core.environment.PartRuntime;
 import dev.alaindustrial.item.energy.ItemEnergy;
 import dev.alaindustrial.item.misc.OverclockerChipItem;
 import dev.alaindustrial.menu.stats.StatsWindow;
@@ -432,7 +433,8 @@ public abstract class MachineMenu extends AbstractContainerMenu {
 				window.eu(), window.ticks(), be.peakEuRate(), be.countDirectConnections(), be.totalItemsProcessed(),
 				be instanceof FuelRuntime.Source source ? Optional.ofNullable(source.fuelReadout()) : Optional.empty(),
 				be instanceof FuelRuntime.Source source ? Optional.ofNullable(source.fuelBurnt()) : Optional.empty(),
-				be instanceof LavaBurnTally.Source lava ? Optional.ofNullable(lava.lavaBurnt()) : Optional.empty());
+				be instanceof LavaBurnTally.Source lava ? Optional.ofNullable(lava.lavaBurnt()) : Optional.empty(),
+				be instanceof PartRuntime.Source part ? Optional.ofNullable(part.partReadout()) : Optional.empty());
 	}
 
 	/** Client-side: accept a snapshot addressed to THIS menu. A stale packet for another screen is dropped. */

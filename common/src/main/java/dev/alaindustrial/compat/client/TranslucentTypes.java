@@ -5,6 +5,7 @@ import com.mojang.blaze3d.pipeline.ColorTargetState;
 import com.mojang.blaze3d.pipeline.DepthStencilState;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.mixin.client.RenderTypeInvoker;
@@ -40,23 +41,18 @@ import net.minecraft.resources.Identifier;
  *
  * <p><b>A surface with solid texels needs a second pass (MOD-780).</b> A texel at full alpha drawn with
  * {@link #blockSheetNoDepthWrite()} leaves no depth either, so water behind it is later blended over it: the
- * plate of the reactor door would turn blue wherever the coolant stands behind it. Such a surface is drawn
- * twice — first with {@link #blockSheetSolidTexels()}, which keeps only its solid texels and writes their
- * depth, then whole with {@link #blockSheetNoDepthWrite()}, which redraws those texels unchanged (alpha 1
- * replaces) and blends the translucent ones. The first pass has no blending, so it goes to the solid feature
- * phase and its depth is in place before any translucent geometry, the terrain's water included.
+ * plate of the reactor door would turn blue wherever the coolant stands behind it. Such a surface draws its solid
+ * texels first, from a sprite that holds only them, on vanilla's cutout sheet: the pass goes to the solid feature
+ * phase, so its depth is in place before any translucent geometry, the terrain's water included.
+ *
+ * <p><b>Every pipeline here is named to Iris</b> ({@link #entityPipelines()}, MOD-1037): a pipeline in the
+ * {@code ENTITY} format that Iris does not know breaks the picture while a shader pack is on. A second pass with a
+ * cutout of its own cannot be named so: Iris's program has a cutout of 0.1, and the door's slit would turn solid.
  */
 public final class TranslucentTypes {
 
 	/** Vanilla's {@code itemTranslucent} alpha cutout: a texel this transparent is discarded, not blended. */
 	private static final float ALPHA_CUTOUT = 0.1f;
-
-	/**
-	 * The solid-texel pass keeps a texel only from this alpha up. Above the most opaque translucent texel the
-	 * mod draws (tinted glass, 200/255) and below a fully solid one (255/255), so a translucent texel never
-	 * turns opaque in the first pass.
-	 */
-	private static final float SOLID_TEXEL_CUTOUT = 0.9f;
 
 	private static final RenderPipeline NO_DEPTH_WRITE_PIPELINE = noDepthWritePipeline();
 	// The block atlas, as the block sprite mapper names it — the same expression as the 26.3 twin.
@@ -64,7 +60,6 @@ public final class TranslucentTypes {
 			"alaindustrial_item_translucent_no_depth_write");
 	/** {@link #sheetNoDepthWrite} types by texture; built on the render thread, read there only. */
 	private static final Map<Identifier, RenderType> SHEET_NO_DEPTH_WRITE = new HashMap<>();
-	private static final RenderType BLOCK_SHEET_SOLID_TEXELS = solidTexelsType();
 
 	private TranslucentTypes() {
 	}
@@ -92,12 +87,11 @@ public final class TranslucentTypes {
 	}
 
 	/**
-	 * An opaque, lit, overlay-aware type for quads in the {@code ENTITY} vertex format textured from the
-	 * block atlas, which draws only the texels at least {@value #SOLID_TEXEL_CUTOUT} opaque and writes their
-	 * depth — the first pass of a surface that mixes solid and translucent texels (see the class doc).
+	 * The pipelines this class builds, all in the {@code ENTITY} vertex format; as objects, because their class sits in
+	 * another package on each line and {@code IrisPipelines} is one for both.
 	 */
-	public static RenderType blockSheetSolidTexels() {
-		return BLOCK_SHEET_SOLID_TEXELS;
+	public static List<Object> entityPipelines() {
+		return List.of(NO_DEPTH_WRITE_PIPELINE);
 	}
 
 	private static RenderPipeline noDepthWritePipeline() {
@@ -127,32 +121,5 @@ public final class TranslucentTypes {
 				.sortOnUpload()
 				.createRenderSetup();
 		return RenderTypeInvoker.alaindustrial$create(name, setup);
-	}
-
-	/**
-	 * Vanilla's {@code RenderPipelines.ITEM_CUTOUT} — no blending, depth written — with a higher alpha cutout.
-	 * The setup is vanilla's {@code itemCutout} on the block atlas without {@code affectsCrumbling}: the second
-	 * pass covers the whole surface and carries the crack overlay, which drawn twice would darken.
-	 */
-	private static RenderType solidTexelsType() {
-		RenderPipeline source = RenderPipelines.ITEM_CUTOUT;
-		var builder = RenderPipeline.builder()
-				.withLocation(Industrialization.id("pipeline/item_cutout_solid_texels"))
-				.withVertexShader(source.getVertexShader())
-				.withFragmentShader(source.getFragmentShader())
-				.withVertexBinding(0, source.getVertexFormatBinding(0))
-				.withPrimitiveTopology(source.getPrimitiveTopology())
-				.withPolygonMode(source.getPolygonMode())
-				.withCull(source.isCull())
-				.withShaderDefine("ALPHA_CUTOUT", SOLID_TEXEL_CUTOUT)
-				.withColorTargetState(source.getColorTargetState())
-				.withDepthStencilState(source.getDepthStencilState());
-		source.getBindGroupLayouts().forEach(builder::withBindGroupLayout);
-		RenderSetup setup = RenderSetup.builder(builder.build())
-				.withTexture("Sampler0", Sheets.BLOCKS_MAPPER.sheet())
-				.useLightmap()
-				.useOverlay()
-				.createRenderSetup();
-		return RenderTypeInvoker.alaindustrial$create("alaindustrial_item_cutout_solid_texels", setup);
 	}
 }

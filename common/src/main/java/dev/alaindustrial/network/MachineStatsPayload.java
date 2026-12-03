@@ -4,6 +4,7 @@ import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.core.environment.FuelRuntime;
 import dev.alaindustrial.core.environment.FuelTally;
 import dev.alaindustrial.core.environment.LavaBurnTally;
+import dev.alaindustrial.core.environment.PartRuntime;
 import io.netty.buffer.ByteBuf;
 import java.util.Optional;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -52,6 +53,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
  *     id, and every other piece as one figure; empty for every other block and before anything burnt
  * @param lavaBurnt a geothermal generator's burnt lava in whole mB and the EU it gave (MOD-999); empty for every
  *     other block and before any lava burnt
+ * @param part how long a wearing part lasts and how worn it is (the water wheel, MOD-1010); empty elsewhere
  */
 public record MachineStatsPayload(
 		int containerId,
@@ -67,7 +69,8 @@ public record MachineStatsPayload(
 		long itemsProcessed,
 		Optional<FuelRuntime.Readout> fuel,
 		Optional<FuelTally.Top> fuelBurnt,
-		Optional<LavaBurnTally.Shown> lavaBurnt) implements CustomPacketPayload {
+		Optional<LavaBurnTally.Shown> lavaBurnt,
+		Optional<PartRuntime.Readout> part) implements CustomPacketPayload {
 
 	/** One burnt kind on the wire: the item id and the pieces. */
 	private static final StreamCodec<RegistryFriendlyByteBuf, FuelTally.Entry> FUEL_KIND_CODEC =
@@ -113,8 +116,15 @@ public record MachineStatsPayload(
 	private static final StreamCodec<RegistryFriendlyByteBuf, Optional<LavaBurnTally.Shown>> LAVA_BURNT_FIELD =
 			ByteBufCodecs.optional(LAVA_BURNT_CODEC);
 
+	/** {@link PartRuntime.Readout} on the wire; the span's sentinel travels as it is. */
+	private static final StreamCodec<RegistryFriendlyByteBuf, Optional<PartRuntime.Readout>> PART_FIELD =
+			ByteBufCodecs.optional(StreamCodec.composite(
+					ByteBufCodecs.VAR_LONG, PartRuntime.Readout::ticksLeft,
+					ByteBufCodecs.VAR_INT, PartRuntime.Readout::wornPercent,
+					PartRuntime.Readout::new));
+
 	/**
-	 * Written field by field rather than with {@code StreamCodec.composite}: fourteen fields pass the twelve
+	 * Written field by field rather than with {@code StreamCodec.composite}: fifteen fields pass the twelve
 	 * that 26.2's {@code composite} takes, and one body keeps this file the same on both lines.
 	 */
 	public static final StreamCodec<RegistryFriendlyByteBuf, MachineStatsPayload> CODEC =
@@ -135,6 +145,7 @@ public record MachineStatsPayload(
 		FUEL_FIELD.encode(buf, fuel);
 		FUEL_BURNT_FIELD.encode(buf, fuelBurnt);
 		LAVA_BURNT_FIELD.encode(buf, lavaBurnt);
+		PART_FIELD.encode(buf, part);
 	}
 
 	private static MachineStatsPayload read(RegistryFriendlyByteBuf buf) {
@@ -152,7 +163,8 @@ public record MachineStatsPayload(
 				ByteBufCodecs.VAR_LONG.decode(buf),
 				FUEL_FIELD.decode(buf),
 				FUEL_BURNT_FIELD.decode(buf),
-				LAVA_BURNT_FIELD.decode(buf));
+				LAVA_BURNT_FIELD.decode(buf),
+				PART_FIELD.decode(buf));
 	}
 
 	/** Sources among the six direct faces (unpacked from {@link #connections}). */

@@ -4382,6 +4382,7 @@
   "item.alaindustrial.diamond_quarry_drill_bit": "采石场钻石钻头",
   "item.alaindustrial.quarry_fortune_module": "采石场时运模块",
   "item.alaindustrial.quarry_silk_module": "采石场精准采集模块",
+  "item.alaindustrial.water_mill_wheel.wood": "木材：%s",
   "tag.item.alaindustrial.upgrade.quarry_module": "采石场模块",
   "gui.alaindustrial.quarry.water_mb": "水：%s mB（%s%%）",
   "gui.alaindustrial.quarry.filter.title": "垃圾过滤：这些物品会被丢弃",
@@ -4430,5 +4431,12 @@
   "gui.alaindustrial.quarry.gauge.heat": "热量 %s%%",
   "gui.alaindustrial.quarry.gauge.water": "水 %s mB",
   "gui.alaindustrial.quarry.gauge.heat_tip": "过热时钻机停下，直到冷却到一半",
-  "gui.alaindustrial.quarry.gauge.water_tip": "用管道或桶把水送到主塔底部的角上。在水中的钻机会自行冷却"
+  "gui.alaindustrial.quarry.gauge.water_tip": "用管道或桶把水送到主塔底部的角上。在水中的钻机会自行冷却",
+  "gui.alaindustrial.stats.time_days": "约%s天",
+  "gui.alaindustrial.stats.wheel_lasts": "水轮还能用",
+  "gui.alaindustrial.stats.wheel_worn": "水轮磨损",
+  "gui.alaindustrial.water_mill.cell.flowing": "流动的水推动水轮",
+  "gui.alaindustrial.water_mill.cell.none": "此处没有水",
+  "gui.alaindustrial.water_mill.cell.still": "静止的水不推动水轮",
+  "gui.alaindustrial.water_mill.mode.braked": "已制动"
 }

@@ -7,17 +7,18 @@ import dev.alaindustrial.core.machine.WornCueKind;
 import dev.alaindustrial.core.energy.EnergyRole;
 import dev.alaindustrial.core.energy.EnergyTier;
 import dev.alaindustrial.core.environment.GeneratorConfig;
+import dev.alaindustrial.core.environment.PartRuntime;
+import dev.alaindustrial.core.environment.WaterMillCells;
 import dev.alaindustrial.core.environment.WaterMillClearance;
+import dev.alaindustrial.core.environment.WaterMillDrive;
 import dev.alaindustrial.core.environment.WaterMillInterference;
 import dev.alaindustrial.core.environment.WaterMillOutput;
-import dev.alaindustrial.core.environment.WaterMillWheelGeometry;
 import dev.alaindustrial.core.machine.ComponentTier;
 import dev.alaindustrial.menu.WaterMillMenu;
 import dev.alaindustrial.registry.ModContent;
 import dev.alaindustrial.registry.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -27,7 +28,7 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.FluidState;
+import org.jspecify.annotations.Nullable;
 
 /**
  * LV water mill (spec: alaindustrial:water_mill) — a passive, fuel-free generator. Each tick it counts
@@ -45,9 +46,9 @@ import net.minecraft.world.level.material.FluidState;
  * directly. Energy persists via {@link MachineBlockEntity}; the water mill adds no NBT of its own.
  *
  * <p>Sync channels: 0 energy, 1 capacity, 2 driven-side count (the wheel renderer's speed input),
- * 3 mode, 4 current production in EU/t (MOD-348, shown in the GUI status row).
+ * 3 mode, 4 current production in EU/t (MOD-348, shown in the GUI status row), 5 the drive cells (MOD-1003).
  */
-public class WaterMillBlockEntity extends AbstractGeneratorBlockEntity implements MenuProvider {
+public class WaterMillBlockEntity extends AbstractGeneratorBlockEntity implements MenuProvider, PartRuntime.Source {
 	public static final int WHEEL_SLOT = 0;
 	/** Machine-slot count (indices before the upgrade block) — the client menu stub sizes its container from this (MOD-439). */
 	public static final int SLOT_COUNT = 1;
@@ -83,6 +84,13 @@ public class WaterMillBlockEntity extends AbstractGeneratorBlockEntity implement
 	 */
 	public static final int MODE_NO_WHEEL = 4;
 
+	/**
+	 * A redstone signal brakes the wheel (MOD-1008): it stands still but stays rendered, makes nothing and does not
+	 * wear, while the buffer keeps feeding the line. Any non-zero signal from any side, as on the mod's other
+	 * machines. Nothing is stored: the signal is read from the world every tick, so it survives a reload by itself.
+	 */
+	public static final int MODE_BRAKED = 5;
+
 	/** LV output packet cap (32 EU/t), shared with the other LV generators. */
 	private static final int MAX_EXTRACT = 32;
 
@@ -110,48 +118,6 @@ public class WaterMillBlockEntity extends AbstractGeneratorBlockEntity implement
 				MAX_EXTRACT);
 	}
 
-	/**
-	 * Count the four cells the <b>wheel</b> sweeps through that carry <b>flowing</b> water (MOD-352).
-	 *
-	 * <p><b>The cells are around the wheel, not around the block.</b> The wheel is not inside the mill:
-	 * the renderer pushes it {@link WaterMillWheelGeometry#DISC_PUSH} blocks along {@code FACING} and
-	 * gives it a rim radius of {@link WaterMillWheelGeometry#DISC_HALF_SIZE}, so its box spans the
-	 * <em>front</em> cell plus one cell above, below and to each side of it. Counting the mill block's
-	 * own horizontal neighbours (what this did before MOD-352) meant three of the four counted cells —
-	 * including the back one, which carries the output port for the cable — never touched the wheel at
-	 * all, while the four cells the rim genuinely passes through counted for nothing. Players read the
-	 * model off the picture, and the picture is the wheel: the mill block itself can be buried in the
-	 * bank with only the wheel sticking out.
-	 *
-	 * <p>The four cells map onto how real water wheels are driven: below is undershot (the classic —
-	 * the lower arc dips into the current), above is overshot (water poured over the top), and the two
-	 * sides are the horizontal rim sweep. The hub cell itself is deliberately NOT counted: it is where
-	 * the axle sits, and leaving it out keeps the maximum at a clean 4 EU/t with one unit per side of
-	 * the wheel.
-	 *
-	 * <p>Only a current turns a wheel, so a still source block ({@link FluidState#isSource()}) does NOT
-	 * count — only flowing/falling water (MOD-188). That closes the "drop it in a still pool and it
-	 * powers itself" exploit. Vanilla rivers and oceans are mostly source blocks, so the player must
-	 * supply an actual current (a source feeding a channel with a drain, or a waterfall).
-	 */
-	private static int waterSides(Level level, BlockPos pos, Direction facing) {
-		BlockPos front = pos.relative(facing);
-		BlockPos[] driveCells = {
-			front.above(),
-			front.below(),
-			front.relative(facing.getClockWise()),
-			front.relative(facing.getCounterClockWise()),
-		};
-		int sides = 0;
-		for (BlockPos cell : driveCells) {
-			FluidState fluid = level.getFluidState(cell);
-			if (fluid.is(FluidTags.WATER) && !fluid.isSource()) {
-				sides++;
-			}
-		}
-		return sides;
-	}
-
 	@Override
 	protected int produce(Level level, BlockPos pos, BlockState state) {
 		if (items.get(WHEEL_SLOT).isEmpty()) {
@@ -161,9 +127,7 @@ public class WaterMillBlockEntity extends AbstractGeneratorBlockEntity implement
 			setState(0, MODE_NO_WHEEL);
 			return 0;
 		}
-		Direction facing = state.hasProperty(HorizontalMachineBlock.FACING)
-				? state.getValue(HorizontalMachineBlock.FACING)
-				: Direction.NORTH;
+		Direction facing = facing(state);
 		// Wheel clearance (MOD-179): a solid block in the swept area makes the wheel clip through it.
 		// Cheap (6 block reads), so checked every tick like the wind mill's blade clearance. Also closes
 		// the face-to-face-with-no-gap blind spot of the AABB interference test: the neighbour mill's
@@ -187,7 +151,11 @@ public class WaterMillBlockEntity extends AbstractGeneratorBlockEntity implement
 			setState(0, MODE_INTERFERENCE);
 			return 0;
 		}
-		int sides = waterSides(level, pos, facing);
+		if (level.hasNeighborSignal(pos)) {
+			setState(0, MODE_BRAKED);
+			return 0;
+		}
+		int sides = WaterMillCells.flowing(WaterMillDrive.mask(level, pos, facing));
 		if (sides == 0) {
 			// Wheel present and free, but no current reaches it: show the "no water" hint instead of a
 			// silent idle (MOD-179 feedback) — the player sees exactly what is missing.
@@ -204,6 +172,38 @@ public class WaterMillBlockEntity extends AbstractGeneratorBlockEntity implement
 		// the grade's own (MOD-385) — `made` already carries the grade's output multiplier.
 		wearComponent(level, pos, WHEEL_SLOT, made, 1.0f, wheelTier.euPerDamage());
 		return made;
+	}
+
+	private static Direction facing(BlockState state) {
+		return state.hasProperty(HorizontalMachineBlock.FACING)
+				? state.getValue(HorizontalMachineBlock.FACING)
+				: Direction.NORTH;
+	}
+
+	/**
+	 * The four drive cells for the open window (MOD-1003), read only while a menu asks; 0 without a wheel, so an
+	 * empty mill does not promise EU. {@link WaterMillCells} packs it.
+	 */
+	private int cellsForWindow() {
+		Level level = getLevel();
+		return level == null || items.get(WHEEL_SLOT).isEmpty() ? 0
+				: WaterMillDrive.mask(level, getBlockPos(), facing(getBlockState()));
+	}
+
+	/**
+	 * How long the installed wheel lasts at the present rate and how worn it is (MOD-1010), for the statistics
+	 * snapshot; {@code null} without the statistics chip or without a wheel.
+	 */
+	@Override
+	public PartRuntime.@Nullable Readout partReadout() {
+		ItemStack wheel = items.get(WHEEL_SLOT);
+		if (!energy.countersEnabled() || !wheel.isDamageableItem()) {
+			return null;
+		}
+		ComponentTier tier = tierOf(wheel, ComponentTier.WATER_MILL_WHEEL);
+		int made = maxProgress == MODE_OK
+				? WaterMillOutput.euFor(progress, GeneratorConfig.waterMillEuPerTick, tier.outputMultiplier()) : 0;
+		return PartRuntime.readout(wheel.getDamageValue(), wheel.getMaxDamage(), tier.euPerDamage(), made);
 	}
 
 	/**
@@ -257,10 +257,10 @@ public class WaterMillBlockEntity extends AbstractGeneratorBlockEntity implement
 	/**
 	 * GUI sync channels (MOD-712, BE-7): the base four (PROGRESS the water-face count 0..4 the renderer turns
 	 * into the wheel's speed, MAX_PROGRESS the mode), then the effective production rate (MOD-348, MOD-356),
-	 * which takes a write. Derived on the client it would use the client's own {@link Config}, which is
-	 * per side and never synced.
+	 * which takes a write, and the four drive cells (MOD-1003). A rate derived on the client would use the client's
+	 * own {@link Config}, which is per side and never synced.
 	 */
-	public enum Channel { ENERGY, CAPACITY, PROGRESS, MAX_PROGRESS, RATE }
+	public enum Channel { ENERGY, CAPACITY, PROGRESS, MAX_PROGRESS, RATE, CELLS }
 
 	/** Width of {@link #getDataAccess()}, which the menu's client stub sizes itself from (MOD-235). */
 	public static final int DATA_COUNT = Channel.values().length;
@@ -269,6 +269,7 @@ public class WaterMillBlockEntity extends AbstractGeneratorBlockEntity implement
 	protected SyncChannels createChannels() {
 		return channels(Channel.class)
 				.readWrite(Channel.RATE, () -> productionRate, value -> productionRate = value)
+				.read(Channel.CELLS, this::cellsForWindow)
 				.build();
 	}
 

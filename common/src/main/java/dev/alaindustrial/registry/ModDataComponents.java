@@ -86,6 +86,8 @@ public final class ModDataComponents {
 	public static final Identifier SABER_ACTIVE_ID = Industrialization.id("saber_active");
 	public static final Identifier SOUL_VESSEL_KILLS_ID = Industrialization.id("soul_vessel_kills");
 	public static final Identifier REPAIR_COUNT_ID = Industrialization.id("repair_count");
+	/** {@code alaindustrial:wheel_wood}, see {@link #WHEEL_WOOD}. */
+	public static final Identifier WHEEL_WOOD_ID = Industrialization.id("wheel_wood");
 	public static final Identifier GEIGER_ALERT_ID = Industrialization.id("geiger_alert");
 	public static final Identifier ELECTRIC_BOW_CHARGED_ID = Industrialization.id("electric_bow_charged");
 	public static final Identifier DRILL_UPGRADES_ID = Industrialization.id("drill_upgrades");
@@ -515,6 +517,22 @@ public final class ModDataComponents {
 		throw new IllegalStateException("ModDataComponents.REPAIR_COUNT read before its loader bound it");
 	};
 
+	/**
+	 * The planks a wooden water wheel is made of (MOD-1012), by item id: looks only, never output or durability.
+	 * Absent means oak, so every wheel made before this component is an oak one.
+	 */
+	public static Supplier<DataComponentType<Identifier>> WHEEL_WOOD = () -> {
+		throw new IllegalStateException("ModDataComponents.WHEEL_WOOD accessed before registration");
+	};
+
+	/** Build the {@code wheel_wood} type (MOD-1012). */
+	public static DataComponentType<Identifier> createWheelWood() {
+		return DataComponentType.<Identifier>builder()
+				.persistent(Identifier.CODEC)
+				.networkSynchronized(Identifier.STREAM_CODEC)
+				.build();
+	}
+
 	/** Build the {@code repair_count} type both loaders register (MOD-384). */
 	public static DataComponentType<Integer> createRepairCount() {
 		return DataComponentType.<Integer>builder()
@@ -901,5 +919,6 @@ public final class ModDataComponents {
 					c -> APIARY_MAP_POINTS = c),
 			new ComponentDef<>(JETPACK_HOVER_ID, ModDataComponents::createJetpackHover, c -> JETPACK_HOVER = c),
 			new ComponentDef<>(TODO_LIST_ID, ModDataComponents::createTodoList, c -> TODO_LIST = c),
-			new ComponentDef<>(STORED_LAVA_ID, ModDataComponents::createStoredLava, c -> STORED_LAVA = c));
+			new ComponentDef<>(STORED_LAVA_ID, ModDataComponents::createStoredLava, c -> STORED_LAVA = c),
+			new ComponentDef<>(WHEEL_WOOD_ID, ModDataComponents::createWheelWood, c -> WHEEL_WOOD = c));
 }

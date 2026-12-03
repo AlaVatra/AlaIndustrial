@@ -4382,6 +4382,7 @@
   "item.alaindustrial.diamond_quarry_drill_bit": "Mũi Khoan Mỏ Đá Kim Cương",
   "item.alaindustrial.quarry_fortune_module": "Mô-đun May Mắn Mỏ Đá",
   "item.alaindustrial.quarry_silk_module": "Mô-đun Chạm Mềm Mỏ Đá",
+  "item.alaindustrial.water_mill_wheel.wood": "Gỗ: %s",
   "tag.item.alaindustrial.upgrade.quarry_module": "Mô-đun Mỏ Đá",
   "gui.alaindustrial.quarry.water_mb": "Nước: %s mB (%s%%)",
   "gui.alaindustrial.quarry.filter.title": "Bộ lọc rác: các vật này bị vứt bỏ",
@@ -4430,5 +4431,12 @@
   "gui.alaindustrial.quarry.gauge.heat": "Nhiệt %s%%",
   "gui.alaindustrial.quarry.gauge.water": "Nước %s mB",
   "gui.alaindustrial.quarry.gauge.heat_tip": "Quá nóng thì mũi khoan dừng tới khi nguội còn một nửa",
-  "gui.alaindustrial.quarry.gauge.water_tip": "Nước bằng ống hoặc xô ở một góc chân tháp chính. Mũi khoan trong nước tự làm mát"
+  "gui.alaindustrial.quarry.gauge.water_tip": "Nước bằng ống hoặc xô ở một góc chân tháp chính. Mũi khoan trong nước tự làm mát",
+  "gui.alaindustrial.stats.time_days": "~%s ngày",
+  "gui.alaindustrial.stats.wheel_lasts": "Bánh xe dùng được",
+  "gui.alaindustrial.stats.wheel_worn": "Độ mòn bánh xe",
+  "gui.alaindustrial.water_mill.cell.flowing": "Nước chảy làm quay bánh xe",
+  "gui.alaindustrial.water_mill.cell.none": "Ở đây không có nước",
+  "gui.alaindustrial.water_mill.cell.still": "Nước đứng không làm quay bánh xe",
+  "gui.alaindustrial.water_mill.mode.braked": "Đang phanh"
 }

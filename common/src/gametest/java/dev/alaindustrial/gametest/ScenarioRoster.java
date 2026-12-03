@@ -301,6 +301,7 @@ public final class ScenarioRoster {
 			VulcanizerScenarios.Roster.ENTRIES,
 			WarehouseShelfScenarios.Roster.ENTRIES,
 			WasteClassifierScenarios.Roster.ENTRIES,
+			WaterMillControlScenarios.Roster.ENTRIES,
 			WaterMillWheelScenarios.Roster.ENTRIES,
 			WindMillScenarios.Roster.ENTRIES,
 			WorkstationScenarios.Roster.ENTRIES,

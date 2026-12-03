@@ -5,6 +5,7 @@ import static dev.alaindustrial.gametest.VisualStandSupport.awaitMenuScreen;
 import dev.alaindustrial.block.entity.WaterMillBlockEntity;
 import dev.alaindustrial.client.screen.WaterMillScreen;
 import dev.alaindustrial.core.environment.GeneratorConfig;
+import dev.alaindustrial.core.environment.WaterMillCells;
 import dev.alaindustrial.gametest.visual.ShotRecorder;
 import dev.alaindustrial.menu.MachineMenu;
 import dev.alaindustrial.registry.ModContent;
@@ -138,6 +139,11 @@ public final class WaterMillGuiStand {
         Path obstructed = shootWaterMill(context, "obstructed",
                 "A solid block sits in the swept area: the row reads \"Blocked\"",
                 E, 0, WaterMillBlockEntity.MODE_OBSTRUCTED, 0, true);
+        // MOD-1008: a redstone signal. MOD-1003: the cross still shows the water, one current and one still cell.
+        Path braked = shootWaterMill(context, "braked",
+                "A redstone signal holds the wheel: the row reads \"Brake on\"; in the cross the left cell is green, "
+                        + "the top one blue, the other two grey",
+                E, 0, WaterMillBlockEntity.MODE_BRAKED, 0, true);
         // No wheel. Until MOD-430 this frame was the BLANK one: a bare mill reported MODE_OK and the screen
         // left the row empty, on the reasoning that the empty slot was message enough. It was not -- the
         // player saw a working-looking screen making nothing. The mill now reports MODE_NO_WHEEL and says so,
@@ -168,11 +174,13 @@ public final class WaterMillGuiStand {
         assertStatusRowDiffers("\"no water\" vs \"interference\"", noWater, interference, noise, MIN_ROW_DELTA);
         assertStatusRowDiffers("\"interference\" vs \"obstructed\"", interference, obstructed, noise, MIN_ROW_DELTA);
 
+        assertStatusRowDiffers("\"brake on\" vs \"no wheel\"", braked, noWheel, noise, MIN_ROW_DELTA);
+        assertStatusRowDiffers("\"brake on\" vs \"no water\"", braked, noWater, noise, MIN_ROW_DELTA);
         assertStatusRowDiffers("4 EU/t vs 1 EU/t", running, oneSide, noise, MIN_GLYPH_DELTA);
     }
 
     /**
-     * One water mill frame: opens the screen, fills the five sync channels the machine owns and puts (or
+     * One water mill frame: opens the screen, fills the six sync channels the machine owns and puts (or
      * leaves out) the wheel, then photographs it.
      *
      * @param sides drive cells carrying a current (0..4) — channel 2, the wheel renderer's spin input and
@@ -201,6 +209,7 @@ public final class WaterMillGuiStand {
             menu.injectTestData(energy, dev.alaindustrial.core.environment.GeneratorConfig.waterMillBuffer, sides,
 		mode);
             menu.injectTestChannel(4, rate);
+            menu.injectTestChannel(WaterMillBlockEntity.Channel.CELLS.ordinal(), cells(sides, mode));
             // Straight into the client-side SimpleContainer behind slot 0, the same way the solar panel
             // stand injects its chip: the screen reads the slot synchronously, so no server is involved.
             menu.getSlot(0).container.setItem(0, wheel
@@ -222,6 +231,16 @@ public final class WaterMillGuiStand {
                 ShotRecorder.rules("R-GUI-01", "R-GUI-03"), checks);
         LOG.info("[GUITEST][MOD-354] screenshot water_mill/{} -> {}", state, path.toAbsolutePath());
         return path;
+    }
+
+    /** The cross's channel (MOD-1003): all four driven at the maximum, a current and a still cell in the mixed ones. */
+    private static int cells(int sides, int mode) {
+        if (sides == 4) {
+            return 0xF;
+        }
+        boolean mixed = sides == 1 || mode == WaterMillBlockEntity.MODE_BRAKED;
+        return mixed ? WaterMillCells.with(WaterMillCells.with(0, WaterMillCells.Cell.LEFT,
+                WaterMillCells.Water.FLOWING), WaterMillCells.Cell.TOP, WaterMillCells.Water.STILL) : 0;
     }
 
     /**

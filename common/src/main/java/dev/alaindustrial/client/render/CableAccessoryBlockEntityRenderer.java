@@ -35,6 +35,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.CardinalLighting;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -207,7 +208,7 @@ public final class CableAccessoryBlockEntityRenderer implements RenderBoxProvide
 		BlockEntityRenderer.super.extractRenderState(entity, state, partialTicks, cameraPosition, breakProgress);
 		Block block = entity.shockGuardBlock();
 		state.sprite = block == null ? null : SPRITE_CACHE.computeIfAbsent(block, State::spriteFor);
-		state.translucent = entity.shockGuard() == ShockGuardMaterial.GLASS;
+		state.translucent = entity.shockGuard() == ShockGuardMaterial.GLASS && block != Blocks.GLASS;
 		BlockState blockState = entity.getBlockState();
 		state.extendNorth = connected(blockState, Direction.NORTH);
 		state.extendSouth = connected(blockState, Direction.SOUTH);
@@ -362,13 +363,11 @@ public final class CableAccessoryBlockEntityRenderer implements RenderBoxProvide
 					(pose, consumer) -> renderPlate(pose, consumer, sprite, light, x0, x1, z0, z1));
 			return;
 		}
-		// Stained and plain glass have real alpha; drawing them on the cutout sheet would slam every
-		// pixel to fully opaque and lose the tint that point 4 of the feedback is about. The glass goes
-		// without depth writes, or water behind it — drawn after it, in the translucent terrain layer —
-		// would vanish (MOD-780, as the capsule door in MOD-777). Plain glass has a solid frame, which
-		// the first pass draws with its depth so that water behind is not blended over the frame.
-		submitNodeCollector.submitCustomGeometry(poseStack, TranslucentTypes.blockSheetSolidTexels(),
-				(pose, consumer) -> renderPlate(pose, consumer, sprite, light, x0, x1, z0, z1));
+		// Stained glass has real alpha; drawing it on the cutout sheet would slam every pixel to fully
+		// opaque and lose the tint that point 4 of the feedback is about. The glass goes without depth
+		// writes, or water behind it — drawn after it, in the translucent terrain layer — would vanish
+		// (MOD-780, as the capsule door in MOD-777). Plain glass is a solid frame round nothing: it takes
+		// the cutout sheet above and writes the frame's depth.
 		submitNodeCollector.submitCustomGeometry(poseStack, TranslucentTypes.blockSheetNoDepthWrite(),
 				(pose, consumer) -> renderPlate(pose, consumer, sprite, light, x0, x1, z0, z1));
 	}

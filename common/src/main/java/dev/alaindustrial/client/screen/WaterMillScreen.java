@@ -2,6 +2,7 @@ package dev.alaindustrial.client.screen;
 
 import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.block.entity.WaterMillBlockEntity;
+import dev.alaindustrial.core.environment.WaterMillCells;
 import dev.alaindustrial.menu.WaterMillMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -34,6 +35,11 @@ public class WaterMillScreen extends MachineScreen<WaterMillMenu> {
 	 */
 	public static final int STATUS_TEXT_Y = 44;
 
+	/** The cross of the wheel's four cells, between the slot and the status wheel; ends above the status row. */
+	private static final int CELLS_X = 112;
+	private static final int CELLS_Y = 18;
+	private static final int CELL_SIZE = 8;
+
 	public WaterMillScreen(WaterMillMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title, IMAGE_WIDTH, IMAGE_HEIGHT);
 		this.inventoryLabelX = 8;
@@ -54,7 +60,7 @@ public class WaterMillScreen extends MachineScreen<WaterMillMenu> {
 	@Override
 	protected void drawMachineFrame(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
 		blitStaticFrame(graphics);
-
+		drawCells(graphics, mouseX, mouseY);
 
 		// Progress carries the number of horizontal faces touching water (0..4). The slot check keeps
 		// the indicator inactive when water is present but the required wheel has not been installed.
@@ -65,6 +71,47 @@ public class WaterMillScreen extends MachineScreen<WaterMillMenu> {
 					STATUS_FRAME_W, STATUS_FRAME_H,
 					TEX_SIZE, TEX_SIZE);
 		}
+	}
+
+	/**
+	 * The wheel's four cells as a cross (MOD-1003), as a player facing the wheel sees them: green where a current
+	 * drives it, blue where water only stands, grey where there is none. Without a wheel all four are grey.
+	 */
+	private void drawCells(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+		for (WaterMillCells.Cell cell : WaterMillCells.Cell.values()) {
+			int x = this.leftPos + CELLS_X + CELL_SIZE * column(cell);
+			int y = this.topPos + CELLS_Y + CELL_SIZE * row(cell);
+			WaterMillCells.Water water = this.menu.getWater(cell);
+			graphics.fill(x, y, x + CELL_SIZE, y + CELL_SIZE, GuiStyle.PANEL_LO);
+			graphics.fill(x + 1, y + 1, x + CELL_SIZE - 1, y + CELL_SIZE - 1, switch (water) {
+				case FLOWING -> GuiStyle.WATER_CELL_FLOWING;
+				case STILL -> GuiStyle.WATER_CELL_STILL;
+				case NONE -> GuiStyle.WATER_CELL_EMPTY;
+			});
+			if (mouseX >= x && mouseX < x + CELL_SIZE && mouseY >= y && mouseY < y + CELL_SIZE) {
+				graphics.setTooltipForNextFrame(this.font, Component.translatable(switch (water) {
+					case FLOWING -> "gui.alaindustrial.water_mill.cell.flowing";
+					case STILL -> "gui.alaindustrial.water_mill.cell.still";
+					case NONE -> "gui.alaindustrial.water_mill.cell.none";
+				}), mouseX, mouseY);
+			}
+		}
+	}
+
+	private static int column(WaterMillCells.Cell cell) {
+		return switch (cell) {
+			case LEFT -> 0;
+			case TOP, BOTTOM -> 1;
+			case RIGHT -> 2;
+		};
+	}
+
+	private static int row(WaterMillCells.Cell cell) {
+		return switch (cell) {
+			case TOP -> 0;
+			case LEFT, RIGHT -> 1;
+			case BOTTOM -> 2;
+		};
 	}
 
 	// One centred row carries both messages, because only one of them is ever meaningful: a running
@@ -85,6 +132,7 @@ public class WaterMillScreen extends MachineScreen<WaterMillMenu> {
 			case WaterMillBlockEntity.MODE_INTERFERENCE -> "gui.alaindustrial.water_mill.mode.interference";
 			case WaterMillBlockEntity.MODE_OBSTRUCTED -> "gui.alaindustrial.water_mill.mode.obstructed";
 			case WaterMillBlockEntity.MODE_NO_WATER -> "gui.alaindustrial.water_mill.mode.no_water";
+			case WaterMillBlockEntity.MODE_BRAKED -> "gui.alaindustrial.water_mill.mode.braked";
 			case WaterMillBlockEntity.MODE_NO_WHEEL -> "gui.alaindustrial.water_mill.mode.no_wheel";
 			default -> null;
 		};

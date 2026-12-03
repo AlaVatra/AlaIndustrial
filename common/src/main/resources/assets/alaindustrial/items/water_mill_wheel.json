@@ -1,6 +1,90 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "alaindustrial:item/water_mill_wheel"
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "alaindustrial:wheel_wood",
+    "cases": [
+      {
+        "when": "minecraft:spruce_planks",
+        "model": {
+          "type": "minecraft:model",
+          "model": "alaindustrial:item/water_mill_wheel_spruce"
+        }
+      },
+      {
+        "when": "minecraft:birch_planks",
+        "model": {
+          "type": "minecraft:model",
+          "model": "alaindustrial:item/water_mill_wheel_birch"
+        }
+      },
+      {
+        "when": "minecraft:jungle_planks",
+        "model": {
+          "type": "minecraft:model",
+          "model": "alaindustrial:item/water_mill_wheel_jungle"
+        }
+      },
+      {
+        "when": "minecraft:acacia_planks",
+        "model": {
+          "type": "minecraft:model",
+          "model": "alaindustrial:item/water_mill_wheel_acacia"
+        }
+      },
+      {
+        "when": "minecraft:dark_oak_planks",
+        "model": {
+          "type": "minecraft:model",
+          "model": "alaindustrial:item/water_mill_wheel_dark_oak"
+        }
+      },
+      {
+        "when": "minecraft:pale_oak_planks",
+        "model": {
+          "type": "minecraft:model",
+          "model": "alaindustrial:item/water_mill_wheel_pale_oak"
+        }
+      },
+      {
+        "when": "minecraft:crimson_planks",
+        "model": {
+          "type": "minecraft:model",
+          "model": "alaindustrial:item/water_mill_wheel_crimson"
+        }
+      },
+      {
+        "when": "minecraft:warped_planks",
+        "model": {
+          "type": "minecraft:model",
+          "model": "alaindustrial:item/water_mill_wheel_warped"
+        }
+      },
+      {
+        "when": "minecraft:mangrove_planks",
+        "model": {
+          "type": "minecraft:model",
+          "model": "alaindustrial:item/water_mill_wheel_mangrove"
+        }
+      },
+      {
+        "when": "minecraft:bamboo_planks",
+        "model": {
+          "type": "minecraft:model",
+          "model": "alaindustrial:item/water_mill_wheel_bamboo"
+        }
+      },
+      {
+        "when": "minecraft:cherry_planks",
+        "model": {
+          "type": "minecraft:model",
+          "model": "alaindustrial:item/water_mill_wheel_cherry"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "alaindustrial:item/water_mill_wheel"
+    }
   }
 }

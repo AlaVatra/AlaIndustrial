@@ -1,20 +1,24 @@
 # Changelog
 
-## 0.1.242
+## 0.1.243
 
-<p><img alt="Ala Industrial Minecraft mod: the quarry frame ghost in a desert with new quarry upgrades and modules" src="https://raw.githubusercontent.com/AlaVatra/AlaIndustrial/v0.1.242-mc26.2/release-media/v0.1.242-mc26.2/changelog.png" width="720"></p>
+<p><img alt="Ala Industrial Minecraft mod: water mills with wheels of different woods, wheel ghost, redstone brake and slingshot torch tiles" src="https://raw.githubusercontent.com/AlaVatra/AlaIndustrial/v0.1.243-mc26.2/release-media/v0.1.243-mc26.2/changelog.png" width="720"></p>
 
-Quarry 1.0: build the frame by its ghost, speed it up with energy, and pick fortune, silk touch or a diamond bit.
+Water mills get wheels of any wood, a placement ghost and a redstone brake, the drawn slingshot shows its torch, and drawing with Iris shaders is fixed.
 
 ### New
 
-- **Quarry upgrades.** The quarry takes overclockers, a fortune or silk touch module and a diamond bit, throws away the junk you pick and shows a ghost of the frame to build by.
+- **Water wheel ghost.** With a water mill in hand you see whether its wheel fits and what is in the way.
+- **Water mill brake.** A redstone signal stops the wheel, and it does not wear.
+- **Water wheels of any wood.** Craft a wooden wheel with planks and it takes their wood, keeping its wear.
 
 ### Improved
 
-- **New steam nozzle.** The steam nozzle is now an industrial smoke filter that sits on the end of the pipe and lets the steam out of its top.
+- **Water mill cells.** The window shows which of the wheel's four cells are in a current.
+- **Water wheel lifetime.** With a statistics chip the water mill says how many days its wheel lasts.
 
 ### Bug Fixes
 
-- **Settlement plans in recipe viewers.** Every plan sheet, town hall plan and house plan now shows as its own entry with its own recipes.
-- **Escalator by a wall.** An escalator placed against a wall no longer shows a see-through side.
+- **Iris shaders.** With shaders on, the reactor door is drawn whole again and black triangles no longer cross the screen.
+- **Quarry bridge.** The saddle and the cart no longer overlap at the end of the bridge.
+- **Torch in the slingshot.** A drawn slingshot shows the torch it will fire.

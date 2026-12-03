@@ -64,6 +64,14 @@ final class FirstPersonHandStands {
 		awaitDraw(context, 20);
 		ShotRecorder.capture("hand_slingshot_draw_18");
 		letGo(context, server);
+		// MOD-978: the pouch holds the torch that will be fired, not always the plain one.
+		for (String torch : new String[] {"redstone", "soul", "copper"}) {
+			hold(context, server, "alaindustrial:slingshot", "minecraft:" + torch + "_torch 16");
+			context.getInput().holdKey(options -> options.keyUse);
+			awaitDraw(context, 14);
+			ShotRecorder.capture("hand_slingshot_draw_" + torch);
+			letGo(context, server);
+		}
 	}
 
 	private static void shootBow(ClientGameTestContext context, TestServerContext server, String id, String name) {

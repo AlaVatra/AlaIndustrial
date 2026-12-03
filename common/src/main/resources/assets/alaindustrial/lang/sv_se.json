@@ -4382,6 +4382,7 @@
   "item.alaindustrial.diamond_quarry_drill_bit": "Stenbrottets diamantborrkrona",
   "item.alaindustrial.quarry_fortune_module": "Stenbrottets turmodul",
   "item.alaindustrial.quarry_silk_module": "Stenbrottets silkesberöringsmodul",
+  "item.alaindustrial.water_mill_wheel.wood": "Trä: %s",
   "tag.item.alaindustrial.upgrade.quarry_module": "Stenbrottsmoduler",
   "gui.alaindustrial.quarry.water_mb": "Vatten: %s mB (%s%%)",
   "gui.alaindustrial.quarry.filter.title": "Skräpfilter: dessa föremål kastas",
@@ -4430,5 +4431,12 @@
   "gui.alaindustrial.quarry.gauge.heat": "Värme %s%%",
   "gui.alaindustrial.quarry.gauge.water": "Vatten %s mB",
   "gui.alaindustrial.quarry.gauge.heat_tip": "För varm, och borren står tills den svalnat till hälften",
-  "gui.alaindustrial.quarry.gauge.water_tip": "Vatten med rör eller hink i ett hörn vid huvudtornets fot. En borr i vatten kyler sig själv"
+  "gui.alaindustrial.quarry.gauge.water_tip": "Vatten med rör eller hink i ett hörn vid huvudtornets fot. En borr i vatten kyler sig själv",
+  "gui.alaindustrial.stats.time_days": "~%s dagar",
+  "gui.alaindustrial.stats.wheel_lasts": "Hjulet håller",
+  "gui.alaindustrial.stats.wheel_worn": "Hjulets slitage",
+  "gui.alaindustrial.water_mill.cell.flowing": "Rinnande vatten driver hjulet",
+  "gui.alaindustrial.water_mill.cell.none": "Inget vatten här",
+  "gui.alaindustrial.water_mill.cell.still": "Stillastående vatten driver inte hjulet",
+  "gui.alaindustrial.water_mill.mode.braked": "Broms på"
 }

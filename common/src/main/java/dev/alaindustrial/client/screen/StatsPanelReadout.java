@@ -4,6 +4,7 @@ import dev.alaindustrial.client.ReadoutFormat;
 import dev.alaindustrial.core.environment.FuelRuntime;
 import dev.alaindustrial.core.environment.FuelTally;
 import dev.alaindustrial.core.environment.LavaBurnTally;
+import dev.alaindustrial.core.environment.PartRuntime;
 import dev.alaindustrial.menu.MachineMenu;
 import dev.alaindustrial.network.MachineStatsPayload;
 import net.minecraft.client.gui.Font;
@@ -71,11 +72,7 @@ final class StatsPanelReadout {
 		int pw = PANEL_W;
 		int ph = PANEL_H;
 		int y = py + 26;
-		long[] parts = ReadoutFormat.durationParts(stats.activeTicks());
-		y = statRow(px, y, "gui.alaindustrial.stats.uptime",
-				Component.translatable("gui.alaindustrial.stats.duration",
-						parts[0], ReadoutFormat.clock(parts[1], parts[2])).getString(),
-				stats.activeTicks(), false);
+		y = uptimeRow(px, y, stats);
 		// Processed count sits with the working time: both answer "what has this machine actually done",
 		// as opposed to the energy block below, which answers "at what cost". Shown only where it can be
 		// non-zero — a generator processes nothing and would just carry a permanent 0.
@@ -116,6 +113,8 @@ final class StatsPanelReadout {
 					: noteRow(px, y, FuelRuntimeText.noSpan(fuel));
 		}
 
+		y = partRows(px, y, stats, stale);
+
 		y += 3;
 		graphics.fill(px + 7, y, px + pw - 7, y + 1, GuiStyle.PANEL_LO);
 		y += 4;
@@ -126,6 +125,33 @@ final class StatsPanelReadout {
 		graphics.text(font, Component.translatable(stale
 						? "gui.alaindustrial.stats.idle" : "gui.alaindustrial.stats.live"),
 				px + 9, py + ph - 14, GuiStyle.TEXT_DIM, false);
+	}
+
+	/**
+	 * "Wheel lasts ~1.5 days" (a dash while it stands) and "Wheel worn 60%" (MOD-1010), where a fuel generator's span
+	 * stands; no rows for a block without a wearing part.
+	 */
+	private int partRows(int px, int y, MachineStatsPayload stats, boolean stale) {
+		if (stats.part().isEmpty()) {
+			return y;
+		}
+		PartRuntime.Readout part = stats.part().get();
+		String span = "-";
+		if (part.ticksLeft() >= 0) {
+			long tenths = PartRuntime.dayTenths(part.ticksLeft());
+			String days = tenths % 10 == 0 ? Long.toString(tenths / 10) : tenths / 10 + "." + tenths % 10;
+			span = Component.translatable("gui.alaindustrial.stats.time_days", days).getString();
+		}
+		int next = statRow(px, y, "gui.alaindustrial.stats.wheel_lasts", span, 0, false, stale);
+		return statRow(px, next, "gui.alaindustrial.stats.wheel_worn", part.wornPercent() + "%", 0, false);
+	}
+
+	private int uptimeRow(int px, int y, MachineStatsPayload stats) {
+		long[] parts = ReadoutFormat.durationParts(stats.activeTicks());
+		return statRow(px, y, "gui.alaindustrial.stats.uptime",
+				Component.translatable("gui.alaindustrial.stats.duration",
+						parts[0], ReadoutFormat.clock(parts[1], parts[2])).getString(),
+				stats.activeTicks(), false);
 	}
 
 	/** The energy block: only the rows this block can answer, each with its exact figure as a tooltip. */

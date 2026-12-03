@@ -31,7 +31,9 @@ jobs:
           fi
           echo "✅ Token is VALID — CurseForge accepted it."
           echo "Game-version entries returned: $(jq 'length' versions.json)"
-          for MC in 26.2 26.3; do
-            ID=$(jq -er --arg mc "$MC" '[.[] | select(.name == $mc and .gameVersionTypeID != 1)] | if length == 1 then .[0].id else error("ambiguous or missing Minecraft") end' versions.json)
+          for PAIR in 26.2:86297 26.3:88556; do
+            MC="${PAIR%%:*}"; MC_TYPE="${PAIR##*:}"
+            jq -c --arg mc "$MC" '.[] | select(.name == $mc) | {id, name, slug, gameVersionTypeID}' versions.json
+            ID=$(jq -er --arg mc "$MC" --argjson type "$MC_TYPE" '[.[] | select(.name == $mc and .gameVersionTypeID == $type)] | if length == 1 then .[0].id else error("ambiguous or missing Minecraft") end' versions.json)
             echo "Minecraft $MC: CurseForge ID $ID"
           done

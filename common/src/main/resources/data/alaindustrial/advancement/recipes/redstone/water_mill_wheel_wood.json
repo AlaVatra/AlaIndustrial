@@ -1,0 +1,36 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_water_mill_wheel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "alaindustrial:water_mill_wheel"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_water_mill_wheel"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "alaindustrial:water_mill_wheel_acacia",
+      "alaindustrial:water_mill_wheel_bamboo",
+      "alaindustrial:water_mill_wheel_birch",
+      "alaindustrial:water_mill_wheel_cherry",
+      "alaindustrial:water_mill_wheel_crimson",
+      "alaindustrial:water_mill_wheel_dark_oak",
+      "alaindustrial:water_mill_wheel_jungle",
+      "alaindustrial:water_mill_wheel_mangrove",
+      "alaindustrial:water_mill_wheel_oak",
+      "alaindustrial:water_mill_wheel_pale_oak",
+      "alaindustrial:water_mill_wheel_spruce",
+      "alaindustrial:water_mill_wheel_warped"
+    ]
+  }
+}

@@ -361,7 +361,16 @@ jobs:
           [ -n "$CF_TOKEN" ] || { echo "::error::CURSEFORGE_TOKEN missing"; exit 1; }
           curl -sSf --retry 5 --retry-delay 15 --connect-timeout 20 --max-time 180 \
             -H "X-Api-Token: $CF_TOKEN" "https://minecraft.curseforge.com/api/game/versions" -o cf_versions.json
-          MC_ID=$(jq -er --arg mc "$MC" '[.[] | select(.name == $mc and .gameVersionTypeID != 1)] | if length == 1 then .[0].id else error("ambiguous Minecraft version") end' cf_versions.json)
+          # A name alone is not unique in this list, so the version type is matched too. These are the types
+          # every earlier file of this project carries (gameVersionTypeIds on its CurseForge files page).
+          case "$MC" in
+            26.3) MC_TYPE=88556 ;;
+            26.2) MC_TYPE=86297 ;;
+            *) echo "::error::no CurseForge version type is known for Minecraft $MC"; exit 1 ;;
+          esac
+          echo "CurseForge entries named $MC:"
+          jq -c --arg mc "$MC" '.[] | select(.name == $mc) | {id, name, slug, gameVersionTypeID}' cf_versions.json
+          MC_ID=$(jq -er --arg mc "$MC" --argjson type "$MC_TYPE" '[.[] | select(.name == $mc and .gameVersionTypeID == $type)] | if length == 1 then .[0].id else error("ambiguous or missing Minecraft version") end' cf_versions.json)
           NEOFORGE_ID=$(jq -er '[.[] | select(.name == "NeoForge")] | if length == 1 then .[0].id else error("ambiguous loader") end' cf_versions.json)
           [[ "$MC_ID" =~ ^[0-9]+$ && "$NEOFORGE_ID" =~ ^[0-9]+$ ]] || exit 1
           echo "minecraft_id=$MC_ID" >> "$GITHUB_OUTPUT"
