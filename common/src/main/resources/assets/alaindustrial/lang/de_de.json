@@ -4394,6 +4394,7 @@
   "item.alaindustrial.diamond_quarry_drill_bit": "Diamant-Steinbruch-Bohrkrone",
   "item.alaindustrial.quarry_fortune_module": "Steinbruch-Glücksmodul",
   "item.alaindustrial.quarry_silk_module": "Steinbruch-Behutsamkeitsmodul",
+  "item.alaindustrial.water_mill_wheel.wood": "Holz: %s",
   "tag.item.alaindustrial.upgrade.quarry_module": "Steinbruch-Module",
   "gui.alaindustrial.quarry.water_mb": "Wasser: %s mB (%s%%)",
   "gui.alaindustrial.quarry.filter.title": "Müllfilter: diese Gegenstände werden weggeworfen",
@@ -4442,5 +4443,12 @@
   "gui.alaindustrial.quarry.gauge.heat": "Hitze %s%%",
   "gui.alaindustrial.quarry.gauge.water": "Wasser %s mB",
   "gui.alaindustrial.quarry.gauge.heat_tip": "Zu heiß, und der Bohrer steht, bis er auf die Hälfte abkühlt",
-  "gui.alaindustrial.quarry.gauge.water_tip": "Wasser per Rohr oder Eimer an eine Ecke am Fuß des Hauptturms. Ein Bohrer im Wasser kühlt sich selbst"
+  "gui.alaindustrial.quarry.gauge.water_tip": "Wasser per Rohr oder Eimer an eine Ecke am Fuß des Hauptturms. Ein Bohrer im Wasser kühlt sich selbst",
+  "gui.alaindustrial.stats.time_days": "~%s Tage",
+  "gui.alaindustrial.stats.wheel_lasts": "Rad hält",
+  "gui.alaindustrial.stats.wheel_worn": "Rad abgenutzt",
+  "gui.alaindustrial.water_mill.cell.flowing": "Fließendes Wasser dreht das Rad",
+  "gui.alaindustrial.water_mill.cell.none": "Hier ist kein Wasser",
+  "gui.alaindustrial.water_mill.cell.still": "Stehendes Wasser dreht das Rad nicht",
+  "gui.alaindustrial.water_mill.mode.braked": "Gebremst"
 }

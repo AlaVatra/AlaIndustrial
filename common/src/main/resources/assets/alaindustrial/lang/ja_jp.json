@@ -4394,6 +4394,7 @@
   "item.alaindustrial.diamond_quarry_drill_bit": "採石場のダイヤモンドドリルビット",
   "item.alaindustrial.quarry_fortune_module": "採石場の幸運モジュール",
   "item.alaindustrial.quarry_silk_module": "採石場のシルクタッチモジュール",
+  "item.alaindustrial.water_mill_wheel.wood": "木材: %s",
   "tag.item.alaindustrial.upgrade.quarry_module": "採石場のモジュール",
   "gui.alaindustrial.quarry.water_mb": "水: %s mB (%s%%)",
   "gui.alaindustrial.quarry.filter.title": "ゴミフィルター: これらのアイテムは捨てられる",
@@ -4442,5 +4443,12 @@
   "gui.alaindustrial.quarry.gauge.heat": "熱 %s%%",
   "gui.alaindustrial.quarry.gauge.water": "水 %s mB",
   "gui.alaindustrial.quarry.gauge.heat_tip": "熱すぎるとドリルは半分まで冷えるまで止まる",
-  "gui.alaindustrial.quarry.gauge.water_tip": "水はパイプかバケツでメインの塔の足元の角へ。水中のドリルは自然に冷える"
+  "gui.alaindustrial.quarry.gauge.water_tip": "水はパイプかバケツでメインの塔の足元の角へ。水中のドリルは自然に冷える",
+  "gui.alaindustrial.stats.time_days": "約%s日",
+  "gui.alaindustrial.stats.wheel_lasts": "水車の残り",
+  "gui.alaindustrial.stats.wheel_worn": "水車の摩耗",
+  "gui.alaindustrial.water_mill.cell.flowing": "流れる水が水車を回す",
+  "gui.alaindustrial.water_mill.cell.none": "ここに水はない",
+  "gui.alaindustrial.water_mill.cell.still": "止まった水では回らない",
+  "gui.alaindustrial.water_mill.mode.braked": "ブレーキ中"
 }

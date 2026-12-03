@@ -4394,6 +4394,7 @@
   "item.alaindustrial.diamond_quarry_drill_bit": "Couronne de forage de carrière en diamant",
   "item.alaindustrial.quarry_fortune_module": "Module de fortune de carrière",
   "item.alaindustrial.quarry_silk_module": "Module de toucher de soie de carrière",
+  "item.alaindustrial.water_mill_wheel.wood": "Bois : %s",
   "tag.item.alaindustrial.upgrade.quarry_module": "Modules de carrière",
   "gui.alaindustrial.quarry.water_mb": "Eau : %s mB (%s%%)",
   "gui.alaindustrial.quarry.filter.title": "Filtre à déchets : ces objets sont jetés",
@@ -4442,5 +4443,12 @@
   "gui.alaindustrial.quarry.gauge.heat": "Chaleur %s%%",
   "gui.alaindustrial.quarry.gauge.water": "Eau %s mB",
   "gui.alaindustrial.quarry.gauge.heat_tip": "Trop chaud, le foret s'arrête jusqu'à refroidir de moitié",
-  "gui.alaindustrial.quarry.gauge.water_tip": "Eau par tuyau ou seau à un coin du pied de la tour principale. Un foret dans l'eau se refroidit seul"
+  "gui.alaindustrial.quarry.gauge.water_tip": "Eau par tuyau ou seau à un coin du pied de la tour principale. Un foret dans l'eau se refroidit seul",
+  "gui.alaindustrial.stats.time_days": "~%s jours",
+  "gui.alaindustrial.stats.wheel_lasts": "La roue tient",
+  "gui.alaindustrial.stats.wheel_worn": "Usure de la roue",
+  "gui.alaindustrial.water_mill.cell.flowing": "L'eau courante fait tourner la roue",
+  "gui.alaindustrial.water_mill.cell.none": "Pas d'eau ici",
+  "gui.alaindustrial.water_mill.cell.still": "L'eau stagnante ne fait pas tourner la roue",
+  "gui.alaindustrial.water_mill.mode.braked": "Frein serré"
 }

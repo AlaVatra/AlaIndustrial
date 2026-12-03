@@ -4394,6 +4394,7 @@
   "item.alaindustrial.diamond_quarry_drill_bit": "채석장 다이아몬드 드릴 비트",
   "item.alaindustrial.quarry_fortune_module": "채석장 행운 모듈",
   "item.alaindustrial.quarry_silk_module": "채석장 섬세한 손길 모듈",
+  "item.alaindustrial.water_mill_wheel.wood": "나무: %s",
   "tag.item.alaindustrial.upgrade.quarry_module": "채석장 모듈",
   "gui.alaindustrial.quarry.water_mb": "물: %s mB (%s%%)",
   "gui.alaindustrial.quarry.filter.title": "쓰레기 필터: 이 아이템은 버려짐",
@@ -4442,5 +4443,12 @@
   "gui.alaindustrial.quarry.gauge.heat": "열 %s%%",
   "gui.alaindustrial.quarry.gauge.water": "물 %s mB",
   "gui.alaindustrial.quarry.gauge.heat_tip": "너무 뜨거우면 드릴은 절반까지 식을 때까지 멈춤",
-  "gui.alaindustrial.quarry.gauge.water_tip": "물은 파이프나 양동이로 메인 탑 발치의 모서리에. 물속의 드릴은 스스로 식음"
+  "gui.alaindustrial.quarry.gauge.water_tip": "물은 파이프나 양동이로 메인 탑 발치의 모서리에. 물속의 드릴은 스스로 식음",
+  "gui.alaindustrial.stats.time_days": "약 %s일",
+  "gui.alaindustrial.stats.wheel_lasts": "바퀴 남은 수명",
+  "gui.alaindustrial.stats.wheel_worn": "바퀴 마모",
+  "gui.alaindustrial.water_mill.cell.flowing": "흐르는 물이 바퀴를 돌립니다",
+  "gui.alaindustrial.water_mill.cell.none": "여기에는 물이 없습니다",
+  "gui.alaindustrial.water_mill.cell.still": "고인 물은 바퀴를 돌리지 못합니다",
+  "gui.alaindustrial.water_mill.mode.braked": "제동 중"
 }

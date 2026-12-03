@@ -55,6 +55,9 @@ public final class ReactorDoorBlockEntityRenderer
 	/** The upper tile of the two-block panel — the one with the semi-transparent vision slit. */
 	private static final SpriteId PANEL_TOP =
 			Sheets.BLOCKS_MAPPER.apply(Industrialization.id("reactor_door_top"));
+	/** {@link #PANEL_TOP} without the slit: its solid texels alone (see {@link #TOP_SOLID_TYPE}). */
+	private static final SpriteId PANEL_TOP_PLATE =
+			Sheets.BLOCKS_MAPPER.apply(Industrialization.id("reactor_door_top_plate"));
 	private static final SpriteId PANEL_BOTTOM =
 			Sheets.BLOCKS_MAPPER.apply(Industrialization.id("reactor_door_bottom"));
 	/**
@@ -69,7 +72,8 @@ public final class ReactorDoorBlockEntityRenderer
 	 * depth that water would then be blended over the plate. So {@link #TOP_SOLID_TYPE} first draws only
 	 * the plate and writes its depth, and {@link #TOP_TYPE} then draws the whole tile, blending the slit.
 	 */
-	private static final RenderType TOP_SOLID_TYPE = TranslucentTypes.blockSheetSolidTexels();
+	private static final RenderType TOP_SOLID_TYPE =
+			PANEL_TOP_PLATE.renderType(ignored -> Sheets.cutoutBlockItemSheet());
 	private static final RenderType TOP_TYPE = TranslucentTypes.blockSheetNoDepthWrite();
 	private static final RenderType BOTTOM_TYPE =
 			PANEL_BOTTOM.renderType(ignored -> Sheets.cutoutBlockItemSheet());
@@ -138,7 +142,7 @@ public final class ReactorDoorBlockEntityRenderer
 		}
 		// Where the two texture tiles meet, in door space: one block down from the panel's top edge.
 		float seam = state.panelTop - 1.0f;
-		submitTile(state, poseStack, collector, PANEL_TOP, TOP_SOLID_TYPE, 0.0f,
+		submitTile(state, poseStack, collector, PANEL_TOP_PLATE, TOP_SOLID_TYPE, 0.0f,
 				Math.max(windowBottom, seam), windowTop);
 		submitTile(state, poseStack, collector, PANEL_TOP, TOP_TYPE, 0.0f,
 				Math.max(windowBottom, seam), windowTop);

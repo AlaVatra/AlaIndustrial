@@ -4394,6 +4394,7 @@
   "item.alaindustrial.diamond_quarry_drill_bit": "Diamentowa koronka wiertnicza kamieniołomu",
   "item.alaindustrial.quarry_fortune_module": "Moduł szczęścia kamieniołomu",
   "item.alaindustrial.quarry_silk_module": "Moduł jedwabnego dotyku kamieniołomu",
+  "item.alaindustrial.water_mill_wheel.wood": "Drewno: %s",
   "tag.item.alaindustrial.upgrade.quarry_module": "Moduły kamieniołomu",
   "gui.alaindustrial.quarry.water_mb": "Woda: %s mB (%s%%)",
   "gui.alaindustrial.quarry.filter.title": "Filtr śmieci: te przedmioty są wyrzucane",
@@ -4442,5 +4443,12 @@
   "gui.alaindustrial.quarry.gauge.heat": "Ciepło %s%%",
   "gui.alaindustrial.quarry.gauge.water": "Woda %s mB",
   "gui.alaindustrial.quarry.gauge.heat_tip": "Przegrzane wiertło stoi, aż ostygnie do połowy",
-  "gui.alaindustrial.quarry.gauge.water_tip": "Woda rurą lub wiadrem do narożnika podstawy głównej wieży. Wiertło w wodzie chłodzi się samo"
+  "gui.alaindustrial.quarry.gauge.water_tip": "Woda rurą lub wiadrem do narożnika podstawy głównej wieży. Wiertło w wodzie chłodzi się samo",
+  "gui.alaindustrial.stats.time_days": "~%s dni",
+  "gui.alaindustrial.stats.wheel_lasts": "Koła starczy na",
+  "gui.alaindustrial.stats.wheel_worn": "Zużycie koła",
+  "gui.alaindustrial.water_mill.cell.flowing": "Płynąca woda obraca koło",
+  "gui.alaindustrial.water_mill.cell.none": "Tu nie ma wody",
+  "gui.alaindustrial.water_mill.cell.still": "Stojąca woda nie obraca koła",
+  "gui.alaindustrial.water_mill.mode.braked": "Hamulec"
 }

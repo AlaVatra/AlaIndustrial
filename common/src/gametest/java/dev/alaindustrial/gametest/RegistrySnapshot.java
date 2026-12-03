@@ -556,6 +556,7 @@ final class RegistrySnapshot {
 			"data_component_type teleporter_private",
 			"data_component_type teleporter_rtp_module",
 			"data_component_type todo_list",
+			"data_component_type wheel_wood",
 			"entity_type acacia_diamond_chest_boat category=MISC size=1.375x0.5625 eye=0.5625 tracking=10 interval=3 save=yes summon=yes fireimmune=no peaceful=yes loot=none",
 			"entity_type acacia_electrum_chest_boat category=MISC size=1.375x0.5625 eye=0.5625 tracking=10 interval=3 save=yes summon=yes fireimmune=no peaceful=yes loot=none",
 			"entity_type acacia_gold_chest_boat category=MISC size=1.375x0.5625 eye=0.5625 tracking=10 interval=3 save=yes summon=yes fireimmune=no peaceful=yes loot=none",

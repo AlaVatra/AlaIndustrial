@@ -4394,6 +4394,7 @@
   "item.alaindustrial.diamond_quarry_drill_bit": "Diamanten groeveboorkroon",
   "item.alaindustrial.quarry_fortune_module": "Geluksmodule voor groeve",
   "item.alaindustrial.quarry_silk_module": "Zijdezachte-aanrakingsmodule voor groeve",
+  "item.alaindustrial.water_mill_wheel.wood": "Hout: %s",
   "tag.item.alaindustrial.upgrade.quarry_module": "Groevemodules",
   "gui.alaindustrial.quarry.water_mb": "Watervoorraad: %s mB (%s%%)",
   "gui.alaindustrial.quarry.filter.title": "Afvalfilter: deze voorwerpen worden weggegooid",
@@ -4442,5 +4443,12 @@
   "gui.alaindustrial.quarry.gauge.heat": "Hitte %s%%",
   "gui.alaindustrial.quarry.gauge.water": "Watervoorraad %s mB",
   "gui.alaindustrial.quarry.gauge.heat_tip": "Te heet en de boor stopt tot hij half is afgekoeld",
-  "gui.alaindustrial.quarry.gauge.water_tip": "Water per buis of emmer in een hoek van de voet van de hoofdtoren. Een boor in water koelt zichzelf"
+  "gui.alaindustrial.quarry.gauge.water_tip": "Water per buis of emmer in een hoek van de voet van de hoofdtoren. Een boor in water koelt zichzelf",
+  "gui.alaindustrial.stats.time_days": "~%s dagen",
+  "gui.alaindustrial.stats.wheel_lasts": "Rad gaat mee",
+  "gui.alaindustrial.stats.wheel_worn": "Slijtage rad",
+  "gui.alaindustrial.water_mill.cell.flowing": "Stromend water draait het rad",
+  "gui.alaindustrial.water_mill.cell.none": "Hier is geen water",
+  "gui.alaindustrial.water_mill.cell.still": "Stilstaand water draait het rad niet",
+  "gui.alaindustrial.water_mill.mode.braked": "Rem aan"
 }

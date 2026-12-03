@@ -2,6 +2,7 @@ package dev.alaindustrial.menu;
 
 import dev.alaindustrial.block.entity.MachineBlockEntity;
 import dev.alaindustrial.block.entity.WaterMillBlockEntity;
+import dev.alaindustrial.core.environment.WaterMillCells;
 import dev.alaindustrial.registry.ModContent;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ContainerLevelAccess;
@@ -40,6 +41,11 @@ public class WaterMillMenu extends MachineMenu {
 	 */
 	public int getMode() {
 		return getMaxProgress();
+	}
+
+	/** What water the server says stands in {@code cell} of the wheel (MOD-1003). */
+	public WaterMillCells.Water getWater(WaterMillCells.Cell cell) {
+		return WaterMillCells.at(channel(WaterMillBlockEntity.Channel.CELLS), cell);
 	}
 
 	@Override

@@ -719,7 +719,7 @@ public final class MachineGuiStands {
                                 new dev.alaindustrial.core.environment.FuelTally.Entry("minecraft:coal", 34L),
                                 new dev.alaindustrial.core.environment.FuelTally.Entry("minecraft:oak_planks", 12L)),
                                 0L)),
-                        java.util.Optional.empty()));
+                        java.util.Optional.empty(), java.util.Optional.empty()));
                 if (panelOpen) {
                     menu.toggleStatsPanel();
                 }

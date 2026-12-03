@@ -4394,6 +4394,7 @@
   "item.alaindustrial.diamond_quarry_drill_bit": "لقمة حفر المحجر الماسية",
   "item.alaindustrial.quarry_fortune_module": "وحدة الحظ للمحجر",
   "item.alaindustrial.quarry_silk_module": "وحدة اللمسة الحريرية للمحجر",
+  "item.alaindustrial.water_mill_wheel.wood": "الخشب: %s",
   "tag.item.alaindustrial.upgrade.quarry_module": "وحدات المحجر",
   "gui.alaindustrial.quarry.water_mb": "الماء: %s mB (%s%%)",
   "gui.alaindustrial.quarry.filter.title": "مرشح النفايات: تُرمى هذه العناصر",
@@ -4442,5 +4443,12 @@
   "gui.alaindustrial.quarry.gauge.heat": "الحرارة %s%%",
   "gui.alaindustrial.quarry.gauge.water": "الماء %s mB",
   "gui.alaindustrial.quarry.gauge.heat_tip": "إذا سخن المثقاب كثيرًا يتوقف حتى يبرد إلى النصف",
-  "gui.alaindustrial.quarry.gauge.water_tip": "الماء بأنبوب أو دلو عند زاوية أسفل البرج الرئيسي. المثقاب في الماء يبرد وحده"
+  "gui.alaindustrial.quarry.gauge.water_tip": "الماء بأنبوب أو دلو عند زاوية أسفل البرج الرئيسي. المثقاب في الماء يبرد وحده",
+  "gui.alaindustrial.stats.time_days": "~%s يوم",
+  "gui.alaindustrial.stats.wheel_lasts": "تدوم العجلة",
+  "gui.alaindustrial.stats.wheel_worn": "تآكل العجلة",
+  "gui.alaindustrial.water_mill.cell.flowing": "الماء الجاري يدير العجلة",
+  "gui.alaindustrial.water_mill.cell.none": "لا ماء هنا",
+  "gui.alaindustrial.water_mill.cell.still": "الماء الراكد لا يدير العجلة",
+  "gui.alaindustrial.water_mill.mode.braked": "المكبح مفعّل"
 }

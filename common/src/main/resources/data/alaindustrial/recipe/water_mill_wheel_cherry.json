@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "category": "redstone",
+  "group": "water_mill_wheel_wood",
+  "input": "alaindustrial:water_mill_wheel",
+  "material": "minecraft:cherry_planks",
+  "result": {
+    "id": "alaindustrial:water_mill_wheel",
+    "components": {
+      "alaindustrial:wheel_wood": "minecraft:cherry_planks"
+    }
+  }
+}

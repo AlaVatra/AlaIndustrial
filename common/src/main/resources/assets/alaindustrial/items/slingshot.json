@@ -14,21 +14,48 @@
         {
           "threshold": 0.65,
           "model": {
-            "type": "minecraft:model",
-            "model": "alaindustrial:item/slingshot_pulling_1"
+            "type": "minecraft:composite",
+            "models": [
+              {
+                "type": "minecraft:model",
+                "model": "alaindustrial:item/slingshot_pulling_1"
+              },
+              {
+                "type": "alaindustrial:slingshot_ammo",
+                "foot": 16.25
+              }
+            ]
           }
         },
         {
           "threshold": 0.9,
           "model": {
-            "type": "minecraft:model",
-            "model": "alaindustrial:item/slingshot_pulling_2"
+            "type": "minecraft:composite",
+            "models": [
+              {
+                "type": "minecraft:model",
+                "model": "alaindustrial:item/slingshot_pulling_2"
+              },
+              {
+                "type": "alaindustrial:slingshot_ammo",
+                "foot": 19.75
+              }
+            ]
           }
         }
       ],
       "fallback": {
-        "type": "minecraft:model",
-        "model": "alaindustrial:item/slingshot_pulling_0"
+        "type": "minecraft:composite",
+        "models": [
+          {
+            "type": "minecraft:model",
+            "model": "alaindustrial:item/slingshot_pulling_0"
+          },
+          {
+            "type": "alaindustrial:slingshot_ammo",
+            "foot": 13.25
+          }
+        ]
       }
     }
   }

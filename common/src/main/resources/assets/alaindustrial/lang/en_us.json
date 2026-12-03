@@ -4394,6 +4394,7 @@
   "item.alaindustrial.diamond_quarry_drill_bit": "Diamond Quarry Drill Bit",
   "item.alaindustrial.quarry_fortune_module": "Quarry Fortune Module",
   "item.alaindustrial.quarry_silk_module": "Quarry Silk Touch Module",
+  "item.alaindustrial.water_mill_wheel.wood": "Wood: %s",
   "tag.item.alaindustrial.upgrade.quarry_module": "Quarry Modules",
   "gui.alaindustrial.quarry.water_mb": "Water: %s mB (%s%%)",
   "gui.alaindustrial.quarry.filter.title": "Junk filter: these items are thrown away",
@@ -4442,5 +4443,12 @@
   "gui.alaindustrial.quarry.gauge.heat": "Heat %s%%",
   "gui.alaindustrial.quarry.gauge.water": "Water %s mB",
   "gui.alaindustrial.quarry.gauge.heat_tip": "Too hot and the drill stops until it cools to half",
-  "gui.alaindustrial.quarry.gauge.water_tip": "Water by pipe or bucket at a corner of the main tower's foot. A drill in water cools itself"
+  "gui.alaindustrial.quarry.gauge.water_tip": "Water by pipe or bucket at a corner of the main tower's foot. A drill in water cools itself",
+  "gui.alaindustrial.stats.time_days": "~%s days",
+  "gui.alaindustrial.stats.wheel_lasts": "Wheel lasts",
+  "gui.alaindustrial.stats.wheel_worn": "Wheel worn",
+  "gui.alaindustrial.water_mill.cell.flowing": "Flowing water turns the wheel",
+  "gui.alaindustrial.water_mill.cell.none": "No water here",
+  "gui.alaindustrial.water_mill.cell.still": "Still water does not turn the wheel",
+  "gui.alaindustrial.water_mill.mode.braked": "Brake on"
 }

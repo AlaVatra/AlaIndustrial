@@ -1,5 +1,6 @@
 package dev.alaindustrial.arch;
 
+import static com.tngtech.archunit.base.DescribedPredicate.describe;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 
 import com.tngtech.archunit.core.domain.JavaClass;
@@ -76,8 +77,8 @@ public class TranslucentSheetRules {
 	 * translucent custom geometry is drawn before the translucent terrain layer, and that sheet writes depth,
 	 * so water, stained glass, ice and slime behind such a surface fail the depth test and vanish — the defect
 	 * of the capsule door (MOD-777) and of six more glass surfaces. Glass is drawn with
-	 * {@code TranslucentTypes.blockSheetNoDepthWrite()}, preceded by {@code blockSheetSolidTexels()} when its
-	 * texture has solid texels. The liquids of {@link #LIQUID_SITES}, and the glass that shares their sheet
+	 * {@code TranslucentTypes.blockSheetNoDepthWrite()}, preceded by a cutout pass of its solid texels
+	 * when its texture has them. The liquids of {@link #LIQUID_SITES}, and the glass that shares their sheet
 	 * while they are drawn, are the named exceptions.
 	 *
 	 * <p>The ban could not be a tautology: {@code ArchitectureRulesNegativeControl} proves on a fixture that
@@ -92,9 +93,25 @@ public class TranslucentSheetRules {
 			.should(callTheDepthWritingSheet(SHEETS, DEPTH_WRITING_SHEET, LIQUID_SITES))
 			.because("a depth-writing translucent surface of a block entity hides the water behind it (MOD-777, "
 					+ "MOD-780): draw glass with TranslucentTypes.blockSheetNoDepthWrite(), after "
-					+ "blockSheetSolidTexels() when the texture has solid texels; only the liquids listed in "
+					+ "a cutout pass of the solid texels when the texture has them; only the liquids listed in "
 					+ "TranslucentSheetRules.LIQUID_SITES (and the glass sharing their sheet) keep "
 					+ "Sheets.translucentBlockItemSheet()");
+
+	/**
+	 * A render pipeline is built only where it is named to the Iris shader mod, or outside the world (MOD-1037): one in
+	 * the {@code ENTITY} format that Iris does not know draws garbage while a shader pack is on.
+	 * {@code RootInspectionRenderer} builds interface pipelines, which Iris leaves alone.
+	 */
+	@ArchTest
+	static final ArchRule pipelinesAreBuiltWhereIrisLearnsOfThem = noClasses()
+			.that().resideInAPackage("dev.alaindustrial..")
+			.and().haveSimpleNameNotStartingWith("TranslucentTypes")
+			.and().haveSimpleNameNotStartingWith("RootInspectionRenderer")
+			.should().callMethodWhere(describe("RenderPipeline.builder", call ->
+					call.getTargetOwner().getName().endsWith(".pipeline.RenderPipeline")
+							&& call.getName().equals("builder")))
+			.because("build it in TranslucentTypes and list it in entityPipelines(), or Iris does not know it"
+					+ " (MOD-1037)");
 
 	/**
 	 * A call to, or a method reference of, {@code owner.method} outside the {@code allowed} sites. Reports

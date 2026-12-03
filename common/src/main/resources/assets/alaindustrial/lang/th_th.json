@@ -4394,6 +4394,7 @@
   "item.alaindustrial.diamond_quarry_drill_bit": "หัวเจาะเพชรเหมืองหิน",
   "item.alaindustrial.quarry_fortune_module": "โมดูลโชคเหมืองหิน",
   "item.alaindustrial.quarry_silk_module": "โมดูลสัมผัสไหมเหมืองหิน",
+  "item.alaindustrial.water_mill_wheel.wood": "ไม้: %s",
   "tag.item.alaindustrial.upgrade.quarry_module": "โมดูลเหมืองหิน",
   "gui.alaindustrial.quarry.water_mb": "น้ำ: %s mB (%s%%)",
   "gui.alaindustrial.quarry.filter.title": "ตัวกรองขยะ: ของเหล่านี้จะถูกทิ้ง",
@@ -4442,5 +4443,12 @@
   "gui.alaindustrial.quarry.gauge.heat": "ความร้อน %s%%",
   "gui.alaindustrial.quarry.gauge.water": "น้ำ %s mB",
   "gui.alaindustrial.quarry.gauge.heat_tip": "ร้อนเกินไปสว่านจะหยุดจนเย็นลงครึ่งหนึ่ง",
-  "gui.alaindustrial.quarry.gauge.water_tip": "เติมน้ำด้วยท่อหรือถังที่มุมฐานหอคอยหลัก สว่านในน้ำเย็นลงเอง"
+  "gui.alaindustrial.quarry.gauge.water_tip": "เติมน้ำด้วยท่อหรือถังที่มุมฐานหอคอยหลัก สว่านในน้ำเย็นลงเอง",
+  "gui.alaindustrial.stats.time_days": "~%s วัน",
+  "gui.alaindustrial.stats.wheel_lasts": "ล้อใช้ได้อีก",
+  "gui.alaindustrial.stats.wheel_worn": "ล้อสึกแล้ว",
+  "gui.alaindustrial.water_mill.cell.flowing": "น้ำไหลหมุนล้อ",
+  "gui.alaindustrial.water_mill.cell.none": "ตรงนี้ไม่มีน้ำ",
+  "gui.alaindustrial.water_mill.cell.still": "น้ำนิ่งไม่หมุนล้อ",
+  "gui.alaindustrial.water_mill.mode.braked": "เบรกอยู่"
 }

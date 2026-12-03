@@ -46,6 +46,10 @@ public final class GuiStyle {
 	 * into {@link #STATUS_GOOD}'s green: 0x6B / 184 of full. Only the green channel matters, the sprite has no other.
 	 */
 	public static final int STATUS_GOOD_TICK = 0xFF2F9433;
+	/** The water mill's drive cells (MOD-1003): a current, standing water, no water. */
+	public static final int WATER_CELL_FLOWING = 0xFF3FA34D;
+	public static final int WATER_CELL_STILL = 0xFF3F76E4;
+	public static final int WATER_CELL_EMPTY = 0xFF8B8B8B;
 	/** Face of an unselected mode button (the sawmill's mode row). */
 	public static final int BUTTON = 0xFF2B2B2B;
 	/** Face of the selected mode button. */

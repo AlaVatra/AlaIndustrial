@@ -4394,6 +4394,7 @@
   "item.alaindustrial.diamond_quarry_drill_bit": "Elmas Taş Ocağı Matkap Ucu",
   "item.alaindustrial.quarry_fortune_module": "Taş Ocağı Servet Modülü",
   "item.alaindustrial.quarry_silk_module": "Taş Ocağı İpeksi Dokunuş Modülü",
+  "item.alaindustrial.water_mill_wheel.wood": "Ahşap: %s",
   "tag.item.alaindustrial.upgrade.quarry_module": "Taş Ocağı Modülleri",
   "gui.alaindustrial.quarry.water_mb": "Su: %s mB (%s%%)",
   "gui.alaindustrial.quarry.filter.title": "Çöp filtresi: bu eşyalar atılır",
@@ -4442,5 +4443,12 @@
   "gui.alaindustrial.quarry.gauge.heat": "Isı %%%s",
   "gui.alaindustrial.quarry.gauge.water": "Su %s mB",
   "gui.alaindustrial.quarry.gauge.heat_tip": "Fazla ısınan matkap yarıya soğuyana kadar durur",
-  "gui.alaindustrial.quarry.gauge.water_tip": "Su, ana kulenin dibindeki bir köşeye boru ya da kovayla. Sudaki matkap kendi kendine soğur"
+  "gui.alaindustrial.quarry.gauge.water_tip": "Su, ana kulenin dibindeki bir köşeye boru ya da kovayla. Sudaki matkap kendi kendine soğur",
+  "gui.alaindustrial.stats.time_days": "~%s gün",
+  "gui.alaindustrial.stats.wheel_lasts": "Çark dayanır",
+  "gui.alaindustrial.stats.wheel_worn": "Çark aşınması",
+  "gui.alaindustrial.water_mill.cell.flowing": "Akan su çarkı döndürür",
+  "gui.alaindustrial.water_mill.cell.none": "Burada su yok",
+  "gui.alaindustrial.water_mill.cell.still": "Durgun su çarkı döndürmez",
+  "gui.alaindustrial.water_mill.mode.braked": "Fren açık"
 }

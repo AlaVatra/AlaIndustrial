@@ -4394,6 +4394,7 @@
   "item.alaindustrial.diamond_quarry_drill_bit": "Алмазна бурова коронка кар'єру",
   "item.alaindustrial.quarry_fortune_module": "Модуль удачі кар'єру",
   "item.alaindustrial.quarry_silk_module": "Модуль шовкового дотику кар'єру",
+  "item.alaindustrial.water_mill_wheel.wood": "Дерево: %s",
   "tag.item.alaindustrial.upgrade.quarry_module": "Модулі кар'єру",
   "gui.alaindustrial.quarry.water_mb": "Вода: %s мБ (%s%%)",
   "gui.alaindustrial.quarry.filter.title": "Фільтр сміття: ці предмети викидаються",
@@ -4442,5 +4443,12 @@
   "gui.alaindustrial.quarry.gauge.heat": "Нагрів %s%%",
   "gui.alaindustrial.quarry.gauge.water": "Вода %s мБ",
   "gui.alaindustrial.quarry.gauge.heat_tip": "Перегрітий бур стоїть, доки не охолоне до половини",
-  "gui.alaindustrial.quarry.gauge.water_tip": "Вода трубою чи відром у кут низу головної вежі. Бур у воді охолоджується сам"
+  "gui.alaindustrial.quarry.gauge.water_tip": "Вода трубою чи відром у кут низу головної вежі. Бур у воді охолоджується сам",
+  "gui.alaindustrial.stats.time_days": "~%s діб",
+  "gui.alaindustrial.stats.wheel_lasts": "Колеса вистачить на",
+  "gui.alaindustrial.stats.wheel_worn": "Знос колеса",
+  "gui.alaindustrial.water_mill.cell.flowing": "Проточна вода крутить колесо",
+  "gui.alaindustrial.water_mill.cell.none": "Тут немає води",
+  "gui.alaindustrial.water_mill.cell.still": "Стояча вода не крутить колесо",
+  "gui.alaindustrial.water_mill.mode.braked": "Гальмо"
 }

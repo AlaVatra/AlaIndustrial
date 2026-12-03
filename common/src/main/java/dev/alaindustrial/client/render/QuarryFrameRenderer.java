@@ -71,22 +71,8 @@ public final class QuarryFrameRenderer
 	private static final AffineCubeMesh DRILL_HEAD = new AffineCubeMesh(QuarryGeometry.DRILL_HEAD);
 	/** How fast the pipe and the head turn while drilling: one turn a second. */
 	private static final float SPIN_DEGREES_PER_TICK = 18.0F;
-	/**
-	 * How far the bridge with its saddles, the cart and the drill ride below the model's own height, in blocks (owner,
-	 * 2026-11-06): the saddle's top lies in the plane of the head's top plate, which reaches a little over the path, so
-	 * at the towers the two flickered into each other; two pixels lower the saddle slides under the plate's edge.
-	 */
-	private static final float RIDE_LOWER = 2.0F * PIXEL;
 	/** The top of the pipe's block-long section in the model, pixels: under the mount plate. */
 	private static final float SECTION_TOP = 96.0F;
-
-	/**
-	 * The saddle drawn a hair narrower about its centre (a tenth of a pixel at its outer side). Its sides lie in the
-	 * planes of the tower head's beam, and while the bridge rides under the beam the two flickered through each other
-	 * (owner, 2026-12-01).
-	 */
-	private static final float SADDLE_SQUEEZE = 0.996F;
-
 
 	private static final SpriteId SPRITE = Sheets.BLOCK_ENTITIES_MAPPER.apply(Industrialization.id("quarry/frame"));
 	/** The stub of cable into the socket foundation ({@link QuarryCableJoint}). */
@@ -160,7 +146,7 @@ public final class QuarryFrameRenderer
 			spinning = pose.spinning();
 		}
 		place(layout, entity.getBlockPos(), level, state.placements, bridge, cart);
-		float restingTip = layout.baseY() + QuarryGeometry.DRILL_TIP * PIXEL - RIDE_LOWER;
+		float restingTip = layout.baseY() + QuarryGeometry.DRILL_TIP * PIXEL - QuarryRide.LOWER * PIXEL;
 		state.drop = QuarryMotion.drop(restingTip, tip);
 		state.spin = spinning ? (float) (now * SPIN_DEGREES_PER_TICK % 360.0D) : 0.0F;
 		lightTheDrill(layout, level, state, bridge, cart, tip);
@@ -197,7 +183,7 @@ public final class QuarryFrameRenderer
 		if (state.sectionLights.length != sections) {
 			state.sectionLights = new int[sections];
 		}
-		float sectionTop = layout.baseY() + SECTION_TOP * PIXEL - RIDE_LOWER;
+		float sectionTop = layout.baseY() + SECTION_TOP * PIXEL - QuarryRide.LOWER * PIXEL;
 		for (int k = 0; k < sections; k++) {
 			state.sectionLights[k] = lightAbove(level, BlockPos.containing(x, sectionTop - k - 0.5F, z));
 		}
@@ -239,12 +225,13 @@ public final class QuarryFrameRenderer
 				continue;
 			}
 			poseStack.pushPose();
-			boolean riding = part == QuarryFramePlacements.Part.SADDLE || part == QuarryFramePlacements.Part.BRIDGE
-					|| part == QuarryFramePlacements.Part.CART || part == QuarryFramePlacements.Part.DRILL;
-			poseStack.translate(placement.x(), placement.y() - (riding ? RIDE_LOWER : 0.0F), placement.z());
+			poseStack.translate(placement.x(), placement.y() - QuarryRide.lower(part) * PIXEL, placement.z());
 			Poses.rotate(poseStack, Axis.YP.rotationDegrees(placement.yaw()));
 			if (part == QuarryFramePlacements.Part.SADDLE) {
-				poseStack.scale(SADDLE_SQUEEZE, 1.0F, SADDLE_SQUEEZE);
+				float bridgeEnd = QuarryRide.SADDLE_BRIDGE_END * PIXEL;
+				poseStack.translate(bridgeEnd, 0.0F, 0.0F);
+				poseStack.scale(QuarryRide.SADDLE_SQUEEZE, 1.0F, QuarryRide.SADDLE_SQUEEZE);
+				poseStack.translate(-bridgeEnd, 0.0F, 0.0F);
 			}
 			poseStack.translate(-part.localX() * PIXEL, 0.0F, -part.localZ() * PIXEL);
 			if (part == QuarryFramePlacements.Part.DRILL) {

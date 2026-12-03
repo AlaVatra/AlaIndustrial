@@ -76,6 +76,7 @@ import dev.alaindustrial.client.render.TeleporterCapsuleDoorRenderer;
 import dev.alaindustrial.client.render.ThermalCentrifugeBlockEntityRenderer;
 import dev.alaindustrial.client.render.UpgradeTableBlockEntityRenderer;
 import dev.alaindustrial.client.render.WarehouseShelfBlockEntityRenderer;
+import dev.alaindustrial.client.render.WaterMillPlacementGhost;
 import dev.alaindustrial.client.render.WaterMillWheelBlockEntityRenderer;
 import dev.alaindustrial.client.render.WindMillRotorBlockEntityRenderer;
 import dev.alaindustrial.client.render.WorkstationBlockEntityRenderer;
@@ -747,7 +748,9 @@ public final class ClientContentManifest {
 			// MOD-857 (round 2): the town hall's schematic, for the player who turned it on in its core's screen.
 			HallSchematicOverlay::submitFrame,
 			// MOD-890: the block in the way of the town's work, after "show it" in its core's screen.
-			ObstructionHighlight::submitFrame);
+			ObstructionHighlight::submitFrame,
+			// MOD-1004: the room the water mill's wheel will take, with a mill in hand.
+			WaterMillPlacementGhost::submitFrame);
 
 	// ─────────────────────────────────────────────────────────────────────────────────────────
 	// Picture-in-picture renderers (MOD-797)

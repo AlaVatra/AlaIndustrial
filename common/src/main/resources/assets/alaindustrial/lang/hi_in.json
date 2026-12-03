@@ -4394,6 +4394,7 @@
   "item.alaindustrial.diamond_quarry_drill_bit": "खदान का हीरा ड्रिल बिट",
   "item.alaindustrial.quarry_fortune_module": "खदान भाग्य मॉड्यूल",
   "item.alaindustrial.quarry_silk_module": "खदान रेशमी स्पर्श मॉड्यूल",
+  "item.alaindustrial.water_mill_wheel.wood": "लकड़ी: %s",
   "tag.item.alaindustrial.upgrade.quarry_module": "खदान मॉड्यूल",
   "gui.alaindustrial.quarry.water_mb": "पानी: %s mB (%s%%)",
   "gui.alaindustrial.quarry.filter.title": "कचरा फ़िल्टर: ये वस्तुएँ फेंक दी जाती हैं",
@@ -4442,5 +4443,12 @@
   "gui.alaindustrial.quarry.gauge.heat": "गर्मी %s%%",
   "gui.alaindustrial.quarry.gauge.water": "पानी %s mB",
   "gui.alaindustrial.quarry.gauge.heat_tip": "ज़्यादा गर्म होने पर ड्रिल आधा ठंडा होने तक रुकी रहती है",
-  "gui.alaindustrial.quarry.gauge.water_tip": "पानी पाइप या बाल्टी से मुख्य मीनार के निचले हिस्से के कोने में। पानी में ड्रिल खुद ठंडी होती है"
+  "gui.alaindustrial.quarry.gauge.water_tip": "पानी पाइप या बाल्टी से मुख्य मीनार के निचले हिस्से के कोने में। पानी में ड्रिल खुद ठंडी होती है",
+  "gui.alaindustrial.stats.time_days": "~%s दिन",
+  "gui.alaindustrial.stats.wheel_lasts": "पहिया चलेगा",
+  "gui.alaindustrial.stats.wheel_worn": "पहिये का घिसाव",
+  "gui.alaindustrial.water_mill.cell.flowing": "बहता पानी पहिया घुमाता है",
+  "gui.alaindustrial.water_mill.cell.none": "यहाँ पानी नहीं है",
+  "gui.alaindustrial.water_mill.cell.still": "ठहरा पानी पहिया नहीं घुमाता",
+  "gui.alaindustrial.water_mill.mode.braked": "ब्रेक लगा है"
 }

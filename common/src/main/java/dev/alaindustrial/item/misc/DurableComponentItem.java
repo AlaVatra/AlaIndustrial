@@ -6,6 +6,7 @@ import dev.alaindustrial.core.machine.ComponentRepair;
 import dev.alaindustrial.registry.ModDataComponents;
 import java.util.function.Consumer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -59,6 +60,11 @@ public class DurableComponentItem extends Item {
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
 			Consumer<Component> adder, TooltipFlag flag) {
+		Identifier wood = stack.get(ModDataComponents.WHEEL_WOOD.get());
+		if (wood != null) {
+			new ItemTooltip().info("item.alaindustrial.water_mill_wheel.wood",
+					Component.translatable(wood.toLanguageKey("block"))).emit(adder);
+		}
 		int done = repairs(stack);
 		if (done <= 0) {
 			return;

@@ -1,5 +1,6 @@
 package dev.alaindustrial.core.environment;
 
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
@@ -50,22 +51,25 @@ public final class WaterMillClearance {
 	 * @return {@code true} if any cell of the wheel's 3×3 plane holds a non-replaceable block
 	 */
 	public static boolean hasObstruction(Level level, BlockPos pos, Direction facing) {
-		BlockPos front = pos.relative(facing);
-		BlockPos[] columns = {
-			front,
-			front.relative(facing.getClockWise()),
-			front.relative(facing.getCounterClockWise()),
-		};
-		for (BlockPos column : columns) {
-			if (blocks(level, column) || blocks(level, column.above()) || blocks(level, column.below())) {
+		for (BlockPos cell : wheelCells(pos, facing)) {
+			if (blocks(level, cell)) {
 				return true;
 			}
 		}
 		return false;
 	}
 
+	/** The nine cells of the wheel's plane; the placement ghost draws exactly these (MOD-1004). */
+	public static List<BlockPos> wheelCells(BlockPos pos, Direction facing) {
+		BlockPos front = pos.relative(facing);
+		BlockPos left = front.relative(facing.getClockWise());
+		BlockPos right = front.relative(facing.getCounterClockWise());
+		return List.of(front, front.above(), front.below(), left, left.above(), left.below(),
+				right, right.above(), right.below());
+	}
+
 	/** True when the block at {@code at} cannot be replaced (solid enough to stall the wheel). */
-	private static boolean blocks(Level level, BlockPos at) {
+	public static boolean blocks(Level level, BlockPos at) {
 		return !level.getBlockState(at).canBeReplaced();
 	}
 }

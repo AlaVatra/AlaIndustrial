@@ -11,6 +11,10 @@ import dev.alaindustrial.compat.client.ModelSubmit;
 import dev.alaindustrial.compat.client.Poses;
 import dev.alaindustrial.core.environment.WaterMillWheelGeometry;
 import dev.alaindustrial.core.machine.ComponentTier;
+import dev.alaindustrial.core.machine.WheelWood;
+import dev.alaindustrial.registry.ModDataComponents;
+import java.util.HashMap;
+import java.util.Map;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -34,8 +38,10 @@ import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Unit;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -208,7 +214,7 @@ public final class WaterMillWheelBlockEntityRenderer<T extends WaterMillBlockEnt
 		BlockEntityRenderer.super.extractRenderState(entity, state, partialTicks, cameraPosition, breakProgress);
 		state.facing = facing(entity.getBlockState());
 		state.production = entity.getDataAccess().get(MachineChannels.PROGRESS.ordinal());
-		net.minecraft.world.item.ItemStack wheel = entity.getItem(WaterMillBlockEntity.WHEEL_SLOT);
+		ItemStack wheel = entity.getItem(WaterMillBlockEntity.WHEEL_SLOT);
 		state.installed = !wheel.isEmpty();
 		// Grade → material sprites (MOD-385). Read straight off the slot: the machine's inventory is part
 		// of getUpdateTag (saveWithoutMetadata), so every watching client already has it — no packet needed.
@@ -224,8 +230,9 @@ public final class WaterMillWheelBlockEntityRenderer<T extends WaterMillBlockEnt
 			state.spoke = ADVANCED_SPOKE;
 			state.axle = ADVANCED_AXLE;
 		} else {
-			state.body = PLANKS;
-			state.spoke = SPOKE_WOOD;
+			Wood wood = wood(wheel);
+			state.body = wood.body();
+			state.spoke = wood.spoke();
 			state.axle = AXLE_METAL;
 		}
 		// MOD-175/MOD-179: when this mill's wheel overlaps a neighbour's (interference) or would clip
@@ -241,6 +248,20 @@ public final class WaterMillWheelBlockEntityRenderer<T extends WaterMillBlockEnt
 			state.lightCoords = LightCoordsUtil.getLightCoords(
 					level, entity.getBlockPos().relative(state.facing));
 		}
+	}
+
+	/** The two wood sprites of one wheel (MOD-1012). */
+	private record Wood(SpriteId body, SpriteId spoke) {
+	}
+
+	private static final Wood OAK = new Wood(PLANKS, SPOKE_WOOD);
+	private static final Map<Identifier, Wood> WOODS = new HashMap<>();
+
+	private static Wood wood(ItemStack wheel) {
+		Identifier planks = wheel.get(ModDataComponents.WHEEL_WOOD.get());
+		return planks == null ? OAK : WOODS.computeIfAbsent(planks, id -> new Wood(
+				Sheets.BLOCKS_MAPPER.apply(id),
+				Sheets.BLOCKS_MAPPER.apply(id.withPath(WheelWood.spokeTexture(id.getPath())))));
 	}
 
 	@Override

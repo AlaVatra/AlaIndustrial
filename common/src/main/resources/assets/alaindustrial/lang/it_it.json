@@ -4394,6 +4394,7 @@
   "item.alaindustrial.diamond_quarry_drill_bit": "Corona di perforazione della cava di diamante",
   "item.alaindustrial.quarry_fortune_module": "Modulo fortuna della cava",
   "item.alaindustrial.quarry_silk_module": "Modulo tocco di seta della cava",
+  "item.alaindustrial.water_mill_wheel.wood": "Legno: %s",
   "tag.item.alaindustrial.upgrade.quarry_module": "Moduli della cava",
   "gui.alaindustrial.quarry.water_mb": "Acqua: %s mB (%s%%)",
   "gui.alaindustrial.quarry.filter.title": "Filtro scarti: questi oggetti vengono buttati",
@@ -4442,5 +4443,12 @@
   "gui.alaindustrial.quarry.gauge.heat": "Calore %s%%",
   "gui.alaindustrial.quarry.gauge.water": "Acqua %s mB",
   "gui.alaindustrial.quarry.gauge.heat_tip": "Troppo caldo, la trivella si ferma finché non si raffredda a metà",
-  "gui.alaindustrial.quarry.gauge.water_tip": "Acqua con tubo o secchio a un angolo del piede della torre principale. Una trivella in acqua si raffredda da sola"
+  "gui.alaindustrial.quarry.gauge.water_tip": "Acqua con tubo o secchio a un angolo del piede della torre principale. Una trivella in acqua si raffredda da sola",
+  "gui.alaindustrial.stats.time_days": "~%s giorni",
+  "gui.alaindustrial.stats.wheel_lasts": "La ruota dura",
+  "gui.alaindustrial.stats.wheel_worn": "Usura della ruota",
+  "gui.alaindustrial.water_mill.cell.flowing": "L'acqua corrente fa girare la ruota",
+  "gui.alaindustrial.water_mill.cell.none": "Qui non c'è acqua",
+  "gui.alaindustrial.water_mill.cell.still": "L'acqua ferma non fa girare la ruota",
+  "gui.alaindustrial.water_mill.mode.braked": "Freno inserito"
 }

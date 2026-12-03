@@ -4394,6 +4394,7 @@
   "item.alaindustrial.diamond_quarry_drill_bit": "Mata Bor Tambang Berlian",
   "item.alaindustrial.quarry_fortune_module": "Modul Keberuntungan Tambang",
   "item.alaindustrial.quarry_silk_module": "Modul Sentuhan Sutra Tambang",
+  "item.alaindustrial.water_mill_wheel.wood": "Kayu: %s",
   "tag.item.alaindustrial.upgrade.quarry_module": "Modul Tambang",
   "gui.alaindustrial.quarry.water_mb": "Air: %s mB (%s%%)",
   "gui.alaindustrial.quarry.filter.title": "Filter sampah: barang ini dibuang",
@@ -4442,5 +4443,12 @@
   "gui.alaindustrial.quarry.gauge.heat": "Panas %s%%",
   "gui.alaindustrial.quarry.gauge.water": "Air %s mB",
   "gui.alaindustrial.quarry.gauge.heat_tip": "Terlalu panas, bor berhenti sampai dingin setengahnya",
-  "gui.alaindustrial.quarry.gauge.water_tip": "Air lewat pipa atau ember di sudut kaki menara utama. Bor di dalam air mendingin sendiri"
+  "gui.alaindustrial.quarry.gauge.water_tip": "Air lewat pipa atau ember di sudut kaki menara utama. Bor di dalam air mendingin sendiri",
+  "gui.alaindustrial.stats.time_days": "~%s hari",
+  "gui.alaindustrial.stats.wheel_lasts": "Roda bertahan",
+  "gui.alaindustrial.stats.wheel_worn": "Keausan roda",
+  "gui.alaindustrial.water_mill.cell.flowing": "Air mengalir memutar roda",
+  "gui.alaindustrial.water_mill.cell.none": "Tidak ada air di sini",
+  "gui.alaindustrial.water_mill.cell.still": "Air diam tidak memutar roda",
+  "gui.alaindustrial.water_mill.mode.braked": "Rem aktif"
 }
