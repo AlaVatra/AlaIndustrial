@@ -700,6 +700,28 @@ tooltip.alaindustrial.hold_shift(<"Shift" {#FFFFFF}>) {#555555}
 "ℹ A quarry bit that drills faster" {#AAAAAA}
 "and lasts five times longer" {#AAAAAA}
 == alaindustrial:diesel_bucket plain : none
+== alaindustrial:diesel_generator plain
+-- plain eu
+"ℹ " {#AAAAAA} + tooltip.alaindustrial.diesel_generator.purpose {#AAAAAA}
+"⚡ " {#FF8A1E} + tooltip.alaindustrial.energy_output_diesel(<"12" {#FFFFFF}>) {#AAAAAA} + " " + tooltip.alaindustrial.unit.eu_per_tick {#B87333}
+"⚡ " {#FF8A1E} + tooltip.alaindustrial.capacity(<"4 000" {#FFFFFF}>) {#AAAAAA} + " " + tooltip.alaindustrial.unit.eu {#B87333}
+tooltip.alaindustrial.hold_shift(<"Shift" {#AAAAAA}>) {#555555}
+-- shift eu
+"ℹ " {#AAAAAA} + tooltip.alaindustrial.diesel_generator.purpose {#AAAAAA}
+"⚡ " {#FF8A1E} + tooltip.alaindustrial.energy_output_diesel(<"12" {#FFFFFF}>) {#AAAAAA} + " " + tooltip.alaindustrial.unit.eu_per_tick {#B87333}
+"⚡ " {#FF8A1E} + tooltip.alaindustrial.capacity(<"4 000" {#FFFFFF}>) {#AAAAAA} + " " + tooltip.alaindustrial.unit.eu {#B87333}
+"■ " {#55FF55} + tooltip.alaindustrial.tier_lv(<"LV" {#55FF55}>) {#AAAAAA}
+"⚡ " {#FF8A1E} + tooltip.alaindustrial.energy_output_fuel_oil(<"6" {#FFFFFF}>) {#AAAAAA} + " " + tooltip.alaindustrial.unit.eu_per_tick {#B87333}
+"⚡ " {#FF8A1E} + tooltip.alaindustrial.energy_output_biofuel(<"8" {#FFFFFF}>) {#AAAAAA} + " " + tooltip.alaindustrial.unit.eu_per_tick {#B87333}
+"⌛ " {#BFEBFF} + tooltip.alaindustrial.diesel_burn_ticks(<"1 000" {#FFFFFF}>) {#AAAAAA}
+tooltip.alaindustrial.hold_shift(<"Shift" {#FFFFFF}>) {#555555}
+-- plain no-eu
+"ℹ " {#AAAAAA} + tooltip.alaindustrial.diesel_generator.purpose {#AAAAAA}
+tooltip.alaindustrial.hold_shift(<"Shift" {#AAAAAA}>) {#555555}
+-- shift no-eu
+"ℹ " {#AAAAAA} + tooltip.alaindustrial.diesel_generator.purpose {#AAAAAA}
+"■ " {#55FF55} + tooltip.alaindustrial.tier_lv(<"LV" {#55FF55}>) {#AAAAAA}
+tooltip.alaindustrial.hold_shift(<"Shift" {#FFFFFF}>) {#555555}
 == alaindustrial:distillation_column plain
 -- plain eu
 "ℹ " {#AAAAAA} + tooltip.alaindustrial.distillation_column.purpose {#AAAAAA}

@@ -92,6 +92,8 @@ public final class RtlGuiStands {
             new MenuEntry("teleporter_station", "block.alaindustrial.teleporter", dev.alaindustrial.registry.ModContent.TELEPORTER_STATION_MENU),
             new MenuEntry("teleporter_remote", "item.alaindustrial.teleporter_remote", dev.alaindustrial.registry.ModContent.TELEPORTER_REMOTE_MENU),
             new MenuEntry("geothermal_generator", "block.alaindustrial.geothermal_generator", dev.alaindustrial.registry.ModContent.GEOTHERMAL_GENERATOR_MENU),
+            new MenuEntry("diesel_generator", "block.alaindustrial.diesel_generator",
+                    dev.alaindustrial.registry.ModContent.DIESEL_GENERATOR_MENU),
             new MenuEntry("pump", "block.alaindustrial.pump", dev.alaindustrial.registry.ModContent.PUMP_MENU),
             new MenuEntry("garden_drone_station", "block.alaindustrial.garden_drone_station", dev.alaindustrial.registry.ModContent.GARDEN_DRONE_STATION_MENU),
             new MenuEntry("water_mill", "block.alaindustrial.water_mill", dev.alaindustrial.registry.ModContent.WATER_MILL_MENU),

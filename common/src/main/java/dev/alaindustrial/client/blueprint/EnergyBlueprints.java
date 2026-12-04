@@ -18,6 +18,7 @@ public final class EnergyBlueprints {
 	private static final String BLUE_ICE = "minecraft:blue_ice";
 	private static final String SHAVINGS = "alaindustrial:obsidian_shavings";
 	private static final String OBSIDIAN_DUST = "alaindustrial:obsidian_dust";
+	private static final String DIESEL_GENERATOR = "alaindustrial:diesel_generator";
 
 	/** Generator → copper cable → electric furnace, then the cable is taken out and the furnace stops. */
 	public static final BlueprintDef ENERGY_BASICS = new BlueprintDef("energy_basics",
@@ -277,6 +278,21 @@ public final class EnergyBlueprints {
 							machine(COMPRESSOR, 2, 0, false, true)), 2, 3, 0, 2, Verdict.GOOD,
 							List.of(new ItemMotion(OBSIDIAN_DUST, 2, true),
 									new ItemMotion("minecraft:obsidian", 2, false)))));
+
+	/**
+	 * The diesel generator (MOD-261): a diesel bucket going in and the empty bucket coming out; then the lit
+	 * generator leaving soot while a cable on its side charges a battery box (good). Indices: 0 generator,
+	 * 1 cable, 2 battery box.
+	 */
+	public static final BlueprintDef LIQUID_FUEL_POWER = new BlueprintDef("liquid_fuel_power",
+			List.of(DIESEL_GENERATOR),
+			List.of(
+					new Step(List.of(machine(DIESEL_GENERATOR, 0, 0, false, true)), 0, 1, -1, -1, Verdict.NONE,
+							List.of(new ItemMotion("alaindustrial:diesel_bucket", 0, true),
+									new ItemMotion("minecraft:bucket", 0, false))),
+					new Step(List.of(machine(DIESEL_GENERATOR, 0, 0, true, false),
+							cableOf(COPPER_CABLE, 1, 0, 0, "west", "east"), boxAt(2, 0, 0)), 0, 2, 0, 2, Verdict.GOOD,
+							List.of(new ItemMotion("alaindustrial:soot", 0, false)))));
 
 	private EnergyBlueprints() {
 	}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "alaindustrial:block/diesel_generator_side",
+    "down": "alaindustrial:block/machine_bottom",
+    "up": "alaindustrial:block/diesel_generator_top",
+    "north": "alaindustrial:block/diesel_generator_front",
+    "east": "alaindustrial:block/diesel_generator_side",
+    "south": "alaindustrial:block/machine_back",
+    "west": "alaindustrial:block/diesel_generator_side"
+  }
+}

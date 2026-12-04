@@ -201,7 +201,13 @@ final class StatsPanelReadout {
 		if (stats.fuelBurnt().isPresent()) {
 			return fuelBurntRow(px, y, stats.fuelBurnt().get());
 		}
-		return stats.lavaBurnt().isPresent() ? lavaBurntRow(px, y, stats.lavaBurnt().get()) : y;
+		if (stats.lavaBurnt().isEmpty()) {
+			return y;
+		}
+		// MOD-261: the diesel generator counts its liquid fuel in the same buckets; only lava says "Lava burnt".
+		boolean lava = stats.fuel().map(fuel -> fuel.kind() == FuelRuntime.Kind.LAVA).orElse(true);
+		return lavaBurntRow(px, y, stats.lavaBurnt().get(),
+				lava ? "gui.alaindustrial.stats.lava_burnt" : "gui.alaindustrial.stats.fuel_burnt");
 	}
 
 	/**
@@ -228,13 +234,14 @@ final class StatsPanelReadout {
 	}
 
 	/**
-	 * "Lava burnt 3 B 250 mB" (MOD-999): whole buckets and the part, never rounded up. On hover the exact figure and
-	 * the EU one bucket gave on average; the panel has no height for a second row.
+	 * "Lava burnt 3 B 250 mB" (MOD-999), or "Fuel burnt" for liquid fuel (MOD-261): whole buckets and the part, never
+	 * rounded up. On hover the exact figure and the EU one bucket gave on average; the panel has no height for a
+	 * second row.
 	 */
-	private int lavaBurntRow(int px, int y, LavaBurnTally.Shown burnt) {
+	private int lavaBurntRow(int px, int y, LavaBurnTally.Shown burnt, String labelKey) {
 		String value = Component.translatable("gui.alaindustrial.stats.lava_burnt_value",
 				ReadoutFormat.exact(burnt.buckets()), burnt.partMb()).getString();
-		int next = statRow(px, y, "gui.alaindustrial.stats.lava_burnt", value, 0, false);
+		int next = statRow(px, y, labelKey, value, 0, false);
 		if (mouseY >= y - 1 && mouseY < y + STAT_ROW_H - 1 && mouseX >= px + 7 && mouseX < px + PANEL_W - 7) {
 			List<Component> lines = new ArrayList<>();
 			lines.add(Component.translatable("gui.alaindustrial.stats.lava_burnt_exact",

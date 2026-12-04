@@ -516,6 +516,44 @@
           ]
         },
         {
+          "id": "diesel_generator",
+          "title": "Generator diesla",
+          "icon": "alaindustrial:diesel_generator",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Generator diesla",
+              "text": "Spala diesel, mazut i biopaliwo na EU, każde paliwo daje inną moc."
+            },
+            {
+              "type": "stats",
+              "title": "Statystyki",
+              "lines": [
+                "Energia: 12 EU/t",
+                "Bufor: 4000 EU"
+              ]
+            },
+            {
+              "type": "recipe",
+              "title": "Przepis",
+              "recipe_type": "Wytwarzanie wg wzoru",
+              "grid": [
+                "alaindustrial:iron_plate",
+                "alaindustrial:iron_plate",
+                "alaindustrial:iron_plate",
+                "alaindustrial:iron_plate",
+                "alaindustrial:generator",
+                "alaindustrial:iron_plate",
+                "alaindustrial:iron_plate",
+                "alaindustrial:electronic_circuit",
+                "alaindustrial:iron_plate"
+              ],
+              "result_id": "alaindustrial:diesel_generator",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "daylight_solar_panel",
           "title": "Dzienny panel słoneczny",
           "icon": "alaindustrial:daylight_solar_panel",

@@ -83,6 +83,7 @@ public final class ScenarioRoster {
 			DataComponentRoundTripScenarios.Roster.ENTRIES,
 			DemoStandScenarios.Roster.ENTRIES,
 			DischargeChannelBoundaryScenarios.Roster.ENTRIES,
+			DieselGeneratorScenarios.Roster.ENTRIES,
 			DistillationColumnScenarios.Roster.ENTRIES,
 			DoubleChestScenarios.Roster.ENTRIES,
 			DrillBoreScenarios.Roster.ENTRIES,

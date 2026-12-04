@@ -2,6 +2,7 @@ package dev.alaindustrial.command.demo;
 
 import dev.alaindustrial.block.MobWheelStructure;
 import dev.alaindustrial.block.HorizontalMachineBlock;
+import dev.alaindustrial.block.entity.DieselGeneratorBlockEntity;
 import dev.alaindustrial.registry.ModContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,7 +18,8 @@ import net.minecraft.world.level.block.Blocks;
  * into its battery box by the cable-less direct push (the box sits on an OUT face).
  *
  * <p>The row is laid out at a pitch of six cells (MOD-659), so every generator has its own bay and a
- * free aisle on each side: coal x=4, geothermal x=10, the four solar panels x=16..34, a row of three
+ * free aisle on each side: coal x=4, the diesel generator x=7 (MOD-261, in the aisle between the two older fuel
+ * burners, its battery box behind it like theirs), geothermal x=10, the four solar panels x=16..34, a row of three
  * thermoelectric generators x=40, z=6..8 (MOD-811), then the water mill's channel (x=44..48), the Bronze Lunar
  * Panel (x=54, MOD-1031), the mob wheel (x=57..59, z=8..10, MOD-763), and the wind row of the next method.
  *
@@ -55,6 +57,12 @@ final class GeneratorRowZone implements DemoZone {
 		w.set(4, 1, GEN_Z, ModContent.GENERATOR.get());
 		w.fillSlot(4, 1, GEN_Z, 0, new ItemStack(Items.COAL, 64));
 		w.set(4, 1, GEN_Z + 1, ModContent.BATTERY_BOX.get());
+
+		// MOD-261 — the diesel generator between the two older burners, half a tank of diesel in it.
+		w.set(7, 1, GEN_Z, ModContent.DIESEL_GENERATOR.get());
+		w.fillTank(7, 1, GEN_Z, DieselGeneratorBlockEntity.class, be -> be.fluidTank, ModContent.DIESEL.get(),
+				capacity -> DieselGeneratorBlockEntity.TANK_CAPACITY / 2);
+		w.set(7, 1, GEN_Z + 1, ModContent.BATTERY_BOX.get());
 
 		w.set(10, 1, GEN_Z, ModContent.GEOTHERMAL_GENERATOR.get());
 		w.fillSlot(10, 1, GEN_Z, 0, new ItemStack(Items.LAVA_BUCKET));

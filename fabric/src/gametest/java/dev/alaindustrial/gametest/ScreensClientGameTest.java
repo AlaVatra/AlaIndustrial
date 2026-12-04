@@ -155,6 +155,9 @@ public class ScreensClientGameTest implements FabricClientGameTest {
             new Screen("teleporter_station", "teleporter", "Teleporter Station"),
             // Framed before MOD-362 only as gui_geothermal_* by data injection; listed so it opens the real way.
             new Screen("geothermal_generator", "geothermal_generator", "Geothermal Generator"),
+            // MOD-261: the diesel generator, empty: the frame guards the fuel gauge, the bucket slot with its ghost
+            // diesel bucket, the returned-container and soot slots and the energy bar.
+            new Screen("diesel_generator", "diesel_generator", "Diesel Generator"),
             new Screen("daylight_solar_panel", "daylight_solar_panel", "Daylight Solar Panel"),
             new Screen("reinforced_solar_panel", "reinforced_solar_panel", "Reinforced Solar Panel"),
             new Screen("bronze_lunar_panel", "bronze_lunar_panel", "Bronze Lunar Panel"),

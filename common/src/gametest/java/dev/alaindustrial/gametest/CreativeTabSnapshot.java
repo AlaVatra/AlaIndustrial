@@ -30,6 +30,7 @@ final class CreativeTabSnapshot {
 	static final List<String> LINES = List.of(
 			"main alaindustrial:generator",
 			"main alaindustrial:geothermal_generator",
+			"main alaindustrial:diesel_generator",
 			"main alaindustrial:water_mill",
 			"main alaindustrial:thermoelectric_generator",
 			"main alaindustrial:wind_mill",
@@ -832,6 +833,7 @@ final class CreativeTabSnapshot {
 			"natural_blocks alaindustrial:reinforced_bone_meal",
 			"functional_blocks alaindustrial:generator",
 			"functional_blocks alaindustrial:geothermal_generator",
+			"functional_blocks alaindustrial:diesel_generator",
 			"functional_blocks alaindustrial:water_mill",
 			"functional_blocks alaindustrial:thermoelectric_generator",
 			"functional_blocks alaindustrial:wind_mill",

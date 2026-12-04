@@ -27,9 +27,10 @@ public final class WorldHeatSources {
 				&& heater.canSupplyHeatTick()) {
 			return HeatSource.ELECTRIC_HEATER;
 		}
-		// MOD-988, MOD-994: a fuel generator (a campfire's worth) or a geothermal one (a lava block's worth) heats,
-		// but only while it really burns.
-		if ((state.is(ModContent.GENERATOR.get()) || state.is(ModContent.GEOTHERMAL_GENERATOR.get()))
+		// MOD-988, MOD-994, MOD-261: a fuel or diesel generator (a campfire's worth) or a geothermal one (a lava
+		// block's worth) heats, but only while it really burns.
+		if ((state.is(ModContent.GENERATOR.get()) || state.is(ModContent.GEOTHERMAL_GENERATOR.get())
+				|| state.is(ModContent.DIESEL_GENERATOR.get()))
 				&& level.getBlockEntity(below) instanceof FireHeat.Host generator
 				&& generator.fireHeat().isBurning()) {
 			return generator.fireHeat().source();

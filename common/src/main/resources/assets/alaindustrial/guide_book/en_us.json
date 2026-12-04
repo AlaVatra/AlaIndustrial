@@ -516,6 +516,44 @@
           ]
         },
         {
+          "id": "diesel_generator",
+          "title": "Diesel Generator",
+          "icon": "alaindustrial:diesel_generator",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Diesel Generator",
+              "text": "Burns diesel, fuel oil and biofuel into EU; each fuel gives its own output."
+            },
+            {
+              "type": "stats",
+              "title": "Stats",
+              "lines": [
+                "Energy: 12 EU/t",
+                "Buffer: 4000 EU"
+              ]
+            },
+            {
+              "type": "recipe",
+              "title": "Recipe",
+              "recipe_type": "Shaped Crafting",
+              "grid": [
+                "alaindustrial:iron_plate",
+                "alaindustrial:iron_plate",
+                "alaindustrial:iron_plate",
+                "alaindustrial:iron_plate",
+                "alaindustrial:generator",
+                "alaindustrial:iron_plate",
+                "alaindustrial:iron_plate",
+                "alaindustrial:electronic_circuit",
+                "alaindustrial:iron_plate"
+              ],
+              "result_id": "alaindustrial:diesel_generator",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "daylight_solar_panel",
           "title": "Daylight Solar Panel",
           "icon": "alaindustrial:daylight_solar_panel",

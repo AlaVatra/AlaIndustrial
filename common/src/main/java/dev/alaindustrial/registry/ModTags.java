@@ -406,6 +406,13 @@ public final class ModTags {
 		public static final TagKey<Fluid> C_OIL =
 				TagKey.create(Registries.FLUID, Identifier.fromNamespaceAndPath("c", "oil"));
 
+		/**
+		 * Diesel (MOD-251) — {@code c:diesel}, still + flowing, same convention as {@link #C_OIL}; the diesel generator
+		 * burns any fluid in it at the price of ours (MOD-261).
+		 */
+		public static final TagKey<Fluid> C_DIESEL =
+				TagKey.create(Registries.FLUID, Identifier.fromNamespaceAndPath("c", "diesel"));
+
 		/** Fuel oil (MOD-251) — {@code c:fuel_oil}, still + flowing, same convention as {@link #C_OIL}. */
 		public static final TagKey<Fluid> C_FUEL_OIL =
 				TagKey.create(Registries.FLUID, Identifier.fromNamespaceAndPath("c", "fuel_oil"));

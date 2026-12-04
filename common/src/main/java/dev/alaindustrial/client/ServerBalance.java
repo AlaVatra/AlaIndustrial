@@ -139,6 +139,10 @@ public final class ServerBalance {
 		return current.intValue("batteryBuffer", ToolConfig.batteryBuffer);
 	}
 
+	public static int biofuelEuPerTick() {
+		return current.intValue("biofuelEuPerTick", GeneratorConfig.biofuelEuPerTick);
+	}
+
 	public static int blockBreakerBuffer() {
 		return current.intValue("blockBreakerBuffer", Config.blockBreakerBuffer);
 	}
@@ -213,6 +217,18 @@ public final class ServerBalance {
 
 	public static int daylightEuPerTick() {
 		return current.intValue("daylightEuPerTick", GeneratorConfig.daylightEuPerTick);
+	}
+
+	public static int dieselEuPerTick() {
+		return current.intValue("dieselEuPerTick", GeneratorConfig.dieselEuPerTick);
+	}
+
+	public static int dieselGeneratorBuffer() {
+		return current.intValue("dieselGeneratorBuffer", GeneratorConfig.dieselGeneratorBuffer);
+	}
+
+	public static int dieselGeneratorBurnTicks() {
+		return current.intValue("dieselGeneratorBurnTicks", GeneratorConfig.dieselGeneratorBurnTicks);
 	}
 
 	public static int distillationColumnDuration() {
@@ -409,6 +425,10 @@ public final class ServerBalance {
 
 	public static int fuelEuPerTick() {
 		return current.intValue("fuelEuPerTick", GeneratorConfig.fuelEuPerTick);
+	}
+
+	public static int fuelOilEuPerTick() {
+		return current.intValue("fuelOilEuPerTick", GeneratorConfig.fuelOilEuPerTick);
 	}
 
 	public static int galvanicBathDuration() {

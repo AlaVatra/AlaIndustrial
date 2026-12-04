@@ -22,6 +22,7 @@ class HeatSourceTest {
 		assertHeat(HeatSource.ELECTRIC_HEATER, 3);
 		assertHeat(HeatSource.GENERATOR, 1);
 		assertHeat(HeatSource.GEOTHERMAL_GENERATOR, 2);
+		assertHeat(HeatSource.DIESEL_GENERATOR, 1);
 	}
 
 	/**
@@ -42,6 +43,7 @@ class HeatSourceTest {
 		assertEquals(3, HeatSource.GENERATOR.iconIndex(), "the generator shares the campfire's level, not its icon");
 		assertEquals(4, HeatSource.GEOTHERMAL_GENERATOR.iconIndex(),
 				"the geothermal generator shares the lava's level, not its icon");
+		assertEquals(3, HeatSource.DIESEL_GENERATOR.iconIndex(), "the diesel generator burns like the fuel one");
 	}
 
 	@Test
@@ -57,6 +59,8 @@ class HeatSourceTest {
 		assertEquals("gui.alaindustrial.vulcanizer.heat.generator", HeatSource.GENERATOR.translationKey());
 		assertEquals("gui.alaindustrial.vulcanizer.heat.geothermal_generator",
 				HeatSource.GEOTHERMAL_GENERATOR.translationKey());
+		assertEquals("gui.alaindustrial.vulcanizer.heat.diesel_generator",
+				HeatSource.DIESEL_GENERATOR.translationKey());
 	}
 
 	/**
@@ -76,6 +80,7 @@ class HeatSourceTest {
 		assertEquals(5, HeatSource.ELECTRIC_HEATER.ordinal());
 		assertEquals(6, HeatSource.GENERATOR.ordinal());
 		assertEquals(7, HeatSource.GEOTHERMAL_GENERATOR.ordinal());
+		assertEquals(8, HeatSource.DIESEL_GENERATOR.ordinal());
 	}
 
 	/**

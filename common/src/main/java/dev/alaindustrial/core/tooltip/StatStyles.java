@@ -31,6 +31,9 @@ public final class StatStyles {
 			Map.entry("energy_output_max", ENERGY_RATE),
 			Map.entry("energy_output_fuel", ENERGY_RATE),
 			Map.entry("energy_output_lava", ENERGY_RATE),
+			Map.entry("energy_output_diesel", ENERGY_RATE),
+			Map.entry("energy_output_fuel_oil", ENERGY_RATE),
+			Map.entry("energy_output_biofuel", ENERGY_RATE),
 			Map.entry("energy_output_day_only", ENERGY_RATE),
 			Map.entry("energy_output_night_only", ENERGY_RATE),
 			Map.entry("solar_day", ENERGY_RATE),
@@ -47,7 +50,8 @@ public final class StatStyles {
 			Map.entry("garden_drone_action_cost", new Style(TooltipRole.ENERGY, null, false)),
 			Map.entry("apiary_drone_flight_cost", new Style(TooltipRole.ENERGY, null, false)),
 			Map.entry("piezo_press", new Style(TooltipRole.ENERGY, null, false)),
-			Map.entry("geo_burn_ticks", new Style(TooltipRole.TIME, null, false)));
+			Map.entry("geo_burn_ticks", new Style(TooltipRole.TIME, null, false)),
+			Map.entry("diesel_burn_ticks", new Style(TooltipRole.TIME, null, false)));
 
 	private StatStyles() {
 	}

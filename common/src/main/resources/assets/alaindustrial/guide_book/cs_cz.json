@@ -516,6 +516,44 @@
           ]
         },
         {
+          "id": "diesel_generator",
+          "title": "Dieselový generátor",
+          "icon": "alaindustrial:diesel_generator",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Dieselový generátor",
+              "text": "Spaluje naftu, topný olej a biopalivo na EU, každé palivo dává jiný výkon."
+            },
+            {
+              "type": "stats",
+              "title": "Parametry",
+              "lines": [
+                "Energie: 12 EU/t",
+                "Zásobník: 4000 EU"
+              ]
+            },
+            {
+              "type": "recipe",
+              "title": "Recept",
+              "recipe_type": "Výroba podle vzoru",
+              "grid": [
+                "alaindustrial:iron_plate",
+                "alaindustrial:iron_plate",
+                "alaindustrial:iron_plate",
+                "alaindustrial:iron_plate",
+                "alaindustrial:generator",
+                "alaindustrial:iron_plate",
+                "alaindustrial:iron_plate",
+                "alaindustrial:electronic_circuit",
+                "alaindustrial:iron_plate"
+              ],
+              "result_id": "alaindustrial:diesel_generator",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "daylight_solar_panel",
           "title": "Denní solární panel",
           "icon": "alaindustrial:daylight_solar_panel",

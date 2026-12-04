@@ -39,6 +39,7 @@ final class BlockEntitySlotLayoutSnapshot {
 			"crystal_farm_controller: size=- upgrades=- battery=- menu=no overclockable=no batteryFed=no",
 			"daylight_solar_panel: size=5 upgrades=1 battery=- menu=yes overclockable=no batteryFed=no",
 			"diamond_chest: size=108 upgrades=- battery=- menu=yes overclockable=no batteryFed=no",
+			"diesel_generator: size=7 upgrades=3 battery=- menu=yes overclockable=no batteryFed=no",
 			"distillation_column: size=11 upgrades=6 battery=10 menu=yes overclockable=yes batteryFed=yes",
 			"distillation_column_segment: size=- upgrades=- battery=- menu=no overclockable=no batteryFed=no",
 			"drone_nest: size=0 upgrades=- battery=- menu=no overclockable=no batteryFed=no",

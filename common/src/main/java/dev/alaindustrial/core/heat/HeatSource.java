@@ -24,7 +24,12 @@ public enum HeatSource {
 	 * A geothermal generator that is burning lava right now (MOD-994): level 2, a lava block's worth, so the
 	 * Electric Heater stays the only level-3 source. Its own icon column; appended for the same reason.
 	 */
-	GEOTHERMAL_GENERATOR(2, 4);
+	GEOTHERMAL_GENERATOR(2, 4),
+	/**
+	 * A diesel generator that is burning liquid fuel right now (MOD-261): level 1, like the fuel generator, and
+	 * the fuel generator's icon, since both are a burning engine to the machine on top. Appended for the same reason.
+	 */
+	DIESEL_GENERATOR(1, 3);
 
 	private static final HeatSource[] VALUES = values();
 	private final int level;

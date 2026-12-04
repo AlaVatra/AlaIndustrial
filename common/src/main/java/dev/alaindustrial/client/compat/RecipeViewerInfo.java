@@ -161,6 +161,20 @@ public final class RecipeViewerInfo {
 								() -> ServerBalance.geothermalBurnTicks(),
 								() -> ServerBalance.geothermalEuPerTick() * ServerBalance.geothermalBurnTicks())),
 						Line.of("jei.alaindustrial.geothermal_generator.line3"))),
+				// MOD-261: the diesel generator's fuel table: how long a bucket lasts, then each fuel's output and the
+				// EU of one bucket of it.
+				new Entry(ModContent.DIESEL_GENERATOR, "block.alaindustrial.diesel_generator", List.of(
+						new Line("jei.alaindustrial.diesel_generator.line1", List.of(
+								() -> ServerBalance.dieselGeneratorBurnTicks())),
+						new Line("jei.alaindustrial.diesel_generator.line2", List.of(
+								() -> ServerBalance.dieselEuPerTick(),
+								() -> ServerBalance.dieselEuPerTick() * ServerBalance.dieselGeneratorBurnTicks())),
+						new Line("jei.alaindustrial.diesel_generator.line3", List.of(
+								() -> ServerBalance.fuelOilEuPerTick(),
+								() -> ServerBalance.fuelOilEuPerTick() * ServerBalance.dieselGeneratorBurnTicks())),
+						new Line("jei.alaindustrial.diesel_generator.line4", List.of(
+								() -> ServerBalance.biofuelEuPerTick(),
+								() -> ServerBalance.biofuelEuPerTick() * ServerBalance.dieselGeneratorBurnTicks())))),
 				// Condenser: the intake rate, the first threshold, and the one rule that surprises players —
 				// taking the clot clears the whole bank, not the tier's price.
 				new Entry(ModContent.ENERGY_CONDENSER, "block.alaindustrial.energy_condenser", List.of(

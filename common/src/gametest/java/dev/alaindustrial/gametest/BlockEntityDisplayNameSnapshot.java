@@ -42,6 +42,7 @@ final class BlockEntityDisplayNameSnapshot {
 			"mob_wheel_controller @mob_wheel_controller: block.alaindustrial.mob_wheel_controller",
 			"thermoelectric_generator @thermoelectric_generator:"
 					+ " block.alaindustrial.thermoelectric_generator",
+			"diesel_generator @diesel_generator: block.alaindustrial.diesel_generator",
 			"macerator @macerator: block.alaindustrial.macerator",
 			"component_repair_bench @component_repair_bench: block.alaindustrial.component_repair_bench",
 			"upgrade_table @upgrade_table: container.alaindustrial.upgrade_table",
