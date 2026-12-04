@@ -150,6 +150,7 @@ final class RegistrySnapshotItems {
 			"item diamond_dust class=Item stack=64 damage=0 rarity=COMMON fireproof=no",
 			"item diamond_quarry_drill_bit class=Item stack=1 damage=5000 rarity=COMMON fireproof=no",
 			"item diesel_bucket class=BucketItem stack=1 damage=0 rarity=COMMON fireproof=no",
+			"item diesel_generator class=DieselGeneratorBlockItem stack=64 damage=0 rarity=COMMON fireproof=no",
 			"item distillation_column class=BlockItem stack=64 damage=0 rarity=COMMON fireproof=no",
 			"item drill_column_module class=Item stack=64 damage=0 rarity=COMMON fireproof=no",
 			"item drill_row_module class=Item stack=64 damage=0 rarity=COMMON fireproof=no",

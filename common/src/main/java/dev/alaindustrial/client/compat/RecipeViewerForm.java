@@ -50,12 +50,13 @@ public enum RecipeViewerForm {
 	CANNING("canning", false, RecipeCategoryTitle::canning,
 			() -> ModContent.CANNING_MACHINE.get(), List.of(() -> ModContent.CANNING_MACHINE.get())),
 	/**
-	 * Machines with no recipe of any kind (MOD-420): the geothermal generator and the energy condenser.
-	 * Both are worked at the machine they describe, so clicking either block opens the tab.
+	 * Machines with no recipe of any kind (MOD-420): the geothermal generator, the energy condenser and the diesel
+	 * generator (MOD-261). Each is worked at the machine it describes, so clicking the block opens the tab.
 	 */
 	MACHINE_INFO("machine_info", false, key("jei.alaindustrial.category.machine_info"),
 			() -> ModContent.GEOTHERMAL_GENERATOR.get(),
-			List.of(() -> ModContent.GEOTHERMAL_GENERATOR.get(), () -> ModContent.ENERGY_CONDENSER.get())),
+			List.of(() -> ModContent.GEOTHERMAL_GENERATOR.get(), () -> ModContent.ENERGY_CONDENSER.get(),
+					() -> ModContent.DIESEL_GENERATOR.get())),
 	/**
 	 * Evolution pages (MOD-043, MOD-118, MOD-600/638): solar branches, rarity grades, world-made items. The
 	 * two T2 solar panels are its stations; the base panel is craftable, so it is not one.

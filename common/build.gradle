@@ -379,6 +379,8 @@ pitest {
                      // same time" rule of its Station step (GeothermalMilestoneTest).
                      'dev.alaindustrial.advancement.GeothermalMilestone',
                      'dev.alaindustrial.advancement.GeothermalStation',
+                     // MOD-261: the diesel chain's step names and its million (DieselMilestoneTest).
+                     'dev.alaindustrial.advancement.DieselMilestone',
                      // MOD-638: the soot roll of a burnt-out oil fire — one comparison, Minecraft-free so
                      // SootDepositTest can pin both ends of the chance and the exclusive boundary.
                      'dev.alaindustrial.block.SootDeposit',

@@ -28,6 +28,7 @@ import dev.alaindustrial.menu.FermenterMenu;
 import dev.alaindustrial.menu.GalvanicBathMenu;
 import dev.alaindustrial.menu.GardenDroneStationMenu;
 import dev.alaindustrial.menu.GeneratorMenu;
+import dev.alaindustrial.menu.DieselGeneratorMenu;
 import dev.alaindustrial.menu.GeothermalGeneratorMenu;
 import dev.alaindustrial.menu.GoldChestMenu;
 import dev.alaindustrial.menu.HighAltitudeWindMillMenu;
@@ -160,6 +161,7 @@ public final class ModContent {
 	public static Supplier<Block> QUANTUM_LUNAR_PANEL = unbound("QUANTUM_LUNAR_PANEL");
 	public static Supplier<Block> ULTIMATE_LUNAR_PANEL = unbound("ULTIMATE_LUNAR_PANEL");
 	public static Supplier<Block> GEOTHERMAL_GENERATOR = unbound("GEOTHERMAL_GENERATOR");
+	public static Supplier<Block> DIESEL_GENERATOR = unbound("DIESEL_GENERATOR");
 	public static Supplier<Block> WATER_MILL = unbound("WATER_MILL");
 	public static Supplier<Block> WIND_MILL = unbound("WIND_MILL");
 	public static Supplier<Block> HIGH_ALTITUDE_WIND_MILL = unbound("HIGH_ALTITUDE_WIND_MILL");
@@ -980,6 +982,7 @@ public final class ModContent {
 	// --- Block items ---
 	public static Supplier<BlockItem> GENERATOR_ITEM = unbound("GENERATOR_ITEM");
 	public static Supplier<BlockItem> GEOTHERMAL_GENERATOR_ITEM = unbound("GEOTHERMAL_GENERATOR_ITEM");
+	public static Supplier<BlockItem> DIESEL_GENERATOR_ITEM = unbound("DIESEL_GENERATOR_ITEM");
 	public static Supplier<BlockItem> WATER_MILL_ITEM = unbound("WATER_MILL_ITEM");
 	public static Supplier<BlockItem> MOB_WHEEL_CONTROLLER_ITEM = unbound("MOB_WHEEL_CONTROLLER_ITEM");
 	public static Supplier<BlockItem> MOB_WHEEL_FRAME_ITEM = unbound("MOB_WHEEL_FRAME_ITEM");
@@ -1274,6 +1277,7 @@ public final class ModContent {
 	// --- Block entity types ---
 	public static Supplier<BlockEntityType<?>> GENERATOR_BE = unbound("GENERATOR_BE");
 	public static Supplier<BlockEntityType<?>> GEOTHERMAL_GENERATOR_BE = unbound("GEOTHERMAL_GENERATOR_BE");
+	public static Supplier<BlockEntityType<?>> DIESEL_GENERATOR_BE = unbound("DIESEL_GENERATOR_BE");
 	public static Supplier<BlockEntityType<?>> WATER_MILL_BE = unbound("WATER_MILL_BE");
 	public static Supplier<BlockEntityType<?>> MOB_WHEEL_CONTROLLER_BE = unbound("MOB_WHEEL_CONTROLLER_BE");
 	public static Supplier<BlockEntityType<?>> PIEZO_PLATE_BE = unbound("PIEZO_PLATE_BE");
@@ -1471,6 +1475,8 @@ public final class ModContent {
 			unbound("BRONZE_LUNAR_PANEL_MENU");
 	public static Supplier<MenuType<GeothermalGeneratorMenu>> GEOTHERMAL_GENERATOR_MENU =
 			unbound("GEOTHERMAL_GENERATOR_MENU");
+	public static Supplier<MenuType<DieselGeneratorMenu>> DIESEL_GENERATOR_MENU =
+			unbound("DIESEL_GENERATOR_MENU");
 	public static Supplier<MenuType<PumpMenu>> PUMP_MENU = unbound("PUMP_MENU");
 	// Typed (not wildcard): MenuScreenManifest.screen(...) cannot bind a wildcard MenuType.
 	public static Supplier<MenuType<GardenDroneStationMenu>> GARDEN_DRONE_STATION_MENU =

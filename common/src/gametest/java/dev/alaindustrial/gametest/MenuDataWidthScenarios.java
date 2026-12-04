@@ -80,7 +80,8 @@ public final class MenuDataWidthScenarios {
 	private static final String TABLET_VIEW = "reactor_tablet";
 
 	// 53 -> 54 (MOD-1031): the Mirror Concentrator's menu withdrawn, the two full-block T3 solar panels' added.
-	private static final int EXPECTED_MACHINE_MENUS = 54;
+	// 54 -> 55 (MOD-261): the diesel generator's menu added.
+	private static final int EXPECTED_MACHINE_MENUS = 55;
 
 	/** Reused single cell inside the test region; each machine is placed here, read, then cleared. */
 	private static final BlockPos PROBE = new BlockPos(1, 2, 1);

@@ -150,6 +150,7 @@ public final class MenuScreenManifest {
 			screen(() -> ModContent.REINFORCED_SOLAR_PANEL_MENU.get(), ReinforcedSolarPanelScreen::new),
 			screen(() -> ModContent.BRONZE_LUNAR_PANEL_MENU.get(), BronzeLunarPanelScreen::new),
 			screen(() -> ModContent.GEOTHERMAL_GENERATOR_MENU.get(), GeothermalGeneratorScreen::new),
+			screen(() -> ModContent.DIESEL_GENERATOR_MENU.get(), DieselGeneratorScreen::new),
 			screen(() -> ModContent.PUMP_MENU.get(), PumpScreen::new),
 			screen(() -> ModContent.GARDEN_DRONE_STATION_MENU.get(), GardenDroneStationScreen::new),
 			screen(() -> ModContent.WATER_MILL_MENU.get(), WaterMillScreen::new),

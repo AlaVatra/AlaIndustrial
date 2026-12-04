@@ -1,0 +1,28 @@
+{
+  "parent": "alaindustrial:first_fuel",
+  "display": {
+    "icon": {
+      "id": "alaindustrial:diesel_generator"
+    },
+    "title": {
+      "translate": "advancements.alaindustrial.fuel_million.title"
+    },
+    "description": {
+      "translate": "advancements.alaindustrial.fuel_million.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "fuel_million": {
+      "trigger": "alaindustrial:diesel_milestone",
+      "conditions": {
+        "milestone": "fuel_million"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fuel_million"
+    ]
+  ]
+}

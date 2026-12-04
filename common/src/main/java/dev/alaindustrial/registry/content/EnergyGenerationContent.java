@@ -17,6 +17,7 @@ import dev.alaindustrial.block.ConcentratorSectionBlock;
 import dev.alaindustrial.block.CreativeEnergySourceBlock;
 import dev.alaindustrial.block.DaylightSolarPanelBlock;
 import dev.alaindustrial.block.GeneratorBlock;
+import dev.alaindustrial.block.DieselGeneratorBlock;
 import dev.alaindustrial.block.GeothermalGeneratorBlock;
 import dev.alaindustrial.block.HighAltitudeWindMillBlock;
 import dev.alaindustrial.block.LightningRodGeneratorBlock;
@@ -39,6 +40,7 @@ import dev.alaindustrial.block.entity.BronzeLunarPanelBlockEntity;
 import dev.alaindustrial.block.entity.CreativeEnergySourceBlockEntity;
 import dev.alaindustrial.block.entity.DaylightSolarPanelBlockEntity;
 import dev.alaindustrial.block.entity.GeneratorBlockEntity;
+import dev.alaindustrial.block.entity.DieselGeneratorBlockEntity;
 import dev.alaindustrial.block.entity.GeothermalGeneratorBlockEntity;
 import dev.alaindustrial.block.entity.HighAltitudeWindMillBlockEntity;
 import dev.alaindustrial.block.entity.LightningRodGeneratorBlockEntity;
@@ -54,11 +56,13 @@ import dev.alaindustrial.block.entity.WaterMillBlockEntity;
 import dev.alaindustrial.block.entity.WindMillBlockEntity;
 import dev.alaindustrial.compat.LineBlockProps;
 import dev.alaindustrial.item.WithdrawnBlockItem;
+import dev.alaindustrial.item.energy.DieselGeneratorBlockItem;
 import dev.alaindustrial.item.energy.GeothermalGeneratorBlockItem;
 import dev.alaindustrial.menu.BronzeLunarPanelMenu;
 import dev.alaindustrial.menu.CreativeEnergySourceMenu;
 import dev.alaindustrial.menu.DaylightSolarPanelMenu;
 import dev.alaindustrial.menu.GeneratorMenu;
+import dev.alaindustrial.menu.DieselGeneratorMenu;
 import dev.alaindustrial.menu.GeothermalGeneratorMenu;
 import dev.alaindustrial.menu.HighAltitudeWindMillMenu;
 import dev.alaindustrial.menu.LightningRodGeneratorMenu;
@@ -252,6 +256,12 @@ public final class EnergyGenerationContent {
 					machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)),
 					s -> ModContent.THERMOELECTRIC_GENERATOR = s);
 
+	/** MOD-261 — diesel, fuel oil and biofuel into EU: a lit machine cube that faces the player. */
+	public static final BlockDef<DieselGeneratorBlock> DIESEL_GENERATOR =
+			block("diesel_generator", DieselGeneratorBlock::new,
+					machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)
+							.lightLevel(ModBlockProperties::litLight)), s -> ModContent.DIESEL_GENERATOR = s);
+
 	/** This domain's blocks, in declaration order — collected since {@code beginBlocks()} above. */
 	private static final List<BlockDef<?>> BLOCKS = endBlocks();
 
@@ -311,7 +321,11 @@ public final class EnergyGenerationContent {
 			blockItem("mob_wheel_gate", s -> ModContent.MOB_WHEEL_GATE_ITEM = s),
 			blockItem("piezo_plate", s -> ModContent.PIEZO_PLATE_ITEM = s),
 			blockItem("silent_piezo_plate", s -> ModContent.SILENT_PIEZO_PLATE_ITEM = s),
-			blockItem("thermoelectric_generator", s -> ModContent.THERMOELECTRIC_GENERATOR_ITEM = s));
+			blockItem("thermoelectric_generator", s -> ModContent.THERMOELECTRIC_GENERATOR_ITEM = s),
+			// MOD-261 — the dropped generator names the fuel it carries.
+			blockItem("diesel_generator",
+					p -> new DieselGeneratorBlockItem(registeredBlock("diesel_generator"),
+							p.useBlockDescriptionPrefix()), s -> ModContent.DIESEL_GENERATOR_ITEM = s));
 
 	private static final List<BlockEntityDef<?>> BLOCK_ENTITIES = List.of(
 			blockEntity("generator", GeneratorBlockEntity.class, GeneratorBlockEntity::new,
@@ -353,7 +367,9 @@ public final class EnergyGenerationContent {
 					s -> ModContent.PIEZO_PLATE_BE = s, PIEZO_PLATE, SILENT_PIEZO_PLATE),
 			blockEntity("thermoelectric_generator", ThermoelectricGeneratorBlockEntity.class,
 					ThermoelectricGeneratorBlockEntity::new, s -> ModContent.THERMOELECTRIC_GENERATOR_BE = s,
-					THERMOELECTRIC_GENERATOR));
+					THERMOELECTRIC_GENERATOR),
+			blockEntity("diesel_generator", DieselGeneratorBlockEntity.class, DieselGeneratorBlockEntity::new,
+					s -> ModContent.DIESEL_GENERATOR_BE = s, DIESEL_GENERATOR));
 
 	private static final List<MenuDef<?>> MENUS = List.of(
 			menu("generator", GeneratorMenu::new, s -> ModContent.GENERATOR_MENU = s),
@@ -380,7 +396,9 @@ public final class EnergyGenerationContent {
 			menu("mob_wheel_controller", MobWheelMenu::new, s -> ModContent.MOB_WHEEL_CONTROLLER_MENU = s),
 			// MOD-811 — the thermoelectric generator: six faces, three axes, the rate.
 			menu("thermoelectric_generator", ThermoelectricGeneratorMenu::new,
-					s -> ModContent.THERMOELECTRIC_GENERATOR_MENU = s));
+					s -> ModContent.THERMOELECTRIC_GENERATOR_MENU = s),
+			// MOD-261 — the diesel generator: fuel tank, bucket and capsule slots, soot.
+			menu("diesel_generator", DieselGeneratorMenu::new, s -> ModContent.DIESEL_GENERATOR_MENU = s));
 
 	/** Everything this domain declares; {@link dev.alaindustrial.registry.ContentManifest#DOMAINS} joins it in. */
 	public static final Domain DOMAIN = new Domain("EnergyGeneration", BLOCKS, ITEMS, BLOCK_ENTITIES, MENUS);
@@ -393,6 +411,7 @@ public final class EnergyGenerationContent {
 		// Cubes first, shaped models after them — inside the group only (MOD-574).
 		show(out, ModContent.GENERATOR_ITEM);
 		show(out, ModContent.GEOTHERMAL_GENERATOR_ITEM);
+		show(out, ModContent.DIESEL_GENERATOR_ITEM);
 		show(out, ModContent.WATER_MILL_ITEM);
 		// MOD-811 — the other small fuel-free cube, beside the water mill it is balanced against.
 		show(out, ModContent.THERMOELECTRIC_GENERATOR_ITEM);

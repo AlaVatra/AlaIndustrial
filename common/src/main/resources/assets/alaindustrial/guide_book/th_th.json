@@ -516,6 +516,44 @@
           ]
         },
         {
+          "id": "diesel_generator",
+          "title": "เครื่องกำเนิดไฟฟ้าดีเซล",
+          "icon": "alaindustrial:diesel_generator",
+          "pages": [
+            {
+              "type": "text",
+              "title": "เครื่องกำเนิดไฟฟ้าดีเซล",
+              "text": "เผาดีเซล น้ำมันเตา และเชื้อเพลิงชีวภาพเป็น EU เชื้อเพลิงแต่ละชนิดให้กำลังต่างกัน"
+            },
+            {
+              "type": "stats",
+              "title": "สถิติ",
+              "lines": [
+                "พลังงาน: 12 EU ต่อทิก",
+                "บัฟเฟอร์: 4000 EU"
+              ]
+            },
+            {
+              "type": "recipe",
+              "title": "สูตร",
+              "recipe_type": "การคราฟต์แบบมีรูปแบบ",
+              "grid": [
+                "alaindustrial:iron_plate",
+                "alaindustrial:iron_plate",
+                "alaindustrial:iron_plate",
+                "alaindustrial:iron_plate",
+                "alaindustrial:generator",
+                "alaindustrial:iron_plate",
+                "alaindustrial:iron_plate",
+                "alaindustrial:electronic_circuit",
+                "alaindustrial:iron_plate"
+              ],
+              "result_id": "alaindustrial:diesel_generator",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "daylight_solar_panel",
           "title": "แผงโซลาร์เซลล์แสงกลางวัน",
           "icon": "alaindustrial:daylight_solar_panel",

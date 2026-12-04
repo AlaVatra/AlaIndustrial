@@ -201,6 +201,7 @@ public final class PlayerStatsTracker {
 		}
 		if (!delta.byGenerator.isEmpty()) {
 			ModCriteria.fireLavaMillionIfReached(player, mergedGenerators); // MOD-1001: the geothermal million
+			ModCriteria.fireFuelMillionIfReached(player, mergedGenerators); // MOD-261: the diesel million
 		}
 	}
 

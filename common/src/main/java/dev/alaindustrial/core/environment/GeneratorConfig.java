@@ -103,6 +103,36 @@ public final class GeneratorConfig {
 	@Knob(section = Section.GENERATORS, min = 100,
 			doc = "Geothermal generator: EU of a blaze-catalysed bucket of lava, in percent of a plain bucket.")
 	public static int geothermalCatalystEuPercent = 125;
+
+	// --- Diesel generator (MOD-261): diesel, fuel oil and biofuel from a tank, LV ---
+	/** Output while diesel ({@code c:diesel}) burns: a copper cable's throughput (MOD-261). */
+	@Knob(section = Section.GENERATORS, clientVisible = true, min = 0,
+			doc = "Diesel generator output in EU/t while burning diesel.")
+	public static int dieselEuPerTick = 12;
+	/** Output while fuel oil ({@code c:fuel_oil}) burns: the heavy residue, half of diesel (MOD-261). */
+	@Knob(section = Section.GENERATORS, clientVisible = true, min = 0,
+			doc = "Diesel generator output in EU/t while burning fuel oil.")
+	public static int fuelOilEuPerTick = 6;
+	/** Output while biofuel ({@code c:biofuel}) burns (MOD-261). */
+	@Knob(section = Section.GENERATORS, clientVisible = true, min = 0,
+			doc = "Diesel generator output in EU/t while burning biofuel.")
+	public static int biofuelEuPerTick = 8;
+	/** Burn ticks one bucket of any of the three fuels gives: 1000 is 1 mB a tick (MOD-261). */
+	@Knob(section = Section.GENERATORS, clientVisible = true, min = 1,
+			doc = "Ticks a diesel generator burns on one bucket of fuel (1000 = 1 mB per tick; 20 ticks = 1 second).")
+	public static int dieselGeneratorBurnTicks = 1000;
+	/** Buckets of diesel burnt per soot the diesel generator leaves (MOD-261). */
+	@Knob(section = Section.GENERATORS, min = 1,
+			doc = "Diesel generator: buckets of diesel burnt per soot it leaves.")
+	public static int dieselBucketsPerSoot = 4;
+	/** Buckets of fuel oil burnt per soot: the heavy fuel smokes twice as much (MOD-261). */
+	@Knob(section = Section.GENERATORS, min = 1,
+			doc = "Diesel generator: buckets of fuel oil burnt per soot it leaves.")
+	public static int fuelOilBucketsPerSoot = 2;
+	/** Buckets of biofuel burnt per soot (MOD-261). */
+	@Knob(section = Section.GENERATORS, min = 1,
+			doc = "Diesel generator: buckets of biofuel burnt per soot it leaves.")
+	public static int biofuelBucketsPerSoot = 4;
 	/**
 	 * EU/t per adjacent vanilla-water block on the mill's four horizontal sides (0..4 EU/t, no fuel). Reads
 	 * the world directly, never the fluid system.
@@ -488,6 +518,9 @@ public final class GeneratorConfig {
 	@Knob(section = Section.GENERATORS, clientVisible = true, min = 1,
 			doc = "Geothermal generator EU buffer. Applies to newly placed blocks.")
 	public static int geothermalBuffer = 4000;
+	@Knob(section = Section.GENERATORS, clientVisible = true, min = 1,
+			doc = "Diesel generator EU buffer. Applies to newly placed blocks.")
+	public static int dieselGeneratorBuffer = 4000;
 	@Knob(section = Section.GENERATORS, clientVisible = true, min = 1,
 			doc = "Water mill EU buffer. Applies to newly placed blocks.")
 	public static int waterMillBuffer = 4000;

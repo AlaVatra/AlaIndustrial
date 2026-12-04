@@ -516,6 +516,44 @@
           ]
         },
         {
+          "id": "diesel_generator",
+          "title": "Дизельный генератор",
+          "icon": "alaindustrial:diesel_generator",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Дизельный генератор",
+              "text": "Сжигает дизель, мазут и биотопливо в EU; у каждого топлива своя мощность."
+            },
+            {
+              "type": "stats",
+              "title": "Характеристики",
+              "lines": [
+                "Энергия: 12 EU/t",
+                "Буфер: 4000 EU"
+              ]
+            },
+            {
+              "type": "recipe",
+              "title": "Рецепт",
+              "recipe_type": "Крафт на верстаке",
+              "grid": [
+                "alaindustrial:iron_plate",
+                "alaindustrial:iron_plate",
+                "alaindustrial:iron_plate",
+                "alaindustrial:iron_plate",
+                "alaindustrial:generator",
+                "alaindustrial:iron_plate",
+                "alaindustrial:iron_plate",
+                "alaindustrial:electronic_circuit",
+                "alaindustrial:iron_plate"
+              ],
+              "result_id": "alaindustrial:diesel_generator",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "daylight_solar_panel",
           "title": "Дневная солнечная панель",
           "icon": "alaindustrial:daylight_solar_panel",

@@ -9,6 +9,7 @@ import dev.alaindustrial.client.screen.CompressorScreen;
 import dev.alaindustrial.client.screen.ElectricFurnaceScreen;
 import dev.alaindustrial.client.screen.EnergyCondenserScreen;
 import dev.alaindustrial.client.screen.ExtractorScreen;
+import dev.alaindustrial.client.screen.DieselGeneratorScreen;
 import dev.alaindustrial.client.screen.GeothermalGeneratorScreen;
 import dev.alaindustrial.client.screen.IncubatorScreen;
 import dev.alaindustrial.client.screen.MaceratorScreen;
@@ -152,7 +153,8 @@ public final class MachineRecipeViewerTargets {
 	 */
 	public static final List<InfoTarget> INFO_ALL = List.of(
 			new InfoTarget(GeothermalGeneratorScreen.class, GeothermalGeneratorScreen.PROGRESS_AREA),
-			new InfoTarget(EnergyCondenserScreen.class, EnergyCondenserScreen.PROGRESS_AREA));
+			new InfoTarget(EnergyCondenserScreen.class, EnergyCondenserScreen.PROGRESS_AREA),
+			new InfoTarget(DieselGeneratorScreen.class, DieselGeneratorScreen.PROGRESS_AREA));
 
 	/** The sawmill recipe families, in button order — used by REI/JEI to open every mode from the sprite. */
 	public static final List<ModRecipes.Kind> SAWMILL_KINDS = List.of(

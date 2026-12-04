@@ -1,0 +1,15 @@
+{
+  "parent": "alaindustrial:first_generator",
+  "display": {
+    "icon": { "id": "alaindustrial:diesel_generator" },
+    "title": { "translate": "advancements.alaindustrial.diesel_power.title" },
+    "description": { "translate": "advancements.alaindustrial.diesel_power.description" }
+  },
+  "criteria": {
+    "diesel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": "alaindustrial:diesel_generator" }] }
+    }
+  },
+  "requirements": [["diesel"]]
+}

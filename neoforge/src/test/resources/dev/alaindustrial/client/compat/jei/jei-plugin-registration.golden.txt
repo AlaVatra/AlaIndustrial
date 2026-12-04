@@ -34,7 +34,7 @@ station alaindustrial:fermenting alaindustrial:fermenter
 station alaindustrial:galvanic_bath alaindustrial:galvanic_bath
 station alaindustrial:honey_centrifuging alaindustrial:honey_centrifuge
 station alaindustrial:maceration alaindustrial:macerator
-station alaindustrial:machine_info alaindustrial:geothermal_generator alaindustrial:energy_condenser
+station alaindustrial:machine_info alaindustrial:geothermal_generator alaindustrial:energy_condenser alaindustrial:diesel_generator
 station alaindustrial:mutation_create alaindustrial:incubator
 station alaindustrial:mutation_duplicate alaindustrial:incubator
 station alaindustrial:mutation_transform alaindustrial:incubator
@@ -51,6 +51,7 @@ station minecraft:smelting alaindustrial:electric_furnace alaindustrial:iron_fur
 click AlloySmelterScreen 65 22 45 43 -> alaindustrial:alloying
 click CanningMachineScreen 74 33 31 10 -> alaindustrial:canning
 click CompressorScreen 81 34 25 18 -> alaindustrial:compressing
+click DieselGeneratorScreen 82 38 10 7 -> alaindustrial:machine_info
 click DistillationColumnScreen 59 40 24 56 -> alaindustrial:distilling
 click ElectricFurnaceScreen 82 38 25 9 -> alaindustrial:smelting,minecraft:smelting
 click EnergyCondenserScreen 57 15 63 23 -> alaindustrial:machine_info

@@ -1,6 +1,8 @@
 package dev.alaindustrial.registry;
 
 import dev.alaindustrial.Industrialization;
+import dev.alaindustrial.advancement.DieselMilestone;
+import dev.alaindustrial.advancement.DieselMilestoneTrigger;
 import dev.alaindustrial.advancement.GeothermalMilestone;
 import dev.alaindustrial.advancement.GeothermalMilestoneTrigger;
 import dev.alaindustrial.advancement.MutationCompletedTrigger;
@@ -72,13 +74,17 @@ public final class ModCriteria {
 	/** The geothermal chain's criterion (MOD-1001). */
 	public static Supplier<GeothermalMilestoneTrigger> GEOTHERMAL_MILESTONE = unbound("GEOTHERMAL_MILESTONE");
 
+	/** The diesel chain's criterion (MOD-261). */
+	public static Supplier<DieselMilestoneTrigger> DIESEL_MILESTONE = unbound("DIESEL_MILESTONE");
+
 	/** Every criterion, in one shared registration order. Both loaders replay this list. */
 	public static final List<CriterionDef<?>> TRIGGERS = List.of(
 			new CriterionDef<>("network_energized", NetworkEnergizedTrigger::new, t -> NETWORK_ENERGIZED = t),
 			new CriterionDef<>("mutation_completed", MutationCompletedTrigger::new, t -> MUTATION_COMPLETED = t),
 			new CriterionDef<>("reactor_milestone", ReactorMilestoneTrigger::new, t -> REACTOR_MILESTONE = t),
 			new CriterionDef<>("geothermal_milestone", GeothermalMilestoneTrigger::new,
-					t -> GEOTHERMAL_MILESTONE = t));
+					t -> GEOTHERMAL_MILESTONE = t),
+			new CriterionDef<>("diesel_milestone", DieselMilestoneTrigger::new, t -> DIESEL_MILESTONE = t));
 
 	/**
 	 * Fabric registration: the {@code TRIGGER_TYPES} registry stays writable during init, so every entry of
@@ -136,6 +142,34 @@ public final class ModCriteria {
 		ServerPlayer player = level.getServer().getPlayerList().getPlayer(owner);
 		if (player != null) {
 			GEOTHERMAL_MILESTONE.get().trigger(player, milestone);
+		}
+	}
+
+	/**
+	 * Credits {@code owner} with a step of the diesel chain, if they are online (MOD-261): the rule of
+	 * {@link #fireGeothermalMilestone}, for the same reason.
+	 */
+	public static void fireDieselMilestone(ServerLevel level, @Nullable UUID owner, DieselMilestone milestone) {
+		if (owner == null) {
+			return;
+		}
+		ServerPlayer player = level.getServer().getPlayerList().getPlayer(owner);
+		if (player != null) {
+			DIESEL_MILESTONE.get().trigger(player, milestone);
+		}
+	}
+
+	/** The diesel generator's id in the career statistics' per-generator breakdown (MOD-261). */
+	private static final Identifier DIESEL_GENERATOR = Industrialization.id("diesel_generator");
+
+	/**
+	 * Credits {@code player} with the diesel chain's million (MOD-261) once their career EU from diesel generators
+	 * reaches {@link DieselMilestone#FUEL_MILLION_EU}: the geothermal million's rule, on the same per-player count.
+	 */
+	public static void fireFuelMillionIfReached(ServerPlayer player, Map<Identifier, Long> producedByGenerator) {
+		Long fromFuel = producedByGenerator.get(DIESEL_GENERATOR);
+		if (fromFuel != null && fromFuel >= DieselMilestone.FUEL_MILLION_EU) {
+			DIESEL_MILESTONE.get().trigger(player, DieselMilestone.FUEL_MILLION);
 		}
 	}
 

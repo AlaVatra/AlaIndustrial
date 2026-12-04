@@ -121,6 +121,14 @@ final class EnergyRoleForFaceSnapshot {
 					+ " DUNSWE=OOOOOO",
 			"thermoelectric_generator[axis_x=hot_negative,axis_y=hot_negative,axis_z=hot_negative]"
 					+ " DUNSWE=OOOOOO",
+			"diesel_generator[facing=north,lit=true] DUNSWE=OONOOO",
+			"diesel_generator[facing=north,lit=false] DUNSWE=OONOOO",
+			"diesel_generator[facing=south,lit=true] DUNSWE=OOONOO",
+			"diesel_generator[facing=south,lit=false] DUNSWE=OOONOO",
+			"diesel_generator[facing=west,lit=true] DUNSWE=OOOONO",
+			"diesel_generator[facing=west,lit=false] DUNSWE=OOOONO",
+			"diesel_generator[facing=east,lit=true] DUNSWE=OOOOON",
+			"diesel_generator[facing=east,lit=false] DUNSWE=OOOOON",
 			"copper_cable[breaker_open=false,down=false,east=false,east_low=false,north=false,north_low"
 					+ "=false,south=false,south_low=false,up=false,west=false,west_low=false] DUNSWE=BBBBBB",
 			"copper_cable@tin_cable[breaker_open=false,down=false,east=false,east_low=false,north=false"

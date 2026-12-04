@@ -128,6 +128,7 @@ public final class BlueprintCatalog {
 			StorageBlueprints.STORAGE_LABELS,
 			EnergyBlueprints.THERMOELECTRIC,
 			EnergyBlueprints.GEOTHERMAL_UPKEEP,
+			EnergyBlueprints.LIQUID_FUEL_POWER,
 			ReactorBuildBlueprints.REACTOR_WATCH,
 			ToolGearBlueprints.SLINGSHOT);
 

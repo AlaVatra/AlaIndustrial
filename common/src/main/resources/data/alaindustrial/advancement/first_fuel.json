@@ -1,0 +1,27 @@
+{
+  "parent": "alaindustrial:diesel_power",
+  "display": {
+    "icon": {
+      "id": "alaindustrial:diesel_bucket"
+    },
+    "title": {
+      "translate": "advancements.alaindustrial.first_fuel.title"
+    },
+    "description": {
+      "translate": "advancements.alaindustrial.first_fuel.description"
+    }
+  },
+  "criteria": {
+    "first_fuel": {
+      "trigger": "alaindustrial:diesel_milestone",
+      "conditions": {
+        "milestone": "first_fuel"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "first_fuel"
+    ]
+  ]
+}

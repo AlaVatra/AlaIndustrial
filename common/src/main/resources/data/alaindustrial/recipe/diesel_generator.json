@@ -1,0 +1,7 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "redstone",
+	"key": { "P": "#c:plates/iron", "G": "alaindustrial:generator", "E": "alaindustrial:electronic_circuit" },
+	"pattern": ["PPP","PGP","PEP"],
+	"result": { "id": "alaindustrial:diesel_generator" }
+}
