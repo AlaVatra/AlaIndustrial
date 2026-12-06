@@ -41,6 +41,8 @@ final class LinePlanner<P> {
 	private final FlowPlan graph = new FlowPlan();
 	private final HopOrder hops = new HopOrder();
 	private final LineStock<P> stock = new LineStock<>();
+	/** What the line actually moved, for the Network Analyzer (MOD-665). */
+	private final LineFlowLog<P> log = new LineFlowLog<>();
 	private List<P> cables = List.of();
 	private final Map<P, Integer> index = new LinkedHashMap<>();
 	private int[] nbrStart = new int[1];
@@ -87,6 +89,15 @@ final class LinePlanner<P> {
 	/** The line's stock carrier, kept with the planner so its arrays are reused. */
 	LineStock<P> stock() {
 		return stock;
+	}
+
+	/** What the line actually moved, stamped by the network once a tick commits (MOD-665). */
+	LineFlowLog<P> log() {
+		return log;
+	}
+
+	P cable(int i) {
+		return cables.get(i);
 	}
 
 	/** The planned hops: the generators' output on its way. */
@@ -152,6 +163,38 @@ final class LinePlanner<P> {
 		return false;
 	}
 
+	/**
+	 * Did a tick committed at or after game time {@code since} move EU from cable {@code from} to cable {@code to}
+	 * (MOD-665)? The fact the analyzer draws, unlike {@link #handsOn}: nothing moved, no hop.
+	 */
+	boolean movedSince(P from, P to, long since) {
+		Integer i = index.get(from);
+		Integer j = index.get(to);
+		if (i == null || j == null || i + 1 >= nbrStart.length) {
+			return false;
+		}
+		for (int e = nbrStart[i]; e < nbrStart[i + 1]; e++) {
+			if (nbr[e] == j) {
+				return log.hopSince(e, since);
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Log the receivers that took EU in this tick, by the cables they drew it out of (MOD-665). One that drew and
+	 * refused it all — it went back into the cables — took nothing.
+	 */
+	void logReceivers() {
+		for (PlanEnds.Sink<P> s : sinks) {
+			for (int i = 0; i < s.cableCount && s.delivered > 0; i++) {
+				if (s.taken[i] > 0) {
+					log.hand(cables.get(s.cables[i]), s.consumer.host());
+				}
+			}
+		}
+	}
+
 	/** Record that the stock moved a hop from cable edge {@code e} this tick, for {@link #handsOn}. */
 	void stockHopped(int e) {
 		stockHop[e] = true;
@@ -183,6 +226,7 @@ final class LinePlanner<P> {
 		this.cursor = cursor;
 		this.takerBudget = takerBudget;
 		this.plannedTakerBudget = takerBudget;
+		log.begin();
 		index(view);
 		int c = cables.size();
 		for (int i = 0; i < c; i++) {
@@ -355,6 +399,7 @@ final class LinePlanner<P> {
 		}
 		throughEdge = new int[c];
 		stockHop = new boolean[nbr.length];
+		log.resize(nbr.length, reverse);
 		producerDistance = new int[c];
 		buffers = new EnergyBuffer[c];
 		hops.adjacency(nbrStart, nbr, c);

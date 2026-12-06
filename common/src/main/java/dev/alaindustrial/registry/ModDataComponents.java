@@ -81,6 +81,8 @@ public final class ModDataComponents {
 	public static final Identifier CABLE_COLOR_ID = Industrialization.id("cable_color");
 	public static final Identifier ITEM_MODULES_ID = Industrialization.id("item_modules");
 	public static final Identifier MAGNET_FILTER_ID = Industrialization.id("magnet_filter");
+	/** MOD-641: the list of an item-pipe filter attachment, on its own stack and on the pipe face it is fitted to. */
+	public static final Identifier ITEM_FILTER_ID = Industrialization.id("item_filter");
 	public static final Identifier SETTLEMENT_ID_ID = Industrialization.id("settlement_id");
 	public static final Identifier STEP_ASSIST_ENABLED_ID = Industrialization.id("step_assist_enabled");
 	public static final Identifier SABER_ACTIVE_ID = Industrialization.id("saber_active");
@@ -339,8 +341,17 @@ public final class ModDataComponents {
 	 * Settings of a magnet filter module (MOD-592), kept on the MODULE's stack so they travel with it
 	 * ({@link dev.alaindustrial.item.tool.MagnetFilter}). Absent = a fresh filter.
 	 */
-	public static Supplier<DataComponentType<dev.alaindustrial.item.tool.MagnetFilter>> MAGNET_FILTER = () -> {
+	public static Supplier<DataComponentType<dev.alaindustrial.core.item.ItemFilter>> MAGNET_FILTER = () -> {
 		throw new IllegalStateException("ModDataComponents.MAGNET_FILTER read before its loader bound it");
+	};
+
+	/**
+	 * Settings of an item-pipe filter attachment (MOD-641), kept on the attachment's stack so they travel with
+	 * it from the hand to a pipe face and back ({@link dev.alaindustrial.item.misc.ItemPipeFilterItem}).
+	 * Absent = a fresh filter.
+	 */
+	public static Supplier<DataComponentType<dev.alaindustrial.core.item.ItemFilter>> ITEM_FILTER = () -> {
+		throw new IllegalStateException("ModDataComponents.ITEM_FILTER read before its loader bound it");
 	};
 
 	/**
@@ -409,10 +420,18 @@ public final class ModDataComponents {
 	}
 
 	/** Build the {@code magnet_filter} type both loaders register (MOD-592). */
-	public static DataComponentType<dev.alaindustrial.item.tool.MagnetFilter> createMagnetFilter() {
-		return DataComponentType.<dev.alaindustrial.item.tool.MagnetFilter>builder()
-				.persistent(dev.alaindustrial.item.tool.MagnetFilter.CODEC)
-				.networkSynchronized(dev.alaindustrial.item.tool.MagnetFilter.STREAM_CODEC)
+	public static DataComponentType<dev.alaindustrial.core.item.ItemFilter> createMagnetFilter() {
+		return DataComponentType.<dev.alaindustrial.core.item.ItemFilter>builder()
+				.persistent(dev.alaindustrial.core.item.ItemFilter.CODEC)
+				.networkSynchronized(dev.alaindustrial.core.item.ItemFilter.STREAM_CODEC)
+				.build();
+	}
+
+	/** Build the {@code item_filter} type every loader registers (MOD-641): the codec the magnet filter writes. */
+	public static DataComponentType<dev.alaindustrial.core.item.ItemFilter> createItemFilter() {
+		return DataComponentType.<dev.alaindustrial.core.item.ItemFilter>builder()
+				.persistent(dev.alaindustrial.core.item.ItemFilter.CODEC)
+				.networkSynchronized(dev.alaindustrial.core.item.ItemFilter.STREAM_CODEC)
 				.build();
 	}
 
@@ -920,5 +939,6 @@ public final class ModDataComponents {
 			new ComponentDef<>(JETPACK_HOVER_ID, ModDataComponents::createJetpackHover, c -> JETPACK_HOVER = c),
 			new ComponentDef<>(TODO_LIST_ID, ModDataComponents::createTodoList, c -> TODO_LIST = c),
 			new ComponentDef<>(STORED_LAVA_ID, ModDataComponents::createStoredLava, c -> STORED_LAVA = c),
-			new ComponentDef<>(WHEEL_WOOD_ID, ModDataComponents::createWheelWood, c -> WHEEL_WOOD = c));
+			new ComponentDef<>(WHEEL_WOOD_ID, ModDataComponents::createWheelWood, c -> WHEEL_WOOD = c),
+			new ComponentDef<>(ITEM_FILTER_ID, ModDataComponents::createItemFilter, c -> ITEM_FILTER = c));
 }

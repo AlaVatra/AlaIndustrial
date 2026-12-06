@@ -11,6 +11,7 @@ import dev.alaindustrial.menu.CesuMenu;
 import dev.alaindustrial.menu.ChargePadMenu;
 import dev.alaindustrial.menu.ComponentRepairBenchMenu;
 import dev.alaindustrial.menu.CompressorMenu;
+import dev.alaindustrial.menu.MetalFormerMenu;
 import dev.alaindustrial.menu.CreativeEnergySourceMenu;
 import dev.alaindustrial.menu.DaylightSolarPanelMenu;
 import dev.alaindustrial.menu.DiamondChestMenu;
@@ -231,6 +232,7 @@ public final class ModContent {
 	public static Supplier<Block> ELECTRIC_FURNACE = unbound("ELECTRIC_FURNACE");
 	public static Supplier<Block> EXTRACTOR = unbound("EXTRACTOR");
 	public static Supplier<Block> COMPRESSOR = unbound("COMPRESSOR");
+	public static Supplier<Block> METAL_FORMER = unbound("METAL_FORMER");
 	/** MOD-145: the Recycler grinds junk into slag briquettes. */
 	public static Supplier<Block> RECYCLER = unbound("RECYCLER");
 	/** MOD-145: nine briquettes of poor slag, stored as a building block. */
@@ -1028,6 +1030,8 @@ public final class ModContent {
 	public static Supplier<BlockItem> TOWN_ROAD_ITEM = unbound("TOWN_ROAD_ITEM");
 	public static Supplier<BlockItem> ITEM_PIPE_ITEM = unbound("ITEM_PIPE_ITEM");
 	public static Supplier<BlockItem> ITEM_PIPE_ADVANCED_ITEM = unbound("ITEM_PIPE_ADVANCED_ITEM");
+	/** MOD-641 — the filter attachment for an item-pipe face. */
+	public static Supplier<Item> ITEM_PIPE_FILTER = unbound("ITEM_PIPE_FILTER");
 	public static Supplier<BlockItem> FLUID_PIPE_ITEM = unbound("FLUID_PIPE_ITEM");
 	public static Supplier<BlockItem> FLUID_PIPE_ADVANCED_ITEM = unbound("FLUID_PIPE_ADVANCED_ITEM");
 	public static Supplier<BlockItem> REINFORCED_FLUID_PIPE_ITEM = unbound("REINFORCED_FLUID_PIPE_ITEM");
@@ -1061,6 +1065,7 @@ public final class ModContent {
 	public static Supplier<BlockItem> ELECTRIC_FURNACE_ITEM = unbound("ELECTRIC_FURNACE_ITEM");
 	public static Supplier<BlockItem> EXTRACTOR_ITEM = unbound("EXTRACTOR_ITEM");
 	public static Supplier<BlockItem> COMPRESSOR_ITEM = unbound("COMPRESSOR_ITEM");
+	public static Supplier<BlockItem> METAL_FORMER_ITEM = unbound("METAL_FORMER_ITEM");
 	public static Supplier<BlockItem> RECYCLER_ITEM = unbound("RECYCLER_ITEM");
 	public static Supplier<BlockItem> SLAG_BLOCK_ITEM = unbound("SLAG_BLOCK_ITEM");
 	public static Supplier<BlockItem> CARBON_CERAMIC_ITEM = unbound("CARBON_CERAMIC_ITEM");
@@ -1309,6 +1314,7 @@ public final class ModContent {
 	public static Supplier<BlockEntityType<?>> ELECTRIC_FURNACE_BE = unbound("ELECTRIC_FURNACE_BE");
 	public static Supplier<BlockEntityType<?>> EXTRACTOR_BE = unbound("EXTRACTOR_BE");
 	public static Supplier<BlockEntityType<?>> COMPRESSOR_BE = unbound("COMPRESSOR_BE");
+	public static Supplier<BlockEntityType<?>> METAL_FORMER_BE = unbound("METAL_FORMER_BE");
 	public static Supplier<BlockEntityType<?>> RECYCLER_BE = unbound("RECYCLER_BE");
 	public static Supplier<BlockEntityType<?>> COMPONENT_REPAIR_BENCH_BE = unbound("COMPONENT_REPAIR_BENCH_BE");
 	public static Supplier<BlockEntityType<?>> UPGRADE_TABLE_BE = unbound("UPGRADE_TABLE_BE");
@@ -1401,6 +1407,7 @@ public final class ModContent {
 	public static Supplier<MenuType<IronFurnaceMenu>> IRON_FURNACE_MENU = unbound("IRON_FURNACE_MENU");
 	public static Supplier<MenuType<ExtractorMenu>> EXTRACTOR_MENU = unbound("EXTRACTOR_MENU");
 	public static Supplier<MenuType<CompressorMenu>> COMPRESSOR_MENU = unbound("COMPRESSOR_MENU");
+	public static Supplier<MenuType<MetalFormerMenu>> METAL_FORMER_MENU = unbound("METAL_FORMER_MENU");
 	public static Supplier<MenuType<RecyclerMenu>> RECYCLER_MENU = unbound("RECYCLER_MENU");
 	public static Supplier<MenuType<ComponentRepairBenchMenu>> COMPONENT_REPAIR_BENCH_MENU =
 			unbound("COMPONENT_REPAIR_BENCH_MENU");
@@ -1496,6 +1503,9 @@ public final class ModContent {
 			unbound("CREATIVE_ENERGY_SOURCE_MENU");
 	/** Electromagnet screen (MOD-592): module slots and the filter cells. */
 	public static Supplier<MenuType<dev.alaindustrial.menu.MagnetMenu>> MAGNET_MENU = unbound("MAGNET_MENU");
+	/** Item-pipe filter screen (MOD-641): nine sample cells, in the hand or on a pipe face. */
+	public static Supplier<MenuType<dev.alaindustrial.menu.ItemFilterMenu>> ITEM_FILTER_MENU =
+			unbound("ITEM_FILTER_MENU");
 	public static Supplier<MenuType<IronChestMenu>> IRON_CHEST_MENU = unbound("IRON_CHEST_MENU");
 	// MOD-287 — one menu class, four registered sizes: the client builds its menu from
 	// (syncId, Inventory) alone, so the row count has to travel in the menu type itself.

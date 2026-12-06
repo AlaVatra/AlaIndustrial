@@ -2036,6 +2036,44 @@
           ]
         },
         {
+          "id": "metal_former",
+          "title": "Metallformare",
+          "icon": "alaindustrial:metal_former",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Metallformare",
+              "text": "Pressar tackor till delar: fyra tackor blir ett kugghjul utan träkärna. Maskinvägen bredvid de handgjorda kugghjulen."
+            },
+            {
+              "type": "stats",
+              "title": "Statistik",
+              "lines": [
+                "Energi: 260 EU/op",
+                "Buffert: 800 EU"
+              ]
+            },
+            {
+              "type": "recipe",
+              "title": "Recept",
+              "recipe_type": "Formad tillverkning",
+              "grid": [
+                "minecraft:iron_ingot",
+                "minecraft:piston",
+                "minecraft:iron_ingot",
+                "alaindustrial:iron_gear",
+                "alaindustrial:machine_casing",
+                "alaindustrial:iron_gear",
+                "minecraft:iron_ingot",
+                "alaindustrial:electronic_circuit",
+                "minecraft:iron_ingot"
+              ],
+              "result_id": "alaindustrial:metal_former",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "polymerizer",
           "title": "Polymerisator",
           "icon": "alaindustrial:polymerizer",
@@ -2749,6 +2787,36 @@
           ]
         },
         {
+          "id": "item_pipe_filter",
+          "title": "Rörfilter",
+          "icon": "alaindustrial:item_pipe_filter",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Rörfilter",
+              "text": "Ett tillbehör för änden av ett föremålsrör som bara släpper igenom de valda föremålen, eller allt utom dem."
+            },
+            {
+              "type": "recipe",
+              "title": "Recept",
+              "recipe_type": "Formad tillverkning",
+              "grid": [
+                "",
+                "minecraft:iron_bars",
+                "",
+                "minecraft:iron_bars",
+                "alaindustrial:module_blank",
+                "minecraft:iron_bars",
+                "",
+                "alaindustrial:item_pipe",
+                ""
+              ],
+              "result_id": "alaindustrial:item_pipe_filter",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "vacuum_collector",
           "title": "Vakuumsamlare",
           "icon": "alaindustrial:vacuum_collector",
@@ -3108,7 +3176,7 @@
             {
               "type": "text",
               "title": "Diesel",
-              "text": "Den lätta fraktionen från oljedestillationen — en guldgul vätska, kolonnens målprodukt. Framtida bränsle för generatorn för flytande bränsle (12 EU/t)."
+              "text": "Den lätta fraktionen från oljedestillationen — en guldgul vätska, kolonnens målprodukt. Det bästa bränslet för dieselgeneratorn (12 EU/t)."
             }
           ]
         },

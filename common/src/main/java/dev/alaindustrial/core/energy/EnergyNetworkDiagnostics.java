@@ -53,8 +53,8 @@ public final class EnergyNetworkDiagnostics {
 	 * distribution kernel's own rule (MOD-665): the hops of the latest line plan (ADR-049), or, on a line with
 	 * nothing planned, outward from the supplying generators (ADR-007). Bit {@code 1 << Direction.ordinal()}.
 	 *
-	 * <p>This is the direction the last tick moved energy in; it says nothing about how much. Cables absent from
-	 * the map hand nothing on.
+	 * <p>The plan, not the fact: a full line, a network asleep, still answer here. The world golden pins it; the
+	 * Network Analyzer draws {@link #cableMoveFaces} instead.
 	 */
 	public Map<BlockPos, Integer> cableFlowFaces() {
 		Set<BlockPos> cables = network.cables();
@@ -69,6 +69,61 @@ public final class EnergyNetworkDiagnostics {
 			}
 			if (mask != 0) {
 				out.put(cable, mask);
+			}
+		}
+		return out;
+	}
+
+	/**
+	 * For every cable, the faces through which a tick committed at or after game time {@code since} really moved
+	 * EU on to a neighbouring cable (MOD-665) — the plan's hops, the stock's, the outward fill, as carried out.
+	 * Within the window a hop that turned round counts in its latest direction only. Bit
+	 * {@code 1 << Direction.ordinal()}; a cable that moved nothing is absent, so is every cable of a network that
+	 * has not ticked since {@code since}.
+	 */
+	public Map<BlockPos, Integer> cableMoveFaces(long since) {
+		Set<BlockPos> cables = network.cables();
+		Map<BlockPos, Integer> out = new LinkedHashMap<>();
+		for (BlockPos cable : cables) {
+			int mask = 0;
+			for (Direction dir : Direction.values()) {
+				BlockPos next = cable.relative(dir);
+				if (cables.contains(next) && network.movedSince(cable, next, since)) {
+					mask |= 1 << dir.ordinal();
+				}
+			}
+			if (mask != 0) {
+				out.put(cable, mask);
+			}
+		}
+		return out;
+	}
+
+	/**
+	 * For every producer endpoint, the faces through which a tick committed at or after {@code since} really put
+	 * EU into a cable (MOD-665). Not a dry-run extract: the network empties a generator's buffer every tick, and a
+	 * reactor outlet is topped up between ticks, so either reads empty whenever it is looked at.
+	 */
+	public Map<BlockPos, Integer> endpointGaveFaces(long since) {
+		Map<BlockPos, Integer> out = new LinkedHashMap<>();
+		for (EnergyTopologyCache.Endpoint ep : network.producerEndpoints()) {
+			if (network.handedSince(ep.pos(), ep.pos().relative(ep.side()), since)) {
+				out.merge(ep.pos(), 1 << ep.side().ordinal(), (a, b) -> a | b);
+			}
+		}
+		return out;
+	}
+
+	/**
+	 * For every consumer endpoint, the faces through which a tick committed at or after {@code since} really
+	 * delivered EU into it (MOD-665) — not a dry-run insert, which says only that it would take some. A cell of a
+	 * multiblock counts when its host took EU out of the cable on that face (ADR-027).
+	 */
+	public Map<BlockPos, Integer> endpointTookFaces(long since) {
+		Map<BlockPos, Integer> out = new LinkedHashMap<>();
+		for (EnergyTopologyCache.Endpoint ep : network.consumerEndpoints()) {
+			if (network.handedSince(ep.pos().relative(ep.side()), ep.host(), since)) {
+				out.merge(ep.pos(), 1 << ep.side().ordinal(), (a, b) -> a | b);
 			}
 		}
 		return out;

@@ -6,14 +6,23 @@ import dev.alaindustrial.core.item.ItemLookup;
 import dev.alaindustrial.core.item.ItemNetworkManager;
 import dev.alaindustrial.core.item.PipeFaceMode;
 import dev.alaindustrial.core.item.PipeFaceRender;
+import dev.alaindustrial.compat.ServerDrops;
+import dev.alaindustrial.menu.ItemFilterMenu;
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -29,10 +38,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.redstone.Orientation;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import dev.alaindustrial.core.item.PipeTier;
 import dev.alaindustrial.registry.ModContent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Passive multipart item pipe. Routing state lives in {@link ItemPipeBlockEntity}, not blockstate;
@@ -203,6 +215,81 @@ public class ItemPipeBlock extends BaseEntityBlock {
 		return shapeFor(renderAt(state, Direction.DOWN), renderAt(state, Direction.UP),
 				renderAt(state, Direction.NORTH), renderAt(state, Direction.SOUTH),
 				renderAt(state, Direction.WEST), renderAt(state, Direction.EAST));
+	}
+
+	// --- filter attachments (MOD-641) --------------------------------------------------------------
+
+	/**
+	 * Whether a filter may sit on {@code direction}: a face that touches an inventory, not a joint with
+	 * another pipe — a joint is an internal route, nothing enters or leaves the network there, so a filter
+	 * on it would never be asked. Same test the network uses to make the face an endpoint.
+	 */
+	public static boolean isFilterFace(LevelReader level, BlockPos pos, Direction direction) {
+		return !(level.getBlockState(pos.relative(direction)).getBlock() instanceof ItemPipeBlock)
+				&& hasEndpointCandidate(level, pos, direction);
+	}
+
+	/**
+	 * The face of the pipe at {@code pos} a click at {@code hit} means, among the faces {@code eligible}
+	 * accepts: the clicked face itself when it qualifies, otherwise the qualifying face nearest the hit — an
+	 * end touching an inventory is usually hidden by it, so the player clicks the free side of the arm. The
+	 * wrench reads a click the same way. {@code null} when no face qualifies.
+	 */
+	@Nullable
+	public static Direction faceNear(Vec3 hit, BlockPos pos, Direction clicked, Predicate<Direction> eligible) {
+		if (eligible.test(clicked)) return clicked;
+		double x = hit.x - pos.getX();
+		double y = hit.y - pos.getY();
+		double z = hit.z - pos.getZ();
+		Direction nearest = null;
+		double best = Double.MAX_VALUE;
+		for (Direction candidate : Direction.values()) {
+			if (!eligible.test(candidate)) continue;
+			double distance = switch (candidate) {
+				case DOWN -> y;
+				case UP -> 1.0D - y;
+				case NORTH -> z;
+				case SOUTH -> 1.0D - z;
+				case WEST -> x;
+				case EAST -> 1.0D - x;
+			};
+			if (distance < best) {
+				best = distance;
+				nearest = candidate;
+			}
+		}
+		return nearest;
+	}
+
+	/**
+	 * An empty hand on a fitted filter (MOD-641): a plain click opens its screen, a sneaking click takes it
+	 * off into the inventory with its list. Any item in the main hand — a wrench, another filter — leaves the
+	 * click to that item. A click near no filter does nothing, so the pipe stays as inert to an empty hand as
+	 * it always was.
+	 */
+	@Override
+	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
+			BlockHitResult hit) {
+		if (!player.getMainHandItem().isEmpty() || !(level.getBlockEntity(pos) instanceof ItemPipeBlockEntity pipe)
+				|| !pipe.hasAnyFilter()) {
+			return InteractionResult.PASS;
+		}
+		Direction face = faceNear(hit.getLocation(), pos, hit.getDirection(), pipe::hasFilter);
+		if (face == null) {
+			return InteractionResult.PASS;
+		}
+		if (!(player instanceof ServerPlayer serverPlayer)) {
+			return InteractionResult.SUCCESS;
+		}
+		if (player.isSecondaryUseActive()) {
+			ServerDrops.placeBackInInventory(player, pipe.removeFilter(face));
+			level.playSound(null, pos, SoundEvents.COPPER_BULB_TURN_OFF, SoundSource.BLOCKS, 0.6f, 0.9f);
+			return InteractionResult.SUCCESS;
+		}
+		serverPlayer.openMenu(new SimpleMenuProvider(
+				(syncId, inventory, p) -> ItemFilterMenu.forPipe(syncId, inventory, pipe, face),
+				pipe.filterStack(face).getHoverName()));
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new ItemPipeBlockEntity(pos, state); }

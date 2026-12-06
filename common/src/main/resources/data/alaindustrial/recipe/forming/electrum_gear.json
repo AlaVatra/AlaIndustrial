@@ -1,0 +1,12 @@
+{
+  "type": "alaindustrial:forming",
+  "ingredient": "#c:ingots/electrum",
+  "input_counts": [
+    4
+  ],
+  "result": {
+    "id": "alaindustrial:electrum_gear",
+    "count": 1
+  },
+  "energy": 260
+}

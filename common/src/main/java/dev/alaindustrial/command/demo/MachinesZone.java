@@ -70,6 +70,8 @@ final class MachinesZone implements DemoZone {
 		w.placeWorkingMachine(10, 20, ModContent.ELECTRIC_FURNACE.get(), new ItemStack(Items.RAW_COPPER, 64));
 		w.placeWorkingMachine(16, 20, ModContent.COMPRESSOR.get(),
 				new ItemStack(ModContent.IRON_DUST.get(), 64));
+		// Metal Former (MOD-382): halfway between the compressor and the extractor, pressing iron into gears.
+		w.placeWorkingMachine(19, 20, ModContent.METAL_FORMER.get(), new ItemStack(Items.IRON_INGOT, 64));
 		w.placeWorkingMachine(22, 20, ModContent.EXTRACTOR.get(), new ItemStack(Items.GRAVEL, 64));
 		// Canning Machine (MOD-383): placeWorkingMachine does not fit — it fills slot 0 only, and this
 		// machine needs both a food stack and a stack of empty cans before it will run at all.

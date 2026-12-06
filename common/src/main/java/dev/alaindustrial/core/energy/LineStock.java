@@ -164,6 +164,7 @@ final class LineStock<P> {
 			}
 			long got = b.extract(t, tx);
 			stock[c] -= got;
+			s.taken[i] += got;
 			took += got;
 			pulled[k] += got;
 			leftRoom[k] -= got;
@@ -233,6 +234,7 @@ final class LineStock<P> {
 					to.insert(got, tx);
 					stock[c] -= got;
 					plan.stockHopped(e);
+					plan.log().hop(e, got);
 				}
 			}
 		}

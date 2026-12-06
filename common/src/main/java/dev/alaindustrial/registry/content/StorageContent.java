@@ -53,6 +53,7 @@ import dev.alaindustrial.block.entity.StorageModuleBlockEntity;
 import dev.alaindustrial.block.entity.VacuumCollectorBlockEntity;
 import dev.alaindustrial.item.misc.ChestUpgradeItem;
 import dev.alaindustrial.item.misc.ItemPipeBlockItem;
+import dev.alaindustrial.item.misc.ItemPipeFilterItem;
 import dev.alaindustrial.item.misc.StockDisplayFrameItem;
 import dev.alaindustrial.menu.BatteryBoxMenu;
 import dev.alaindustrial.menu.CesuMenu;
@@ -61,6 +62,7 @@ import dev.alaindustrial.menu.DiamondChestMenu;
 import dev.alaindustrial.menu.DoubleChestMenu;
 import dev.alaindustrial.menu.ElectrumChestMenu;
 import dev.alaindustrial.menu.ElevatorPanelMenu;
+import dev.alaindustrial.menu.ItemFilterMenu;
 import dev.alaindustrial.menu.EnergyCondenserMenu;
 import dev.alaindustrial.menu.GoldChestMenu;
 import dev.alaindustrial.menu.IronChestMenu;
@@ -210,6 +212,8 @@ public final class StorageContent {
 					p.useBlockDescriptionPrefix()), s -> ModContent.ITEM_PIPE_ITEM = s),
 			blockItem("item_pipe_advanced", p -> new ItemPipeBlockItem(registeredBlock("item_pipe_advanced"),
 					p.useBlockDescriptionPrefix()), s -> ModContent.ITEM_PIPE_ADVANCED_ITEM = s),
+			// MOD-641: the filter attachment for one face of an item pipe; its list lives on the stack.
+			item("item_pipe_filter", p -> new ItemPipeFilterItem(p.stacksTo(16)), s -> ModContent.ITEM_PIPE_FILTER = s),
 			blockItem("battery_box", s -> ModContent.BATTERY_BOX_ITEM = s),
 			blockItem("cesu", s -> ModContent.CESU_ITEM = s),
 			blockItem("charge_pad", s -> ModContent.CHARGE_PAD_ITEM = s),
@@ -392,7 +396,9 @@ public final class StorageContent {
 			// MOD-802 — the vacuum collector's 3x3 buffer.
 			menu("vacuum_collector", VacuumCollectorMenu::new, s -> ModContent.VACUUM_COLLECTOR_MENU = s),
 			// MOD-769 — the elevator's floor panel: one button per floor, opened at the station the cabin stands at.
-			menu("elevator_panel", ElevatorPanelMenu::new, s -> ModContent.ELEVATOR_PANEL_MENU = s));
+			menu("elevator_panel", ElevatorPanelMenu::new, s -> ModContent.ELEVATOR_PANEL_MENU = s),
+			// MOD-641 — the item-pipe filter's cells, for the filter in the hand or one fitted on a pipe face.
+			menu("item_filter", ItemFilterMenu::new, s -> ModContent.ITEM_FILTER_MENU = s));
 
 	/** Everything this domain declares; {@link dev.alaindustrial.registry.ContentManifest#DOMAINS} joins it in. */
 	public static final Domain DOMAIN = new Domain("Storage", BLOCKS, ITEMS, BLOCK_ENTITIES, MENUS);

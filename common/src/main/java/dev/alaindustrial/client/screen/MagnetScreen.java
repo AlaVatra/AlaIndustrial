@@ -2,6 +2,7 @@ package dev.alaindustrial.client.screen;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.alaindustrial.Industrialization;
+import dev.alaindustrial.core.item.ItemFilter;
 import dev.alaindustrial.item.energy.ItemEnergy;
 import dev.alaindustrial.item.tool.MagnetFilter;
 import dev.alaindustrial.item.tool.MagnetItem;
@@ -91,8 +92,8 @@ public class MagnetScreen extends AbstractContainerScreen<MagnetMenu> {
 					y + MagnetMenu.MODULE_Y + i * MagnetMenu.STRIDE, LOCK_UV_X, 0, 16, 16, TEX_SIZE, TEX_SIZE);
 		}
 
-		MagnetFilter filter = this.menu.filter();
-		MagnetFilter shown = filter == null ? MagnetFilter.EMPTY : filter;
+		ItemFilter filter = this.menu.filter();
+		ItemFilter shown = filter == null ? ItemFilter.EMPTY : filter;
 		icon(graphics, 0, MagnetItem.isEnabled(host) ? 208 : 224, 0);
 		icon(graphics, 1, shown.allowList() ? 208 : 224, 16);
 		icon(graphics, 2, 208 + shown.match().ordinal() * 16, 32);
@@ -116,7 +117,7 @@ public class MagnetScreen extends AbstractContainerScreen<MagnetMenu> {
 		super.extractContents(graphics, mouseX, mouseY, partialTick);
 		int x = this.leftPos;
 		int y = this.topPos;
-		MagnetFilter filter = this.menu.filter();
+		ItemFilter filter = this.menu.filter();
 		if (filter == null) {
 			// No filter fitted: the cells are dimmed and show the module that opens them; the words are in
 			// the tooltip, because a sentence does not fit a 4x4 grid in every language.
@@ -124,7 +125,7 @@ public class MagnetScreen extends AbstractContainerScreen<MagnetMenu> {
 			int gy = y + MagnetMenu.CELL_Y - 1;
 			graphics.fill(gx, gy, gx + GRID_W, gy + GRID_H, COLOR_VEIL);
 			graphics.item(filterIcon, gx + (GRID_W - 16) / 2, gy + (GRID_H - 16) / 2);
-		} else if (filter.match() == MagnetFilter.Match.TAG) {
+		} else if (filter.match() == ItemFilter.Match.TAG) {
 			// A cell with a category chosen gets a small mark, so the grid shows which cells are wide.
 			for (int i = 0; i < MagnetFilter.CELLS; i++) {
 				if (!filter.cell(i).tag().isEmpty()) {
@@ -144,7 +145,7 @@ public class MagnetScreen extends AbstractContainerScreen<MagnetMenu> {
 
 	@Override
 	protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-		MagnetFilter filter = this.menu.filter();
+		ItemFilter filter = this.menu.filter();
 		int cell = filter == null ? -1 : cellAt(mouseX, mouseY);
 		if (cell >= 0) {
 			// Instead of vanilla's item tooltip, not on top of it: a cell is a rule, and the lines say how
@@ -203,8 +204,8 @@ public class MagnetScreen extends AbstractContainerScreen<MagnetMenu> {
 		}
 	}
 
-	private void cellTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY, MagnetFilter filter, int cell) {
-		MagnetFilter.Cell sample = filter.cell(cell);
+	private void cellTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY, ItemFilter filter, int cell) {
+		ItemFilter.Cell sample = filter.cell(cell);
 		List<Component> lines = new ArrayList<>(4);
 		ItemStack shown = sample.stack();
 		if (shown.isEmpty()) {
@@ -212,13 +213,13 @@ public class MagnetScreen extends AbstractContainerScreen<MagnetMenu> {
 			lines.add(Component.translatable("gui.alaindustrial.magnet.cell_empty.hint").withStyle(ChatFormatting.GRAY));
 		} else {
 			lines.add(shown.getHoverName());
-			if (filter.match() == MagnetFilter.Match.TAG) {
+			if (filter.match() == ItemFilter.Match.TAG) {
 				lines.add(sample.tag().isEmpty()
 						? Component.translatable("gui.alaindustrial.magnet.cell_no_tag").withStyle(ChatFormatting.GRAY)
 						: Component.translatable("gui.alaindustrial.magnet.cell_tag", "#" + sample.tag())
 								.withStyle(ChatFormatting.DARK_GREEN));
 				lines.add(Component.translatable("gui.alaindustrial.magnet.cell_tag.hint").withStyle(ChatFormatting.DARK_GRAY));
-			} else if (filter.match() == MagnetFilter.Match.MOD) {
+			} else if (filter.match() == ItemFilter.Match.MOD) {
 				Identifier id = Identifier.tryParse(sample.item());
 				lines.add(Component.translatable("gui.alaindustrial.magnet.cell_mod",
 						id == null ? "?" : id.getNamespace()).withStyle(ChatFormatting.GOLD));

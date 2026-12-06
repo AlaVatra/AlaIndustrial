@@ -143,6 +143,9 @@ final class MachineCapabilitySnapshot {
 			"quarry_controller: owner=Characterizer active=3 items=5 eu=11/13/17/19 panel=1 mute=1"
 					+ " stats=1 oc=1/3 rate=20 dur=160 evolve=-1/-1",
 			"quarry_controller keys: -EvolveProgress -EvolveChip",
+			"metal_former: owner=Characterizer active=3 items=5 eu=11/13/17/19 panel=1 mute=1 stats=1"
+					+ " oc=1/3 rate=4 dur=160 evolve=-1/-1",
+			"metal_former keys: -EvolveProgress -EvolveChip",
 			"distillation_column: owner=Characterizer active=3 items=5 eu=11/13/17/19 panel=1 mute=1"
 					+ " stats=1 oc=1/3 rate=4 dur=160 evolve=-1/-1",
 			"distillation_column keys: -EvolveProgress -EvolveChip",

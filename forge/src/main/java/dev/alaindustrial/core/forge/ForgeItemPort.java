@@ -1,6 +1,7 @@
 package dev.alaindustrial.core.forge;
 
 import dev.alaindustrial.core.energy.EnergyPort;
+import dev.alaindustrial.core.item.ItemAccepts;
 import dev.alaindustrial.core.item.ItemPort;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
@@ -47,12 +48,12 @@ public final class ForgeItemPort implements ItemPort {
 	}
 
 	@Override
-	public int moveTo(ItemPort target, int maxAmount, EnergyPort.Txn txn) {
+	public int moveTo(ItemPort target, int maxAmount, ItemAccepts accepts, EnergyPort.Txn txn) {
 		if (!(target instanceof ForgeItemPort forgeTarget)) {
 			throw new IllegalArgumentException("Cannot move Forge items into a foreign item-port implementation");
 		}
 		return ItemMoveKernel.move(calls(handler), calls(forgeTarget.handler), STACKS, maxAmount, ForgeTxn.require(txn),
-				stack -> Block.popResource(level, pos, stack));
+				accepts::test, stack -> Block.popResource(level, pos, stack));
 	}
 
 	private static ItemMoveKernel.Handler<ItemStack> calls(IItemHandler handler) {

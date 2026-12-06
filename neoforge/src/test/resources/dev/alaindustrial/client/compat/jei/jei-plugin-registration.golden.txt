@@ -2,6 +2,7 @@
 category alaindustrial:maceration 150x48 icon=alaindustrial:macerator title={block.alaindustrial.macerator}
 category alaindustrial:smelting 150x48 icon=alaindustrial:electric_furnace title={block.alaindustrial.electric_furnace}
 category alaindustrial:compressing 150x48 icon=alaindustrial:compressor title={block.alaindustrial.compressor}
+category alaindustrial:forming 150x48 icon=alaindustrial:metal_former title={block.alaindustrial.metal_former}
 category alaindustrial:extracting 150x48 icon=alaindustrial:extractor title={block.alaindustrial.extractor}
 category alaindustrial:vulcanizing 150x48 icon=alaindustrial:vulcanizer title={block.alaindustrial.vulcanizer}
 category alaindustrial:galvanic_bath 150x48 icon=alaindustrial:galvanic_bath title={block.alaindustrial.galvanic_bath}
@@ -31,6 +32,7 @@ station alaindustrial:compressing alaindustrial:compressor
 station alaindustrial:distilling alaindustrial:distillation_column
 station alaindustrial:extracting alaindustrial:extractor
 station alaindustrial:fermenting alaindustrial:fermenter
+station alaindustrial:forming alaindustrial:metal_former
 station alaindustrial:galvanic_bath alaindustrial:galvanic_bath
 station alaindustrial:honey_centrifuging alaindustrial:honey_centrifuge
 station alaindustrial:maceration alaindustrial:macerator
@@ -62,6 +64,7 @@ click HoneyCentrifugeScreen 39 35 24 17 -> alaindustrial:honey_centrifuging
 click IncubatorScreen 112 20 24 16 -> alaindustrial:mutation_transform,alaindustrial:mutation_duplicate,alaindustrial:mutation_create
 click IronFurnaceScreen 79 34 24 17 -> minecraft:smelting
 click MaceratorScreen 82 38 25 9 -> alaindustrial:maceration
+click MetalFormerScreen 80 37 29 10 -> alaindustrial:forming
 click PolymerizerScreen 79 35 24 17 -> alaindustrial:polymerizing
 click SawmillScreen 82 20 22 12 -> alaindustrial:sawing_planks,alaindustrial:sawing_sticks,alaindustrial:sawing_slabs,alaindustrial:sawing_stairs,alaindustrial:sawing_sawdust
 click ThermalCentrifugeScreen 82 38 25 9 -> alaindustrial:centrifuging

@@ -2,6 +2,7 @@ package dev.alaindustrial.gametest;
 
 import static dev.alaindustrial.gametest.AlaGameTestHelper.survivalPlayer;
 
+import dev.alaindustrial.core.item.ItemFilter;
 import dev.alaindustrial.item.ToolConfig;
 import dev.alaindustrial.item.energy.ItemEnergy;
 import dev.alaindustrial.item.module.ItemModules;
@@ -71,7 +72,7 @@ public final class MagnetModuleScenarios {
 		return stack;
 	}
 
-	private static ItemStack filterModule(MagnetFilter filter) {
+	private static ItemStack filterModule(ItemFilter filter) {
 		ItemStack module = new ItemStack(ModContent.MAGNET_FILTER_MODULE.get());
 		MagnetFilter.set(module, filter);
 		return module;
@@ -104,8 +105,8 @@ public final class MagnetModuleScenarios {
 		}
 	}
 
-	private static MagnetFilter filterWith(ItemStack sample, boolean allowList, MagnetFilter.Match match) {
-		return MagnetFilter.EMPTY.withCell(0, sample).withAllowList(allowList).withMatch(match);
+	private static ItemFilter filterWith(ItemStack sample, boolean allowList, ItemFilter.Match match) {
+		return ItemFilter.EMPTY.withCell(0, sample).withAllowList(allowList).withMatch(match);
 	}
 
 	/**
@@ -125,17 +126,17 @@ public final class MagnetModuleScenarios {
 		expectPull(helper, player, bare, gold, true, "no module");
 
 		ItemStack allow = magnet(ModContent.ELECTROMAGNET.get());
-		fit(allow, filterModule(filterWith(iron, true, MagnetFilter.Match.ITEM)));
+		fit(allow, filterModule(filterWith(iron, true, ItemFilter.Match.ITEM)));
 		expectPull(helper, player, allow, iron, true, "only these, sample");
 		expectPull(helper, player, allow, gold, false, "only these, not a sample");
 
 		ItemStack deny = magnet(ModContent.ELECTROMAGNET.get());
-		fit(deny, filterModule(filterWith(iron, false, MagnetFilter.Match.ITEM)));
+		fit(deny, filterModule(filterWith(iron, false, ItemFilter.Match.ITEM)));
 		expectPull(helper, player, deny, iron, false, "all except these, sample");
 		expectPull(helper, player, deny, gold, true, "all except these, not a sample");
 
 		ItemStack fresh = magnet(ModContent.ELECTROMAGNET.get());
-		fit(fresh, filterModule(MagnetFilter.EMPTY));
+		fit(fresh, filterModule(ItemFilter.EMPTY));
 		expectPull(helper, player, fresh, gold, true, "a fresh, empty filter must change nothing");
 		helper.succeed();
 	}
@@ -149,11 +150,11 @@ public final class MagnetModuleScenarios {
 	public static void fun02ModAndCategoryMatching(GameTestHelper helper) {
 		ServerPlayer player = survivalPlayer(helper);
 		ItemStack byMod = magnet(ModContent.ELECTROMAGNET_ADVANCED.get());
-		fit(byMod, filterModule(filterWith(new ItemStack(Items.STONE), true, MagnetFilter.Match.MOD)));
+		fit(byMod, filterModule(filterWith(new ItemStack(Items.STONE), true, ItemFilter.Match.MOD)));
 		expectPull(helper, player, byMod, new ItemStack(Items.IRON_INGOT), true, "by mod, same mod");
 		expectPull(helper, player, byMod, new ItemStack(ModContent.MODULE_BLANK.get()), false, "by mod, other mod");
 
-		MagnetFilter noTag = filterWith(new ItemStack(Items.OAK_SAPLING), true, MagnetFilter.Match.TAG);
+		ItemFilter noTag = filterWith(new ItemStack(Items.OAK_SAPLING), true, ItemFilter.Match.TAG);
 		ItemStack byItemFallback = magnet(ModContent.ELECTROMAGNET_ADVANCED.get());
 		fit(byItemFallback, filterModule(noTag));
 		expectPull(helper, player, byItemFallback, new ItemStack(Items.OAK_SAPLING), true, "no tag chosen, own item");
@@ -161,7 +162,7 @@ public final class MagnetModuleScenarios {
 
 		// Walk the sapling's categories until the saplings tag is chosen, the way Shift + click does.
 		String saplings = ItemTags.SAPLINGS.location().toString();
-		MagnetFilter walked = noTag;
+		ItemFilter walked = noTag;
 		for (int i = 0; i < 64 && !walked.cell(0).tag().equals(saplings); i++) {
 			walked = walked.withNextTag(0);
 		}
@@ -233,7 +234,7 @@ public final class MagnetModuleScenarios {
 		}
 		Slot first = menu.slots.get(MagnetMenu.MODULE_SLOT_START);
 		Slot second = menu.slots.get(MagnetMenu.MODULE_SLOT_START + 1);
-		ItemStack module = filterModule(MagnetFilter.EMPTY);
+		ItemStack module = filterModule(ItemFilter.EMPTY);
 		if (!first.mayPlace(module) || first.mayPlace(new ItemStack(Items.DIRT))) {
 			helper.fail("a module slot must take a filter and nothing else");
 		}
@@ -241,7 +242,7 @@ public final class MagnetModuleScenarios {
 		if (!(ItemModules.of(advanced).get(0).getItem() == ModContent.MAGNET_FILTER_MODULE.get())) {
 			helper.fail("a fitted module must be written onto the magnet at once");
 		}
-		if (second.mayPlace(filterModule(MagnetFilter.EMPTY))) {
+		if (second.mayPlace(filterModule(ItemFilter.EMPTY))) {
 			helper.fail("a second filter must be refused");
 		}
 
@@ -250,9 +251,9 @@ public final class MagnetModuleScenarios {
 		menu.setCarried(ItemStack.EMPTY);
 		menu.clickMenuButton(player, MagnetMenu.BUTTON_LIST_MODE);
 		menu.clickMenuButton(player, MagnetMenu.BUTTON_MATCH);
-		MagnetFilter written = MagnetItem.filterOf(advanced);
+		ItemFilter written = MagnetItem.filterOf(advanced);
 		if (written == null || !written.cell(3).item().equals("minecraft:iron_ingot")
-				|| !written.allowList() || written.match() != MagnetFilter.Match.MOD) {
+				|| !written.allowList() || written.match() != ItemFilter.Match.MOD) {
 			helper.fail("cell and buttons must edit the fitted filter on the magnet, got " + written);
 		}
 		if (menu.slots.get(MagnetMenu.CELL_SLOT_START + 3).getItem().getItem() != Items.IRON_INGOT) {
@@ -286,10 +287,10 @@ public final class MagnetModuleScenarios {
 	public static void per01SettingsSurviveASave(GameTestHelper helper) {
 		RegistryAccess access = helper.getLevel().registryAccess();
 		RegistryOps<Tag> ops = access.createSerializationContext(NbtOps.INSTANCE);
-		MagnetFilter filter = filterWith(new ItemStack(Items.IRON_INGOT), true, MagnetFilter.Match.TAG)
+		ItemFilter filter = filterWith(new ItemStack(Items.IRON_INGOT), true, ItemFilter.Match.TAG)
 				.withNextTag(0).withCell(5, new ItemStack(Items.STONE));
-		Tag saved = MagnetFilter.CODEC.encodeStart(ops, filter).getOrThrow();
-		MagnetFilter loaded = MagnetFilter.CODEC.parse(ops, saved).getOrThrow();
+		Tag saved = ItemFilter.CODEC.encodeStart(ops, filter).getOrThrow();
+		ItemFilter loaded = ItemFilter.CODEC.parse(ops, saved).getOrThrow();
 		if (!loaded.equals(filter)) {
 			helper.fail("the filter must round-trip, got " + loaded + " for " + filter);
 		}
@@ -303,9 +304,9 @@ public final class MagnetModuleScenarios {
 			helper.fail("the fitted modules must round-trip with their settings");
 		}
 
-		MagnetFilter foreign = new MagnetFilter(List.of(new MagnetFilter.Cell("nosuchmod:gizmo", "")), true,
-				MagnetFilter.Match.ITEM);
-		MagnetFilter foreignBack = MagnetFilter.CODEC.parse(ops, MagnetFilter.CODEC.encodeStart(ops, foreign).getOrThrow())
+		ItemFilter foreign = new ItemFilter(List.of(new ItemFilter.Cell("nosuchmod:gizmo", "")), true,
+				ItemFilter.Match.ITEM);
+		ItemFilter foreignBack = ItemFilter.CODEC.parse(ops, ItemFilter.CODEC.encodeStart(ops, foreign).getOrThrow())
 				.getOrThrow();
 		if (!foreignBack.cell(0).stack().isEmpty() || foreignBack.passes(new ItemStack(Items.IRON_INGOT))) {
 			helper.fail("an unknown sample must load, show empty and match nothing");
@@ -320,7 +321,7 @@ public final class MagnetModuleScenarios {
 	 */
 	public static void fun05DestroyedMagnetDropsModules(GameTestHelper helper) {
 		ItemStack magnet = magnet(ModContent.ELECTROMAGNET.get());
-		fit(magnet, filterModule(MagnetFilter.EMPTY));
+		fit(magnet, filterModule(ItemFilter.EMPTY));
 		Vec3 at = helper.absoluteVec(new Vec3(1.5, 2.5, 1.5));
 		ItemEntity entity = new ItemEntity(helper.getLevel(), at.x, at.y, at.z, magnet);
 		helper.getLevel().addFreshEntity(entity);

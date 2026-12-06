@@ -106,6 +106,7 @@ public final class MenuScreenManifest {
 			screen(() -> ModContent.IRON_FURNACE_MENU.get(), IronFurnaceScreen::new),
 			screen(() -> ModContent.EXTRACTOR_MENU.get(), ExtractorScreen::new),
 			screen(() -> ModContent.COMPRESSOR_MENU.get(), CompressorScreen::new),
+			screen(() -> ModContent.METAL_FORMER_MENU.get(), MetalFormerScreen::new),
 			screen(() -> ModContent.RECYCLER_MENU.get(), RecyclerScreen::new),
 			screen(() -> ModContent.COMPONENT_REPAIR_BENCH_MENU.get(), ComponentRepairBenchScreen::new),
 			screen(() -> ModContent.UPGRADE_TABLE_MENU.get(), UpgradeTableScreen::new),
@@ -184,6 +185,8 @@ public final class MenuScreenManifest {
 			screen(() -> ModContent.MONITOR_CORE_MENU.get(), MonitorCoreScreen::new),
 			screen(() -> ModContent.CREATIVE_ENERGY_SOURCE_MENU.get(), CreativeEnergySourceScreen::new),
 			screen(() -> ModContent.MAGNET_MENU.get(), MagnetScreen::new),
+			// MOD-641 — the item-pipe filter.
+			screen(() -> ModContent.ITEM_FILTER_MENU.get(), ItemFilterScreen::new),
 			// MOD-905 — the to-do clipboard's list.
 			screen(() -> ModContent.TODO_CLIPBOARD_MENU.get(), TodoClipboardScreen::new));
 }

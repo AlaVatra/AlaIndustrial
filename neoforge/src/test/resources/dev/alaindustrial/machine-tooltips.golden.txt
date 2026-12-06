@@ -2885,6 +2885,19 @@ tooltip.alaindustrial.hold_shift(<"Shift" {#FFFFFF}>) {#555555}
 -- shift no-eu
 "ℹ Twice as fast. A slow" {#AAAAAA}
 "pipe slows the whole line." {#AAAAAA}
+== alaindustrial:item_pipe_filter plain
+-- plain eu
+"ℹ Decides which items a" {#AAAAAA}
+"pipe end lets through." {#AAAAAA}
+-- shift eu
+"ℹ Decides which items a" {#AAAAAA}
+"pipe end lets through." {#AAAAAA}
+-- plain no-eu
+"ℹ Decides which items a" {#AAAAAA}
+"pipe end lets through." {#AAAAAA}
+-- shift no-eu
+"ℹ Decides which items a" {#AAAAAA}
+"pipe end lets through." {#AAAAAA}
 == alaindustrial:jetpack plain
 -- plain eu
 "ℹ " {#AAAAAA} + tooltip.alaindustrial.jetpack.purpose {#AAAAAA}
@@ -3120,6 +3133,33 @@ tooltip.alaindustrial.hold_shift(<"Shift" {#FFFFFF}>) {#555555}
 == alaindustrial:mangrove_iron_chest_boat plain : none
 == alaindustrial:mangrove_shielding_chest_boat plain : none
 == alaindustrial:mangrove_silver_chest_boat plain : none
+== alaindustrial:metal_former plain
+-- plain eu
+"ℹ Presses ingots into gears" {#AAAAAA}
+"without a wooden core" {#AAAAAA}
+"⚡ " {#FF8A1E} + tooltip.alaindustrial.energy_input(<"2" {#FFFFFF}>) {#AAAAAA} + " " + tooltip.alaindustrial.unit.eu_per_tick {#B87333}
+"⌛ " {#BFEBFF} + tooltip.alaindustrial.duration_ticks(<tooltip.alaindustrial.number.decimal(6, 5) {#FFFFFF}>) {#AAAAAA} + " " + tooltip.alaindustrial.unit.seconds {#B87333}
+tooltip.alaindustrial.hold_shift(<"Shift" {#AAAAAA}>) {#555555}
+-- shift eu
+"ℹ Presses ingots into gears" {#AAAAAA}
+"without a wooden core" {#AAAAAA}
+"⚡ " {#FF8A1E} + tooltip.alaindustrial.energy_input(<"2" {#FFFFFF}>) {#AAAAAA} + " " + tooltip.alaindustrial.unit.eu_per_tick {#B87333}
+"⌛ " {#BFEBFF} + tooltip.alaindustrial.duration_ticks(<tooltip.alaindustrial.number.decimal(6, 5) {#FFFFFF}>) {#AAAAAA} + " " + tooltip.alaindustrial.unit.seconds {#B87333}
+"■ " {#55FF55} + tooltip.alaindustrial.tier_lv(<"LV" {#55FF55}>) {#AAAAAA}
+"⚡ " {#FF8A1E} + tooltip.alaindustrial.buffer(<"800" {#FFFFFF}>) {#AAAAAA} + " " + tooltip.alaindustrial.unit.eu {#B87333}
+"⚡ " {#FF8A1E} + tooltip.alaindustrial.energy_per_op(<"260" {#FFFFFF}>) {#AAAAAA} + " " + tooltip.alaindustrial.unit.eu {#B87333}
+"▶ " {#FFC15A} + tooltip.alaindustrial.key.open_machine {#AAAAAA}
+tooltip.alaindustrial.hold_shift(<"Shift" {#FFFFFF}>) {#555555}
+-- plain no-eu
+"ℹ Presses ingots into gears" {#AAAAAA}
+"without a wooden core" {#AAAAAA}
+tooltip.alaindustrial.hold_shift(<"Shift" {#AAAAAA}>) {#555555}
+-- shift no-eu
+"ℹ Presses ingots into gears" {#AAAAAA}
+"without a wooden core" {#AAAAAA}
+"■ " {#55FF55} + tooltip.alaindustrial.tier_lv(<"LV" {#55FF55}>) {#AAAAAA}
+"▶ " {#FFC15A} + tooltip.alaindustrial.key.open_machine {#AAAAAA}
+tooltip.alaindustrial.hold_shift(<"Shift" {#FFFFFF}>) {#555555}
 == alaindustrial:mob_beacon plain
 -- plain eu
 "ℹ " {#AAAAAA} + tooltip.alaindustrial.mob_beacon.purpose {#AAAAAA}

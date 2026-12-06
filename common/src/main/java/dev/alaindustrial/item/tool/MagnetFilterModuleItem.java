@@ -1,5 +1,6 @@
 package dev.alaindustrial.item.tool;
 
+import dev.alaindustrial.core.item.ItemFilter;
 import dev.alaindustrial.core.tooltip.TooltipRole;
 import dev.alaindustrial.client.tooltip.ItemTooltip;
 import java.util.function.Consumer;
@@ -29,7 +30,7 @@ public class MagnetFilterModuleItem extends Item {
 			Consumer<Component> adder, TooltipFlag flag) {
 		// Style 09b (MOD-958): what it is for is its purpose line; then the filter's settings and where it goes.
 		String base = getDescriptionId();
-		MagnetFilter filter = MagnetFilter.of(stack);
+		ItemFilter filter = MagnetFilter.of(stack);
 		new ItemTooltip()
 				.stat(TooltipRole.MODULE, filter.allowList() ? base + ".mode_allow" : base + ".mode_deny", null)
 				.stat(TooltipRole.MODULE, base + ".match_" + filter.match().key(), null)

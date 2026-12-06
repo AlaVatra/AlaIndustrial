@@ -15,6 +15,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import org.jspecify.annotations.Nullable;
 
 /** One connected component of item-pipe segments, ticked once by {@link ItemNetworkManager}. */
 public final class ItemNetwork implements GraphNetwork<ItemNetwork, BlockPos> {
@@ -147,7 +148,7 @@ public final class ItemNetwork implements GraphNetwork<ItemNetwork, BlockPos> {
 				if (!mayFeed(source, target)) continue;
 				ItemPort from = ItemLookup.get().find(level, source.pos(), source.side());
 				if (from == null) continue;
-				int moved = ItemMover.move(from, to, per);
+				int moved = ItemMover.move(from, to, per, accepts(source, target));
 				if (moved > 0) {
 					totalMoved += moved;
 					break; // this target is served for the interval; move on to the next target
@@ -160,6 +161,33 @@ public final class ItemNetwork implements GraphNetwork<ItemNetwork, BlockPos> {
 			transferCooldown = Math.max(0, Config.itemPipeTransferIntervalTicks - 1);
 		}
 		return totalMoved;
+	}
+
+	/**
+	 * What may travel from {@code source} to {@code target} (MOD-641): an item passes only if the filter on
+	 * the source's pipe face AND the filter on the target's pipe face both let it through. A face without a
+	 * filter lets everything through, so a line with no filters moves exactly what it always did.
+	 *
+	 * <p>Read at transfer time from the pipe that touches each endpoint, never cached with the endpoint
+	 * lists: fitting, editing or removing a filter changes no topology, and a stale copy would keep
+	 * sorting by the old list.
+	 */
+	private ItemAccepts accepts(Endpoint source, Endpoint target) {
+		ItemFilter out = faceFilter(source);
+		ItemFilter in = faceFilter(target);
+		if (out == null && in == null) return ItemAccepts.ANY;
+		if (in == null) return out::passes;
+		if (out == null) return in::passes;
+		return stack -> out.passes(stack) && in.passes(stack);
+	}
+
+	/** The filter on the pipe face that touches {@code endpoint}, or {@code null}. */
+	@Nullable
+	private ItemFilter faceFilter(Endpoint endpoint) {
+		// The endpoint is the inventory; its side faces the pipe, so the pipe stands one step that way and
+		// touches the inventory with its opposite face.
+		return level.getBlockEntity(endpoint.pos().relative(endpoint.side())) instanceof ItemPipeNode pipe
+				? pipe.filter(endpoint.side().getOpposite()) : null;
 	}
 
 	/**

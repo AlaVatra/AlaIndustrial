@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "P": "minecraft:piston",
+    "I": "#c:ingots/iron",
+    "G": "alaindustrial:iron_gear",
+    "M": "alaindustrial:machine_casing",
+    "E": "alaindustrial:electronic_circuit"
+  },
+  "pattern": [
+    "IPI",
+    "GMG",
+    "IEI"
+  ],
+  "result": {
+    "id": "alaindustrial:metal_former"
+  }
+}

@@ -2036,6 +2036,44 @@
           ]
         },
         {
+          "id": "metal_former",
+          "title": "Máy dập kim loại",
+          "icon": "alaindustrial:metal_former",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Máy dập kim loại",
+              "text": "Dập thỏi thành chi tiết: bốn thỏi cho một bánh răng không cần lõi gỗ. Con đường bằng máy bên cạnh bánh răng làm bằng tay."
+            },
+            {
+              "type": "stats",
+              "title": "Thông số",
+              "lines": [
+                "Năng lượng: 260 EU/thao tác",
+                "Bộ đệm: 800 EU"
+              ]
+            },
+            {
+              "type": "recipe",
+              "title": "Công thức",
+              "recipe_type": "Chế tạo định hình",
+              "grid": [
+                "minecraft:iron_ingot",
+                "minecraft:piston",
+                "minecraft:iron_ingot",
+                "alaindustrial:iron_gear",
+                "alaindustrial:machine_casing",
+                "alaindustrial:iron_gear",
+                "minecraft:iron_ingot",
+                "alaindustrial:electronic_circuit",
+                "minecraft:iron_ingot"
+              ],
+              "result_id": "alaindustrial:metal_former",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "polymerizer",
           "title": "Máy Trùng Hợp",
           "icon": "alaindustrial:polymerizer",
@@ -2749,6 +2787,36 @@
           ]
         },
         {
+          "id": "item_pipe_filter",
+          "title": "Bộ lọc ống",
+          "icon": "alaindustrial:item_pipe_filter",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Bộ lọc ống",
+              "text": "Phụ kiện gắn vào đầu ống vật phẩm, chỉ cho qua các vật phẩm đã chọn, hoặc mọi thứ trừ chúng."
+            },
+            {
+              "type": "recipe",
+              "title": "Công thức",
+              "recipe_type": "Chế tạo định hình",
+              "grid": [
+                "",
+                "minecraft:iron_bars",
+                "",
+                "minecraft:iron_bars",
+                "alaindustrial:module_blank",
+                "minecraft:iron_bars",
+                "",
+                "alaindustrial:item_pipe",
+                ""
+              ],
+              "result_id": "alaindustrial:item_pipe_filter",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "vacuum_collector",
           "title": "Máy hút thu gom",
           "icon": "alaindustrial:vacuum_collector",
@@ -3108,7 +3176,7 @@
             {
               "type": "text",
               "title": "Dầu diesel",
-              "text": "Phân đoạn nhẹ của quá trình chưng cất dầu — chất lỏng màu vàng óng, sản phẩm chính của tháp. Nhiên liệu tương lai của máy phát điện nhiên liệu lỏng (12 EU/t)."
+              "text": "Phân đoạn nhẹ của quá trình chưng cất dầu — chất lỏng màu vàng óng, sản phẩm chính của tháp. Nhiên liệu tốt nhất của máy phát điện diesel (12 EU/t)."
             }
           ]
         },

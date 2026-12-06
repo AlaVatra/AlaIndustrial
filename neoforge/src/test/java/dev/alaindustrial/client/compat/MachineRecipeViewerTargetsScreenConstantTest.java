@@ -44,7 +44,7 @@ class MachineRecipeViewerTargetsScreenConstantTest {
 		for (MachineRecipeViewerTargets.InfoTarget t : MachineRecipeViewerTargets.INFO_ALL) {
 			areas.put(t.screenClass(), t.progressArea());
 		}
-		assertEquals(16, areas.size(), "one target per screen, sixteen screens: " + areas.keySet());
+		assertEquals(17, areas.size(), "one target per screen, seventeen screens: " + areas.keySet());
 		List<String> wrong = new ArrayList<>();
 		for (Map.Entry<Class<?>, Object> entry : areas.entrySet()) {
 			Field field = entry.getKey().getField("PROGRESS_AREA");

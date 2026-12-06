@@ -37,8 +37,10 @@ final class PlanEnds {
 		final int[] edges = new int[FACES];
 		/** What the routing of the machines' needs alone brings it through each of its cables. */
 		final long[] needFlow = new long[FACES];
-		/** What it drew out of each of its cables this tick, so far (the kernel's two draws). */
+		/** What it drew out of each of its cables this tick, so far (the kernel's two draws and the stock's). */
 		final long[] taken = new long[FACES];
+		/** What it took in this tick, after the loss (MOD-665: a receiver that refused it all took nothing). */
+		long delivered;
 		int cableCount;
 		int distance = Integer.MAX_VALUE / 2;
 		long planned;

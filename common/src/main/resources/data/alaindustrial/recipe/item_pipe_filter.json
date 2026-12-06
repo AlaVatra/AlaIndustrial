@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"I": "minecraft:iron_bars",
+		"B": "alaindustrial:module_blank",
+		"P": "alaindustrial:item_pipe"
+	},
+	"pattern": [
+		" I ",
+		"IBI",
+		" P "
+	],
+	"result": {
+		"id": "alaindustrial:item_pipe_filter"
+	}
+}

@@ -347,6 +347,8 @@ public final class FluidContent {
 		// for "the pipe" should find both without scrolling to another group.
 		show(out, ModContent.ITEM_PIPE_ITEM);
 		show(out, ModContent.ITEM_PIPE_ADVANCED_ITEM);
+		// MOD-641: the filter fitted on a pipe face, right after the pipes it is fitted to.
+		show(out, ModContent.ITEM_PIPE_FILTER);
 		// MOD-251: the distillation tower - one item, three blocks tall when placed, plus its optional
 		// fourth storey (losses 10 % -> 5 %).
 		show(out, ModContent.DISTILLATION_COLUMN_ITEM);

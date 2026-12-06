@@ -379,6 +379,9 @@ public final class Config {
 			doc = "Ticks a compressor takes per operation at 1.0 speed.")
 	public static int compressorDuration = 130;
 	@Knob(section = Section.MACHINES, clientVisible = true, min = 1,
+			doc = "Ticks a metal former takes per operation at 1.0 speed.")
+	public static int metalFormerDuration = 130;
+	@Knob(section = Section.MACHINES, clientVisible = true, min = 1,
 			doc = "Ticks an extractor takes per operation at 1.0 speed.")
 	public static int extractorDuration = 120;
 	/**

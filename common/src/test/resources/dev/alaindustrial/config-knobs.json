@@ -200,6 +200,7 @@
     {"key": "maceratorDuration", "section": "machines", "type": "int", "default": 150, "min": 1.0, "exclusive": false, "doc": "Ticks a macerator takes per operation at 1.0 speed."},
     {"key": "machineBuffer", "section": "machines", "type": "int", "default": 800, "min": 1.0, "exclusive": false, "doc": "Shared EU buffer for ordinary LV processing machines: electric furnace, compressor, extractor, sawmill, polymerizer and vulcanizer. Applies to newly placed blocks."},
     {"key": "machineEuPerTick", "section": "machines", "type": "int", "default": 2, "min": 1.0, "exclusive": false, "doc": "Base EU/t a processing machine draws while running (energy per operation = this x its duration)."},
+    {"key": "metalFormerDuration", "section": "machines", "type": "int", "default": 130, "min": 1.0, "exclusive": false, "doc": "Ticks a metal former takes per operation at 1.0 speed."},
     {"key": "mobBeaconBuffer", "section": "machines", "type": "int", "default": 2000, "min": 1.0, "exclusive": false, "doc": "Small Mob Beacon internal EU buffer."},
     {"key": "mobBeaconBufferHv", "section": "machines", "type": "int", "default": 32000, "min": 1.0, "exclusive": false, "doc": "Large Mob Beacon internal EU buffer."},
     {"key": "mobBeaconBufferMv", "section": "machines", "type": "int", "default": 8000, "min": 1.0, "exclusive": false, "doc": "Medium Mob Beacon internal EU buffer."},

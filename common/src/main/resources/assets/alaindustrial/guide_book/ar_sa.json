@@ -2036,6 +2036,44 @@
           ]
         },
         {
+          "id": "metal_former",
+          "title": "مُشكِّل المعادن",
+          "icon": "alaindustrial:metal_former",
+          "pages": [
+            {
+              "type": "text",
+              "title": "مُشكِّل المعادن",
+              "text": "يكبس السبائك إلى قطع: أربع سبائك تعطي ترسًا دون قلب خشبي. طريق الآلة إلى جانب التروس المصنوعة يدويًا."
+            },
+            {
+              "type": "stats",
+              "title": "المواصفات",
+              "lines": [
+                "الطاقة: 260 EU/عملية",
+                "الاحتياطي: 800 EU"
+              ]
+            },
+            {
+              "type": "recipe",
+              "title": "الوصفة",
+              "recipe_type": "تصنيع مرتب",
+              "grid": [
+                "minecraft:iron_ingot",
+                "minecraft:piston",
+                "minecraft:iron_ingot",
+                "alaindustrial:iron_gear",
+                "alaindustrial:machine_casing",
+                "alaindustrial:iron_gear",
+                "minecraft:iron_ingot",
+                "alaindustrial:electronic_circuit",
+                "minecraft:iron_ingot"
+              ],
+              "result_id": "alaindustrial:metal_former",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "polymerizer",
           "title": "مبلمر",
           "icon": "alaindustrial:polymerizer",
@@ -2749,6 +2787,36 @@
           ]
         },
         {
+          "id": "item_pipe_filter",
+          "title": "مرشح الأنبوب",
+          "icon": "alaindustrial:item_pipe_filter",
+          "pages": [
+            {
+              "type": "text",
+              "title": "مرشح الأنبوب",
+              "text": "قطعة تُركَّب على طرف أنبوب الأغراض فتمرّر الأغراض المختارة فقط، أو كل شيء عداها."
+            },
+            {
+              "type": "recipe",
+              "title": "الوصفة",
+              "recipe_type": "تصنيع مرتب",
+              "grid": [
+                "",
+                "minecraft:iron_bars",
+                "",
+                "minecraft:iron_bars",
+                "alaindustrial:module_blank",
+                "minecraft:iron_bars",
+                "",
+                "alaindustrial:item_pipe",
+                ""
+              ],
+              "result_id": "alaindustrial:item_pipe_filter",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "vacuum_collector",
           "title": "جامع التفريغ",
           "icon": "alaindustrial:vacuum_collector",
@@ -3108,7 +3176,7 @@
             {
               "type": "text",
               "title": "ديزل",
-              "text": "الجزء الخفيف من تقطير النفط — سائل أصفر ذهبي، وهو الناتج المقصود من العمود. ووقود مولد الوقود السائل مستقبلا (12 EU/t)."
+              "text": "الجزء الخفيف من تقطير النفط — سائل أصفر ذهبي، وهو الناتج المقصود من العمود. وأفضل وقود لمولد الديزل (12 EU/t)."
             }
           ]
         },

@@ -1,0 +1,12 @@
+{
+  "type": "alaindustrial:forming",
+  "ingredient": "#c:ingots/silver",
+  "input_counts": [
+    4
+  ],
+  "result": {
+    "id": "alaindustrial:silver_gear",
+    "count": 1
+  },
+  "energy": 260
+}

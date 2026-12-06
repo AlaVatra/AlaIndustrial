@@ -132,6 +132,22 @@ class ItemMoveKernelTest {
 		assertEquals(0, from.calls + to.calls);
 	}
 
+	/** T-I9 (MOD-641): a filtered move takes only what the predicate accepts and never extracts a refused stack. */
+	@Test
+	void filterSkipsRefusedStacksBeforeExtracting() {
+		Inv from = new Inv(3, 64).put(0, "cobble", 8).put(1, "iron", 4).put(2, "cobble", 8);
+		Inv to = new Inv(2, 64);
+		int[] moved = new int[1];
+		transactions.runCommitting(txn -> moved[0] = ItemMoveKernel.move(from, to, STACKS, 10, (ForgeTxn) txn,
+				stack -> stack.id().equals("iron"), spilled::add));
+		assertEquals(4, moved[0], "only the iron moves, though cobble sits in front of it");
+		assertEquals(8, from.count(0));
+		assertEquals(0, from.count(1));
+		assertEquals(8, from.count(2));
+		assertEquals(4, to.total());
+		assertEquals(0, spilled.size());
+	}
+
 	private int move(Inv from, Inv to, int max) {
 		int[] moved = new int[1];
 		transactions.runCommitting(txn -> moved[0] = ItemMoveKernel.move(from, to, STACKS, max, (ForgeTxn) txn,

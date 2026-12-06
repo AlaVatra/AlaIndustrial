@@ -423,6 +423,14 @@ final class EnergyRoleForFaceSnapshot {
 			"house_inlet[facing=east] DUNSWE=NNNNNI",
 			"quarry_controller[formed=true] DUNSWE=IIIIII",
 			"quarry_controller[formed=false] DUNSWE=IIIIII",
+			"metal_former[facing=north,lit=true] DUNSWE=IINIII",
+			"metal_former[facing=north,lit=false] DUNSWE=IINIII",
+			"metal_former[facing=south,lit=true] DUNSWE=IIINII",
+			"metal_former[facing=south,lit=false] DUNSWE=IIINII",
+			"metal_former[facing=west,lit=true] DUNSWE=IIIINI",
+			"metal_former[facing=west,lit=false] DUNSWE=IIIINI",
+			"metal_former[facing=east,lit=true] DUNSWE=IIIIIN",
+			"metal_former[facing=east,lit=false] DUNSWE=IIIIIN",
 			"fluid_pipe[down_mode=disabled,east_mode=disabled,filled=false,north_mode=disabled,south_mo"
 					+ "de=disabled,up_mode=disabled,west_mode=disabled] DUNSWE=NNNNNN",
 			"fluid_pipe@fluid_pipe_advanced[down_mode=disabled,east_mode=disabled,filled=false,north_mo"

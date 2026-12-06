@@ -1,0 +1,12 @@
+{
+  "type": "alaindustrial:forming",
+  "ingredient": "#c:ingots/iron",
+  "input_counts": [
+    4
+  ],
+  "result": {
+    "id": "alaindustrial:iron_gear",
+    "count": 1
+  },
+  "energy": 260
+}

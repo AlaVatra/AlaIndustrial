@@ -4,6 +4,7 @@ import dev.alaindustrial.core.energy.EnergyPort;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 
 /**
  * The item move of {@link ForgeItemPort}, free of Minecraft types so it can be tested on plain records.
@@ -45,6 +46,16 @@ final class ItemMoveKernel {
 	/** Moves up to {@code maxAmount}; returns how many items landed (planned, in a dry run). */
 	static <S> int move(Handler<S> from, Handler<S> to, Stacks<S> stacks, int maxAmount, ForgeTxn txn,
 			Consumer<S> spill) {
+		return move(from, to, stacks, maxAmount, txn, stack -> true, spill);
+	}
+
+	/**
+	 * Same, moving only what {@code accepts} lets through (MOD-641: a pipe-face filter). A slot whose stack
+	 * the predicate refuses is skipped before anything is extracted for real, so a filtered move never takes
+	 * an item it then has to put back.
+	 */
+	static <S> int move(Handler<S> from, Handler<S> to, Stacks<S> stacks, int maxAmount, ForgeTxn txn,
+			Predicate<? super S> accepts, Consumer<S> spill) {
 		if (maxAmount <= 0) {
 			return 0;
 		}
@@ -57,7 +68,7 @@ final class ItemMoveKernel {
 		int slots = from.slots();
 		for (int slot = 0; slot < slots && remaining > 0; slot++) {
 			S peek = from.extract(slot, remaining, true);
-			if (stacks.isEmpty(peek)) {
+			if (stacks.isEmpty(peek) || !accepts.test(peek)) {
 				continue;
 			}
 			int can = stacks.count(peek) - stacks.count(to.insertStacked(peek, true));

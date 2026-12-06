@@ -36,6 +36,18 @@
       ],
       "reason": "A hidden evolution of the wind mill (T2): the book does not announce it before the player meets it; the wiki keeps the page (gen_guide_book.BOOK_EXCLUDE)."
     },
+    "item_pipe_filter": {
+      "surfaces": [
+        "blueprint"
+      ],
+      "reason": "MOD-641: the book and the wiki cover the filter; a blueprint scene cannot yet show an attachment on a pipe face (a sheet part carries no block-entity data), so the filter joins the item-pipe sheet with the sorter of MOD-147."
+    },
+    "metal_former": {
+      "surfaces": [
+        "blueprint"
+      ],
+      "reason": "MOD-382: the metal former arrived together with the blueprint guard; the book and the wiki cover it, its blueprint step (next to the compressor in ore_processing) is a follow-up of MOD-382."
+    },
     "oil_slime_spawn_egg": {
       "surfaces": [
         "blueprint"

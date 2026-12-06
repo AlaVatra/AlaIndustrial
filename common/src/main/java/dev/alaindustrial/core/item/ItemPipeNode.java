@@ -19,6 +19,13 @@ public interface ItemPipeNode {
 	/** The mode the player set on the face pointing in {@code side}. */
 	PipeFaceMode faceMode(Direction side);
 
+	/**
+	 * The filter fitted on the face pointing in {@code side} (MOD-641), or {@code null} when that face has
+	 * none — a face without a filter lets every item through.
+	 */
+	@Nullable
+	ItemFilter filter(Direction side);
+
 	/** Whether the face pointing in {@code side} joins this segment to what stands there. */
 	boolean connects(Direction side);
 

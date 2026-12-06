@@ -315,6 +315,27 @@ public final class EnergyNetwork implements GraphNetwork<EnergyNetwork, BlockPos
 		return planner.handsOn(from, to);
 	}
 
+	/** Did a tick committed at or after {@code since} move EU from one cable to its neighbour (MOD-665)? */
+	boolean movedSince(BlockPos from, BlockPos to, long since) {
+		return planner.movedSince(from, to, since);
+	}
+
+	/**
+	 * Did a tick committed at or after {@code since} hand EU from {@code from} to {@code to} — a source cell into a
+	 * cable, or a cable into a receiver's host (MOD-665)?
+	 */
+	boolean handedSince(BlockPos from, BlockPos to, long since) {
+		return planner.log().handSince(from, to, since);
+	}
+
+	List<EnergyTopologyCache.Endpoint> producerEndpoints() {
+		return topology.producers();
+	}
+
+	List<EnergyTopologyCache.Endpoint> consumerEndpoints() {
+		return topology.consumers();
+	}
+
 	/** Producers that fed a cable on the last tick (MOD-665). */
 	Set<BlockPos> lastTickFed() {
 		return lastTickFed;
@@ -482,6 +503,8 @@ public final class EnergyNetwork implements GraphNetwork<EnergyNetwork, BlockPos
 			// generator present the plan opens none, so two batteries can't drain each other.
 			movedEu[2] = distributor.dischargeStorage(supply.storageSources(), plan, packetCap, tx, producerCursor);
 		});
+		// Only a committed tick is what the line did (MOD-665): the analyzer shows it, never the plan.
+		planner.log().stamp(lastTickAt);
 		// Advance the rotation cursor so the next tick starts at a different producer / face. Monotonic and
 		// masked non-negative (MOD-254); every use site re-applies the modulus against its own list size.
 		producerCursor = (producerCursor + 1) & Integer.MAX_VALUE;
