@@ -126,6 +126,8 @@ public final class ModRecipes {
 	public static final Kind MACERATION = family(new Kind("maceration", 300, () -> ModContent.MACERATOR.get()));
 	public static final Kind SMELTING = family(new Kind("smelting", 200, () -> ModContent.ELECTRIC_FURNACE.get()));
 	public static final Kind COMPRESSING = family(new Kind("compressing", 260, () -> ModContent.COMPRESSOR.get()));
+	/** MOD-382: the metal former presses ingots into parts (gears); same LV price as the compressor. */
+	public static final Kind FORMING = family(new Kind("forming", 260, () -> ModContent.METAL_FORMER.get()));
 	public static final Kind EXTRACTING = family(new Kind("extracting", 240, () -> ModContent.EXTRACTOR.get()));
 	public static final Kind VULCANIZING = family(new Kind("vulcanizing", 400, () -> ModContent.VULCANIZER.get()));
 	// Galvanic Bath (MOD-127): fibre + silver dust → flux thread. Two item inputs like the Vulcanizer;

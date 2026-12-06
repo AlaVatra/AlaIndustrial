@@ -147,6 +147,8 @@ public final class ModSounds {
 	public static Supplier<SoundEvent> CHEST_UPGRADE_REFUSED = unbound("CHEST_UPGRADE_REFUSED");
 	/** The escalator's running drive (MOD-969, pattern C): a soft motor hum and the even ticking of the steps. */
 	public static Supplier<SoundEvent> ESCALATOR_HUM = unbound("ESCALATOR_HUM");
+	public static Supplier<SoundEvent> HONEY_CENTRIFUGE_HUM = unbound("HONEY_CENTRIFUGE_HUM");
+	public static Supplier<SoundEvent> DIESEL_GENERATOR_HUM = unbound("DIESEL_GENERATOR_HUM");
 
 	/**
 	 * Every sound event, in one shared registration order. Both loaders replay this list; see
@@ -262,7 +264,13 @@ public final class ModSounds {
 			variableRange("chest_upgrade_refused", s -> CHEST_UPGRADE_REFUSED = s),
 			// MOD-969 — the escalator's band; the owner chose the candidate motor_steps (2026-11-22). One drive runs a
 			// band, so the range follows the volume like any single machine.
-			variableRange("escalator_hum", s -> ESCALATOR_HUM = s));
+			variableRange("escalator_hum", s -> ESCALATOR_HUM = s),
+			// MOD-1044 — the honey centrifuge's soft drum; the owner chose the candidate softdrum (2026-12-06).
+			// One machine, so the range follows the volume.
+			variableRange("honey_centrifuge_hum", s -> HONEY_CENTRIFUGE_HUM = s),
+			// MOD-1044 — the diesel generator's own piston knock, replacing the borrowed generator_hum; the owner chose
+			// the candidate idle (2026-12-06).
+			variableRange("diesel_generator_hum", s -> DIESEL_GENERATOR_HUM = s));
 
 	private ModSounds() {
 	}

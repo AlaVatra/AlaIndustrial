@@ -2036,6 +2036,44 @@
           ]
         },
         {
+          "id": "metal_former",
+          "title": "금속 성형기",
+          "icon": "alaindustrial:metal_former",
+          "pages": [
+            {
+              "type": "text",
+              "title": "금속 성형기",
+              "text": "주괴를 부품으로 압착합니다. 주괴 4개로 나무 심 없는 톱니바퀴 1개. 손으로 만드는 톱니바퀴 옆의 기계 경로입니다."
+            },
+            {
+              "type": "stats",
+              "title": "정보",
+              "lines": [
+                "에너지: 260 EU/작업",
+                "버퍼: 800 EU"
+              ]
+            },
+            {
+              "type": "recipe",
+              "title": "레시피",
+              "recipe_type": "정형 제작",
+              "grid": [
+                "minecraft:iron_ingot",
+                "minecraft:piston",
+                "minecraft:iron_ingot",
+                "alaindustrial:iron_gear",
+                "alaindustrial:machine_casing",
+                "alaindustrial:iron_gear",
+                "minecraft:iron_ingot",
+                "alaindustrial:electronic_circuit",
+                "minecraft:iron_ingot"
+              ],
+              "result_id": "alaindustrial:metal_former",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "polymerizer",
           "title": "중합기",
           "icon": "alaindustrial:polymerizer",
@@ -2749,6 +2787,36 @@
           ]
         },
         {
+          "id": "item_pipe_filter",
+          "title": "파이프 필터",
+          "icon": "alaindustrial:item_pipe_filter",
+          "pages": [
+            {
+              "type": "text",
+              "title": "파이프 필터",
+              "text": "아이템 파이프 끝에 다는 부착물로, 고른 아이템만 또는 그 외의 모든 아이템을 통과시킵니다."
+            },
+            {
+              "type": "recipe",
+              "title": "레시피",
+              "recipe_type": "정형 제작",
+              "grid": [
+                "",
+                "minecraft:iron_bars",
+                "",
+                "minecraft:iron_bars",
+                "alaindustrial:module_blank",
+                "minecraft:iron_bars",
+                "",
+                "alaindustrial:item_pipe",
+                ""
+              ],
+              "result_id": "alaindustrial:item_pipe_filter",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "vacuum_collector",
           "title": "진공 수집기",
           "icon": "alaindustrial:vacuum_collector",
@@ -3108,7 +3176,7 @@
             {
               "type": "text",
               "title": "디젤",
-              "text": "석유 증류의 가벼운 유분 — 황금빛 노란 유체로, 증류탑의 목표 산물입니다. 액체 연료 발전기(12 EU/t)의 미래 연료입니다."
+              "text": "석유 증류의 가벼운 유분 — 황금빛 노란 유체로, 증류탑의 목표 산물입니다. 디젤 발전기(12 EU/t)의 가장 좋은 연료입니다."
             }
           ]
         },

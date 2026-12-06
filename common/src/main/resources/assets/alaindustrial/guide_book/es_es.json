@@ -2036,6 +2036,44 @@
           ]
         },
         {
+          "id": "metal_former",
+          "title": "Formadora de metal",
+          "icon": "alaindustrial:metal_former",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Formadora de metal",
+              "text": "Prensa lingotes en piezas: cuatro lingotes dan un engranaje sin núcleo de madera. La ruta a máquina junto a los engranajes hechos a mano."
+            },
+            {
+              "type": "stats",
+              "title": "Estadísticas",
+              "lines": [
+                "Energía: 260 EU/op",
+                "Búfer: 800 EU"
+              ]
+            },
+            {
+              "type": "recipe",
+              "title": "Receta",
+              "recipe_type": "Fabricación con forma",
+              "grid": [
+                "minecraft:iron_ingot",
+                "minecraft:piston",
+                "minecraft:iron_ingot",
+                "alaindustrial:iron_gear",
+                "alaindustrial:machine_casing",
+                "alaindustrial:iron_gear",
+                "minecraft:iron_ingot",
+                "alaindustrial:electronic_circuit",
+                "minecraft:iron_ingot"
+              ],
+              "result_id": "alaindustrial:metal_former",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "polymerizer",
           "title": "Polimerizador",
           "icon": "alaindustrial:polymerizer",
@@ -2749,6 +2787,36 @@
           ]
         },
         {
+          "id": "item_pipe_filter",
+          "title": "Filtro de tubería",
+          "icon": "alaindustrial:item_pipe_filter",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Filtro de tubería",
+              "text": "Un acoplable para el extremo de una tubería de objetos que deja pasar solo los objetos elegidos, o todo excepto ellos."
+            },
+            {
+              "type": "recipe",
+              "title": "Receta",
+              "recipe_type": "Fabricación con forma",
+              "grid": [
+                "",
+                "minecraft:iron_bars",
+                "",
+                "minecraft:iron_bars",
+                "alaindustrial:module_blank",
+                "minecraft:iron_bars",
+                "",
+                "alaindustrial:item_pipe",
+                ""
+              ],
+              "result_id": "alaindustrial:item_pipe_filter",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "vacuum_collector",
           "title": "Colector de vacío",
           "icon": "alaindustrial:vacuum_collector",
@@ -3108,7 +3176,7 @@
             {
               "type": "text",
               "title": "Diésel",
-              "text": "La fracción ligera de la destilación del petróleo — un fluido amarillo dorado, el producto objetivo de la columna. Futuro combustible del generador de combustible líquido (12 EU/t)."
+              "text": "La fracción ligera de la destilación del petróleo — un fluido amarillo dorado, el producto objetivo de la columna. El mejor combustible del generador diésel (12 EU/t)."
             }
           ]
         },

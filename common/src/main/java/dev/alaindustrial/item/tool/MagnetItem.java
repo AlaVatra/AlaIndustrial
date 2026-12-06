@@ -2,6 +2,7 @@ package dev.alaindustrial.item.tool;
 
 import dev.alaindustrial.client.ServerBalance;
 import dev.alaindustrial.client.tooltip.ItemTooltip;
+import dev.alaindustrial.core.item.ItemFilter;
 import dev.alaindustrial.core.tooltip.MachineTooltipSpec;
 import dev.alaindustrial.core.tooltip.TooltipRole;
 import dev.alaindustrial.core.tooltip.TooltipUnits;
@@ -159,7 +160,7 @@ public class MagnetItem extends Item implements ModuleHost, PoweredItem {
 		double range = tier.range();
 		Vec3 target = pullTarget(player);
 		AABB box = player.getBoundingBox().inflate(range);
-		MagnetFilter filter = filterOf(stack);
+		ItemFilter filter = filterOf(stack);
 		long now = level.getGameTime();
 		List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class, box,
 				item -> canPull(item, target, range * range) && passesFilter(filter, item)
@@ -296,7 +297,7 @@ public class MagnetItem extends Item implements ModuleHost, PoweredItem {
 	}
 
 	/** Whether {@code item} gets through the fitted filter; no filter lets everything through. */
-	private static boolean passesFilter(@Nullable MagnetFilter filter, ItemEntity item) {
+	private static boolean passesFilter(@Nullable ItemFilter filter, ItemEntity item) {
 		return filter == null || filter.passes(item.getItem());
 	}
 
@@ -305,7 +306,7 @@ public class MagnetItem extends Item implements ModuleHost, PoweredItem {
 	 * filter can be fitted ({@link #acceptsModule}), so the first found is the only one.
 	 */
 	@Nullable
-	public static MagnetFilter filterOf(ItemStack magnet) {
+	public static ItemFilter filterOf(ItemStack magnet) {
 		for (ItemStack module : ItemModules.of(magnet).slots()) {
 			if (module.getItem() instanceof MagnetFilterModuleItem) {
 				return MagnetFilter.of(module);

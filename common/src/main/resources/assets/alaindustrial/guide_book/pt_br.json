@@ -2036,6 +2036,44 @@
           ]
         },
         {
+          "id": "metal_former",
+          "title": "Formadora de metal",
+          "icon": "alaindustrial:metal_former",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Formadora de metal",
+              "text": "Prensa lingotes em peças: quatro lingotes dão uma engrenagem sem núcleo de madeira. A rota por máquina ao lado das engrenagens feitas à mão."
+            },
+            {
+              "type": "stats",
+              "title": "Estatísticas",
+              "lines": [
+                "Energia: 260 EU/op",
+                "Buffer: 800 EU"
+              ]
+            },
+            {
+              "type": "recipe",
+              "title": "Receita",
+              "recipe_type": "Fabricação com forma",
+              "grid": [
+                "minecraft:iron_ingot",
+                "minecraft:piston",
+                "minecraft:iron_ingot",
+                "alaindustrial:iron_gear",
+                "alaindustrial:machine_casing",
+                "alaindustrial:iron_gear",
+                "minecraft:iron_ingot",
+                "alaindustrial:electronic_circuit",
+                "minecraft:iron_ingot"
+              ],
+              "result_id": "alaindustrial:metal_former",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "polymerizer",
           "title": "Polimerizador",
           "icon": "alaindustrial:polymerizer",
@@ -2749,6 +2787,36 @@
           ]
         },
         {
+          "id": "item_pipe_filter",
+          "title": "Filtro de cano",
+          "icon": "alaindustrial:item_pipe_filter",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Filtro de cano",
+              "text": "Um acessório para a ponta de um cano de itens que deixa passar só os itens escolhidos, ou tudo exceto eles."
+            },
+            {
+              "type": "recipe",
+              "title": "Receita",
+              "recipe_type": "Fabricação com forma",
+              "grid": [
+                "",
+                "minecraft:iron_bars",
+                "",
+                "minecraft:iron_bars",
+                "alaindustrial:module_blank",
+                "minecraft:iron_bars",
+                "",
+                "alaindustrial:item_pipe",
+                ""
+              ],
+              "result_id": "alaindustrial:item_pipe_filter",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "vacuum_collector",
           "title": "Coletor a Vácuo",
           "icon": "alaindustrial:vacuum_collector",
@@ -3108,7 +3176,7 @@
             {
               "type": "text",
               "title": "Diesel",
-              "text": "A fração leve da destilação do petróleo — um fluido amarelo-dourado, o produto-alvo da coluna. Futuro combustível do gerador de combustível líquido (12 EU/t)."
+              "text": "A fração leve da destilação do petróleo — um fluido amarelo-dourado, o produto-alvo da coluna. O melhor combustível do gerador a diesel (12 EU/t)."
             }
           ]
         },

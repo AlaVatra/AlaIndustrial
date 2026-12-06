@@ -380,6 +380,17 @@ public final class MachineGuiStands {
                 ModContent.COMPRESSOR_MENU.get(), "Compressor",
                 CAP, CAP, 0, BURN, ProcessingMachineStatus.OUTPUT_BLOCKED);
 
+        // ── Metal Former (MOD-382) — pressing and the partial-portion stall ──────
+        // State 1: pressing — halfway through, energy at 75 % (warm chevrons mid-fill)
+        shootMenuWithState(context, "gui_metal_former_pressing",
+                ModContent.METAL_FORMER_MENU.get(), "Metal Former",
+                CAP * 3 / 4, CAP, BURN / 2, BURN);
+
+        // State 2: three ingots of the four a gear needs — the caption explains the idle press.
+        shootProcessing(context, "gui_metal_former_not_enough_input",
+                ModContent.METAL_FORMER_MENU.get(), "Metal Former",
+                CAP, CAP, 0, BURN, ProcessingMachineStatus.NOT_ENOUGH_INPUT);
+
         // ── Component Repair Bench — four states ─────────────────────────────────
         // The fourth channel is the RepairStatus code, and it is the point of these frames: three of
         // the bench's four idle states look identical without the caption under the slots.

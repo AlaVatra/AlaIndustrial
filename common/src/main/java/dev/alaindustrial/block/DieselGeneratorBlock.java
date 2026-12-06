@@ -43,12 +43,14 @@ public class DieselGeneratorBlock extends LitMachineBlock implements MachineHumP
 
 	@Override
 	public Supplier<SoundEvent> humSound() {
-		return ModSounds.GENERATOR_HUM;
+		return ModSounds.DIESEL_GENERATOR_HUM;
 	}
 
 	@Override
 	public float humVolume() {
-		return 0.4f;
+		// A little quieter than the 0.4 of the solid-fuel generator (owner's call, 2026-12-06, MOD-1044). The .ogg
+		// itself is normalised to generator_hum's loudness, so the block alone sets the difference.
+		return 0.3f;
 	}
 
 	/**

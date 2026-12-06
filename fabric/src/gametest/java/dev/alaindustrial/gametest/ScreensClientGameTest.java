@@ -266,6 +266,7 @@ public class ScreensClientGameTest implements FabricClientGameTest {
             captureEveryScreen(context, singleplayer);
             captureRemoteScreen(context, singleplayer);
             captureMagnetScreen(context, singleplayer);
+            ItemFilterScreenShot.capture(context, singleplayer);
             captureLocaleSweep(context, singleplayer);
             captureItemRenderContexts(context, singleplayer);
             PlayerViewStands.shoot(context, singleplayer);

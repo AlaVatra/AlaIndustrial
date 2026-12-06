@@ -47,14 +47,16 @@ public final class RecipeFamilyRegistrationScenarios {
 	/** The mod's recipe serializers, in registry order. The charge-transfer crafting serializer is first. */
 	static final List<String> EXPECTED_SERIALIZERS = List.of(
 			"crafting_shaped_charge_transfer",
-			"maceration", "smelting", "compressing", "extracting", "vulcanizing", "galvanic_bath", "centrifuging",
+			"maceration", "smelting", "compressing", "forming", "extracting", "vulcanizing", "galvanic_bath",
+			"centrifuging",
 			"sawing_planks", "sawing_sticks", "sawing_slabs", "sawing_stairs", "sawing_sawdust",
 			"mutation_transform", "mutation_duplicate", "mutation_create", "fermenting",
 			"polymerizing", "distilling", "alloying", "honey_centrifuging");
 
 	/** The mod's recipe types, in registry order. The crafting recipe has none: it is vanilla's crafting. */
 	static final List<String> EXPECTED_TYPES = List.of(
-			"maceration", "smelting", "compressing", "extracting", "vulcanizing", "galvanic_bath", "centrifuging",
+			"maceration", "smelting", "compressing", "forming", "extracting", "vulcanizing", "galvanic_bath",
+			"centrifuging",
 			"sawing_planks", "sawing_sticks", "sawing_slabs", "sawing_stairs", "sawing_sawdust",
 			"mutation_transform", "mutation_duplicate", "mutation_create", "fermenting",
 			"polymerizing", "distilling", "alloying", "honey_centrifuging");

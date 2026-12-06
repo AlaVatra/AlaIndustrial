@@ -1,0 +1,12 @@
+{
+  "type": "alaindustrial:forming",
+  "ingredient": "#c:ingots/gold",
+  "input_counts": [
+    4
+  ],
+  "result": {
+    "id": "alaindustrial:gold_gear",
+    "count": 1
+  },
+  "energy": 260
+}

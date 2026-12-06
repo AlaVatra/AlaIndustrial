@@ -927,6 +927,12 @@ pitest {
             // BlockGetter, so every mutant it has is a NO_COVERAGE in the MC-free run. Covered by
             // QuarryDigScenarios (the socket lends the buffer and the bit slot) on both loaders.
             'dev.alaindustrial.core.item.ItemHostRedirect',
+            // MOD-641: the item filter shared by the magnet's module and the pipe-face attachment, and the filter
+            // type a pipe move takes. ItemFilter is a record of codecs over ItemStack and tags, ItemAccepts' one
+            // body takes an ItemStack, so every mutant is NO_COVERAGE in the MC-free run. Covered by
+            // ItemPipeFilterScenarios, MagnetModuleScenarios and DataComponentRoundTripScenarios on every loader.
+            'dev.alaindustrial.core.item.ItemFilter',
+            'dev.alaindustrial.core.item.ItemAccepts',
             // MOD-952: its fluid twin, the same lookup through a BlockGetter; covered by the quarry's
             // water through the socket on both loaders.
             'dev.alaindustrial.core.fluid.FluidHostRedirect',

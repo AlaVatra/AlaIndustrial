@@ -2036,6 +2036,44 @@
           ]
         },
         {
+          "id": "metal_former",
+          "title": "金屬成型機",
+          "icon": "alaindustrial:metal_former",
+          "pages": [
+            {
+              "type": "text",
+              "title": "金屬成型機",
+              "text": "把錠壓製成零件：四個錠壓出一個無需木質芯的齒輪。與手工齒輪並行的機器路線。"
+            },
+            {
+              "type": "stats",
+              "title": "數據",
+              "lines": [
+                "能量：260 EU/操作",
+                "緩衝：800 EU"
+              ]
+            },
+            {
+              "type": "recipe",
+              "title": "配方",
+              "recipe_type": "有序合成",
+              "grid": [
+                "minecraft:iron_ingot",
+                "minecraft:piston",
+                "minecraft:iron_ingot",
+                "alaindustrial:iron_gear",
+                "alaindustrial:machine_casing",
+                "alaindustrial:iron_gear",
+                "minecraft:iron_ingot",
+                "alaindustrial:electronic_circuit",
+                "minecraft:iron_ingot"
+              ],
+              "result_id": "alaindustrial:metal_former",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "polymerizer",
           "title": "聚合機",
           "icon": "alaindustrial:polymerizer",
@@ -2749,6 +2787,36 @@
           ]
         },
         {
+          "id": "item_pipe_filter",
+          "title": "管線過濾器",
+          "icon": "alaindustrial:item_pipe_filter",
+          "pages": [
+            {
+              "type": "text",
+              "title": "管線過濾器",
+              "text": "裝在物品管線端口上的附件，只讓選定的物品通過，或讓除它們之外的一切通過。"
+            },
+            {
+              "type": "recipe",
+              "title": "配方",
+              "recipe_type": "有序合成",
+              "grid": [
+                "",
+                "minecraft:iron_bars",
+                "",
+                "minecraft:iron_bars",
+                "alaindustrial:module_blank",
+                "minecraft:iron_bars",
+                "",
+                "alaindustrial:item_pipe",
+                ""
+              ],
+              "result_id": "alaindustrial:item_pipe_filter",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "vacuum_collector",
           "title": "真空收集器",
           "icon": "alaindustrial:vacuum_collector",
@@ -3108,7 +3176,7 @@
             {
               "type": "text",
               "title": "柴油",
-              "text": "石油蒸餾的輕餾分——金黃色的流體，蒸餾塔的目標產物。液態燃料發電機（12 EU/t）的未來燃料。"
+              "text": "石油蒸餾的輕餾分——金黃色的流體，蒸餾塔的目標產物。柴油發電機（12 EU/t）的最佳燃料。"
             }
           ]
         },

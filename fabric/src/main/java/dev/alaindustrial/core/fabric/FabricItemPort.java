@@ -1,6 +1,7 @@
 package dev.alaindustrial.core.fabric;
 
 import dev.alaindustrial.core.energy.EnergyPort;
+import dev.alaindustrial.core.item.ItemAccepts;
 import dev.alaindustrial.core.item.ItemPort;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
@@ -19,11 +20,13 @@ public final class FabricItemPort implements ItemPort {
 	}
 
 	@Override
-	public int moveTo(ItemPort target, int maxAmount, EnergyPort.Txn txn) {
+	public int moveTo(ItemPort target, int maxAmount, ItemAccepts accepts, EnergyPort.Txn txn) {
 		if (!(target instanceof FabricItemPort fabricTarget)) {
 			throw new IllegalArgumentException("Cannot move Fabric items into a foreign item-port implementation");
 		}
-		return (int) StorageUtil.move(delegate, fabricTarget.delegate, variant -> true, maxAmount, unwrap(txn));
+		java.util.function.Predicate<ItemVariant> filter =
+				accepts == ItemAccepts.ANY ? variant -> true : variant -> accepts.test(variant.toStack());
+		return (int) StorageUtil.move(delegate, fabricTarget.delegate, filter, maxAmount, unwrap(txn));
 	}
 
 	private static net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext unwrap(EnergyPort.Txn txn) {

@@ -2036,6 +2036,44 @@
           ]
         },
         {
+          "id": "metal_former",
+          "title": "ধাতু ফর্মার",
+          "icon": "alaindustrial:metal_former",
+          "pages": [
+            {
+              "type": "text",
+              "title": "ধাতু ফর্মার",
+              "text": "ইনগট চেপে যন্ত্রাংশ বানায়: চারটি ইনগটে কাঠের কোর ছাড়াই একটি গিয়ার। হাতে বানানো গিয়ারের পাশে যন্ত্রের পথ।"
+            },
+            {
+              "type": "stats",
+              "title": "পরিসংখ্যান",
+              "lines": [
+                "শক্তি: 260 EU/ক্রিয়া",
+                "বাফার: 800 EU"
+              ]
+            },
+            {
+              "type": "recipe",
+              "title": "রেসিপি",
+              "recipe_type": "আকৃতিসম্পন্ন ক্রাফটিং",
+              "grid": [
+                "minecraft:iron_ingot",
+                "minecraft:piston",
+                "minecraft:iron_ingot",
+                "alaindustrial:iron_gear",
+                "alaindustrial:machine_casing",
+                "alaindustrial:iron_gear",
+                "minecraft:iron_ingot",
+                "alaindustrial:electronic_circuit",
+                "minecraft:iron_ingot"
+              ],
+              "result_id": "alaindustrial:metal_former",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "polymerizer",
           "title": "পলিমারাইজার",
           "icon": "alaindustrial:polymerizer",
@@ -2749,6 +2787,36 @@
           ]
         },
         {
+          "id": "item_pipe_filter",
+          "title": "পাইপ ফিল্টার",
+          "icon": "alaindustrial:item_pipe_filter",
+          "pages": [
+            {
+              "type": "text",
+              "title": "পাইপ ফিল্টার",
+              "text": "আইটেম পাইপের মুখে লাগানো একটি অংশ, যা শুধু বাছাই করা জিনিস যেতে দেয়, অথবা সেগুলো ছাড়া সব।"
+            },
+            {
+              "type": "recipe",
+              "title": "রেসিপি",
+              "recipe_type": "আকৃতিসম্পন্ন ক্রাফটিং",
+              "grid": [
+                "",
+                "minecraft:iron_bars",
+                "",
+                "minecraft:iron_bars",
+                "alaindustrial:module_blank",
+                "minecraft:iron_bars",
+                "",
+                "alaindustrial:item_pipe",
+                ""
+              ],
+              "result_id": "alaindustrial:item_pipe_filter",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "vacuum_collector",
           "title": "ভ্যাকুয়াম সংগ্রাহক",
           "icon": "alaindustrial:vacuum_collector",
@@ -3108,7 +3176,7 @@
             {
               "type": "text",
               "title": "ডিজেল",
-              "text": "তেল পাতনের হালকা ভগ্নাংশ — সোনালি-হলুদ একটি তরল, স্তম্ভের লক্ষ্য-পণ্য। তরল জ্বালানি জেনারেটরের ভবিষ্যৎ জ্বালানি (12 EU/t)।"
+              "text": "তেল পাতনের হালকা ভগ্নাংশ — সোনালি-হলুদ একটি তরল, স্তম্ভের লক্ষ্য-পণ্য। ডিজেল জেনারেটরের সেরা জ্বালানি (12 EU/t)।"
             }
           ]
         },

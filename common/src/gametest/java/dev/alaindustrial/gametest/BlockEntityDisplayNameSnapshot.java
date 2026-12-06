@@ -68,6 +68,7 @@ final class BlockEntityDisplayNameSnapshot {
 			"town_dispatcher @town_dispatcher: block.alaindustrial.town_dispatcher",
 			"warehouse_shelf @warehouse_shelf: block.alaindustrial.warehouse_shelf",
 			"quarry_controller @quarry_controller: block.alaindustrial.quarry_controller",
+			"metal_former @metal_former: block.alaindustrial.metal_former",
 			"distillation_column @distillation_column: block.alaindustrial.distillation_column",
 			"pump @pump: block.alaindustrial.pump",
 			"fermenter @fermenter: block.alaindustrial.fermenter",

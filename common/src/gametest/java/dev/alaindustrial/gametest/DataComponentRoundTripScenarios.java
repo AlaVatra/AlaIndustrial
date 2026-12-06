@@ -2,6 +2,7 @@ package dev.alaindustrial.gametest;
 
 import com.mojang.serialization.Codec;
 import dev.alaindustrial.Industrialization;
+import dev.alaindustrial.core.item.ItemFilter;
 import dev.alaindustrial.core.teleport.RemoteLog;
 import dev.alaindustrial.item.apiary.ApiaryMapPoints;
 import dev.alaindustrial.item.assembler.BlueprintPattern;
@@ -15,7 +16,6 @@ import dev.alaindustrial.item.teleport.TeleportPoint;
 import dev.alaindustrial.item.teleport.TeleportPoints;
 import dev.alaindustrial.item.tool.AnalyzerMode;
 import dev.alaindustrial.item.tool.DrillUpgrades;
-import dev.alaindustrial.item.tool.MagnetFilter;
 import dev.alaindustrial.item.tool.NetworkScanData;
 import dev.alaindustrial.mutation.MutationGrade;
 import dev.alaindustrial.registry.ModDataComponents;
@@ -143,9 +143,13 @@ public final class DataComponentRoundTripScenarios {
 		s.put(ModDataComponents.CABLE_COLOR_ID, DyeColor.LIME);
 		s.put(ModDataComponents.ITEM_MODULES_ID, new ItemModules(
 				List.of(ItemStack.EMPTY, new ItemStack(Items.REDSTONE), new ItemStack(Items.GLOWSTONE_DUST, 2))));
-		s.put(ModDataComponents.MAGNET_FILTER_ID, new MagnetFilter(List.of(
-				new MagnetFilter.Cell("minecraft:stone", ""), MagnetFilter.Cell.EMPTY,
-				new MagnetFilter.Cell("minecraft:iron_ingot", "c:ingots")), true, MagnetFilter.Match.TAG));
+		s.put(ModDataComponents.MAGNET_FILTER_ID, new ItemFilter(List.of(
+				new ItemFilter.Cell("minecraft:stone", ""), ItemFilter.Cell.EMPTY,
+				new ItemFilter.Cell("minecraft:iron_ingot", "c:ingots")), true, ItemFilter.Match.TAG));
+		// MOD-641: the pipe filter's list — an id this build does not know must survive the round trip too.
+		s.put(ModDataComponents.ITEM_FILTER_ID, new ItemFilter(List.of(ItemFilter.Cell.EMPTY,
+				new ItemFilter.Cell("minecraft:cobblestone", ""), new ItemFilter.Cell("nosuchmod:gizmo", "")),
+				false, ItemFilter.Match.ITEM));
 		// MOD-831: a town number past one byte, so the VAR_INT network codec writes more than one.
 		s.put(ModDataComponents.SETTLEMENT_ID_ID, 300);
 		// MOD-859: a sheet of a style from a datapack namespace (not only the mod's), and the plan it makes.

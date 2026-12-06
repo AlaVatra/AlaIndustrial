@@ -1,6 +1,7 @@
 package dev.alaindustrial.core.neoforge;
 
 import dev.alaindustrial.core.energy.EnergyPort;
+import dev.alaindustrial.core.item.ItemAccepts;
 import dev.alaindustrial.core.item.ItemPort;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
@@ -19,11 +20,12 @@ public final class NeoForgeItemPort implements ItemPort {
 	}
 
 	@Override
-	public int moveTo(ItemPort target, int maxAmount, EnergyPort.Txn txn) {
+	public int moveTo(ItemPort target, int maxAmount, ItemAccepts accepts, EnergyPort.Txn txn) {
 		if (!(target instanceof NeoForgeItemPort neoForgeTarget)) {
 			throw new IllegalArgumentException("Cannot move NeoForge items into a foreign item-port implementation");
 		}
-		return ResourceHandlerUtil.moveStacking(delegate, neoForgeTarget.delegate, resource -> true,
+		return ResourceHandlerUtil.moveStacking(delegate, neoForgeTarget.delegate,
+				accepts == ItemAccepts.ANY ? resource -> true : resource -> accepts.test(resource.toStack()),
 				maxAmount, NeoForgeEnergyPort.unwrap(txn));
 	}
 }

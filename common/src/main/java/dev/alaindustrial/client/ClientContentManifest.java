@@ -19,6 +19,7 @@ import dev.alaindustrial.block.entity.GoldChestBlockEntity;
 import dev.alaindustrial.block.entity.HighAltitudeWindMillBlockEntity;
 import dev.alaindustrial.block.entity.IncubatorBlockEntity;
 import dev.alaindustrial.block.entity.IronChestBlockEntity;
+import dev.alaindustrial.block.entity.ItemPipeBlockEntity;
 import dev.alaindustrial.block.entity.MobWheelBlockEntity;
 import dev.alaindustrial.block.entity.ElevatorWinchBlockEntity;
 import dev.alaindustrial.block.entity.QuarryControllerBlockEntity;
@@ -58,6 +59,7 @@ import dev.alaindustrial.client.render.HallSchematicOverlay;
 import dev.alaindustrial.client.render.HallSchematicRenderer;
 import dev.alaindustrial.client.render.IncubatorBlockEntityRenderer;
 import dev.alaindustrial.client.render.IncubatorDomeTint;
+import dev.alaindustrial.client.render.ItemPipeFilterRenderer;
 import dev.alaindustrial.client.render.MobWheelBlockEntityRenderer;
 import dev.alaindustrial.client.render.ModChestBoatRenderer;
 import dev.alaindustrial.client.render.NetworkOverlayRenderer;
@@ -403,6 +405,8 @@ public final class ClientContentManifest {
 			// so this single registration covers every grade.
 			renderer(ContentManifest.blockEntity("copper_cable", CableBlockEntity.class),
 					CableAccessoryBlockEntityRenderer::new),
+			// MOD-641 — the filter attachments on an item pipe's faces; one block entity type serves both grades.
+			renderer(ContentManifest.blockEntity("item_pipe", ItemPipeBlockEntity.class), ItemPipeFilterRenderer::new),
 			// MOD-480 — the monitoring panel's face: the watched item and its count.
 			renderer(ContentManifest.blockEntity("monitor_panel",
 							dev.alaindustrial.block.entity.MonitorPanelBlockEntity.class),

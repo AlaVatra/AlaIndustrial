@@ -6,6 +6,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import dev.alaindustrial.client.screen.AlloySmelterScreen;
 import dev.alaindustrial.client.screen.CanningMachineScreen;
 import dev.alaindustrial.client.screen.CompressorScreen;
+import dev.alaindustrial.client.screen.MetalFormerScreen;
 import dev.alaindustrial.client.screen.ElectricFurnaceScreen;
 import dev.alaindustrial.client.screen.EnergyCondenserScreen;
 import dev.alaindustrial.client.screen.ExtractorScreen;
@@ -44,6 +45,7 @@ public final class MachineRecipeViewerTargets {
 			new Target(MaceratorScreen.class, ModRecipes.MACERATION, MaceratorScreen.PROGRESS_AREA),
 			new Target(ElectricFurnaceScreen.class, ModRecipes.SMELTING, ElectricFurnaceScreen.PROGRESS_AREA),
 			new Target(CompressorScreen.class, ModRecipes.COMPRESSING, CompressorScreen.PROGRESS_AREA),
+			new Target(MetalFormerScreen.class, ModRecipes.FORMING, MetalFormerScreen.PROGRESS_AREA),
 			new Target(ExtractorScreen.class, ModRecipes.EXTRACTING, ExtractorScreen.PROGRESS_AREA),
 			new Target(VulcanizerScreen.class, ModRecipes.VULCANIZING, VulcanizerScreen.PROGRESS_AREA),
 			// MOD-424: the shared golden arrow at (82,38).

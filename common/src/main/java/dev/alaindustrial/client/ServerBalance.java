@@ -595,6 +595,10 @@ public final class ServerBalance {
 		return current.intValue("magnetRange", ToolConfig.magnetRange);
 	}
 
+	public static int metalFormerDuration() {
+		return current.intValue("metalFormerDuration", Config.metalFormerDuration);
+	}
+
 	public static int mobBeaconBuffer() {
 		return current.intValue("mobBeaconBuffer", MobBeaconConfig.mobBeaconBuffer);
 	}

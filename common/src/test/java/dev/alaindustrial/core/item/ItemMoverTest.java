@@ -50,6 +50,7 @@ class ItemMoverTest {
 		ItemPort lastTarget;
 		int lastMaxAmount;
 		EnergyPort.Txn lastTxn;
+		ItemAccepts lastAccepts;
 		boolean moveToCalled;
 
 		StubItemPort(int moveToReturn) {
@@ -57,8 +58,10 @@ class ItemMoverTest {
 		}
 
 		@Override
-		public int moveTo(ItemPort target, int maxAmount, EnergyPort.Txn txn) {
+		public int moveTo(ItemPort target, int maxAmount, ItemAccepts accepts,
+				EnergyPort.Txn txn) {
 			moveToCalled = true;
+			lastAccepts = accepts;
 			lastTarget = target;
 			lastMaxAmount = maxAmount;
 			lastTxn = txn;
@@ -96,6 +99,7 @@ class ItemMoverTest {
 		assertTrue(from.lastTarget == to, "the target port is forwarded");
 		assertEquals(16, from.lastMaxAmount, "the maxAmount is forwarded");
 		assertTrue(from.lastTxn == txns.lastTxn, "the transaction opened by runCommitting is forwarded");
+		assertTrue(from.lastAccepts == ItemAccepts.ANY, "an unfiltered move hands the port the accept-all predicate");
 	}
 
 	@Test
@@ -107,5 +111,4 @@ class ItemMoverTest {
 		assertEquals(0, ItemMover.move(from, to, 0), "maxAmount=0 → 0");
 		assertEquals(0, ItemMover.move(from, to, -3), "negative maxAmount → 0");
 		assertEquals(0, txns.runCount, "guards short-circuit before opening any transaction");
-	}
-}
+	}}

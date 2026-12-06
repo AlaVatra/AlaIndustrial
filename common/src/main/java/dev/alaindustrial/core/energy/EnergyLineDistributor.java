@@ -182,10 +182,10 @@ final class EnergyLineDistributor<P> {
 			fillOutward(packetCap, tx);
 			generatorDrawn += fillBeside(packetCap, tx, rotation, drawnByHost);
 		}
+		planner.logReceivers();
 		return new Moved(moved[0], moved[1], moved[2], moved[3], moved[4]);
 	}
 
-	/** One receiver's planned draw out of its cables; returns what it pulled. */
 	/**
 	 * One receiver's planned draw out of its cables, within what each cable held when the tick began; returns what
 	 * it pulled. {@code needs}: a machine's need part only (the first draw of the tick); else the rest of the plan.
@@ -240,6 +240,7 @@ final class EnergyLineDistributor<P> {
 			}
 		}
 		long drew = EnergyServe.consumed(inserted, loss);
+		s.delivered += inserted;
 		moved[0] += inserted;
 		moved[4] += drew;
 		if (s.storage) {
@@ -275,6 +276,7 @@ final class EnergyLineDistributor<P> {
 					long got = donor.extract(give, tx);
 					to.insert(got, tx);
 					budget[from] -= got;
+					planner.log().hop(e, got);
 				}
 			}
 		}
@@ -341,6 +343,7 @@ final class EnergyLineDistributor<P> {
 		if (got > 0) {
 			buf.insert(got, tx);
 			fed.add(cell.pos());
+			planner.log().hand(cell.pos(), planner.cable(src.cables[i]));
 		}
 		return got;
 	}
@@ -406,7 +409,7 @@ final class EnergyLineDistributor<P> {
 				}
 				long give = Math.min(spare, Math.min(to.getCapacity() - to.getAmount(), packetCap));
 				if (give > 0) {
-					to.insert(donor.extract(give, tx), tx);
+					planner.log().hop(e, to.insert(donor.extract(give, tx), tx));
 				}
 			}
 		}
@@ -487,6 +490,7 @@ final class EnergyLineDistributor<P> {
 					fromThis += got;
 					drawn += got;
 					fed.add(prod.pos());
+					planner.log().hand(prod.pos(), np);
 				}
 			}
 			drawnByHost.put(prod.host(), fromThis);

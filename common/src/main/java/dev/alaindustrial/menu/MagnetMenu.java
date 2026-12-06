@@ -1,5 +1,6 @@
 package dev.alaindustrial.menu;
 
+import dev.alaindustrial.core.item.ItemFilter;
 import dev.alaindustrial.item.module.ItemModules;
 import dev.alaindustrial.item.module.ModuleHost;
 import dev.alaindustrial.item.tool.MagnetFilter;
@@ -183,12 +184,12 @@ public class MagnetMenu extends AbstractContainerMenu {
 
 	/** The fitted filter's settings, or {@code null} when no filter is fitted. */
 	@Nullable
-	public MagnetFilter filter() {
+	public ItemFilter filter() {
 		int slot = filterSlot();
 		return slot < 0 ? null : MagnetFilter.of(modules.getItem(slot));
 	}
 
-	private void editFilter(java.util.function.UnaryOperator<MagnetFilter> edit) {
+	private void editFilter(java.util.function.UnaryOperator<ItemFilter> edit) {
 		int slot = filterSlot();
 		if (slot < 0) {
 			return;
@@ -224,8 +225,8 @@ public class MagnetMenu extends AbstractContainerMenu {
 			return true;
 		}
 		if (buttonId >= BUTTON_CELL_TAG && buttonId < BUTTON_CELL_TAG + MagnetFilter.CELLS) {
-			MagnetFilter filter = filter();
-			if (filter != null && filter.match() == MagnetFilter.Match.TAG) {
+			ItemFilter filter = filter();
+			if (filter != null && filter.match() == ItemFilter.Match.TAG) {
 				int cell = buttonId - BUTTON_CELL_TAG;
 				editFilter(f -> f.withNextTag(cell));
 			}
@@ -412,7 +413,7 @@ public class MagnetMenu extends AbstractContainerMenu {
 
 		@Override
 		public ItemStack getItem(int index) {
-			MagnetFilter filter = menu.filter();
+			ItemFilter filter = menu.filter();
 			return filter == null ? ItemStack.EMPTY : filter.cell(index).stack();
 		}
 

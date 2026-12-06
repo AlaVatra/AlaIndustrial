@@ -19,6 +19,7 @@ import dev.alaindustrial.block.BlockBreakerBlock;
 import dev.alaindustrial.block.CanningMachineBlock;
 import dev.alaindustrial.block.ComponentRepairBenchBlock;
 import dev.alaindustrial.block.CompressorBlock;
+import dev.alaindustrial.block.MetalFormerBlock;
 import dev.alaindustrial.block.ElectricFurnaceBlock;
 import dev.alaindustrial.block.ElectricHeaterBlock;
 import dev.alaindustrial.block.ExtractorBlock;
@@ -52,6 +53,7 @@ import dev.alaindustrial.block.entity.BlockBreakerBlockEntity;
 import dev.alaindustrial.block.entity.CanningMachineBlockEntity;
 import dev.alaindustrial.block.entity.ComponentRepairBenchBlockEntity;
 import dev.alaindustrial.block.entity.CompressorBlockEntity;
+import dev.alaindustrial.block.entity.MetalFormerBlockEntity;
 import dev.alaindustrial.block.entity.ElectricFurnaceBlockEntity;
 import dev.alaindustrial.block.entity.ElectricHeaterBlockEntity;
 import dev.alaindustrial.block.entity.ExtractorBlockEntity;
@@ -88,6 +90,7 @@ import dev.alaindustrial.menu.BlockBreakerMenu;
 import dev.alaindustrial.menu.CanningMachineMenu;
 import dev.alaindustrial.menu.ComponentRepairBenchMenu;
 import dev.alaindustrial.menu.CompressorMenu;
+import dev.alaindustrial.menu.MetalFormerMenu;
 import dev.alaindustrial.menu.ElectricFurnaceMenu;
 import dev.alaindustrial.menu.ElectricHeaterMenu;
 import dev.alaindustrial.menu.ExtractorMenu;
@@ -301,6 +304,9 @@ public final class ProcessingContent {
 			machine(p -> p.strength(5.0f, 6.0f).sound(SoundType.METAL).noOcclusion().dynamicShape()),
 			s -> ModContent.QUARRY_SHELL = s,
 			hiddenFromPlayers("cell of a formed quarry frame above its blocks: the frame places it"));
+	// MOD-382 - the metal former: presses ingots into parts (gears) without the wooden core.
+	public static final BlockDef<MetalFormerBlock> METAL_FORMER = block("metal_former", MetalFormerBlock::new,
+			machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)), s -> ModContent.METAL_FORMER = s);
 
 	private static final List<BlockDef<?>> BLOCKS = endBlocks();
 
@@ -366,7 +372,9 @@ public final class ProcessingContent {
 			item("diamond_quarry_drill_bit", p -> new Item(p.durability(Config.quarryDiamondBitDurability)),
 					s -> ModContent.DIAMOND_QUARRY_DRILL_BIT = s),
 			item("quarry_fortune_module", p -> new Item(p.stacksTo(1)), s -> ModContent.QUARRY_FORTUNE_MODULE = s),
-			item("quarry_silk_module", p -> new Item(p.stacksTo(1)), s -> ModContent.QUARRY_SILK_MODULE = s));
+			item("quarry_silk_module", p -> new Item(p.stacksTo(1)), s -> ModContent.QUARRY_SILK_MODULE = s),
+			// MOD-382 - appended at the very tail; the order of this list is the registration order.
+			blockItem("metal_former", s -> ModContent.METAL_FORMER_ITEM = s));
 
 	// MOD-858 - constants, because the capability roster names them (no energy: BlockCapabilityRoster).
 	public static final BlockEntityDef<TownDispatcherBlockEntity> TOWN_DISPATCHER_BE =
@@ -445,7 +453,10 @@ public final class ProcessingContent {
 					s -> ModContent.WAREHOUSE_SHELF_BE = s, WAREHOUSE_SHELF),
 			// MOD-950: the quarry controller, an EnergyPortHost (HV in), so the energy capability follows.
 			blockEntity("quarry_controller", QuarryControllerBlockEntity.class, QuarryControllerBlockEntity::new,
-					s -> ModContent.QUARRY_CONTROLLER_BE = s, QUARRY_CONTROLLER));
+					s -> ModContent.QUARRY_CONTROLLER_BE = s, QUARRY_CONTROLLER),
+			// MOD-382: the metal former, an EnergyPortHost and a Container like the compressor.
+			blockEntity("metal_former", MetalFormerBlockEntity.class, MetalFormerBlockEntity::new,
+					s -> ModContent.METAL_FORMER_BE = s, METAL_FORMER));
 
 	private static final List<MenuDef<?>> MENUS = List.of(
 			menu("macerator", MaceratorMenu::new, s -> ModContent.MACERATOR_MENU = s),
@@ -484,7 +495,9 @@ public final class ProcessingContent {
 			// MOD-833 - the reception capsule: three material slots and the restoration's readout.
 			menu("reception_capsule", ReceptionCapsuleMenu::new, s -> ModContent.RECEPTION_CAPSULE_MENU = s),
 			// MOD-858 - the dispatcher: plan sheets, the restoration plan, the buffer and the tabs.
-			menu("town_dispatcher", TownDispatcherMenu::new, s -> ModContent.TOWN_DISPATCHER_MENU = s));
+			menu("town_dispatcher", TownDispatcherMenu::new, s -> ModContent.TOWN_DISPATCHER_MENU = s),
+			// MOD-382 - the metal former: input, output, the press arrow and the status line.
+			menu("metal_former", MetalFormerMenu::new, s -> ModContent.METAL_FORMER_MENU = s));
 
 	/** Everything this domain declares; {@link dev.alaindustrial.registry.ContentManifest#DOMAINS} joins it in. */
 	public static final Domain DOMAIN = new Domain("Processing", BLOCKS, ITEMS, BLOCK_ENTITIES, MENUS);
@@ -505,6 +518,8 @@ public final class ProcessingContent {
 		show(out, ModContent.MACERATOR_ITEM);
 		show(out, ModContent.EXTRACTOR_ITEM);
 		show(out, ModContent.COMPRESSOR_ITEM);
+		// MOD-382 - the compressor makes sheets, the metal former makes parts: they sit side by side.
+		show(out, ModContent.METAL_FORMER_ITEM);
 		// MOD-145 - the Recycler next to the crusher family: same idea, opposite end of the value chain.
 		show(out, ModContent.RECYCLER_ITEM);
 		show(out, ModContent.COMPONENT_REPAIR_BENCH_ITEM);

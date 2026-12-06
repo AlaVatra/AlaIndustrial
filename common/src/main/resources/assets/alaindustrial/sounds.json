@@ -470,5 +470,25 @@
         "preload": true
       }
     ]
+  },
+  "honey_centrifuge_hum": {
+    "subtitle": "subtitles.alaindustrial.honey_centrifuge_hum",
+    "sounds": [
+      {
+        "name": "alaindustrial:honey_centrifuge_hum",
+        "stream": false,
+        "preload": true
+      }
+    ]
+  },
+  "diesel_generator_hum": {
+    "subtitle": "subtitles.alaindustrial.diesel_generator_hum",
+    "sounds": [
+      {
+        "name": "alaindustrial:diesel_generator_hum",
+        "stream": false,
+        "preload": true
+      }
+    ]
   }
 }

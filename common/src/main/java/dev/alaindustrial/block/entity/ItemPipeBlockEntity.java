@@ -3,18 +3,24 @@ package dev.alaindustrial.block.entity;
 import dev.alaindustrial.block.ItemPipeBlock;
 import dev.alaindustrial.core.energy.EnergyRole;
 import dev.alaindustrial.core.energy.EnergyTier;
+import dev.alaindustrial.core.item.ItemFilter;
 import dev.alaindustrial.core.item.ItemNetworkManager;
 import dev.alaindustrial.core.item.ItemPipeNode;
 import dev.alaindustrial.core.item.PipeFaceMode;
 import dev.alaindustrial.core.item.PipeTier;
+import dev.alaindustrial.item.misc.ItemPipeFilterItem;
 import dev.alaindustrial.registry.ModContent;
+import java.util.Arrays;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Persistent per-face configuration and lifecycle hook for a passive item-pipe segment.
@@ -22,9 +28,17 @@ import net.minecraft.world.level.storage.ValueOutput;
  * <p>Transport, not a machine (MOD-400): no inventory of its own, no processing progress, no upgrade
  * panel and no owner — the pipe is bufferless and every item it moves is atomically handed from one
  * container to the next by {@link ItemNetworkManager}.
+ *
+ * <p><b>Filter attachments (MOD-641).</b> Each face may hold one filter attachment: the very stack the
+ * player fitted, kept whole so taking it off gives back the same item with its list. An absent key means
+ * "no filter" — adding the key needed no data-version rung (it is absent-safe), and every pipe saved before
+ * this feature loads with none. The stacks travel to the client in the ordinary update tag, which is what
+ * the renderer that draws them reads.
  */
 public final class ItemPipeBlockEntity extends EnergyBlockEntity implements ItemPipeNode {
 	private int packedFaceModes;
+	/** The filter attachment on each face, by {@link Direction#ordinal()}; {@link ItemStack#EMPTY} for none. */
+	private final ItemStack[] filters = emptyFilters();
 	private boolean registered;
 	/** Whether the once-per-load face re-derive has run — see {@link #validateShapeOnce}. */
 	private boolean shapeValidated;
@@ -117,16 +131,97 @@ public final class ItemPipeBlockEntity extends EnergyBlockEntity implements Item
 		}
 	}
 
+	// --- filter attachments (MOD-641) --------------------------------------------------------------
+
+	/** The filter attachment on {@code side}, or empty. The live stack: copy it before handing it out. */
+	public ItemStack filterStack(Direction side) {
+		return filters[side.ordinal()];
+	}
+
+	public boolean hasFilter(Direction side) {
+		return !filters[side.ordinal()].isEmpty();
+	}
+
+	/** Whether any face carries a filter — the renderer's early out. */
+	public boolean hasAnyFilter() {
+		for (ItemStack filter : filters) {
+			if (!filter.isEmpty()) return true;
+		}
+		return false;
+	}
+
+	/** The list of the filter on {@code side}, or {@code null} when that face has none ({@link ItemPipeNode}). */
+	@Override
+	@Nullable
+	public ItemFilter filter(Direction side) {
+		ItemStack stack = filters[side.ordinal()];
+		return stack.isEmpty() ? null : ItemPipeFilterItem.filterOf(stack);
+	}
+
+	/**
+	 * Fit {@code stack} (one item, copied) on {@code side}, or clear the face with an empty stack. The caller
+	 * has already checked the face is free when fitting, and takes the old stack when clearing.
+	 */
+	public void setFilterStack(Direction side, ItemStack stack) {
+		filters[side.ordinal()] = stack.isEmpty() ? ItemStack.EMPTY : stack.copyWithCount(1);
+		setChangedQuietly();
+		// The attachment is drawn by a client renderer from the update tag: push it now, like a face mode.
+		syncBlockEntityToClient();
+	}
+
+	/** Take the filter off {@code side}: returns the stack that was there (empty if none) and clears the face. */
+	public ItemStack removeFilter(Direction side) {
+		ItemStack old = filters[side.ordinal()];
+		if (!old.isEmpty()) setFilterStack(side, ItemStack.EMPTY);
+		return old;
+	}
+
+	private static ItemStack[] emptyFilters() {
+		ItemStack[] out = new ItemStack[6];
+		Arrays.fill(out, ItemStack.EMPTY);
+		return out;
+	}
+
+	private static String filterKey(Direction side) {
+		return "Filter_" + side.getSerializedName();
+	}
+
+	/**
+	 * The fitted filters fall out when the pipe goes, whatever removed it. This hook runs while the block
+	 * entity is still attached; the block's own removal hook runs after it has been detached and would find
+	 * nothing to drop.
+	 */
+	@Override
+	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+		if (level != null && !level.isClientSide()) {
+			for (int i = 0; i < filters.length; i++) {
+				if (!filters[i].isEmpty()) {
+					Block.popResource(level, pos, filters[i]);
+					filters[i] = ItemStack.EMPTY;
+				}
+			}
+		}
+		super.preRemoveSideEffects(pos, state);
+	}
+
 	@Override
 	protected void saveAdditional(ValueOutput output) {
 		super.saveAdditional(output);
 		output.putInt("FaceModes", packedFaceModes);
+		for (Direction side : Direction.values()) {
+			if (!filters[side.ordinal()].isEmpty()) {
+				output.store(filterKey(side), ItemStack.CODEC, filters[side.ordinal()]);
+			}
+		}
 	}
 
 	@Override
 	protected void loadMachineData(ValueInput input) {
 		super.loadMachineData(input);
 		packedFaceModes = input.getIntOr("FaceModes", 0);
+		for (Direction side : Direction.values()) {
+			filters[side.ordinal()] = input.read(filterKey(side), ItemStack.CODEC).orElse(ItemStack.EMPTY);
+		}
 	}
 
 	@Override

@@ -250,6 +250,10 @@ final class MenuChannelValuesSnapshot {
 			"town_dispatcher charged getters: energy=0 capacity=0 progress=0/0",
 			"town_dispatcher charged menu[0]: getBusyNests=0 getMissing=0 getNestLimit=0"
 					+ " getReadyNests=0 getReason=0",
+			"metal_former placed [0]: 0 800 0 130 1",
+			"metal_former placed getters: energy=0 capacity=800 progress=0/130",
+			"metal_former charged [0]: 400 800 0 130 1",
+			"metal_former charged getters: energy=400 capacity=800 progress=0/130",
 			"distillation_column placed [0]: 0 800 0 200 0 0 0 -1 -1 -1 3 0",
 			"distillation_column placed [12]: 0 0",
 			"distillation_column placed getters: energy=0 capacity=800 progress=0/200",

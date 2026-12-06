@@ -2036,6 +2036,44 @@
           ]
         },
         {
+          "id": "metal_former",
+          "title": "เครื่องขึ้นรูปโลหะ",
+          "icon": "alaindustrial:metal_former",
+          "pages": [
+            {
+              "type": "text",
+              "title": "เครื่องขึ้นรูปโลหะ",
+              "text": "อัดแท่งโลหะเป็นชิ้นส่วน: แท่งโลหะสี่แท่งได้เฟืองหนึ่งอันโดยไม่ต้องใช้แกนไม้ เป็นเส้นทางเครื่องจักรควบคู่กับเฟืองที่ทำด้วยมือ"
+            },
+            {
+              "type": "stats",
+              "title": "สถิติ",
+              "lines": [
+                "พลังงาน: 260 EU ต่อรอบ",
+                "บัฟเฟอร์: 800 EU"
+              ]
+            },
+            {
+              "type": "recipe",
+              "title": "สูตร",
+              "recipe_type": "การคราฟต์แบบมีรูปแบบ",
+              "grid": [
+                "minecraft:iron_ingot",
+                "minecraft:piston",
+                "minecraft:iron_ingot",
+                "alaindustrial:iron_gear",
+                "alaindustrial:machine_casing",
+                "alaindustrial:iron_gear",
+                "minecraft:iron_ingot",
+                "alaindustrial:electronic_circuit",
+                "minecraft:iron_ingot"
+              ],
+              "result_id": "alaindustrial:metal_former",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "polymerizer",
           "title": "เครื่องพอลิเมอไรซ์",
           "icon": "alaindustrial:polymerizer",
@@ -2749,6 +2787,36 @@
           ]
         },
         {
+          "id": "item_pipe_filter",
+          "title": "ตัวกรองท่อ",
+          "icon": "alaindustrial:item_pipe_filter",
+          "pages": [
+            {
+              "type": "text",
+              "title": "ตัวกรองท่อ",
+              "text": "ชิ้นส่วนที่ติดปลายท่อไอเทม ให้ผ่านเฉพาะไอเทมที่เลือก หรือทุกอย่างยกเว้นไอเทมเหล่านั้น"
+            },
+            {
+              "type": "recipe",
+              "title": "สูตร",
+              "recipe_type": "การคราฟต์แบบมีรูปแบบ",
+              "grid": [
+                "",
+                "minecraft:iron_bars",
+                "",
+                "minecraft:iron_bars",
+                "alaindustrial:module_blank",
+                "minecraft:iron_bars",
+                "",
+                "alaindustrial:item_pipe",
+                ""
+              ],
+              "result_id": "alaindustrial:item_pipe_filter",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "vacuum_collector",
           "title": "เครื่องดูดเก็บสุญญากาศ",
           "icon": "alaindustrial:vacuum_collector",
@@ -3108,7 +3176,7 @@
             {
               "type": "text",
               "title": "ดีเซล",
-              "text": "ส่วนเบาจากการกลั่นน้ำมันดิบ — ของเหลวสีเหลืองทอง ผลผลิตหลักของหอกลั่น เชื้อเพลิงในอนาคตของเครื่องกำเนิดไฟฟ้าเชื้อเพลิงเหลว (12 EU ต่อทิก)"
+              "text": "ส่วนเบาจากการกลั่นน้ำมันดิบ — ของเหลวสีเหลืองทอง ผลผลิตหลักของหอกลั่น เชื้อเพลิงที่ดีที่สุดของเครื่องกำเนิดไฟฟ้าดีเซล (12 EU ต่อทิก)"
             }
           ]
         },

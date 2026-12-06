@@ -70,6 +70,9 @@ public final class NetworkAnalyzerScenarios {
 				RosterEntry.of(NetworkAnalyzerScenarios::mod665_movedGoesStaleWhenTheNetworkSleeps,
 								"mod665_moved_goes_stale_when_the_network_sleeps")
 						.fabricId("NetworkAnalyzerGameTest", "mod665_movedGoesStaleWhenTheNetworkSleeps").ticks(100),
+				RosterEntry.of(NetworkAnalyzerScenarios::mod665_aFullLineShowsNoFlow,
+								"mod665_a_full_line_shows_no_flow")
+						.fabricId("NetworkAnalyzerGameTest", "mod665_aFullLineShowsNoFlow").ticks(100),
 				RosterEntry.of(NetworkAnalyzerScenarios::mod691_stationClassMatchesNetwork,
 								"mod691_station_class_matches_network")
 						.fabricId("NetworkAnalyzerGameTest", "mod691_stationClassMatchesNetwork").ticks(20, 40));
@@ -599,6 +602,61 @@ public final class NetworkAnalyzerScenarios {
 			if (after != 0) {
 				helper.fail("the network has no source and has not ticked for a second, yet the analyzer still "
 						+ "reports " + after + " EU moved (D10) — the last delivery before the generator went");
+				return;
+			}
+			helper.succeed();
+		});
+	}
+
+	private static final BlockPos QUIET_GEN = new BlockPos(1, 2, 1);
+	private static final BlockPos QUIET_CABLE_A = new BlockPos(2, 2, 1);
+	private static final BlockPos QUIET_CABLE_B = new BlockPos(3, 2, 1);
+
+	/**
+	 * A generator and two cables, nobody to take the energy. While the line fills the analyzer shows the generator
+	 * feeding it; once it is full nothing moves, and a second later the analyzer shows no flow at all. Before
+	 * MOD-665's fact log it read the plan, which on a line with nothing planned points outward from the generator
+	 * for ever — sparks on a full line, and on a network asleep, never aged out.
+	 *
+	 * @implements MOD-665-N1 — a line that moves nothing shows no sparks
+	 * @implements MOD-665-N3 — the flow of a network that stopped moving ages out like the moved figure
+	 * @covers MOD-665
+	 */
+	public static void mod665_aFullLineShowsNoFlow(GameTestHelper helper) {
+		helper.setBlock(QUIET_GEN, ModContent.GENERATOR.get());
+		helper.setBlock(QUIET_CABLE_A, ModContent.COPPER_CABLE.get());
+		helper.setBlock(QUIET_CABLE_B, ModContent.COPPER_CABLE.get());
+		if (be(helper, QUIET_GEN) instanceof GeneratorBlockEntity gen) {
+			gen.setItem(GeneratorBlockEntity.FUEL_SLOT, new ItemStack(Items.COAL, 64));
+		}
+		BlockPos genAbs = helper.absolutePos(QUIET_GEN);
+		boolean seenFilling = false;
+		for (int i = 0; i < 60; i++) {
+			for (BlockPos rel : new BlockPos[] {QUIET_GEN, QUIET_CABLE_A, QUIET_CABLE_B}) {
+				tickEntity(helper, rel);
+			}
+			NetworkManager.tickAll(helper.getLevel());
+			EnergyNetwork net = NetworkManager.networkAt(helper.getLevel(), helper.absolutePos(QUIET_CABLE_A));
+			if (!seenFilling && net != null) {
+				TraversalResult r = NetworkTraverser.traverse(helper.getLevel(), net, AnalyzerMode.STOP_AT_STORAGE, 32);
+				seenFilling = NetworkTopology.emitFaces(r.endpointFaces().getOrDefault(genAbs, 0)) != 0;
+			}
+		}
+		if (!seenFilling) {
+			helper.fail("precondition: while the line filled, the analyzer should show the generator feeding it");
+			return;
+		}
+		helper.runAfterDelay(AnalyzerTotals.FRESH_WINDOW_TICKS + 10, () -> {
+			EnergyNetwork net = NetworkManager.networkAt(helper.getLevel(), helper.absolutePos(QUIET_CABLE_A));
+			if (net == null) {
+				helper.fail("the cables lost their network");
+				return;
+			}
+			TraversalResult r = NetworkTraverser.traverse(helper.getLevel(), net, AnalyzerMode.STOP_AT_STORAGE, 32);
+			int genEmit = NetworkTopology.emitFaces(r.endpointFaces().getOrDefault(genAbs, 0));
+			if (!r.cableFlow().isEmpty() || genEmit != 0) {
+				helper.fail("the line is full and nothing has moved for a second, yet the analyzer shows flow: cables "
+						+ r.cableFlow() + ", generator faces " + Integer.toBinaryString(genEmit) + " (MOD-665 N1/N3)");
 				return;
 			}
 			helper.succeed();

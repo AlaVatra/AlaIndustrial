@@ -2036,6 +2036,44 @@
           ]
         },
         {
+          "id": "metal_former",
+          "title": "धातु फ़ॉर्मर",
+          "icon": "alaindustrial:metal_former",
+          "pages": [
+            {
+              "type": "text",
+              "title": "धातु फ़ॉर्मर",
+              "text": "सिल्लियों को पुर्ज़ों में दबाता है: चार सिल्लियों से बिना लकड़ी के कोर का एक गियर। हाथ से बने गियर के साथ मशीन का रास्ता।"
+            },
+            {
+              "type": "stats",
+              "title": "आँकड़े",
+              "lines": [
+                "ऊर्जा: 260 EU/संचालन",
+                "बफ़र: 800 EU"
+              ]
+            },
+            {
+              "type": "recipe",
+              "title": "रेसिपी",
+              "recipe_type": "आकारित क्राफ्टिंग",
+              "grid": [
+                "minecraft:iron_ingot",
+                "minecraft:piston",
+                "minecraft:iron_ingot",
+                "alaindustrial:iron_gear",
+                "alaindustrial:machine_casing",
+                "alaindustrial:iron_gear",
+                "minecraft:iron_ingot",
+                "alaindustrial:electronic_circuit",
+                "minecraft:iron_ingot"
+              ],
+              "result_id": "alaindustrial:metal_former",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "polymerizer",
           "title": "पॉलिमराइज़र",
           "icon": "alaindustrial:polymerizer",
@@ -2749,6 +2787,36 @@
           ]
         },
         {
+          "id": "item_pipe_filter",
+          "title": "पाइप फ़िल्टर",
+          "icon": "alaindustrial:item_pipe_filter",
+          "pages": [
+            {
+              "type": "text",
+              "title": "पाइप फ़िल्टर",
+              "text": "आइटम पाइप के सिरे पर लगने वाला हिस्सा, जो सिर्फ़ चुनी हुई चीज़ें जाने देता है, या उनके सिवा सब।"
+            },
+            {
+              "type": "recipe",
+              "title": "रेसिपी",
+              "recipe_type": "आकारित क्राफ्टिंग",
+              "grid": [
+                "",
+                "minecraft:iron_bars",
+                "",
+                "minecraft:iron_bars",
+                "alaindustrial:module_blank",
+                "minecraft:iron_bars",
+                "",
+                "alaindustrial:item_pipe",
+                ""
+              ],
+              "result_id": "alaindustrial:item_pipe_filter",
+              "result_count": 1
+            }
+          ]
+        },
+        {
           "id": "vacuum_collector",
           "title": "वैक्यूम संग्राहक",
           "icon": "alaindustrial:vacuum_collector",
@@ -3108,7 +3176,7 @@
             {
               "type": "text",
               "title": "डीज़ल",
-              "text": "तेल आसवन का हल्का अंश — सुनहरा-पीला तरल, स्तंभ का लक्षित उत्पाद। तरल ईंधन जनरेटर का भावी ईंधन (12 EU/t)।"
+              "text": "तेल आसवन का हल्का अंश — सुनहरा-पीला तरल, स्तंभ का लक्षित उत्पाद। डीज़ल जेनरेटर का सबसे अच्छा ईंधन (12 EU/t)।"
             }
           ]
         },

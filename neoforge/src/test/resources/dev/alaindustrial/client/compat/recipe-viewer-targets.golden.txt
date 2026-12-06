@@ -1,6 +1,7 @@
 ALL MaceratorScreen maceration 82 38 25 9
 ALL ElectricFurnaceScreen smelting 82 38 25 9
 ALL CompressorScreen compressing 81 34 25 18
+ALL MetalFormerScreen forming 80 37 29 10
 ALL ExtractorScreen extracting 80 37 29 10
 ALL VulcanizerScreen vulcanizing 79 31 25 9
 ALL ThermalCentrifugeScreen centrifuging 82 38 25 9

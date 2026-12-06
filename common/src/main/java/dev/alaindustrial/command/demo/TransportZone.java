@@ -1,15 +1,22 @@
 package dev.alaindustrial.command.demo;
 
 import dev.alaindustrial.block.entity.FluidTankBlockEntity;
+import dev.alaindustrial.block.entity.ItemPipeBlockEntity;
+import dev.alaindustrial.core.item.ItemFilter;
+import dev.alaindustrial.core.item.PipeFaceMode;
+import dev.alaindustrial.item.misc.ItemPipeFilterItem;
 import dev.alaindustrial.registry.ModContent;
+import java.util.List;
 import java.util.function.LongUnaryOperator;
+import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluids;
 
 /**
  * Zone <b>transport</b> (rows z=16 and z=18, MOD-659): the two item-pipe grades, the vacuum collector feeding
- * a third line east of the basic one (MOD-802) and the two fluid-pipe grades (MOD-675).
+ * a third line east of the basic one (MOD-802), a filtered line (MOD-641) and the two fluid-pipe grades
+ * (MOD-675).
  * They used to stand at the very back of the stand, one row behind the showcase wall — invisible from
  * the front, with the two item grades stacked on top of each other and so, very likely, one network
  * (an advanced pipe IS an item pipe to its neighbour). Now each grade has its own row, one free row
@@ -60,6 +67,7 @@ final class TransportZone implements DemoZone {
 			w.set(x, 2, 16, ModContent.ITEM_PIPE.get());
 		}
 		w.set(19, 1, 16, ModContent.IRON_CHEST.get());
+		filteredLine(w);
 
 		// The fluid line: tank → pipes → tank, the same read-left-to-right shape, so the two transport
 		// systems can be compared side by side. The source tank is seeded so the pipes carry something and
@@ -83,5 +91,28 @@ final class TransportZone implements DemoZone {
 		// tier, and a stand that filled both to 8000 would hide it.
 		w.set(38, 1, 16, ModContent.FLUID_TANK_ADVANCED.get());
 		w.fillTank(38, 1, 16, FluidTankBlockEntity.class, be -> be.fluidTank, Fluids.WATER, FULL);
+	}
+
+	/**
+	 * MOD-641: a filtered line east of the advanced one, on its own row-18 stretch so it is a network of its
+	 * own. The source holds cobblestone before iron; the taking end carries an allow list of iron, so only
+	 * iron reaches the far chest and the green rim on the grille says why.
+	 */
+	private static void filteredLine(StandWriter w) {
+		w.set(13, 1, 18, ModContent.IRON_CHEST.get());
+		w.stock(13, 1, 18, List.of(new ItemStack(Items.COBBLESTONE, 32), new ItemStack(Items.IRON_INGOT, 32)));
+		for (int x = 14; x <= 17; x++) {
+			w.set(x, 1, 18, ModContent.ITEM_PIPE.get());
+		}
+		w.set(18, 1, 18, ModContent.IRON_CHEST.get());
+		w.configure(14, 1, 18, ItemPipeBlockEntity.class, "item pipe to filter", pipe -> {
+			pipe.setFaceMode(Direction.WEST, PipeFaceMode.EXTRACT);
+			ItemStack filter = new ItemStack(ModContent.ITEM_PIPE_FILTER.get());
+			ItemPipeFilterItem.setFilter(filter,
+					ItemFilter.EMPTY.withAllowList(true).withCell(0, new ItemStack(Items.IRON_INGOT)));
+			pipe.setFilterStack(Direction.WEST, filter);
+		});
+		w.configure(17, 1, 18, ItemPipeBlockEntity.class, "item pipe to wrench",
+				pipe -> pipe.setFaceMode(Direction.EAST, PipeFaceMode.INSERT));
 	}
 }

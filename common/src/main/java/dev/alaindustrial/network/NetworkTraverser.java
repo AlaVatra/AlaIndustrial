@@ -5,7 +5,6 @@ import dev.alaindustrial.core.energy.EnergyLookup;
 import dev.alaindustrial.core.energy.EnergyNetwork;
 import dev.alaindustrial.core.energy.EnergyNetworkDiagnostics;
 import dev.alaindustrial.core.energy.EnergyPort;
-import dev.alaindustrial.core.energy.EnergyTransactions;
 import dev.alaindustrial.core.energy.NetworkManager;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -72,7 +71,9 @@ public final class NetworkTraverser {
 		Set<BlockPos> producers = new LinkedHashSet<>(d.producerPositions());
 		Set<BlockPos> consumers = new LinkedHashSet<>(d.consumerPositions());
 		Set<BlockPos> storage = new LinkedHashSet<>();
-		Set<BlockPos> giving = givingEndpoints(level, net, d);
+		long since = sinceFresh(level);
+		Map<BlockPos, Integer> gave = d.endpointGaveFaces(since);
+		Map<BlockPos, Integer> took = d.endpointTookFaces(since);
 		separateDualRole(producers, consumers, storage);
 		return new TraversalResult(
 				cables,
@@ -83,8 +84,8 @@ public final class NetworkTraverser {
 				d.consumerDemandEstimate(),
 				AnalyzerTotals.fresh(d.lastTickMoved(), d.lastTickAt(), level.getGameTime()),
 				false,
-				endpointFaces(level, cables, producers, consumers, storage, giving),
-				d.cableFlowFaces());
+				endpointFaces(level, cables, producers, consumers, storage, gave, took),
+				d.cableMoveFaces(since));
 	}
 
 	/**
@@ -109,15 +110,18 @@ public final class NetworkTraverser {
 		List<long[]> flows = new ArrayList<>(); // per network: moved, of it into storage, out of storage
 		long now = level.getGameTime();
 		boolean hitLimit = false;
-		Set<BlockPos> giving = new LinkedHashSet<>();
+		long since = sinceFresh(level);
+		Map<BlockPos, Integer> gave = new LinkedHashMap<>();
+		Map<BlockPos, Integer> took = new LinkedHashMap<>();
 		Map<BlockPos, Integer> cableFlow = new LinkedHashMap<>();
 
 		while (!queue.isEmpty()) {
 			EnergyNetwork net = queue.poll();
 			EnergyNetworkDiagnostics d = net.diagnostics();
 			cables.addAll(net.cables());
-			giving.addAll(givingEndpoints(level, net, d));
-			d.cableFlowFaces().forEach((pos, mask) -> cableFlow.merge(pos, mask, (x, y) -> x | y));
+			d.endpointGaveFaces(since).forEach((pos, mask) -> gave.merge(pos, mask, (x, y) -> x | y));
+			d.endpointTookFaces(since).forEach((pos, mask) -> took.merge(pos, mask, (x, y) -> x | y));
+			d.cableMoveFaces(since).forEach((pos, mask) -> cableFlow.merge(pos, mask, (x, y) -> x | y));
 			supply += d.producerSupplyEstimate();
 			demand += d.consumerDemandEstimate();
 			// D10: a network that slept or was skipped reports nothing, not its last delivery.
@@ -196,20 +200,16 @@ public final class NetworkTraverser {
 		}
 		return new TraversalResult(cables, producers, consumers, storageSinks, supply, demand,
 				AnalyzerTotals.deliveredAcross(moved, toStorage, fromStorage), hitLimit,
-				endpointFaces(level, cables, producers, consumers, storageSinks, giving), cableFlow);
+				endpointFaces(level, cables, producers, consumers, storageSinks, gave, took), cableFlow);
 	}
 
 	/**
-	 * The endpoints putting EU into {@code net} right now (MOD-665): the ones that fed a cable on its last
-	 * tick, provided that tick is recent. Not a dry-run extract: the network empties a generator's buffer
-	 * every tick, and a reactor outlet is topped up from outside between ticks, so either reads empty at
-	 * any moment it is looked at while feeding the line all the time.
+	 * The oldest game time whose movement still counts as "now" (MOD-665): the same window as the moved figure
+	 * ({@link AnalyzerTotals#FRESH_WINDOW_TICKS}). A network that has not moved EU within it — asleep, full, out of
+	 * fuel — shows no flow at all.
 	 */
-	private static Set<BlockPos> givingEndpoints(ServerLevel level, EnergyNetwork net, EnergyNetworkDiagnostics d) {
-		if (AnalyzerTotals.fresh(1, d.lastTickAt(), level.getGameTime()) == 0) {
-			return Set.of();
-		}
-		return new LinkedHashSet<>(d.lastTickFed());
+	private static long sinceFresh(ServerLevel level) {
+		return level.getGameTime() - AnalyzerTotals.FRESH_WINDOW_TICKS;
 	}
 
 	/**
@@ -238,15 +238,16 @@ public final class NetworkTraverser {
 
 	/**
 	 * For every endpoint, the faces through which it is really wired to a shown cable, packed by
-	 * {@link NetworkTopology#packFaces}: all of them, and of those the ones that would take EU right now
-	 * and the ones that give it now (see {@link #givingEndpoints}). A face counts as wired when the neighbour on
-	 * that side is in {@code cables} and the face is a live energy port (D5); the live split is what lets
-	 * the overlay run its sparks from what is giving to what is taking (MOD-665). The overlay draws an endpoint's "legs" only along these faces, so an
-	 * inert face touching a cable, or two machines side by side, no longer get a wire the network does
-	 * not have.
+	 * {@link NetworkTopology#packFaces}: all of them, and of those the ones through which the network really
+	 * delivered EU into it ({@code took}) and the ones through which it really put EU into a cable ({@code gave})
+	 * within the freshness window. A face counts as wired when the neighbour on that side is in {@code cables} and
+	 * the face is a live energy port (D5); the moved split is what lets the overlay run its sparks from what gave
+	 * to what took (MOD-665). The overlay draws an endpoint's "legs" only along these faces, so an inert face
+	 * touching a cable, or two machines side by side, no longer get a wire the network does not have.
 	 */
 	private static Map<BlockPos, Integer> endpointFaces(ServerLevel level, Set<BlockPos> cables,
-			Set<BlockPos> producers, Set<BlockPos> consumers, Set<BlockPos> storage, Set<BlockPos> giving) {
+			Set<BlockPos> producers, Set<BlockPos> consumers, Set<BlockPos> storage, Map<BlockPos, Integer> gave,
+			Map<BlockPos, Integer> took) {
 		Map<BlockPos, Integer> faces = new LinkedHashMap<>();
 		for (Set<BlockPos> group : List.of(producers, consumers, storage)) {
 			for (BlockPos pos : group) {
@@ -263,15 +264,10 @@ public final class NetworkTraverser {
 					}
 					int bit = 1 << dir.ordinal();
 					wired |= bit;
-					// Live, not declared: a full store or a clogged machine takes nothing now, an empty store
-					// or a panel at night gives nothing. Dry runs, so nothing moves.
-					if (port.supportsInsertion()
-							&& EnergyTransactions.get().simulate(sim -> port.insert(Long.MAX_VALUE, sim)) > 0) {
-						take |= bit;
-					}
-					if (port.supportsExtraction() && giving.contains(pos)) {
-						emit |= bit;
-					}
+					// Moved, not declared nor merely possible: a full store or a clogged machine took nothing, an
+					// empty store or a panel at night gave nothing (N4: a dry-run insert said "would take").
+					take |= took.getOrDefault(pos, 0) & bit;
+					emit |= gave.getOrDefault(pos, 0) & bit;
 				}
 				faces.put(pos, NetworkTopology.packFaces(wired, take, emit));
 			}
