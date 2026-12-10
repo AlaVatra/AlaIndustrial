@@ -3,7 +3,7 @@
 # NOT build the mod and NOT upload anything to CurseForge — it only makes one
 # authenticated GET to the read-only game-versions endpoint, which simultaneously
 # proves the token is valid and shows whether CurseForge knows each Minecraft line
-# the mod ships for (the loop below: 26.2 and 26.3).
+# the mod ships for (the loop below: 26.3 and 26.4, MOD-1059).
 name: Verify CurseForge Token
 
 on:
@@ -31,7 +31,7 @@ jobs:
           fi
           echo "✅ Token is VALID — CurseForge accepted it."
           echo "Game-version entries returned: $(jq 'length' versions.json)"
-          for PAIR in 26.2:86297 26.3:88556; do
+          for PAIR in 26.3:88556 26.4:90730; do
             MC="${PAIR%%:*}"; MC_TYPE="${PAIR##*:}"
             jq -c --arg mc "$MC" '.[] | select(.name == $mc) | {id, name, slug, gameVersionTypeID}' versions.json
             ID=$(jq -er --arg mc "$MC" --argjson type "$MC_TYPE" '[.[] | select(.name == $mc and .gameVersionTypeID == $type)] | if length == 1 then .[0].id else error("ambiguous or missing Minecraft") end' versions.json)

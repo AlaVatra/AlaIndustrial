@@ -192,7 +192,7 @@ public final class IndustrializationNeoForge {
 	 * gametest instances can exist, i.e. only in dev where the listener below also runs), the
 	 * {@code RegisterGameTestsEvent} listener, and the MOD-084 foreign-energy stand-in capability.
 	 * In production the class is absent, no gametest instance is ever registered, so the codec type
-	 * is not needed either — the silent no-op is the correct behaviour, not a swallowed error.
+	 * is not needed either — the no-op (one debug line) is the correct behaviour, not a swallowed error.
 	 */
 	private static void bootstrapGameTests(IEventBus modBus) {
 		try {
@@ -201,6 +201,7 @@ public final class IndustrializationNeoForge {
 					.invoke(null, modBus);
 		} catch (ClassNotFoundException e) {
 			// Shipped jar: the gametest source set is not packed — nothing to register.
+			Industrialization.LOGGER.debug("Gametest bootstrap absent (shipped jar): no gametest wiring.");
 		} catch (ReflectiveOperationException e) {
 			// The class IS present (dev run) but the hook broke — that is a real wiring defect, not
 			// an expected environment difference. Fail loudly instead of silently losing the test lane.

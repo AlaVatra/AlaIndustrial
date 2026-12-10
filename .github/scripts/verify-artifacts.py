@@ -55,9 +55,10 @@ def validate_neoforge(jar: Path, version: str, minecraft: str) -> dict:
     return {"loader": "neoforge", "metadata_version": version}
 
 
-# A line ships a Forge jar exactly when its tree carries the Forge module (forge/build.gradle and forge/src), on
-# either Minecraft line. A Forge jar from a tree without the module, or a tree with it and no Forge jar, is a
-# release that does not match its own publication matrix.
+# A line ships a Forge jar exactly when its tree carries the Forge module (forge/build.gradle and forge/src) and does
+# not set forge_on_this_line=false (MOD-1059: Minecraft 26.4 keeps the module but has no Forge build). A Forge jar
+# from a line without Forge, or a line with Forge and no Forge jar, is a release that does not match its own
+# publication matrix.
 # Forge's bundled Mixin (0.8.7) knows compatibility levels up to JAVA_21; a config asking for more fails to load.
 FORGE_MAX_MIXIN_LEVEL = 21
 
@@ -86,7 +87,9 @@ def tree_has_forge(tree: Path) -> bool:
         raise SystemExit(f"artifact: {tree} carries the Forge module but gradle.properties has no forge_version"
                          if build else
                          f"artifact: gradle.properties in {tree} has a forge_version but the tree has no forge/ module")
-    return build
+    off = props.is_file() and bool(
+        re.search(r"^forge_on_this_line=false\s*$", props.read_text(encoding="utf-8"), re.M))
+    return build and not off
 
 
 def validate_forge(jar: Path, version: str, minecraft: str) -> dict:
@@ -134,10 +137,10 @@ def validate_forge(jar: Path, version: str, minecraft: str) -> dict:
 def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--version", required=True)
-    p.add_argument("--minecraft", required=True, choices=["26.2", "26.3"])
+    p.add_argument("--minecraft", required=True, choices=["26.3", "26.4"])  # the pair of MOD-1059; 26.2 is frozen
     p.add_argument("--fabric", required=True, type=Path)
     p.add_argument("--neoforge", required=True, type=Path)
-    p.add_argument("--forge", type=Path, help="required when the tree carries forge/, refused when it does not")
+    p.add_argument("--forge", type=Path, help="required when the line ships Forge, refused when it does not")
     p.add_argument("--tree", type=Path, default=Path("."), help="the release tree whose loader set is checked")
     p.add_argument("--output", required=True, type=Path)
     args = p.parse_args()
@@ -151,7 +154,8 @@ def main() -> int:
         raise SystemExit(f"artifact: the tree carries forge/, so Minecraft {args.minecraft} ships a Forge jar too; "
                          "pass --forge")
     if not has_forge and args.forge is not None:
-        raise SystemExit(f"artifact: a Forge jar for Minecraft {args.minecraft}, but the tree has no forge/ module")
+        raise SystemExit(f"artifact: a Forge jar for Minecraft {args.minecraft}, but the line ships no Forge "
+                         "(no forge/ module, or forge_on_this_line=false)")
     if args.forge is not None:
         loaders.append(("forge", args.forge, validate_forge))
 

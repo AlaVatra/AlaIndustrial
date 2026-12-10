@@ -1,12 +1,16 @@
 # Installed into the PUBLIC repo at: .github/workflows/release.yml
-# Triggered by pushing a release tag `vX.Y.Z-mc26.3` or `vX.Y.Z-mc26.2` (the axis-free
-# `vX.Y.Z` form remains valid only for the historical 26.2 releases). Builds every loader of the line,
+# Triggered by pushing a release tag `vX.Y.Z-mc26.4` or `vX.Y.Z-mc26.3` (MOD-1059, ADR-058: the pair is
+# 26.4 + 26.3; 26.2 is frozen and its tags keep their own copy of this file). Builds every loader of the line,
 # publishes one file per loader to CurseForge and one version per loader to Modrinth with a MARKDOWN
 # changelog, and creates one GitHub Release carrying every jar:
-#   * a tree that carries the Forge module (forge/build.gradle and forge/src): Fabric + NeoForge + Forge, six
-#     marketplace publications, on either Minecraft line;
-#   * a tree without it: Fabric + NeoForge, four. Half a module (one of the two without the other) is refused,
-#     and so is a Forge jar the tree does not account for.
+#   * a tree that ships Forge — it carries the Forge module (forge/build.gradle and forge/src) and does not set
+#     forge_on_this_line=false: Fabric + NeoForge + Forge, six marketplace publications (26.3);
+#   * a tree that does not: Fabric + NeoForge, four (26.4: no Forge build of that game version yet, MOD-1059).
+#     Half a module (one of the two without the other) is refused, and so is a Forge jar the tree does not
+#     account for.
+# Uploaded by hand instead (MOD-1059): Forge alone (the publish_forge input / PUBLISH_FORGE variable), or every
+# marketplace file of a line (the by_hand input / BY_HAND_LINES variable, e.g. the first 26.4 release). The run still
+# builds, tests and verifies every jar and creates the GitHub Release; publish-ids.json marks those files "by_hand".
 #
 # Why a direct API curl (not mc-publish/itsmeow) for CurseForge: mc-publish does
 # NOT send CurseForge's `changelogType`, so the Markdown never renders; itsmeow's
@@ -52,6 +56,15 @@ on:
         required: false
         type: boolean
         default: true
+      by_hand:
+        description: >-
+          Upload EVERY marketplace file of this run by hand (Fabric, NeoForge and Forge, Modrinth and CurseForge).
+          The jars are still built, checked and attached to the GitHub Release, and publish-ids.json marks them as
+          uploaded by hand. A tag push has no inputs; there the repository variable BY_HAND_LINES (Minecraft
+          versions, e.g. "26.4") does the same for the tags of those lines. Either one turns the uploads off.
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # needed to create the GitHub Release
@@ -80,8 +93,9 @@ concurrency:
 env:
   # Standard release mode: every loader of the line. Keep this explicit so accidental one-loader
   # releases cannot happen by editing individual upload steps. Emergency single-loader repairs should
-  # use a separate, deliberate workflow. The one switch is Forge's (the publish_forge input or the
-  # PUBLISH_FORGE repository variable): its file can be uploaded by hand while the others go from here.
+  # use a separate, deliberate workflow. Two switches only move uploads to the owner's hands: Forge's (the
+  # publish_forge input or the PUBLISH_FORGE repository variable) - its file by hand, the others from here; and a
+  # line's (the by_hand input or the BY_HAND_LINES repository variable) - every marketplace file of the run by hand.
   PUBLISH_LOADERS: all
 
 jobs:
@@ -108,8 +122,8 @@ jobs:
           # Anchored regex, NOT a `case` glob: in a glob `*` matches any character, so a
           # pattern like v[0-9]*.[0-9]*.[0-9]* happily accepts `v1.2.3; rm -rf /`. The tag
           # flows into later steps, so it must be pinned to exactly vMAJOR.MINOR.PATCH.
-          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-mc26\.[23])?$ ]]; then
-            echo "::error::'$TAG' is not a release tag (expected vX.Y.Z or vX.Y.Z-mc26.2 / vX.Y.Z-mc26.3). Select the tag under 'Use workflow from' -> Tags, or fill in the 'tag' input."
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-mc26\.[34]$ ]]; then
+            echo "::error::'$TAG' is not a release tag (expected vX.Y.Z-mc26.4 / vX.Y.Z-mc26.3). Select the tag under 'Use workflow from' -> Tags, or fill in the 'tag' input."
             exit 1
           fi
           echo "tag=$TAG"         >> "$GITHUB_OUTPUT"
@@ -135,19 +149,21 @@ jobs:
           VERSION=$(sed -n 's/^version=//p' gradle.properties | tr -d '\r')
           NF=$(sed -n 's/^neoforge_version=//p' gradle.properties | tr -d '\r')
           FG=$(sed -n 's/^forge_version=//p' gradle.properties | tr -d '\r')
-          [[ "$MC" == 26.2 || "$MC" == 26.3 ]] || { echo "::error::unsupported Minecraft $MC"; exit 1; }
+          FOL=$(sed -n 's/^forge_on_this_line=//p' gradle.properties | tr -d '\r[:space:]')
+          [[ "$MC" == 26.3 || "$MC" == 26.4 ]] || { echo "::error::unsupported Minecraft $MC"; exit 1; }
           [[ "$VERSION" == "$RELEASE_VERSION" ]] || { echo "::error::tag and project version differ"; exit 1; }
-          [[ "$RELEASE_TAG" == "v$VERSION-mc$MC" || ( "$MC" == 26.2 && "$RELEASE_TAG" == "v$VERSION" ) ]] || { echo "::error::tag and Minecraft version differ"; exit 1; }
+          [[ "$RELEASE_TAG" == "v$VERSION-mc$MC" ]] || { echo "::error::tag and Minecraft version differ"; exit 1; }
           echo "minecraft=$MC" >> "$GITHUB_OUTPUT"
           echo "identity=${RELEASE_TAG#v}" >> "$GITHUB_OUTPUT"
           TYPE=release
           [[ "$NF" != *-beta* ]] || TYPE=beta
           echo "neoforge_type=$TYPE" >> "$GITHUB_OUTPUT"
           # Forge: the tree decides, on either line. The module is forge/build.gradle plus forge/src plus a
-          # forge_version; one without the others is a broken sync, not a loader set.
+          # forge_version; one without the others is a broken sync, not a loader set. A line that sets
+          # forge_on_this_line=false keeps the module (and the key) but ships no Forge (MOD-1059: Minecraft 26.4).
           FORGE=false
           if [[ -f forge/build.gradle && -d forge/src ]]; then
-            FORGE=true
+            [[ "$FOL" == false ]] || FORGE=true
             [[ -n "$FG" ]] || { echo "::error::the tree carries forge/, but gradle.properties has no forge_version"; exit 1; }
           elif [[ -e forge ]]; then
             echo "::error::the tree carries half a Forge module (forge/build.gradle and forge/src must both exist)"; exit 1
@@ -183,26 +199,51 @@ jobs:
         id: mode
         env:
           FORGE: ${{ steps.game.outputs.forge }}
+          MC: ${{ steps.game.outputs.minecraft }}
           # Empty on a tag push (no inputs there); 'true' / 'false' on a dispatch.
           DISPATCH_FORGE: ${{ github.event.inputs.publish_forge }}
-          # Repository variable, empty unless set: the only switch a tag push can see.
+          DISPATCH_BY_HAND: ${{ github.event.inputs.by_hand }}
+          # Repository variables, empty unless set: the only switches a tag push can see.
           REPO_FORGE: ${{ vars.PUBLISH_FORGE }}
+          REPO_BY_HAND_LINES: ${{ vars.BY_HAND_LINES }}
         run: |
           for value in "$DISPATCH_FORGE" "$REPO_FORGE"; do
             case "$value" in ''|true|false) ;; *) echo "::error::publish_forge / PUBLISH_FORGE must be true or false (got '$value')"; exit 1 ;; esac
           done
+          case "$DISPATCH_BY_HAND" in ''|true|false) ;; *) echo "::error::by_hand must be true or false (got '$DISPATCH_BY_HAND')"; exit 1 ;; esac
+          # BY_HAND_LINES: Minecraft versions separated by spaces or commas. Anything else is a typo that would
+          # quietly publish a line meant for hand upload, so it stops the run before any upload.
+          HAND_LINE=false
+          for value in ${REPO_BY_HAND_LINES//,/ }; do
+            [[ "$value" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || { echo "::error::BY_HAND_LINES must list Minecraft versions such as 26.4 (got '$value')"; exit 1; }
+            [ "$value" != "$MC" ] || HAND_LINE=true
+          done
           # Off wins: a recovery dispatch with the default input must not undo a variable set to false.
           FORGE_SWITCH=true
           [ "$DISPATCH_FORGE" != false ] && [ "$REPO_FORGE" != false ] || FORGE_SWITCH=false
+          # By hand wins the same way: the input or the line's entry in the variable.
+          BY_HAND=false
+          [ "$DISPATCH_BY_HAND" != true ] && [ "$HAND_LINE" != true ] || BY_HAND=true
           case "${PUBLISH_LOADERS}" in
             all)
               PUBLISH_FORGE=false
               [ "$FORGE" != true ] || PUBLISH_FORGE="$FORGE_SWITCH"
-              echo "publish_fabric=true" >> "$GITHUB_OUTPUT"
-              echo "publish_neoforge=true" >> "$GITHUB_OUTPUT"
+              PUBLISH_OTHERS=true
+              if [ "$BY_HAND" = true ]; then
+                PUBLISH_OTHERS=false
+                PUBLISH_FORGE=false
+              fi
+              echo "publish_fabric=$PUBLISH_OTHERS" >> "$GITHUB_OUTPUT"
+              echo "publish_neoforge=$PUBLISH_OTHERS" >> "$GITHUB_OUTPUT"
               echo "publish_forge=$PUBLISH_FORGE" >> "$GITHUB_OUTPUT"
-              echo "Release mode: every loader of the line (Forge on this line: $FORGE, published here: $PUBLISH_FORGE)"
-              if [ "$FORGE" = true ] && [ "$PUBLISH_FORGE" = false ]; then
+              PUBLISH_ANY=false
+              [ "$PUBLISH_OTHERS" != true ] && [ "$PUBLISH_FORGE" != true ] || PUBLISH_ANY=true
+              echo "publish_any=$PUBLISH_ANY" >> "$GITHUB_OUTPUT"
+              echo "by_hand=$BY_HAND" >> "$GITHUB_OUTPUT"
+              echo "Release mode: every loader of the line (Forge on this line: $FORGE, published here: $PUBLISH_FORGE; every file by hand: $BY_HAND)"
+              if [ "$BY_HAND" = true ]; then
+                echo "::notice::Marketplace uploads are switched off for Minecraft $MC in this run: upload every jar of the GitHub Release to Modrinth and CurseForge by hand"
+              elif [ "$FORGE" = true ] && [ "$PUBLISH_FORGE" = false ]; then
                 echo "::notice::Forge is switched off for this run: upload the Forge jar of the GitHub Release to Modrinth and CurseForge by hand"
               fi
               ;;
@@ -298,7 +339,7 @@ jobs:
       #  2. the version in each filename matches the tag (catches a stale jar),
       #  3. each jar actually carries its loader's metadata — so the [Fabric] /
       #     [NeoForge] / [Forge] label can never be pinned to the wrong artifact,
-      #  4. the set of jars is the tree's own: a Forge jar exactly when the tree carries forge/.
+      #  4. the set of jars is the tree's own: a Forge jar exactly when the line ships Forge (verify-artifacts.py).
       - name: Resolve & validate artifacts
         id: meta
         env:
@@ -348,9 +389,11 @@ jobs:
           echo "NeoForge: $NEOFORGE_JAR"
           echo "Forge:    ${FORGE_JAR:-none, the tree has no forge/}"
 
-      # Exclude the obsolete legacy version group; ambiguous matches fail before uploads.
+      # Exclude the obsolete legacy version group; ambiguous matches fail before uploads. Not asked when this run
+      # uploads nothing (every file by hand): the answer would only be a way to fail.
       - name: Resolve CurseForge loader IDs
         id: loaders
+        if: steps.mode.outputs.publish_any == 'true'
         env:
           CF_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
           MC: ${{ steps.game.outputs.minecraft }}
@@ -364,8 +407,8 @@ jobs:
           # A name alone is not unique in this list, so the version type is matched too. These are the types
           # every earlier file of this project carries (gameVersionTypeIds on its CurseForge files page).
           case "$MC" in
+            26.4) MC_TYPE=90730 ;;   # MOD-1059: the type of the "26.4" entry on CurseForge (2026-12-09)
             26.3) MC_TYPE=88556 ;;
-            26.2) MC_TYPE=86297 ;;
             *) echo "::error::no CurseForge version type is known for Minecraft $MC"; exit 1 ;;
           esac
           echo "CurseForge entries named $MC:"
@@ -387,6 +430,7 @@ jobs:
       # file-level: Fabric requires Fabric API, NeoForge and Forge do not.
       - name: Check Modrinth upload targets
         id: modrinth
+        if: steps.mode.outputs.publish_any == 'true'
         env:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
           RELEASE_VERSION: ${{ steps.game.outputs.identity }}
@@ -569,6 +613,7 @@ jobs:
       # duplicate files because the upload API has no documented "list files" route.
       - name: Check CurseForge upload targets
         id: curseforge
+        if: steps.mode.outputs.publish_any == 'true'
         env:
           RELEASE_VERSION: ${{ steps.game.outputs.identity }}
         run: |
@@ -733,7 +778,8 @@ jobs:
       # A target skipped because it already existed is still named: Modrinth by looking its
       # version up by version_number, CurseForge as "preexisting" (its upload token cannot list
       # files). Never fails the release over bookkeeping: a missing id is written as null and
-      # the check falls back to the listing for that loader. A tree without forge/ records no forge keys.
+      # the check falls back to the listing for that loader. A loader whose upload was switched off for a hand upload
+      # is recorded "by_hand" (no ids). A tree without forge/ records no forge keys.
       - name: Record publication ids
         env:
           TAG: ${{ steps.rel.outputs.tag }}
@@ -744,6 +790,8 @@ jobs:
           CF_NEOFORGE_ID: ${{ steps.cf_neoforge.outputs.file_id }}
           MR_FORGE_ID: ${{ steps.mr_forge.outputs.id }}
           CF_FORGE_ID: ${{ steps.cf_forge.outputs.file_id }}
+          PUBLISH_FABRIC: ${{ steps.mode.outputs.publish_fabric }}
+          PUBLISH_NEOFORGE: ${{ steps.mode.outputs.publish_neoforge }}
           PUBLISH_FORGE: ${{ steps.mode.outputs.publish_forge }}
           FABRIC_JAR: ${{ steps.meta.outputs.fabric_jar }}
           NEOFORGE_JAR: ${{ steps.meta.outputs.neoforge_jar }}
@@ -761,47 +809,29 @@ jobs:
             if [[ "$1" =~ ^[0-9]+$ ]]; then jq -n --argjson id "$1" '{fileId: $id}'
             else jq -n '{fileId: null, preexisting: true}'; fi
           }
-          MF="$(modrinth_id "$MR_FABRIC_ID" "$VERSION+fabric")"
-          MN="$(modrinth_id "$MR_NEOFORGE_ID" "$VERSION+neoforge")"
-          [[ -n "$MF" && -n "$MN" ]] || echo "::warning::a Modrinth version id could not be resolved; recorded as null"
-          jq -n \
-            --arg tag "$TAG" \
-            --arg mf "$MF" --arg mfv "$VERSION+fabric" \
-            --arg mn "$MN" --arg mnv "$VERSION+neoforge" \
-            --argjson cff "$(cf_entry "$CF_FABRIC_ID")" \
-            --argjson cfn "$(cf_entry "$CF_NEOFORGE_ID")" \
-            --arg sf "$(sha256sum "$FABRIC_JAR" | cut -d' ' -f1)" \
-            --arg sn "$(sha256sum "$NEOFORGE_JAR" | cut -d' ' -f1)" \
-            '{
-              tag: $tag,
-              modrinth: {
-                fabric:   {id: (if $mf == "" then null else $mf end), version_number: $mfv},
-                neoforge: {id: (if $mn == "" then null else $mn end), version_number: $mnv}
-              },
-              curseforge: {fabric: $cff, neoforge: $cfn},
-              sha256: {fabric: $sf, neoforge: $sn}
-            }' > publish-ids.json
-          if [ -n "$FORGE_JAR" ]; then
-            MG="$(modrinth_id "$MR_FORGE_ID" "$VERSION+forge")"
-            # Forge switched off for this run: its files are uploaded by hand, so nothing here is evidence
-            # that they exist. by_hand tells the post-release check to look for the hand-uploaded files.
-            BY_HAND=false
-            CFG="$(cf_entry "$CF_FORGE_ID")"
-            if [ "$PUBLISH_FORGE" != true ]; then
-              BY_HAND=true
-              CFG="$(jq -n '{fileId: null, by_hand: true}')"
-            elif [[ -z "$MG" ]]; then
-              echo "::warning::the Modrinth Forge version id could not be resolved; recorded as null"
+          # record <loader> <jar> <published here: true|false> <Modrinth id of the upload step> <CurseForge file id>
+          record() {
+            local loader="$1" jar="$2" here="$3" id mr cf
+            if [ "$here" != true ]; then
+              # Switched off for this run (the by_hand switch, or Forge's): its files are uploaded by hand, so nothing
+              # here is evidence that they exist. by_hand tells the post-release check to look for those files.
+              mr="$(jq -n --arg v "$VERSION+$loader" '{id: null, version_number: $v, by_hand: true}')"
+              cf="$(jq -n '{fileId: null, by_hand: true}')"
+            else
+              id="$(modrinth_id "$4" "$VERSION+$loader")"
+              [[ -n "$id" ]] || echo "::warning::the Modrinth $loader version id could not be resolved; recorded as null"
+              mr="$(jq -n --arg id "$id" --arg v "$VERSION+$loader" '{id: (if $id == "" then null else $id end), version_number: $v}')"
+              cf="$(cf_entry "$5")"
             fi
-            jq --arg mg "$MG" --arg mgv "$VERSION+forge" \
-               --argjson cfg "$CFG" --argjson by_hand "$BY_HAND" \
-               --arg sg "$(sha256sum "$FORGE_JAR" | cut -d' ' -f1)" \
-               '.modrinth.forge = ({id: (if $mg == "" then null else $mg end), version_number: $mgv}
-                                   + (if $by_hand then {by_hand: true} else {} end))
-                | .curseforge.forge = $cfg | .sha256.forge = $sg' \
-               publish-ids.json > publish-ids.tmp
+            jq --arg l "$loader" --argjson mr "$mr" --argjson cf "$cf" --arg sha "$(sha256sum "$jar" | cut -d' ' -f1)" \
+               '.modrinth[$l] = $mr | .curseforge[$l] = $cf | .sha256[$l] = $sha' publish-ids.json > publish-ids.tmp
             mv publish-ids.tmp publish-ids.json
-          fi
+          }
+          jq -n --arg tag "$TAG" '{tag: $tag, modrinth: {}, curseforge: {}, sha256: {}}' > publish-ids.json
+          record fabric "$FABRIC_JAR" "$PUBLISH_FABRIC" "$MR_FABRIC_ID" "$CF_FABRIC_ID"
+          record neoforge "$NEOFORGE_JAR" "$PUBLISH_NEOFORGE" "$MR_NEOFORGE_ID" "$CF_NEOFORGE_ID"
+          # A tree without forge/ (or a line with forge_on_this_line=false) records no forge keys.
+          [ -z "$FORGE_JAR" ] || record forge "$FORGE_JAR" "$PUBLISH_FORGE" "$MR_FORGE_ID" "$CF_FORGE_ID"
           cat publish-ids.json
 
       # One GitHub Release carrying every loader jar of the line. mc-publish renders Markdown
