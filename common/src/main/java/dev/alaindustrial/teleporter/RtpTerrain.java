@@ -22,8 +22,9 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * server thread.
  *
  * <p>So {@link #noiseGroundY} asks the chunk GENERATOR instead of the world:
- * {@code ChunkGenerator#getBaseHeight} samples the terrain noise for a single column and generates
- * nothing. It cannot see trees, structures or anything a player has built, which is exactly why it is
+ * {@code ChunkGenerator#getFirstFreeHeight} samples the terrain noise for a single column and generates
+ * nothing (on every line: 26.3 answers it with its {@code getBaseHeight}, 26.4 removed that method and reads the
+ * topmost solid cell of the base column for every heightmap but the two {@code WORLD_SURFACE} ones). It cannot see trees, structures or anything a player has built, which is exactly why it is
  * only ever used to throw candidates away — the survivor is then measured properly by
  * {@link #safeFeetY}, which is the one that pays for a chunk.
  */
@@ -46,7 +47,7 @@ final class RtpTerrain implements RtpSiteFinder.Terrain {
 	@Override
 	public int noiseGroundY(int x, int z) {
 		ServerChunkCache chunks = level.getChunkSource();
-		return chunks.getGenerator().getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level,
+		return chunks.getGenerator().getFirstFreeHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level,
 				chunks.randomState());
 	}
 

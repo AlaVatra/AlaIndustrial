@@ -3,7 +3,7 @@ package dev.alaindustrial.client.screen;
 import dev.alaindustrial.menu.MachineMenu;
 import java.util.Objects;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -70,7 +70,7 @@ public abstract class ProgressMachineScreen<T extends MachineMenu> extends Layou
 			progFilled = 1;
 		}
 		if (progFilled > 0) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, texture,
+			graphics.blit(GuiPipeline.TEXTURED, texture,
 					x + progress.destX(), y + progress.destY(),
 					(float) progress.spriteU(), (float) progress.spriteV(),
 					progFilled, progress.spriteH(), TEX_SIZE, TEX_SIZE);

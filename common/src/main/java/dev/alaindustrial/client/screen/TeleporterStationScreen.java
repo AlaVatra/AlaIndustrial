@@ -4,10 +4,11 @@ import com.mojang.blaze3d.platform.InputConstants;
 import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.menu.TeleporterStationMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
@@ -93,7 +94,7 @@ public class TeleporterStationScreen extends AbstractContainerScreen<TeleporterS
 	 * suffix appears and disappears with the switch, so its width is not something init() can know.
 	 */
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		Component header = header();
 		graphics.text(this.font, header, (this.imageWidth - this.font.width(header)) / 2,
 				this.titleLabelY, GuiStyle.TEXT, false);
@@ -102,17 +103,17 @@ public class TeleporterStationScreen extends AbstractContainerScreen<TeleporterS
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+	public void extractBackground(GuiGraphicsExtractor graphics) {
 		int x = this.leftPos;
 		int y = this.topPos;
 
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0.0F, 0.0F, PANEL_W, PANEL_H, TEX_SIZE, TEX_SIZE);
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0.0F, 0.0F, PANEL_W, PANEL_H, TEX_SIZE, TEX_SIZE);
 
 		// Jump fund. The fraction arrives as permille — raw EU (500 000) would not survive a 16-bit
 		// DataSlot, which is the bug the solar panel's evolution bar already found once.
 		int fill = TRACK_W * this.menu.getEnergyPermille() / 1000;
 		if (fill > 0) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x + TRACK_X, y + TRACK_Y,
+			graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x + TRACK_X, y + TRACK_Y,
 					(float) FILL_U, (float) FILL_V, fill, TRACK_H, TEX_SIZE, TEX_SIZE);
 		}
 
@@ -122,7 +123,7 @@ public class TeleporterStationScreen extends AbstractContainerScreen<TeleporterS
 
 		// Privacy control, drawn from the art's own two states.
 		int v = this.menu.isPrivate() ? BTN_PRIVATE_V : BTN_PUBLIC_V;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x + BTN_X, y + BTN_Y,
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x + BTN_X, y + BTN_Y,
 				0.0F, (float) v, BTN_W, BTN_H, TEX_SIZE, TEX_SIZE);
 		Component label = this.menu.isPrivate()
 				? Component.translatable("gui.alaindustrial.teleporter.private")
@@ -135,7 +136,7 @@ public class TeleporterStationScreen extends AbstractContainerScreen<TeleporterS
 
 		if (this.menu.isOwner()) {
 			int lockH = unlocked ? LOCK_OPEN_H : LOCK_CLOSED_H;
-			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x + LOCK_X, y + LOCK_BASELINE - lockH,
+			graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x + LOCK_X, y + LOCK_BASELINE - lockH,
 					(float) (unlocked ? LOCK_OPEN_U : LOCK_CLOSED_U),
 					(float) (unlocked ? LOCK_OPEN_V : LOCK_CLOSED_V),
 					LOCK_W, lockH, TEX_SIZE, TEX_SIZE);
@@ -161,7 +162,8 @@ public class TeleporterStationScreen extends AbstractContainerScreen<TeleporterS
 				&& isOverLock(event.x(), event.y())) {
 			unlocked = !unlocked;
 			this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(
-					unlocked ? SoundEvents.IRON_TRAPDOOR_OPEN : SoundEvents.IRON_TRAPDOOR_CLOSE, 1.0F));
+					Holder.direct(unlocked ? SoundEvents.IRON_TRAPDOOR_OPEN : SoundEvents.IRON_TRAPDOOR_CLOSE),
+					1.0F, 0.25F));
 			return true;
 		}
 		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && canToggle()
@@ -169,7 +171,7 @@ public class TeleporterStationScreen extends AbstractContainerScreen<TeleporterS
 			this.minecraft.gameMode.handleInventoryButtonClick(
 					this.menu.containerId, TeleporterStationMenu.BUTTON_TOGGLE_PRIVACY);
 			this.minecraft.getSoundManager().play(
-					SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+					SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F));
 			// Snap shut behind the change: the next flip has to be asked for again.
 			unlocked = false;
 			return true;

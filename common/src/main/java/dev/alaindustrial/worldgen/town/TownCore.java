@@ -1,5 +1,6 @@
 package dev.alaindustrial.worldgen.town;
 
+import dev.alaindustrial.compat.LineStructures;
 import dev.alaindustrial.registry.ModContent;
 import dev.alaindustrial.settlement.SettlementRegistry;
 import dev.alaindustrial.settlement.SettlementStyle;
@@ -50,7 +51,7 @@ final class TownCore {
 		if (server == null || !(piece.getElement() instanceof SinglePoolElement single)) {
 			return;
 		}
-		StructureTemplate template = templates.getOrCreate(single.getTemplateLocation());
+		StructureTemplate template = LineStructures.template(templates, single.getTemplateLocation());
 		StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(piece.getRotation());
 		for (StructureTemplate.StructureBlockInfo core : template.filterBlocks(piece.getPosition(), settings,
 				ModContent.SETTLEMENT_CORE.get())) {

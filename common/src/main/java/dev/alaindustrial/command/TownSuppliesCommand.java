@@ -4,6 +4,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.alaindustrial.block.HorizontalMachineBlock;
 import dev.alaindustrial.block.entity.DiamondChestBlockEntity;
+import dev.alaindustrial.compat.CommandArgs;
 import dev.alaindustrial.registry.ModContent;
 import dev.alaindustrial.settlement.Settlement;
 import dev.alaindustrial.settlement.SettlementRegistry;
@@ -52,7 +53,7 @@ public final class TownSuppliesCommand {
 	/** The {@code supplies} branch of {@code /ala town}; public so a gametest can run it on a dispatcher of its own. */
 	public static LiteralArgumentBuilder<CommandSourceStack> tree() {
 		return Commands.literal("supplies")
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.requires(CommandArgs.gamemasters())
 				.executes(ctx -> run(ctx.getSource()));
 	}
 

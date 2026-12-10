@@ -46,7 +46,7 @@ public class ApiaryDroneStationMenu extends MachineMenu {
 	@Override
 	protected void addMachineSlots() {
 		Container container = machine;
-		addSlot(new Slot(container, ApiaryDroneStationBlockEntity.MAP_SLOT, MAP_X, MAP_Y) {
+		addSlot(new Slot(container, ApiaryDroneStationBlockEntity.MAP_SLOT, MAP_X, MAP_Y, Slot.Section.CONTAINER) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return getItem().isEmpty() && stack.is(ModContent.APIARY_MAP.get());
@@ -58,7 +58,7 @@ public class ApiaryDroneStationMenu extends MachineMenu {
 			}
 		});
 		for (int i = 0; i < ApiaryRules.BAYS; i++) {
-			addSlot(new Slot(container, ApiaryDroneStationBlockEntity.BAY_SLOT_START + i, BAY_X[i], BAY_Y[i]) {
+			addSlot(new Slot(container, ApiaryDroneStationBlockEntity.BAY_SLOT_START + i, BAY_X[i], BAY_Y[i], Slot.Section.CONTAINER) {
 				@Override
 				public boolean mayPlace(ItemStack stack) {
 					return getItem().isEmpty() && stack.is(ModContent.APIARY_DRONE.get());

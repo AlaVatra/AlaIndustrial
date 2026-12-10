@@ -63,11 +63,24 @@ class NeoForgeBackendAgnosticRenderingTest {
 		// having nothing to complain about.
 		assertTrue(productionClasses.contain("dev.alaindustrial.registry.neoforge.ModBlocksNeoForge"),
 				"NeoForge production classes must be on this lane's classpath, or the rule below is vacuous");
-		assertTrue(productionClasses.contain("dev.alaindustrial.client.compat.jei.MachineInfoJeiCategory"),
-				"the JEI compat layer is drawing code this rule has to reach — if it is not imported, a "
-						+ "zone that needs guarding is being skipped. Since MOD-558 it lives in common/, "
-						+ "which this module compiles into its own output, so its absence here would mean "
-						+ "the common sources stopped reaching this lane at all");
+		assertTrue(productionClasses.contain("dev.alaindustrial.client.render.RootInspectionRenderer"),
+				"the common renderers are drawing code this rule has to reach — this module compiles "
+						+ "common/src/main/java into its own output, so their absence here would mean the common "
+						+ "sources stopped reaching this lane at all");
+		// The JEI compat layer is drawing code too, but a line with `recipe_viewers=false` (MOD-1059) compiles neither
+		// JEI nor the layer: it is required exactly when the JEI API is on this lane's classpath.
+		if (JeiOnClasspath.PRESENT) {
+			assertTrue(productionClasses.contain("dev.alaindustrial.client.compat.jei.MachineInfoJeiCategory"),
+					"the JEI API is on this lane's classpath but the JEI compat layer was not imported — a zone "
+							+ "that needs guarding is being skipped. Since MOD-558 it lives in common/, which this "
+							+ "module compiles into its own output");
+		}
+	}
+
+	/** Whether this line builds with the recipe viewers: the JEI API is then on the test classpath. */
+	private static final class JeiOnClasspath {
+		static final boolean PRESENT = NeoForgeBackendAgnosticRenderingTest.class.getClassLoader()
+				.getResource("mezz/jei/api/IModPlugin.class") != null;
 	}
 
 	@Test

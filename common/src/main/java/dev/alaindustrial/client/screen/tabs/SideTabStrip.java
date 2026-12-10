@@ -2,8 +2,8 @@ package dev.alaindustrial.client.screen.tabs;
 
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
 /**
@@ -63,7 +63,7 @@ public final class SideTabStrip {
 			Identifier sprite = i == 0 && topOffset == 0
 					? (isSelected ? TOP_SELECTED : TOP)
 					: (isSelected ? MIDDLE_SELECTED : MIDDLE);
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, TAB_W, TAB_H);
+			graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, TAB_W, TAB_H);
 			graphics.item(pages.get(i).icon(), x + ICON_X, y + ICON_Y);
 			int badge = isSelected ? 0 : pages.get(i).badgeColour();
 			if (badge != 0) {

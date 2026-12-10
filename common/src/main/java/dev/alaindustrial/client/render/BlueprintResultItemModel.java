@@ -2,9 +2,7 @@ package dev.alaindustrial.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.serialization.MapCodec;
-import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.item.assembler.AssemblyBlueprintItem;
-import dev.alaindustrial.mixin.client.ItemModelsAccessor;
 import dev.alaindustrial.mixin.client.ItemStackRenderStateAccessor;
 import dev.alaindustrial.mixin.client.LayerRenderStateAccessor;
 import java.util.ArrayList;
@@ -79,12 +77,6 @@ public final class BlueprintResultItemModel implements ItemModel {
 
 	private BlueprintResultItemModel(Matrix4fc transformation) {
 		this.transformation = transformation;
-	}
-
-	/** Adds the type to the vanilla late-bound registry. Called from both loaders' client init. */
-	public static void register() {
-		ItemModelsAccessor.alaindustrial$idMapper()
-				.put(Industrialization.id(TYPE_PATH), Unbaked.MAP_CODEC);
 	}
 
 	@Override

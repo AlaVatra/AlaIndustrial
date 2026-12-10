@@ -1,10 +1,10 @@
 package dev.alaindustrial.command;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.alaindustrial.block.entity.AbstractGeneratorBlockEntity;
+import dev.alaindustrial.compat.CommandArgs;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -25,9 +25,9 @@ final class WearCommand {
 
 	static LiteralArgumentBuilder<CommandSourceStack> tree() {
 		return Commands.literal("wear")
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-				.then(Commands.argument("percent", IntegerArgumentType.integer(0, 100))
-						.executes(ctx -> run(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "percent"))));
+				.requires(CommandArgs.gamemasters())
+				.then(Commands.argument("percent", CommandArgs.integer(0, 100))
+						.executes(ctx -> run(ctx.getSource(), CommandArgs.getInteger(ctx, "percent"))));
 	}
 
 	private static int run(CommandSourceStack source, int percent) throws CommandSyntaxException {

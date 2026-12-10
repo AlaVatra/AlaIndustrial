@@ -3,9 +3,9 @@ package dev.alaindustrial.client.screen;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.alaindustrial.menu.AbstractScrollingChestMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -97,13 +97,13 @@ public abstract class AbstractStorageScreen<M extends AbstractScrollingChestMenu
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(graphics, mouseX, mouseY, partialTick);
-		graphics.blit(RenderPipelines.GUI_TEXTURED, texture, this.leftPos, this.topPos, 0.0F, 0.0F,
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
+		graphics.blit(GuiPipeline.TEXTURED, texture, this.leftPos, this.topPos, 0.0F, 0.0F,
 				this.imageWidth, this.imageHeight, TEX_W, TEX_H);
 		if (scrollable) {
 			int u = this.menu.isScrollable() ? THUMB_U : THUMB_DISABLED_U;
-			graphics.blit(RenderPipelines.GUI_TEXTURED, texture,
+			graphics.blit(GuiPipeline.TEXTURED, texture,
 					this.leftPos + THUMB_X, this.topPos + GRID_TOP_Y + thumbOffset(),
 					(float) u, (float) THUMB_V, THUMB_W, THUMB_H, TEX_W, TEX_H);
 		}

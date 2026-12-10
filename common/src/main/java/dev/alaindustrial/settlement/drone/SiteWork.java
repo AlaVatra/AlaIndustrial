@@ -28,7 +28,7 @@ final class SiteWork {
 	 * does not fit falls where the block stood.
 	 */
 	static void keepSpoil(ServerLevel level, BlockPos pos, BlockState world, DispatcherBuffer buffer) {
-		for (ItemStack drop : Block.getDrops(world, level, pos, null)) {
+		for (ItemStack drop : Block.getDrops(world, level, pos, null, null, ItemStack.EMPTY)) {
 			ItemStack rest = buffer.insert(drop);
 			if (!rest.isEmpty()) {
 				Block.popResource(level, pos, rest);

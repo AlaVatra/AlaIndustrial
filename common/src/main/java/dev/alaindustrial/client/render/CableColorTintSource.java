@@ -3,9 +3,7 @@ package dev.alaindustrial.client.render;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.block.CableColors;
-import dev.alaindustrial.mixin.client.ItemTintSourcesAccessor;
 import dev.alaindustrial.registry.ModDataComponents;
 import net.minecraft.client.color.item.ItemTintSource;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -30,9 +28,8 @@ public record CableColorTintSource(float brighten) implements ItemTintSource {
 			Codec.FLOAT.optionalFieldOf("brighten", 1.0f).forGetter(CableColorTintSource::brighten))
 			.apply(i, CableColorTintSource::new));
 
-	public static void register() {
-		ItemTintSourcesAccessor.alaindustrial$idMapper().put(Industrialization.id("cable_color"), MAP_CODEC);
-	}
+	/** The {@code type} this source is written under in {@code assets/.../items/*.json}. */
+	public static final String TYPE_PATH = "cable_color";
 
 	@Override
 	public int calculate(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity entity) {

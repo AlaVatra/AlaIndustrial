@@ -80,6 +80,9 @@ public final class FluidTankScenarios {
 								"tc_fluid_tank001_fun03_mod_fluid_bucket_round_trips_and_mob_bucket_is_refused")
 						.fabricId("FluidTankGameTest",
 								"tcFluidTank001Fun03_modFluidBucketRoundTripsAndMobBucketIsRefused")
+						.ticks(20, 40),
+				RosterEntry.of(FluidTankScenarios::tcFluidTank001Per03_legacyFlowingOilReadsAsOil,
+								"tc_fluid_tank001_per03_legacy_flowing_oil_reads_as_oil")
 						.ticks(20, 40));
 
 		private Roster() {}
@@ -204,6 +207,52 @@ public final class FluidTankScenarios {
 		placedCopy.applyComponents(components, DataComponentPatch.EMPTY);
 		if (!placedCopy.fluidTank.fluid.is(Fluids.WATER) || placedCopy.fluidTank.amount != 3_750) {
 			helper.fail("placed tank did not restore its item component");
+		}
+		helper.succeed();
+	}
+
+	/**
+	 * MOD-1059 — a tank saved on Minecraft 26.3 with the id of oil's flowing form keeps its oil on 26.4, where that
+	 * fluid is gone: the block entity's {@code <prefix>Fluid} string and the portable item component both name
+	 * {@code alaindustrial:flowing_oil}, and both read back as oil with the amount intact
+	 * ({@code LegacyFluidIds} through {@code RegistryLegacyFluidIdMixin}).
+	 */
+	public static void tcFluidTank001Per03_legacyFlowingOilReadsAsOil(GameTestHelper helper) {
+		FluidTankBlockEntity tank = place(helper);
+		tank.fluidTank.fluid = FluidHolder.of(ModContent.OIL.get());
+		tank.fluidTank.amount = 2_500;
+		CompoundTag tag = tank.saveCustomOnly(helper.getLevel().registryAccess());
+		String saved = BuiltInRegistries.FLUID.getKey(ModContent.OIL.get()).toString();
+		int rewritten = 0;
+		for (String key : List.copyOf(tag.keySet())) {
+			if (key.endsWith("Fluid") && saved.equals(tag.getStringOr(key, ""))) {
+				tag.putString(key, "alaindustrial:flowing_oil");
+				rewritten++;
+			}
+		}
+		if (rewritten != 1) {
+			helper.fail("expected one saved fluid id " + saved + " in the tank's data, found " + rewritten + ": "
+					+ tag);
+			return;
+		}
+		FluidTankBlockEntity legacy = new FluidTankBlockEntity(tank.getBlockPos(), tank.getBlockState());
+		legacy.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING,
+				helper.getLevel().registryAccess(), tag));
+		if (!legacy.fluidTank.fluid.is(ModContent.OIL.get()) || legacy.fluidTank.amount != 2_500) {
+			helper.fail("a tank saved with alaindustrial:flowing_oil read back as " + legacy.fluidTank.fluid + " x "
+					+ legacy.fluidTank.amount + ", not 2500 mB of oil");
+			return;
+		}
+
+		CompoundTag component = new CompoundTag();
+		component.putString("fluid", "alaindustrial:flowing_oil");
+		component.putLong("amount", FluidAmounts.BUCKET);
+		FluidTankContents decoded = FluidTankContents.CODEC.parse(NbtOps.INSTANCE, component).result().orElse(null);
+		if (decoded == null || decoded.fluid().value() != ModContent.OIL.get()
+				|| decoded.amount() != FluidAmounts.BUCKET) {
+			helper.fail("a tank item component naming alaindustrial:flowing_oil decoded as " + decoded
+					+ ", not one bucket of oil");
+			return;
 		}
 		helper.succeed();
 	}

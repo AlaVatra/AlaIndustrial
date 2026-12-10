@@ -2,12 +2,12 @@ package dev.alaindustrial.block;
 
 import dev.alaindustrial.block.entity.MobWheelBlockEntity;
 import dev.alaindustrial.block.entity.MobWheelRoster;
+import dev.alaindustrial.compat.LineSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -21,7 +21,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -141,7 +140,7 @@ public abstract class MobWheelMemberBlock extends Block {
 
 	/**
 	 * The wood family a stack of planks names — {@code oak} for {@code minecraft:oak_planks} — or {@code null}
-	 * when the stack is not the planks of a vanilla {@link WoodType} (D2: the families are never listed by hand).
+	 * when the stack is not the planks of a vanilla wood family (D2: the families are never listed by hand).
 	 */
 	@Nullable
 	public static String woodOfPlanks(ItemStack stack) {
@@ -153,7 +152,17 @@ public abstract class MobWheelMemberBlock extends Block {
 			return null;
 		}
 		String wood = id.getPath().substring(0, id.getPath().length() - "_planks".length());
-		return WoodType.values().anyMatch(type -> type.name().equals(wood)) ? wood : null;
+		return isWoodFamily(wood) ? wood : null;
+	}
+
+	/**
+	 * Whether {@code family} names a vanilla wood family: Minecraft has an item {@code minecraft:<family>_planks}.
+	 * 26.4 dropped the {@code WoodType} lookup, and the planks items are exactly the vanilla wood families, so
+	 * the item registry answers instead - still without a list kept by hand (D2).
+	 */
+	public static boolean isWoodFamily(String family) {
+		Identifier planks = Identifier.tryBuild(Identifier.DEFAULT_NAMESPACE, family + "_planks");
+		return planks != null && BuiltInRegistries.ITEM.containsKey(planks);
 	}
 
 	/**
@@ -175,7 +184,7 @@ public abstract class MobWheelMemberBlock extends Block {
 		if (!level.isClientSide()) {
 			drive.setWood(wood);
 			stack.consume(1, player);
-			level.playSound(null, controller, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1.0f, 1.0f);
+			level.playSound(null, controller, LineSounds.woodPlace(), SoundSource.BLOCKS, 1.0f, 1.0f);
 		}
 		return InteractionResult.SUCCESS;
 	}

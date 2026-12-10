@@ -9,7 +9,7 @@ import dev.alaindustrial.registry.ModContent;
 import dev.alaindustrial.registry.ModDataComponents;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
@@ -168,7 +168,7 @@ public class TodoClipboardBlockEntity extends BlockEntity implements MenuProvide
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider provider) {
 		return saveWithoutMetadata(provider);
 	}
 

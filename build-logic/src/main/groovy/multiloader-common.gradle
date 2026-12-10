@@ -71,6 +71,27 @@ tasks.withType(JavaCompile).configureEach {
     options.compilerArgs << '-Xlint:deprecation' << '-Xmaxwarns' << '2000' << '-Xmaxerrs' << '5000'
 }
 
+// MOD-1059 — the recipe-viewer integration (JEI, REI and the Fabric ModMenu button) per Minecraft line. A line
+// whose game version has no JEI/REI build yet sets `recipe_viewers=false` in gradle.properties: the viewer
+// packages, wherever a subproject compiles them (common/ itself, or its sources replayed into a loader through
+// `commonJava`), and the tests that read them leave every compile, javadoc and sources jar. The dependency
+// lines are dropped by the same flag in each build.gradle (`recipeViewersOn`), and fabric/build.gradle strips
+// the matching fabric.mod.json entrypoints. The shared viewer-neutral layer (client/compat/*.java) and the
+// WTHIT plugin stay. With `true` (or no key) nothing changes.
+project.ext.recipeViewersOn = (project.findProperty('recipe_viewers') ?: 'true').toString().toBoolean()
+if (!recipeViewersOn) {
+    def viewerSources = [
+            'dev/alaindustrial/client/compat/jei/**',      // JEI plugin (common) + NeoForge entry point and L1.5 golden
+            'dev/alaindustrial/client/compat/rei/**',      // REI client plugin (common) + NeoForge entry point
+            'dev/alaindustrial/compat/rei/**',             // REI server-side display filler + NeoForge entry point
+            'dev/alaindustrial/compat/modmenu/**',         // Fabric ModMenu config button
+            'dev/alaindustrial/client/compat/ReiTabOrderTest.java', // L1: reads the REI/JEI adapter sources
+    ]
+    tasks.withType(JavaCompile).configureEach { exclude(viewerSources) }
+    tasks.withType(Javadoc).configureEach { exclude(viewerSources) }
+    tasks.matching { it.name == 'sourcesJar' }.configureEach { exclude(viewerSources) }
+}
+
 tasks.withType(Jar).configureEach {
     from(rootProject.file('LICENSE')) {
         rename { "${it}_${mod_name}" }

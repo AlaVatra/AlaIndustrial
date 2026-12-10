@@ -1,11 +1,11 @@
 package dev.alaindustrial.block;
 
 import dev.alaindustrial.block.entity.MonitorCoreBlockEntity;
+import dev.alaindustrial.compat.LineSounds;
 import dev.alaindustrial.core.monitor.MonitorNetworkManager;
 import dev.alaindustrial.item.misc.CapacityCardItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -80,7 +80,7 @@ public class MonitorCoreBlock extends HorizontalMachineBlock {
 				if (!player.hasInfiniteMaterials()) {
 					stack.shrink(1);
 				}
-				level.playSound(null, pos, SoundEvents.LODESTONE_PLACE, SoundSource.BLOCKS, 0.7f, 1.6f);
+				level.playSound(null, pos, LineSounds.lodestonePlace(), SoundSource.BLOCKS, 0.7f, 1.6f);
 				return InteractionResult.SUCCESS;
 			}
 			// Rack full: say so rather than eating the click in silence.

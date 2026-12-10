@@ -46,7 +46,11 @@ public final class FluidAttributesSnapshotScenarios {
 		Facts facts(Fluid fluid, GameTestHelper helper);
 	}
 
-	/** The fourteen fluids, in registration order. */
+	/**
+	 * The eight fluids in registration order, each world fluid followed by its 26.3 flowing id: since 26.4 that id
+	 * is no longer registered and reads back as the fluid it became ({@code LegacyFluidIds}), so its line reports
+	 * that fluid (MOD-1059).
+	 */
 	static final List<String> FLUIDS = List.of("oil", "flowing_oil", "diesel", "flowing_diesel",
 			"fuel_oil", "flowing_fuel_oil", "biofuel", "flowing_biofuel", "nutrient_solution",
 			"flowing_nutrient_solution", "honey", "flowing_honey", "steam", "experience");
@@ -78,8 +82,8 @@ public final class FluidAttributesSnapshotScenarios {
 	}
 
 	/**
-	 * Every form of every {@link ModFluidsManifest#FLUIDS} entry reports the entry's own viscosity,
-	 * temperature, {@code density <= 0} and description key (MOD-728).
+	 * Every {@link ModFluidsManifest#FLUIDS} entry, looked up by its id and by its 26.3 flowing id, reports the
+	 * entry's own viscosity, temperature, {@code density <= 0} and description key (MOD-728, MOD-1059).
 	 */
 	public static void attributesFollowTheManifest(GameTestHelper helper, FactsProbe probe) {
 		List<String> wrong = new ArrayList<>();

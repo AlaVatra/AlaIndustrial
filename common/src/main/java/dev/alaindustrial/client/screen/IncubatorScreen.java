@@ -10,7 +10,7 @@ import dev.alaindustrial.registry.ModContent;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -91,7 +91,7 @@ public class IncubatorScreen extends MachineScreen<IncubatorMenu> {
 			fill = 1;
 		}
 		if (fill > 0) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+			graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
 					x + ARROW_X, y + ARROW_Y, (float) ARROW_SU, (float) ARROW_SV,
 					fill, ARROW_H, TEX_SIZE, TEX_SIZE);
 		}
@@ -132,8 +132,8 @@ public class IncubatorScreen extends MachineScreen<IncubatorMenu> {
 	}
 
 	@Override
-	public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractContents(graphics, mouseX, mouseY, partialTick);
+	public void extractContents(GuiGraphicsExtractor graphics) {
+		super.extractContents(graphics);
 		// The band between the two slot rows, clear of the energy bar on the left: 150 pixels of room,
 		// which is what the atlas was made taller for.
 		graphics.text(this.font, statusLine(), this.leftPos + STATUS_X, this.topPos + STATUS_Y,

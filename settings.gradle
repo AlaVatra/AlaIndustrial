@@ -137,6 +137,10 @@ include('neoforge')
 // MinecraftForge (MOD-962): the third loader on both Minecraft lines, part of `build` and `verifyAll` like the
 // other two. Included only where the module exists, so a tree without `forge/` still configures. Emergency
 // opt-out, e.g. while the Forge toolchain is unreachable: -PwithoutForge.
-if (file('forge/build.gradle').isFile() && !gradle.startParameter.projectProperties.containsKey('withoutForge')) {
+// A line with no Forge build of its game version sets `forge_on_this_line=false` in gradle.properties (MOD-1059:
+// Minecraft 26.4 has no MinecraftForge yet); the module then stays out of the build without a flag on every command.
+def forgeOnThisLine = providers.gradleProperty('forge_on_this_line').getOrElse('true').toBoolean()
+if (forgeOnThisLine && file('forge/build.gradle').isFile()
+        && !gradle.startParameter.projectProperties.containsKey('withoutForge')) {
     include('forge')
 }

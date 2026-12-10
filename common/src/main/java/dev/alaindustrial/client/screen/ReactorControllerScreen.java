@@ -156,7 +156,7 @@ public class ReactorControllerScreen extends MachineScreen<ReactorControllerMenu
 
 	/** Only the open tab's name. No block title and no "Inventory" — there is no inventory. */
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		graphics.text(this.font, pages.get(selected).title(), TITLE_X, TITLE_Y, TITLE_COLOUR, false);
 	}
 
@@ -229,7 +229,8 @@ public class ReactorControllerScreen extends MachineScreen<ReactorControllerMenu
 			int tab = tabAt(event.x(), event.y());
 			if (tab >= 0) {
 				if (tab != selected) {
-					this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+					this.minecraft.getSoundManager()
+							.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F));
 				}
 				selectPage(tab);
 				return true;

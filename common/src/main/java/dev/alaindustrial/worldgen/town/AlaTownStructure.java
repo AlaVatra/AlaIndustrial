@@ -7,6 +7,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.compat.LineStructures;
+import dev.alaindustrial.compat.LineWorldgen;
 import dev.alaindustrial.registry.ModDataRegistries;
 import dev.alaindustrial.settlement.SettlementStyle;
 import dev.alaindustrial.settlement.SettlementTerritory;
@@ -14,20 +15,19 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.IntFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.WorldGenerationContext;
 import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
@@ -150,8 +150,8 @@ public final class AlaTownStructure extends Structure {
 	protected Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
 		noteStyle(context.registryAccess());
 		ChunkPos chunk = context.chunkPos();
-		int height = startHeight.sample(context.random(),
-				new WorldGenerationContext(context.chunkGenerator(), context.heightAccessor()));
+		int height = LineWorldgen.sampleHeight(startHeight, context.random(), context.chunkGenerator(),
+				context.heightAccessor());
 		BlockPos start = new BlockPos(chunk.getMinBlockX(), height, chunk.getMinBlockZ());
 		Optional<GenerationStub> jigsaw = JigsawPlacement.addPieces(context, startPool, Optional.empty(), size, start,
 				useExpansionHack, projectStartToHeightmap, maxDistanceFromCenter, PoolAliasLookup.EMPTY,
@@ -239,10 +239,10 @@ public final class AlaTownStructure extends Structure {
 
 	/** Whether the topmost non-air block of the generator's column at ({@code x}, {@code z}) holds a fluid. */
 	private static boolean isWater(GenerationContext context, int x, int z) {
-		NoiseColumn column = context.chunkGenerator().getBaseColumn(x, z, context.heightAccessor(),
-				context.randomState());
+		IntFunction<BlockState> column = LineWorldgen.baseColumn(context.chunkGenerator(), x, z,
+				context.heightAccessor(), context.randomState());
 		for (int y = context.heightAccessor().getMaxY(); y >= context.heightAccessor().getMinY(); y--) {
-			BlockState state = column.getBlock(y);
+			BlockState state = column.apply(y);
 			if (!state.isAir()) {
 				return !state.getFluidState().isEmpty();
 			}
@@ -251,7 +251,7 @@ public final class AlaTownStructure extends Structure {
 	}
 
 	/** Logs once per style that this town's style is not in the registry; the town is placed either way. */
-	private void noteStyle(RegistryAccess access) {
+	private void noteStyle(HolderGetter.Provider access) {
 		boolean known = access.lookup(ModDataRegistries.SETTLEMENT_STYLE).flatMap(styles -> styles.get(style))
 				.isPresent();
 		if (!known && MISSING_STYLES.add(style)) {

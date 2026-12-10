@@ -11,13 +11,12 @@ import java.util.Optional;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
@@ -75,8 +74,8 @@ public final class UpgradePanelController implements ScreenOverlay {
 			int screenHeight) {
 		this.host = host;
 		this.menu = menu;
-		this.panelDX = Mth.clamp(AlaClientConfig.upgradePanelDX, minPanelDX(leftPos), maxPanelDX(leftPos, screenWidth));
-		this.panelDY = Mth.clamp(AlaClientConfig.upgradePanelDY, minPanelDY(topPos), maxPanelDY(topPos, screenHeight));
+		this.panelDX = clamp(AlaClientConfig.upgradePanelDX, minPanelDX(leftPos), maxPanelDX(leftPos, screenWidth));
+		this.panelDY = clamp(AlaClientConfig.upgradePanelDY, minPanelDY(topPos), maxPanelDY(topPos, screenHeight));
 		this.menu.repositionUpgradeSlots(this.panelDX, this.panelDY);
 	}
 
@@ -117,8 +116,8 @@ public final class UpgradePanelController implements ScreenOverlay {
 	}
 
 	public void dragTo(double mouseX, double mouseY, int leftPos, int topPos, int screenWidth, int screenHeight) {
-		int newDX = Mth.clamp((int) Math.round(mouseX - this.grabX), minPanelDX(leftPos), maxPanelDX(leftPos, screenWidth));
-		int newDY = Mth.clamp((int) Math.round(mouseY - this.grabY), minPanelDY(topPos), maxPanelDY(topPos, screenHeight));
+		int newDX = clamp((int) Math.round(mouseX - this.grabX), minPanelDX(leftPos), maxPanelDX(leftPos, screenWidth));
+		int newDY = clamp((int) Math.round(mouseY - this.grabY), minPanelDY(topPos), maxPanelDY(topPos, screenHeight));
 		if (newDX != this.panelDX || newDY != this.panelDY) {
 			this.panelDX = newDX;
 			this.panelDY = newDY;
@@ -202,7 +201,7 @@ public final class UpgradePanelController implements ScreenOverlay {
 		// that did not, so on the 200px distillation column the panel art sat 24px left of its own slots.
 		int px = host.left() + this.menu.panelAnchorX() + panelDX();
 		int py = host.top() + MachineMenu.PANEL_Y + panelDY();
-		graphics.blit(RenderPipelines.GUI_TEXTURED, MachineScreen.UPGRADES_ATLAS, px, py,
+		graphics.blit(GuiPipeline.TEXTURED, MachineScreen.UPGRADES_ATLAS, px, py,
 				(float) PANEL_U, (float) PANEL_V, PANEL_W, PANEL_H, ATLAS, ATLAS);
 
 		Slot hovered = upgradeSlotAt(mouseX, mouseY);
@@ -232,7 +231,7 @@ public final class UpgradePanelController implements ScreenOverlay {
 				// running index maps straight onto IND_XY.
 				if (upgradeIndex < IND_XY.length) {
 					int[] ind = IND_XY[upgradeIndex];
-					graphics.blit(RenderPipelines.GUI_TEXTURED, MachineScreen.UPGRADES_ATLAS,
+					graphics.blit(GuiPipeline.TEXTURED, MachineScreen.UPGRADES_ATLAS,
 							px + ind[0], py + ind[1], (float) ACT_U, (float) ACT_V, ACT_W, ACT_H, ATLAS, ATLAS);
 				}
 			}
@@ -243,7 +242,7 @@ public final class UpgradePanelController implements ScreenOverlay {
 		int cy = closeY(host.top());
 		boolean flash = System.currentTimeMillis() < closePressUntil();
 		int off = flash ? 1 : 0;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, MachineScreen.UPGRADES_ATLAS, cx + off, cy + off,
+		graphics.blit(GuiPipeline.TEXTURED, MachineScreen.UPGRADES_ATLAS, cx + off, cy + off,
 				(float) CLOSE_U, (float) CLOSE_V, CLOSE_W, CLOSE_H, ATLAS, ATLAS);
 		if (flash) {
 			graphics.fill(cx + off, cy + off, cx + off + CLOSE_W, cy + off + CLOSE_H, PRESS_DARKEN);
@@ -255,7 +254,7 @@ public final class UpgradePanelController implements ScreenOverlay {
 		int by = gearY(host.top());
 		boolean flash = System.currentTimeMillis() < gearPressUntil();
 		int off = flash ? 1 : 0;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, MachineScreen.UPGRADES_ATLAS, bx + off, by + off,
+		graphics.blit(GuiPipeline.TEXTURED, MachineScreen.UPGRADES_ATLAS, bx + off, by + off,
 				(float) BTN_U, (float) BTN_V, BTN_W, BTN_H, ATLAS, ATLAS);
 		if (flash) {
 			graphics.fill(bx + off, by + off, bx + off + BTN_W, by + off + BTN_H, PRESS_DARKEN);
@@ -394,5 +393,13 @@ public final class UpgradePanelController implements ScreenOverlay {
 			}
 		}
 		return null;
+	}
+
+	/**
+	 * The old {@code Mth.clamp} rule, which 26.4 removed: a window narrower than the panel gives {@code max < min},
+	 * and {@code Math.clamp} would throw there instead of keeping the panel as far in as it goes.
+	 */
+	private static int clamp(int value, int min, int max) {
+		return value < min ? min : Math.min(value, max);
 	}
 }

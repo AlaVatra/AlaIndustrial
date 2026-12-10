@@ -20,7 +20,7 @@ import dev.alaindustrial.core.todo.TodoHave;
 import dev.alaindustrial.item.misc.TodoClipboardItem;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -44,7 +44,7 @@ final class TodoWindowRow {
 	static void draw(GuiGraphicsExtractor graphics, Font font, Identifier atlas, TodoEntry entry, int x, int top,
 			boolean canEdit, TodoHave have) {
 		int boxTop = top + (ROW_H - BOX) / 2;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, atlas, x + TICK_X, boxTop, entry.done() ? BOX_DONE_U : BOX_OPEN_U,
+		graphics.blit(GuiPipeline.TEXTURED, atlas, x + TICK_X, boxTop, entry.done() ? BOX_DONE_U : BOX_OPEN_U,
 				BOX_V, BOX, BOX, TEX_SIZE, TEX_SIZE);
 		int color = entry.done() ? GuiStyle.TEXT_DIM : GuiStyle.TEXT;
 		int textX = x + (entry.isNote() ? ICON_X : TEXT_X);
@@ -65,7 +65,7 @@ final class TodoWindowRow {
 		Component shown = Component.literal(fitted).withStyle(style -> style.withStrikethrough(entry.done()));
 		graphics.text(font, shown, textX, top + 4, color, false);
 		if (canEdit) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, atlas, x + REMOVE_X, top + (ROW_H - CROSS) / 2, CROSS_U,
+			graphics.blit(GuiPipeline.TEXTURED, atlas, x + REMOVE_X, top + (ROW_H - CROSS) / 2, CROSS_U,
 					CROSS_V, CROSS, CROSS, TEX_SIZE, TEX_SIZE);
 		}
 	}

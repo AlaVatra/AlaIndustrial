@@ -6,7 +6,7 @@ import dev.alaindustrial.client.ServerBalance;
 import dev.alaindustrial.core.environment.GeothermalLava;
 import dev.alaindustrial.menu.GeothermalGeneratorMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -78,7 +78,7 @@ public class GeothermalGeneratorScreen extends MachineScreen<GeothermalGenerator
 
 		// MOD-997: the flame above the catalyst slot is lit while a catalysed bucket burns.
 		if (this.menu.isCatalysed()) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x + FLAME_X, y + FLAME_Y, (float) FLAME_SU,
+			graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x + FLAME_X, y + FLAME_Y, (float) FLAME_SU,
 					(float) FLAME_SV, FLAME_W, FLAME_H, TEX_SIZE, TEX_SIZE);
 		}
 	}

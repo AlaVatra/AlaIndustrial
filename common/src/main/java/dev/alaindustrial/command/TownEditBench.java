@@ -229,7 +229,7 @@ public final class TownEditBench {
 	 * and its structure block in the slot's mode next to it; returns the structure block's position.
 	 */
 	public static BlockPos place(ServerLevel level, BlockPos origin, Slot slot) {
-		StructureTemplate template = LineStructures.templates(level).getOrCreate(slot.template());
+		StructureTemplate template = LineStructures.template(LineStructures.templates(level), slot.template());
 		BlockPos corner = origin.offset(slot.offset());
 		Vec3i size = slot.size();
 		BlockState voidState = Blocks.STRUCTURE_VOID.defaultBlockState();

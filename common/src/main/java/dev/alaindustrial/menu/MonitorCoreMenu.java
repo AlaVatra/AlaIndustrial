@@ -65,7 +65,7 @@ public class MonitorCoreMenu extends AbstractContainerMenu {
 		for (int row = 0; row < RACK_ROWS; row++) {
 			for (int col = 0; col < RACK_COLUMNS; col++) {
 				int index = row * RACK_COLUMNS + col;
-				addSlot(new Slot(rack, index, RACK_X + col * 18, RACK_Y + row * 18) {
+				addSlot(new Slot(rack, index, RACK_X + col * 18, RACK_Y + row * 18, Slot.Section.CONTAINER) {
 					@Override
 					public boolean mayPlace(ItemStack stack) {
 						// Mirrored in the block entity's canPlaceItem: this one is the client's
@@ -85,11 +85,11 @@ public class MonitorCoreMenu extends AbstractContainerMenu {
 	private void addPlayerSlots(Inventory inventory) {
 		for (int row = 0; row < 3; row++) {
 			for (int col = 0; col < 9; col++) {
-				addSlot(new Slot(inventory, col + row * 9 + 9, INV_X + col * 18, INV_Y + row * 18));
+				addSlot(new Slot(inventory, col + row * 9 + 9, INV_X + col * 18, INV_Y + row * 18, Slot.Section.INVENTORY));
 			}
 		}
 		for (int col = 0; col < 9; col++) {
-			addSlot(new Slot(inventory, col, INV_X + col * 18, HOTBAR_Y));
+			addSlot(new Slot(inventory, col, INV_X + col * 18, HOTBAR_Y, Slot.Section.HOTBAR));
 		}
 	}
 

@@ -14,7 +14,8 @@ import net.minecraft.world.inventory.MenuType;
  * Client-only menu&#8594;screen bindings for every machine GUI (MOD-190). Shared by both loaders' client
  * entrypoints ({@code IndustrializationClient} on Fabric, {@code IndustrializationNeoForgeClient} on
  * NeoForge), which each loop over {@link #SCREENS} and call their loader's screen-registration API
- * ({@code MenuScreens.register} / {@code RegisterMenuScreensEvent#register}) with {@code factory::create}.
+ * (on 26.4 both write the {@code MENU_SCREEN} client registry: Fabric with {@code Registry.register} during client
+ * init, NeoForge on that registry's {@code RegisterEvent}) with {@code factory::create}.
  *
  * <p>Lives in the {@code client.screen} package so the screen classes need no import, and so it is only
  * ever classloaded on the physical client (never on a dedicated server).
@@ -38,8 +39,8 @@ public final class MenuScreenManifest {
 
 	/**
 	 * A loader's screen-registration API, named as one generic method so the menu/screen pair keeps its
-	 * types all the way to the call (MOD-198). Fabric implements it with {@code MenuScreens.register},
-	 * NeoForge with {@code RegisterMenuScreensEvent#register}.
+	 * types all the way to the call (MOD-198). Both loaders implement it by writing the {@code MENU_SCREEN} client
+	 * registry (26.4), keyed by the menu type's id.
 	 *
 	 * <p><b>Not quite the vanilla signature.</b> Both loader APIs take {@code MenuType<? extends M>};
 	 * this declares the invariant {@code MenuType<M>} on purpose, because {@link ScreenDef} pins the

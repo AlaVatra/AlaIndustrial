@@ -36,7 +36,13 @@ final class RegistrySnapshot {
 	 * command refuses to drop an id from {@link #LINES} unless it is announced here, and never adds a line.
 	 */
 	static final List<String> REMOVED = List.of(
-			"menu radiant_solar_panel — MOD-1031 the Mirror Concentrator is withdrawn; its legacy block has no screen");
+			"menu radiant_solar_panel — MOD-1031 the Mirror Concentrator is withdrawn; its legacy block has no screen",
+			"fluid flowing_biofuel — MOD-1059 26.4 folds it into the fluid (LegacyFluidIds)",
+			"fluid flowing_diesel — MOD-1059 26.4 folds it into the fluid (LegacyFluidIds)",
+			"fluid flowing_fuel_oil — MOD-1059 26.4 folds it into the fluid (LegacyFluidIds)",
+			"fluid flowing_honey — MOD-1059 26.4 folds it into the fluid (LegacyFluidIds)",
+			"fluid flowing_nutrient_solution — MOD-1059 26.4 folds it into the fluid (LegacyFluidIds)",
+			"fluid flowing_oil — MOD-1059 26.4 folds it into the fluid (LegacyFluidIds)");
 
 	static final List<String> LINES = List.of(
 			"block advanced_industrial_workbench destroy=2.5 tool=yes light=0 push=PUSH_PULL occludes=yes sound=METAL blast=6.0 map=METAL loot=alaindustrial:blocks/advanced_industrial_workbench",
@@ -638,12 +644,6 @@ final class RegistrySnapshot {
 			"fluid biofuel",
 			"fluid diesel",
 			"fluid experience",
-			"fluid flowing_biofuel",
-			"fluid flowing_diesel",
-			"fluid flowing_fuel_oil",
-			"fluid flowing_honey",
-			"fluid flowing_nutrient_solution",
-			"fluid flowing_oil",
 			"fluid fuel_oil",
 			"fluid honey",
 			"fluid nutrient_solution",
@@ -739,8 +739,8 @@ final class RegistrySnapshot {
 			"sound_event chest_upgrade",
 			"sound_event chest_upgrade_refused",
 			"sound_event component_repair_bench_hum",
-			"sound_event diesel_generator_hum",
 			"sound_event compressor_hum",
+			"sound_event diesel_generator_hum",
 			"sound_event electric_furnace",
 			"sound_event electric_heater_hum",
 			"sound_event energy_condenser_hum",

@@ -38,13 +38,13 @@ public class CesuMenu extends MachineMenu {
 	protected void addMachineSlots() {
 		// Powered-item filter in BOTH mayPlace (client prediction) and the BE's canPlaceItem (server /
 		// hoppers) — only the server check causes a visible item flicker (generator lava-slot lesson).
-		addSlot(new Slot(machine, CesuBlockEntity.CHARGE_SLOT, CHARGE_SLOT_X, CHARGE_SLOT_Y) {
+		addSlot(new Slot(machine, CesuBlockEntity.CHARGE_SLOT, CHARGE_SLOT_X, CHARGE_SLOT_Y, Slot.Section.CONTAINER) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return ItemEnergy.capacity(stack) > 0;
 			}
 		});
-		addSlot(new Slot(machine, CesuBlockEntity.DISCHARGE_SLOT, DISCHARGE_SLOT_X, DISCHARGE_SLOT_Y) {
+		addSlot(new Slot(machine, CesuBlockEntity.DISCHARGE_SLOT, DISCHARGE_SLOT_X, DISCHARGE_SLOT_Y, Slot.Section.CONTAINER) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return ItemEnergy.capacity(stack) > 0;

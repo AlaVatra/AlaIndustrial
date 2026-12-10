@@ -14,7 +14,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
@@ -314,7 +313,7 @@ public class MonitorCoreBlockEntity extends EnergyBlockEntity implements Contain
 			lastUpkeepTick = now;
 			return getEnergyStorage().getAmount() > 0L;
 		}
-		long elapsed = Mth.clamp(now - lastUpkeepTick, 0L, UPKEEP_INTERVAL_TICKS);
+		long elapsed = Math.clamp(now - lastUpkeepTick, 0L, UPKEEP_INTERVAL_TICKS);
 		lastUpkeepTick = now;
 		long due = elapsed * (Config.monitorCoreIdleEuPerTick
 				+ (long) panels * Config.monitorPanelEuPerTick);

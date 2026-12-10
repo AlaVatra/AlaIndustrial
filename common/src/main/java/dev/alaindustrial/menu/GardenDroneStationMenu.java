@@ -43,20 +43,20 @@ public class GardenDroneStationMenu extends MachineMenu {
 	@Override
 	protected void addMachineSlots() {
 		Container machineContainer = this.machine;
-		addSlot(new Slot(machineContainer, GardenDroneStationBlockEntity.SEED_SLOT, 44, 21) {
+		addSlot(new Slot(machineContainer, GardenDroneStationBlockEntity.SEED_SLOT, 44, 21, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return stack.getItem() instanceof BlockItem;
 			}
 		});
-		addSlot(new Slot(machineContainer, GardenDroneStationBlockEntity.FERTILIZER_SLOT, 44, 45) {
+		addSlot(new Slot(machineContainer, GardenDroneStationBlockEntity.FERTILIZER_SLOT, 44, 45, Slot.Section.SECOND_INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return stack.is(Items.BONE_MEAL);
 			}
 		});
 		// The hoe the drone tills with — a tool, so it sits with the other things the player refits.
-		addSlot(new Slot(machineContainer, GardenDroneStationBlockEntity.HOE_SLOT, 67, 45) {
+		addSlot(new Slot(machineContainer, GardenDroneStationBlockEntity.HOE_SLOT, 67, 45, Slot.Section.CONTAINER) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return getItem().isEmpty() && stack.is(ItemTags.HOES);
@@ -68,7 +68,7 @@ public class GardenDroneStationMenu extends MachineMenu {
 			}
 		});
 		// The drone's own bay, set apart from the consumables: it is installed once, not refilled.
-		addSlot(new Slot(machineContainer, GardenDroneStationBlockEntity.DRONE_SLOT, 67, 21) {
+		addSlot(new Slot(machineContainer, GardenDroneStationBlockEntity.DRONE_SLOT, 67, 21, Slot.Section.CONTAINER) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return getItem().isEmpty() && stack.is(ModContent.GARDEN_DRONE.get());

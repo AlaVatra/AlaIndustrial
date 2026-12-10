@@ -42,6 +42,9 @@ public class ReactorTabletScreen extends ReactorControllerScreen {
 	private final ReactorTabletMenu tabletMenu;
 	/** Set once the player has asked to close: the screen folds first, then leaves. */
 	private boolean closing;
+	/** The mouse in the panel's layout for the frame being drawn ({@link #panelMouseX}), read by the base. */
+	private int mouseInPanelX;
+	private int mouseInPanelY;
 
 	/**
 	 * Typed on the controller's menu because the tablet's menu type is declared on it (one screen family); the menu
@@ -136,36 +139,43 @@ public class ReactorTabletScreen extends ReactorControllerScreen {
 
 	/** Before the unfold, only the hands are on screen; then the dimmed world, the casing and the panel's frame. */
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+	public void extractBackground(GuiGraphicsExtractor graphics) {
 		float unfold = ReactorTabletTimeline.CLIENT.unfold(Util.getMillis());
 		if (unfold <= 0.0f) {
 			return;
 		}
 		graphics.fill(0, 0, this.width, this.height, Math.round(0x90 * unfold) << 24 | 0x05080A);
 		ReactorTabletLayout.Frame frame = frame();
+		trackPanelMouse(graphics, frame);
 		graphics.pose().pushMatrix();
 		try {
 			applyFrame(graphics, frame);
 			ReactorTabletBezel.drawCasing(graphics, this.font,
 					Component.translatable("item.alaindustrial.reactor_tablet"), this.leftPos, this.topPos,
 					IMAGE_WIDTH, IMAGE_HEIGHT, status(), Util.getMillis());
-			super.extractBackground(graphics, panelMouseX(frame, mouseX), panelMouseY(frame, mouseY), partialTick);
+			super.extractBackground(graphics);
 		} finally {
 			graphics.pose().popMatrix();
 		}
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		if (ReactorTabletTimeline.CLIENT.unfold(Util.getMillis()) <= 0.0f) {
 			return;
 		}
 		ReactorTabletLayout.Frame frame = frame();
+		trackPanelMouse(graphics, frame);
 		graphics.pose().pushMatrix();
 		ReactorTabletLayout.tooltipsInPose = true;
 		try {
 			applyFrame(graphics, frame);
-			super.extractRenderState(graphics, panelMouseX(frame, mouseX), panelMouseY(frame, mouseY), partialTick);
+			if (panelLive()) {
+				super.extractRenderState(graphics);
+			} else {
+				// No vanilla widget lights up while the panel moves or shows no signal.
+				graphics.extractWithoutMouse(() -> super.extractRenderState(graphics));
+			}
 			long now = Util.getMillis();
 			if (!tabletMenu.isLinked()) {
 				// After the page widgets, so the card covers them: nothing of the panel shows without a signal.
@@ -199,6 +209,26 @@ public class ReactorTabletScreen extends ReactorControllerScreen {
 		int beam = beamAlpha << 24 | POWER_BEAM & 0xFFFFFF;
 		graphics.fill(left, mid - half - 1, left + IMAGE_WIDTH, mid - half + 1, beam);
 		graphics.fill(left, mid + half - 1, left + IMAGE_WIDTH, mid + half + 1, beam);
+	}
+
+	/**
+	 * Maps the frame's mouse into the panel before the panel is drawn: since 26.4 a screen no longer passes the mouse
+	 * down its drawing calls, so the base reads it back through {@link #layoutMouseX}. Vanilla widgets on the pages
+	 * read the frame's own mouse (MOD-1059).
+	 */
+	private void trackPanelMouse(GuiGraphicsExtractor graphics, ReactorTabletLayout.Frame frame) {
+		this.mouseInPanelX = panelMouseX(frame, graphics.mouseX());
+		this.mouseInPanelY = panelMouseY(frame, graphics.mouseY());
+	}
+
+	@Override
+	protected int layoutMouseX(GuiGraphicsExtractor graphics) {
+		return mouseInPanelX;
+	}
+
+	@Override
+	protected int layoutMouseY(GuiGraphicsExtractor graphics) {
+		return mouseInPanelY;
 	}
 
 	/** The mouse in the panel's layout; far off the panel while it moves or shows no signal, so nothing lights up. */
@@ -265,9 +295,9 @@ public class ReactorTabletScreen extends ReactorControllerScreen {
 
 	/** No tab title without a signal: it would show grey on grey through the card's edge. */
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		if (tabletMenu.isLinked()) {
-			super.extractLabels(graphics, mouseX, mouseY);
+			super.extractLabels(graphics);
 		}
 	}
 }

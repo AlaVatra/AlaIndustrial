@@ -98,7 +98,7 @@ public final class ShiftWorkerBiographyScenarios {
 		ChunkGenerator generator = AlaTownSite.generator(level, Biomes.PLAINS);
 		StructureStart start = AlaTownSite.generate(level, AlaTownSite.structure(level, PLAINS), generator,
 				TOWN_CHUNK, AlaTownScenarios.SEED);
-		helper.assertTrue(start.isValid(), "no plains town on flat ground");
+		helper.assertTrue(LineStructures.isValid(start), "no plains town on flat ground");
 		AlaTownSite.place(level, start, generator, AlaTownScenarios.SEED);
 		TownFacts facts = TownBiographyFacts.of(level.getSeed(), LineStructures.templates(level), start);
 		int lab = AlaTownSite.labs(start).getFirst().labNumber(level.getSeed());

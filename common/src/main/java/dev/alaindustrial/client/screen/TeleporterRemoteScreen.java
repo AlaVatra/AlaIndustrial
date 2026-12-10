@@ -16,14 +16,15 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
@@ -113,13 +114,15 @@ public class TeleporterRemoteScreen extends AbstractContainerScreen<TeleporterRe
 
 	/** Only the open tab's name — this screen has no player inventory for vanilla's second label to name. */
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		graphics.text(this.font, pages.get(selected).title(), TITLE_X, TITLE_Y, TITLE_COLOUR, false);
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.leftPos, this.topPos, 0.0F, 0.0F, PANEL_W, PANEL_H,
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, this.leftPos, this.topPos, 0.0F, 0.0F, PANEL_W, PANEL_H,
 				TEX_SIZE, TEX_SIZE);
 		tabs.draw(graphics, this.leftPos, this.topPos, pages, selected);
 		drawChip(graphics);
@@ -195,8 +198,14 @@ public class TeleporterRemoteScreen extends AbstractContainerScreen<TeleporterRe
 		return super.keyPressed(event);
 	}
 
+	/** The frame, then this screen's tooltips in their own order (26.4 no longer has a tooltip hook). */
 	@Override
-	protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
+		extractTooltip(graphics, graphics.mouseX(), graphics.mouseY());
+	}
+
+	private void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
 		int tab = tabs.tabAt(mouseX, mouseY, this.leftPos, this.topPos, pages.size());
 		if (tab >= 0) {
 			graphics.setTooltipForNextFrame(this.font, pages.get(tab).title(), mouseX, mouseY);
@@ -205,7 +214,6 @@ public class TeleporterRemoteScreen extends AbstractContainerScreen<TeleporterRe
 		if (pages.get(selected).tooltip(graphics, mouseX, mouseY)) {
 			return;
 		}
-		super.extractTooltip(graphics, mouseX, mouseY);
 	}
 
 	/**
@@ -286,7 +294,7 @@ public class TeleporterRemoteScreen extends AbstractContainerScreen<TeleporterRe
 	}
 
 	public void playUi(SoundEvent sound) {
-		this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(sound, 1.0F));
+		this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(sound), 1.0F, 0.25F));
 	}
 
 	/** Vanilla's container-button packet — no mod networking for an action that is just two ints. */

@@ -6,7 +6,7 @@ import dev.alaindustrial.core.heat.HeatSource;
 import dev.alaindustrial.menu.VulcanizerMenu;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -49,8 +49,8 @@ public final class VulcanizerScreen extends ProgressMachineScreen<VulcanizerMenu
 	}
 
 	@Override
-	public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractContents(graphics, mouseX, mouseY, partialTick);
+	public void extractContents(GuiGraphicsExtractor graphics) {
+		super.extractContents(graphics);
 		VulcanizerStatus status = menu.getStatus();
 		// Only the blocking reasons are worth a line. A working machine says so with its filled
 		// arrow and burning heat icon — a "Ready" caption on top of that is noise, so READY draws
@@ -69,7 +69,7 @@ public final class VulcanizerScreen extends ProgressMachineScreen<VulcanizerMenu
 		// the old level-indexed lookup would have drawn the lava icon over a plainly electric machine.
 		int icon = menu.getHeatSource().iconIndex();
 		if (icon >= 0) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, texture(), leftPos + HEAT_X, topPos + HEAT_Y,
+			graphics.blit(GuiPipeline.TEXTURED, texture(), leftPos + HEAT_X, topPos + HEAT_Y,
 					176.0F + icon * HEAT_W, HEAT_ICON_V, HEAT_W, HEAT_H, TEX_SIZE, TEX_SIZE);
 		}
 	}

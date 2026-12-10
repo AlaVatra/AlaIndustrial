@@ -32,7 +32,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -250,7 +249,8 @@ public class PumpBlockEntity extends MachineBlockEntity implements FluidPortHost
 		FluidState startState = level.getFluidState(np);
 		if (!startState.isEmpty()) {
 			Fluid startFluid = startState.getType();
-			Fluid sourceFluid = (startFluid instanceof FlowingFluid flowing) ? flowing.getSource() : startFluid;
+			// One fluid per liquid since Minecraft 26.4: a flowing cell is a state of the same fluid.
+			Fluid sourceFluid = startFluid;
 			FluidHolder holder = FluidHolder.of(sourceFluid);
 			if (isPumpableFluid(holder)) {
 				// Dry-run type match check (prevent BFS if tank already holds a different fluid)

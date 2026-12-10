@@ -55,8 +55,8 @@ public final class AlaTownBlockEntityScenarios {
 	public static void hallLeavesNoEmptyPlaceholder(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
 		for (String style : List.of("plains", "desert")) {
-			StructureTemplate hall = LineStructures.templates(level)
-					.getOrCreate(Industrialization.id("ala_town/" + style + "/town_hall"));
+			StructureTemplate hall = LineStructures.template(LineStructures.templates(level),
+					Industrialization.id("ala_town/" + style + "/town_hall"));
 			ProtoChunk chunk = new ProtoChunk(new ChunkPos(0, 0), UpgradeData.EMPTY, level,
 					PalettedContainerFactory.create(level.registryAccess()), null);
 			BoundingBox box = new BoundingBox(0, level.getMinY(), 0, 15, level.getMaxY(), 15);

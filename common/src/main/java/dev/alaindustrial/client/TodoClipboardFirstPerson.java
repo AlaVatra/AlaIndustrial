@@ -155,7 +155,7 @@ public final class TodoClipboardFirstPerson {
 
 	/** Vanilla's tilt of a two-handed map: 0 looking down at it, 1 looking ahead or up. */
 	private static float mapTilt(float pitch) {
-		float t = Mth.clamp(1.0f - pitch / 45.0f + 0.1f, 0.0f, 1.0f);
+		float t = Math.clamp(1.0f - pitch / 45.0f + 0.1f, 0.0f, 1.0f);
 		return -Mth.cos(t * Mth.PI) * 0.5f + 0.5f;
 	}
 
@@ -197,10 +197,10 @@ public final class TodoClipboardFirstPerson {
 		Identifier skin = player.getSkin().body().texturePath();
 		if (arm == HumanoidArm.RIGHT) {
 			boolean sleeve = player.isModelPartShown(PlayerModelPart.RIGHT_SLEEVE);
-			renderer.renderRightHand(pose, collector, light, skin, sleeve);
+			renderer.submitRightHand(pose, collector, light, skin, sleeve);
 		} else {
 			boolean sleeve = player.isModelPartShown(PlayerModelPart.LEFT_SLEEVE);
-			renderer.renderLeftHand(pose, collector, light, skin, sleeve);
+			renderer.submitLeftHand(pose, collector, light, skin, sleeve);
 		}
 	}
 

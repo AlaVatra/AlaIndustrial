@@ -26,7 +26,8 @@ import net.minecraft.world.level.storage.TagValueOutput;
 /**
  * Loader-neutral MOD-062 world scenarios, mirrored on the NeoForge lane via
  * {@code NeoForgeGameTests.registerTest}. They verify exactly the seams that differ per loader: the
- * POI blockstate map (PoiHelper vs registry callback), the profession record + data-driven trade
+ * POI blockstate map (vanilla {@code PoiTypes.register} on Fabric — 26.4 dropped Fabric's {@code PoiHelper} —
+ * vs registry callback), the profession record + data-driven trade
  * sets, and the server-start pool injection.
  */
 public final class IndustrialistScenarios {

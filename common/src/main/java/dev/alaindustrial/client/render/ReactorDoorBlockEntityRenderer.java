@@ -163,8 +163,8 @@ public final class ReactorDoorBlockEntityRenderer
 			return;
 		}
 		// V runs from the sprite's top edge downward, so the panel's own top edge is V=0 of tile 0.
-		float vTop = Mth.clamp(state.panelTop - doorTop - tileIndex, 0.0f, 1.0f);
-		float vBottom = Mth.clamp(state.panelTop - doorBottom - tileIndex, 0.0f, 1.0f);
+		float vTop = Math.clamp(state.panelTop - doorTop - tileIndex, 0.0f, 1.0f);
+		float vBottom = Math.clamp(state.panelTop - doorBottom - tileIndex, 0.0f, 1.0f);
 		float y0 = doorBottom - state.windowBase;
 		float y1 = doorTop - state.windowBase;
 		TextureAtlasSprite sprite = sprites.get(spriteId);

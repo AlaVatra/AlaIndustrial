@@ -4,7 +4,6 @@ import dev.alaindustrial.block.ReactorDoorBlock;
 import dev.alaindustrial.core.reactor.ReactorConfig;
 import dev.alaindustrial.registry.ModContent;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -107,7 +106,7 @@ public class ReactorDoorBlockEntity extends BlockEntity {
 		}
 		float span = Math.max(1, ReactorConfig.reactorDoorSlideTicks);
 		float elapsed = (float) (gameTime - transitionStart) + partialTicks;
-		float t = Mth.clamp(elapsed / span, 0.0f, 1.0f);
+		float t = Math.clamp(elapsed / span, 0.0f, 1.0f);
 		// Smoothstep: the panel leaves and arrives with zero speed. A linear ramp starts and stops
 		// dead, which reads as a texture being dragged rather than as a mass being driven.
 		float eased = t * t * (3.0f - 2.0f * t);

@@ -13,7 +13,6 @@ import dev.alaindustrial.core.energy.EnergyTier;
 import dev.alaindustrial.registry.ModDataComponents;
 import java.util.List;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -137,22 +136,21 @@ public class ElectricSaberItem extends Item implements PoweredItem {
 	 * {@link #refreshAttributes} swaps both directions the moment that changes.
 	 */
 	public static Properties electricSaberProperties(Properties props) {
-		HolderGetter<Block> blocks = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
 		return props.stacksTo(1)
-				.component(DataComponents.TOOL, new Tool(
+				.delayedComponent(DataComponents.TOOL, registries -> new Tool(
 						List.of(
 								// MOD-498 — wrapAsHolder, not the deprecated intrusive Blocks.COBWEB
 							// .builtInRegistryHolder(). Same holder, and it is the route vanilla's own
 							// Block#toString takes; HolderSet.direct takes Holder<Block>, so nothing here
 							// needed the Holder.Reference subtype the deprecated getter returns.
-							// This is the one site that runs at REGISTRATION time, so the precondition is worth
-							// naming: wrapAsHolder yields Holder.direct for a value not yet in the registry, and a
-							// direct holder matches no tag — a silent empty Tool.Rule. Safe here because reading
-							// Blocks.COBWEB forces Blocks.<clinit>, which registers it before the field is non-null.
+							// The precondition is worth naming: wrapAsHolder yields Holder.direct for a value not yet
+							// in the registry, and a direct holder matches no tag — a silent empty Tool.Rule. Safe
+							// here because the component is built when the item's components are initialised, after
+							// Blocks.<clinit> has registered the cobweb.
 							Tool.Rule.minesAndDrops(
 									HolderSet.direct(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.COBWEB)), 15.0f),
-								Tool.Rule.overrideSpeed(blocks.getOrThrow(BlockTags.SWORD_INSTANTLY_MINES), Float.MAX_VALUE),
-								Tool.Rule.overrideSpeed(blocks.getOrThrow(BlockTags.SWORD_EFFICIENT), 1.5f)),
+								Tool.Rule.overrideSpeed(registries.getOrThrow(BlockTags.SWORD_INSTANTLY_MINES), Float.MAX_VALUE),
+								Tool.Rule.overrideSpeed(registries.getOrThrow(BlockTags.SWORD_EFFICIENT), 1.5f)),
 						1.0f, /*damagePerBlock*/ 0, /*canDestroyBlocksInCreative*/ false))
 				.enchantable(ENCHANT_VALUE)
 				// Mandatory: without WEAPON the vanilla attack path never calls postHurtEnemy. Zero

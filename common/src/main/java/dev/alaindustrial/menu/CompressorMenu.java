@@ -25,7 +25,7 @@ public class CompressorMenu extends MachineMenu {
 
 	@Override
 	protected void addMachineSlots() {
-		addSlot(new Slot(machine, 0, 56, 35));
+		addSlot(new Slot(machine, 0, 56, 35, Slot.Section.INPUT));
 		// Output slot: result only, no manual insertion (spec).
 		addSlot(new OutputSlot(machine, 1, 117, 35));
 	}

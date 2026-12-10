@@ -4,7 +4,7 @@ import dev.alaindustrial.block.entity.WindMillBlockEntity;
 import dev.alaindustrial.menu.MachineMenu;
 import dev.alaindustrial.menu.WindMillReadout;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -67,7 +67,7 @@ public abstract class AbstractT2WindMillScreen<M extends MachineMenu & WindMillR
 				|| mode == WindMillBlockEntity.MODE_GALE
 				|| mode == WindMillBlockEntity.MODE_STORM;
 		if (generating) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, texture,
+			graphics.blit(GuiPipeline.TEXTURED, texture,
 					x + STATUS_FRAME_X, y + STATUS_FRAME_Y,
 					STATUS_UV_X, STATUS_UV_Y,
 					STATUS_FRAME_W, STATUS_FRAME_H,

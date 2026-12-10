@@ -4,6 +4,7 @@ import static dev.alaindustrial.gametest.SaveFormatTestSupport.parse;
 
 import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.block.entity.SettlementCoreBlockEntity;
+import dev.alaindustrial.compat.LineStructures;
 import dev.alaindustrial.registry.ModContent;
 import dev.alaindustrial.settlement.Settlement;
 import dev.alaindustrial.settlement.SettlementConfig;
@@ -101,7 +102,7 @@ public final class SettlementTerritoryScenarios {
 		ChunkGenerator generator = AlaTownSite.generator(level, biome);
 		StructureStart start = AlaTownSite.generate(level, AlaTownSite.structure(level, id), generator, chunk,
 				AlaTownScenarios.SEED);
-		if (!start.isValid()) {
+		if (!LineStructures.isValid(start)) {
 			helper.fail(id + ": no town on flat ground of its biome");
 			return;
 		}
@@ -196,7 +197,7 @@ public final class SettlementTerritoryScenarios {
 		ChunkGenerator generator = AlaTownSite.generator(level, Biomes.DESERT);
 		StructureStart start = AlaTownSite.generate(level, AlaTownSite.structure(level, DESERT), generator,
 				new ChunkPos(5200, 5224), AlaTownScenarios.SEED);
-		if (!start.isValid()) {
+		if (!LineStructures.isValid(start)) {
 			helper.fail("no desert town on flat ground of its biome");
 			return;
 		}

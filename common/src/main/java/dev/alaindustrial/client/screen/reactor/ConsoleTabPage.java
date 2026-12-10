@@ -181,15 +181,15 @@ public final class ConsoleTabPage implements ReactorTabPage {
 		boolean live = shown && r.formed() && !screen.getMenu().isViewOnly();
 		boolean building = shown && !r.formed() && !r.bare();
 		if (roomLink != null) {
-			roomLink.visible = building;
+			roomLink.setVisible(building);
 			roomLink.active = building;
 		}
 		if (slider != null) {
-			slider.visible = live;
+			slider.setVisible(live);
 			slider.active = live;
 		}
 		if (stop != null) {
-			stop.visible = live;
+			stop.setVisible(live);
 			stop.active = live;
 		}
 	}

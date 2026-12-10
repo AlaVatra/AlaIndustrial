@@ -152,9 +152,9 @@ import org.jspecify.annotations.Nullable;
  * comment that used to sit above the NeoForge renderer list said exactly that.
  *
  * <p><b>What stays per loader.</b> Only the registration API, which genuinely differs:
- * {@code BlockEntityRendererRegistry}/{@code ModelLayerRegistry}/{@code BlockColorRegistry} on Fabric
- * versus {@code EntityRenderersEvent.RegisterRenderers}/{@code .RegisterLayerDefinitions}/
- * {@code RegisterColorHandlersEvent.BlockTintSources} on NeoForge. Each client adapts one small
+ * the client registries written directly plus {@code ModelLayerRegistry}/{@code BlockColorRegistry} on Fabric
+ * versus the client registries' {@code RegisterEvent} plus {@code EntityRenderersEvent.RegisterLayerDefinitions}/
+ * {@code RegisterColorHandlersEvent.BlockTintSources} on NeoForge (26.4). Each client adapts one small
  * interface per list and loops.
  *
  * <p>MOD-706 added the key mappings ({@link #KEY_MAPPINGS}), the HUD layers ({@link #HUD_LAYERS}), the
@@ -601,14 +601,15 @@ public final class ClientContentManifest {
 	 * fluid supplies its own {@code FluidModel.Unbaked} — Fabric through
 	 * {@code FluidRenderingRegistry.register}, NeoForge through {@code RegisterFluidModelsEvent.register}.
 	 *
-	 * <p>The fluids are named by registry id and resolved when a loader registers the model; by then both
-	 * have registered every fluid of {@code ModFluidsManifest.FLUIDS}.
+	 * <p>The fluid is named by registry id and resolved when a loader registers the model; by then both
+	 * have registered every fluid of {@code ModFluidsManifest.FLUIDS}. Minecraft 26.4 has one {@code Fluid} per
+	 * liquid — the flowing form is a state of it, not a second fluid — so a model is bound to that one fluid, and its
+	 * {@code _flow} sprite is what the flowing states draw.
 	 *
 	 * @param texture the {@code block/<texture>_still|_flow} sprites
-	 * @param still   the still (or only) fluid's id
-	 * @param flowing the flowing form's id, or {@code null} for a fluid that has none (steam)
+	 * @param still   the fluid's id
 	 */
-	public record FluidModelDef(String texture, String still, @Nullable String flowing) {
+	public record FluidModelDef(String texture, String still) {
 		public FluidModelDef {
 			Objects.requireNonNull(texture, "texture");
 			Objects.requireNonNull(still, "still");
@@ -622,18 +623,9 @@ public final class ClientContentManifest {
 					null, null);
 		}
 
-		/** The still (or only) fluid, from the registry. */
+		/** The fluid, from the registry. */
 		public Fluid stillFluid() {
-			return fluid(still);
-		}
-
-		/** The flowing form, from the registry, or {@code null} when there is none. */
-		public @Nullable Fluid flowingFluid() {
-			return flowing == null ? null : fluid(flowing);
-		}
-
-		private static Fluid fluid(String id) {
-			Identifier key = Industrialization.id(id);
+			Identifier key = Industrialization.id(still);
 			if (!BuiltInRegistries.FLUID.containsKey(key)) {
 				throw new IllegalStateException("fluid model names " + key + ", which is not registered");
 			}
@@ -643,12 +635,11 @@ public final class ClientContentManifest {
 
 	/**
 	 * Every fluid model, in the order both clients registered them — one per entry of
-	 * {@link ModFluidsManifest#FLUIDS} (MOD-708), its texture named after the fluid's id. A fluid without
-	 * a flowing form (steam) registers its single fluid; without a model every tank and pipe holding it
-	 * would draw the missing-texture sprite.
+	 * {@link ModFluidsManifest#FLUIDS} (MOD-708), its texture named after the fluid's id; without a model every
+	 * tank and pipe holding it would draw the missing-texture sprite.
 	 */
 	public static final List<FluidModelDef> FLUID_MODELS = ModFluidsManifest.FLUIDS.stream()
-			.map(def -> new FluidModelDef(def.id(), def.id(), def.flowingId()))
+			.map(def -> new FluidModelDef(def.id(), def.id()))
 			.toList();
 
 	// ─────────────────────────────────────────────────────────────────────────────────────────

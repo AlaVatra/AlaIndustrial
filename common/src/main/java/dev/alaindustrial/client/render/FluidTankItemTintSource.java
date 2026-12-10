@@ -1,10 +1,8 @@
 package dev.alaindustrial.client.render;
 
 import com.mojang.serialization.MapCodec;
-import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.item.fluid.FluidTankContents;
 import dev.alaindustrial.item.fluid.FluidTankVisuals;
-import dev.alaindustrial.mixin.client.ItemTintSourcesAccessor;
 import dev.alaindustrial.registry.ModDataComponents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.item.ItemTintSource;
@@ -23,10 +21,8 @@ public final class FluidTankItemTintSource implements ItemTintSource {
 	private FluidTankItemTintSource() {
 	}
 
-	public static void register() {
-		ItemTintSourcesAccessor.alaindustrial$idMapper()
-				.put(Industrialization.id("fluid_tank"), MAP_CODEC);
-	}
+	/** The {@code type} this source is written under in {@code assets/.../items/*.json}. */
+	public static final String TYPE_PATH = "fluid_tank";
 
 	@Override
 	public int calculate(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity entity) {

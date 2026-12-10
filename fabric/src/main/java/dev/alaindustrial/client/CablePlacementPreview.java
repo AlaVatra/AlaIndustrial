@@ -3,7 +3,7 @@ package dev.alaindustrial.client;
 import dev.alaindustrial.block.CableBlock;
 import java.util.EnumMap;
 import java.util.Map;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -106,10 +106,10 @@ public final class CablePlacementPreview {
 	}
 
 	public static void init() {
-		LevelRenderEvents.AFTER_TRANSLUCENT_FEATURES.register(CablePlacementPreview::render);
+		LevelRenderEvents.COLLECT_SUBMITS.register(CablePlacementPreview::render);
 	}
 
-	private static void render(LevelRenderContext context) {
+	private static void render(LevelSubmitContext context) {
 		Minecraft mc = Minecraft.getInstance();
 		LocalPlayer player = mc.player;
 		ClientLevel level = mc.level;

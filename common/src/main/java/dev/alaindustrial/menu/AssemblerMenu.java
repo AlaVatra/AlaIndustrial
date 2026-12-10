@@ -184,7 +184,7 @@ public class AssemblerMenu extends MachineMenu {
 		private final boolean acceptsBlueprint;
 
 		private TabSlot(Container container, int index, int x, int y, int tab, boolean acceptsBlueprint) {
-			super(container, index, x, y);
+			super(container, index, x, y, Slot.Section.CONTAINER);
 			this.tab = tab;
 			this.acceptsBlueprint = acceptsBlueprint;
 		}
@@ -531,7 +531,7 @@ public class AssemblerMenu extends MachineMenu {
 
 		public GhostSlot(Container container, int index, int x, int y,
 				java.util.function.BooleanSupplier visible) {
-			super(container, index, x, y);
+			super(container, index, x, y, Slot.Section.CONTAINER);
 			this.visible = visible;
 		}
 

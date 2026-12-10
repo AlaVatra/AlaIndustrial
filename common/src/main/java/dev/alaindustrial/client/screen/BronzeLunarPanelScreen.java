@@ -4,7 +4,7 @@ import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.block.entity.BronzeLunarPanelBlockEntity;
 import dev.alaindustrial.menu.BronzeLunarPanelMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -49,7 +49,7 @@ public class BronzeLunarPanelScreen extends LayoutMachineScreen<BronzeLunarPanel
         boolean moonActive = mode == BronzeLunarPanelBlockEntity.MODE_NIGHT
                           || mode == BronzeLunarPanelBlockEntity.MODE_NIGHT_PARTIAL;
         if (moonActive) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+            graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
                     x + SUN_FRAME_X, y + SUN_FRAME_Y,
                     SUN_UV_X, SUN_UV_Y,
                     SUN_FRAME_W, SUN_FRAME_H,

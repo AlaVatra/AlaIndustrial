@@ -1,6 +1,7 @@
 package dev.alaindustrial.gametest;
 
 import dev.alaindustrial.Industrialization;
+import dev.alaindustrial.compat.LineStructures;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -68,7 +69,7 @@ public final class AlaTownSpacingScenarios {
 		for (Town town : TOWNS) {
 			StructureStart start = AlaTownSite.generate(level, AlaTownSite.structure(level, town.id()),
 					AlaTownSite.generator(level, town.biome()), town.chunk(), AlaTownScenarios.SEED);
-			if (!start.isValid()) {
+			if (!LineStructures.isValid(start)) {
 				helper.fail(town.id() + " at " + town.chunk() + ": no town on flat ground of its own biome");
 				return;
 			}

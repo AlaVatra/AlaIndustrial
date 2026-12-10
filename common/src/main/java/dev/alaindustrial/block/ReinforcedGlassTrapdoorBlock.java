@@ -1,7 +1,7 @@
 package dev.alaindustrial.block;
 
+import dev.alaindustrial.compat.LineSounds;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 
@@ -17,8 +17,8 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 public class ReinforcedGlassTrapdoorBlock extends TrapDoorBlock {
 
 	/** Opens by hand, not by a wind charge; glass to break and walk on, iron trapdoor clicks to open. */
-	public static final BlockSetType REINFORCED_GLASS = new BlockSetType("alaindustrial:reinforced_glass", true,
-			false, false, BlockSetType.PressurePlateSensitivity.MOBS, SoundType.GLASS, SoundEvents.IRON_DOOR_CLOSE,
+	public static final BlockSetType REINFORCED_GLASS = new BlockSetType(true,
+			false, false, BlockSetType.PressurePlateSensitivity.MOBS, LineSounds.GLASS, SoundEvents.IRON_DOOR_CLOSE,
 			SoundEvents.IRON_DOOR_OPEN, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN,
 			SoundEvents.METAL_PRESSURE_PLATE_CLICK_OFF, SoundEvents.METAL_PRESSURE_PLATE_CLICK_ON,
 			SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);

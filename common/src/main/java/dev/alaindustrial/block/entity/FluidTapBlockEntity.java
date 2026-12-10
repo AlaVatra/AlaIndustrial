@@ -10,10 +10,11 @@ import dev.alaindustrial.core.fluid.FluidPort;
 import dev.alaindustrial.core.fluid.FluidPortHost;
 import dev.alaindustrial.core.fluid.FluidTank;
 import dev.alaindustrial.fluid.ExperienceFluid;
+import dev.alaindustrial.item.fluid.BucketFluids;
 import dev.alaindustrial.registry.ModContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -129,7 +130,7 @@ public class FluidTapBlockEntity extends BlockEntity implements FluidPortHost {
 
 	/** A source block in the world and a bucket that can put it there, as a dispenser would. */
 	private static boolean hasWorldForm(Fluid fluid) {
-		return !sourceBlock(fluid).isAir() && fluid.getBucket() instanceof DispensibleContainerItem;
+		return !sourceBlock(fluid).isAir() && BucketFluids.bucketItem(fluid) instanceof DispensibleContainerItem;
 	}
 
 	/** The buffer on the source face, nothing anywhere else. */
@@ -346,18 +347,21 @@ public class FluidTapBlockEntity extends BlockEntity implements FluidPortHost {
 	// Fabric; vanilla does not deprecate it, and this shared code compiles for both loaders.
 	@SuppressWarnings("deprecation")
 	private static boolean emptyIntoWorld(ServerLevel level, BlockPos cell, Fluid fluid) {
-		return fluid.getBucket() instanceof DispensibleContainerItem bucket
+		return BucketFluids.bucketItem(fluid) instanceof DispensibleContainerItem bucket
 				&& bucket.emptyContents(null, level, cell, null);
 	}
 
-	/** The still form of {@code fluid}: a flowing fluid's source, any other fluid itself. */
+	/**
+	 * The still form of {@code fluid} — the fluid itself since Minecraft 26.4, where flowing is a state of the
+	 * one fluid rather than a fluid of its own.
+	 */
 	private static Fluid sourceFluid(Fluid fluid) {
-		return fluid instanceof FlowingFluid flowing ? flowing.getSource() : fluid;
+		return fluid;
 	}
 
 	/** The block one source of {@code fluid} is in the world; air for a fluid that has none. */
 	private static BlockState sourceBlock(Fluid fluid) {
-		FluidState still = fluid instanceof FlowingFluid flowing ? flowing.getSource(false) : fluid.defaultFluidState();
+		FluidState still = fluid instanceof FlowingFluid flowing ? flowing.getSource() : fluid.defaultFluidState();
 		return still.createLegacyBlock();
 	}
 
@@ -430,7 +434,7 @@ public class FluidTapBlockEntity extends BlockEntity implements FluidPortHost {
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider provider) {
 		return saveCustomOnly(provider);
 	}
 }

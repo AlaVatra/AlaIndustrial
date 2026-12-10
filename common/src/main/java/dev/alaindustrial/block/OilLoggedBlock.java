@@ -47,16 +47,16 @@ public interface OilLoggedBlock extends SimpleWaterloggedBlock {
 
 	@Override
 	default boolean canPlaceLiquid(@Nullable LivingEntity user, BlockGetter level, BlockPos pos,
-			BlockState state, Fluid type) {
-		if (isOilSource(type)) {
+			BlockState state, FluidState fluidState) {
+		if (isOilSource(fluidState)) {
 			return !state.getValue(OILLOGGED) && !state.getValue(BlockStateProperties.WATERLOGGED);
 		}
-		return type == Fluids.WATER && !state.getValue(OILLOGGED);
+		return fluidState.isSourceOfType(Fluids.WATER) && !state.getValue(OILLOGGED);
 	}
 
 	@Override
 	default boolean placeLiquid(LevelAccessor level, BlockPos pos, BlockState state, FluidState fluidState) {
-		if (isOilSource(fluidState.getType()) && !state.getValue(OILLOGGED)
+		if (isOilSource(fluidState) && !state.getValue(OILLOGGED)
 				&& !state.getValue(BlockStateProperties.WATERLOGGED)) {
 			if (!level.isClientSide()) {
 				level.setBlock(pos, state.setValue(OILLOGGED, true), 3);
@@ -86,7 +86,7 @@ public interface OilLoggedBlock extends SimpleWaterloggedBlock {
 	@SuppressWarnings("deprecation")
 	@Override
 	default Optional<SoundEvent> getPickupSound() {
-		// Both fluids use the vanilla bucket-fill sound (see OilFluid#getPickupSound), so one answer
+		// Both fluids use the vanilla bucket-fill sound (oil's Fluid.Properties in ModFluidsManifest), so one answer
 		// covers the interface's stateless getter, which is not told which fluid was taken.
 		return Fluids.WATER.getPickupSound();
 	}
@@ -94,7 +94,7 @@ public interface OilLoggedBlock extends SimpleWaterloggedBlock {
 	/** The fluid state this block shows, honouring whichever of the two properties is set. */
 	static FluidState fluidState(BlockState state, FluidState fallback) {
 		if (state.getValue(BlockStateProperties.WATERLOGGED)) {
-			return Fluids.WATER.getSource(false);
+			return Fluids.WATER.getSource();
 		}
 		if (state.getValue(OILLOGGED)) {
 			return ModContent.OIL.get().defaultFluidState();
@@ -117,10 +117,10 @@ public interface OilLoggedBlock extends SimpleWaterloggedBlock {
 
 	/** Whether a state placed at this position should start out logged, and with which fluid. */
 	static BlockState loggedForPlacement(BlockState state, FluidState fluid) {
-		if (fluid.is(Fluids.WATER)) {
+		if (fluid.isSourceOfType(Fluids.WATER)) {
 			return state.setValue(BlockStateProperties.WATERLOGGED, true);
 		}
-		if (isOilSource(fluid.getType())) {
+		if (isOilSource(fluid)) {
 			return state.setValue(OILLOGGED, true);
 		}
 		return state;
@@ -131,7 +131,7 @@ public interface OilLoggedBlock extends SimpleWaterloggedBlock {
 	 * always renders as a full cell, so accepting a trickle would show a full block of oil where the
 	 * pool has a thin film — and a bucket would then pick a whole source out of it.
 	 */
-	static boolean isOilSource(Fluid fluid) {
-		return fluid == ModContent.OIL.get();
+	static boolean isOilSource(FluidState fluid) {
+		return fluid.isSourceOfType(ModContent.OIL.get());
 	}
 }

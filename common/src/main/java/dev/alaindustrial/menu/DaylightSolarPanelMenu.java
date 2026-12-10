@@ -28,7 +28,7 @@ public class DaylightSolarPanelMenu extends MachineMenu {
 	@Override
 	protected void addMachineSlots() {
 		// Resonance-chip slot (MOD-602); what may go in is the block entity's call.
-		addSlot(new Slot(machine, DaylightSolarPanelBlockEntity.CHIP_SLOT, 149, 27) {
+		addSlot(new Slot(machine, DaylightSolarPanelBlockEntity.CHIP_SLOT, 149, 27, Slot.Section.CONTAINER) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return machine.canPlaceItem(DaylightSolarPanelBlockEntity.CHIP_SLOT, stack);

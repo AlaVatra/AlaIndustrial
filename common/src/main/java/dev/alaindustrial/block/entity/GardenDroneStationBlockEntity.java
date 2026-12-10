@@ -433,7 +433,7 @@ public final class GardenDroneStationBlockEntity extends MachineBlockEntity impl
 	 * contract this whole class is built around.
 	 */
 	private boolean harvest(ServerLevel level, BlockPos target, BlockState state) {
-		List<ItemStack> drops = Block.getDrops(state, level, target, level.getBlockEntity(target));
+		List<ItemStack> drops = Block.getDrops(state, level, target, level.getBlockEntity(target), null, ItemStack.EMPTY);
 		if (!insertAll(drops, true)) {
 			blockOutput(); // no room — leave the crop in the ground, spend nothing, stop flying to it
 			return false;
@@ -505,7 +505,7 @@ public final class GardenDroneStationBlockEntity extends MachineBlockEntity impl
 	 * break particles and sound and spawns no {@code ItemEntity}.
 	 */
 	private boolean clearWeed(ServerLevel level, BlockPos target, BlockState state) {
-		List<ItemStack> drops = Block.getDrops(state, level, target, level.getBlockEntity(target));
+		List<ItemStack> drops = Block.getDrops(state, level, target, level.getBlockEntity(target), null, ItemStack.EMPTY);
 		if (!insertAll(drops, true)) {
 			blockOutput(); // no room — the weed stays, nothing is spent
 			return false;

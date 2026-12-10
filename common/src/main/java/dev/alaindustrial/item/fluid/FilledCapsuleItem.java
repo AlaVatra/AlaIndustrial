@@ -104,7 +104,8 @@ public class FilledCapsuleItem extends Item {
 		boolean mayReplace = state.canBeReplaced(fluid);
 		boolean shiftKeyDown = player != null && player.isShiftKeyDown();
 		boolean placeLiquid = mayReplace
-				|| block instanceof LiquidBlockContainer container && container.canPlaceLiquid(player, level, pos, state, fluid);
+				|| block instanceof LiquidBlockContainer container
+						&& container.canPlaceLiquid(player, level, pos, state, fluid.defaultFluidState());
 		boolean canPlaceFluidInsideBlock = state.isAir() || placeLiquid && (!shiftKeyDown || hit == null);
 		if (!canPlaceFluidInsideBlock) {
 			return hit != null && emptyContents(fluid, player, level, hit.getBlockPos().relative(hit.getDirection()), null);
@@ -123,7 +124,7 @@ public class FilledCapsuleItem extends Item {
 			return true;
 		}
 		if (block instanceof LiquidBlockContainer container && fluid == Fluids.WATER) {
-			container.placeLiquid(level, pos, state, flowingFluid.getSource(false));
+			container.placeLiquid(level, pos, state, flowingFluid.getSource());
 			CapsuleInteractions.playEmpty(level, player, pos, fluid);
 			return true;
 		}

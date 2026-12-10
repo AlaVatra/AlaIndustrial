@@ -51,6 +51,7 @@ import dev.alaindustrial.block.entity.SilverChestBlockEntity;
 import dev.alaindustrial.block.entity.SmartWireBlockEntity;
 import dev.alaindustrial.block.entity.StorageModuleBlockEntity;
 import dev.alaindustrial.block.entity.VacuumCollectorBlockEntity;
+import dev.alaindustrial.compat.LineSounds;
 import dev.alaindustrial.item.misc.ChestUpgradeItem;
 import dev.alaindustrial.item.misc.ItemPipeBlockItem;
 import dev.alaindustrial.item.misc.ItemPipeFilterItem;
@@ -84,7 +85,6 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
 
 // size-justified: a declarative table under the §10 norm of 600 lines per domain (MOD-711); the elevator's
@@ -110,21 +110,22 @@ public final class StorageContent {
 	}
 
 	public static final BlockDef<ItemPipeBlock> ITEM_PIPE = block("item_pipe", ItemPipeBlock::new,
-			machine(p -> p.strength(0.2f, 0.5f).sound(SoundType.COPPER).noOcclusion()), s -> ModContent.ITEM_PIPE = s);
+			machine(p -> p.strength(0.2f, 0.5f).sound(LineSounds.COPPER).noOcclusion()), s -> ModContent.ITEM_PIPE = s);
 	public static final BlockDef<AdvancedItemPipeBlock> ITEM_PIPE_ADVANCED =
 			block("item_pipe_advanced", AdvancedItemPipeBlock::new,
-					machine(p -> p.strength(0.3f, 0.6f).sound(SoundType.COPPER).noOcclusion()),
+					machine(p -> p.strength(0.3f, 0.6f).sound(LineSounds.COPPER).noOcclusion()),
 					s -> ModContent.ITEM_PIPE_ADVANCED = s);
 	public static final BlockDef<BatteryBoxBlock> BATTERY_BOX = block("battery_box", BatteryBoxBlock::new,
-			machine(MapColor.WOOD, p -> p.strength(3.0f, 6.0f).sound(SoundType.WOOD)), s -> ModContent.BATTERY_BOX = s);
+			machine(MapColor.WOOD, p -> p.strength(3.0f, 6.0f).sound(LineSounds.WOOD)),
+			s -> ModContent.BATTERY_BOX = s);
 	public static final BlockDef<CesuBlock> CESU = block("cesu", CesuBlock::new,
 			// Metal, and tougher than the LV box it is built from — this tier is a steel shell, not a crate.
-			machine(p -> p.strength(4.0f, 6.0f).sound(SoundType.METAL)), s -> ModContent.CESU = s);
+			machine(p -> p.strength(4.0f, 6.0f).sound(LineSounds.METAL)), s -> ModContent.CESU = s);
 	public static final BlockDef<ChargePadBlock> CHARGE_PAD = block("charge_pad", ChargePadBlock::new,
 			// noOcclusion for the same reason as the drone dock: a 4px plate would otherwise cull the
 			// faces around it as if a solid cube sat there. The light is four-valued rather than lit/unlit
 			// — see ChargePadState.
-			machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)
+			machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)
 					.noOcclusion().lightLevel(ModBlockProperties::chargePadLight)), s -> ModContent.CHARGE_PAD = s);
 	/** Energy condenser (MOD-393): banks grid surplus into energy clots. */
 	public static final BlockDef<EnergyCondenserBlock> ENERGY_CONDENSER =
@@ -132,33 +133,33 @@ public final class StorageContent {
 					// Energy condenser (MOD-393): an open frame, so noOcclusion — otherwise it culls its
 					// neighbours' faces as if it were solid, and you would see through the world past the orb.
 					// It glows while the bank holds anything, which is also the "it is working" signal.
-					machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)
+					machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)
 							.noOcclusion().lightLevel(ModBlockProperties::litLight)),
 					s -> ModContent.ENERGY_CONDENSER = s);
 	public static final BlockDef<IronChestBlock> IRON_CHEST = block("iron_chest", IronChestBlock::new,
-			machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL).noOcclusion()), s -> ModContent.IRON_CHEST = s);
+			machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL).noOcclusion()), s -> ModContent.IRON_CHEST = s);
 	// MOD-287 — modular warehouse block; several face-adjacent ones share one inventory.
 	public static final BlockDef<StorageModuleBlock> STORAGE_MODULE = block("storage_module", StorageModuleBlock::new,
 			// MOD-287 — plain full cube, no noOcclusion(): unlike the chests it has no 3D renderer.
-			machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)), s -> ModContent.STORAGE_MODULE = s);
+			machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)), s -> ModContent.STORAGE_MODULE = s);
 	// Silver Chest (MOD-087) / Gold Chest (MOD-088) — the tiers above the iron chest. Same block stats.
 	public static final BlockDef<SilverChestBlock> SILVER_CHEST = block("silver_chest", SilverChestBlock::new,
-			machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL).noOcclusion()),
+			machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL).noOcclusion()),
 			s -> ModContent.SILVER_CHEST = s);
 	public static final BlockDef<GoldChestBlock> GOLD_CHEST = block("gold_chest", GoldChestBlock::new,
-			machine(MapColor.GOLD, p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL).noOcclusion()),
+			machine(MapColor.GOLD, p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL).noOcclusion()),
 			s -> ModContent.GOLD_CHEST = s);
 	// Electrum Chest (MOD-409) — the tier above gold. Same block stats; the difference is inside
 	// (81 slots) and in the window (six rows + scrollbar instead of a taller panel).
 	public static final BlockDef<ElectrumChestBlock> ELECTRUM_CHEST = block("electrum_chest", ElectrumChestBlock::new,
-			machine(MapColor.RAW_IRON, p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL).noOcclusion()),
+			machine(MapColor.RAW_IRON, p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL).noOcclusion()),
 			s -> ModContent.ELECTRUM_CHEST = s);
 	// Shielding Chest (MOD-474) — NOT a rung of the storage ladder above: it holds the same 36 slots
 	// as the iron chest and is bought for what it stops, not for what it fits. It is the only place
 	// radioactive material can sit without irradiating everything around it.
 	public static final BlockDef<ShieldingChestBlock> SHIELDING_CHEST =
 			block("shielding_chest", ShieldingChestBlock::new,
-					machine(MapColor.COLOR_GRAY, p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL).noOcclusion()),
+					machine(MapColor.COLOR_GRAY, p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL).noOcclusion()),
 					s -> ModContent.SHIELDING_CHEST = s);
 	public static final BlockDef<DiamondChestBlock> DIAMOND_CHEST = block("diamond_chest", DiamondChestBlock::new,
 			// MOD-474 — same stats as the storage chests: the shielding is a radiation rule, not armour.
@@ -166,35 +167,35 @@ public final class StorageContent {
 			// the first block, so TNT and creepers leave the chest and its contents alone. Hardness stays
 			// at the chest family's 3.0 — this is a safe, not a slower block to mine.
 			machine(MapColor.DIAMOND, p -> p.strength(3.0f, 1200.0f)
-					.sound(SoundType.METAL).noOcclusion()), s -> ModContent.DIAMOND_CHEST = s);
+					.sound(LineSounds.METAL).noOcclusion()), s -> ModContent.DIAMOND_CHEST = s);
 	public static final BlockDef<SmartWireBlock> SMART_WIRE = block("smart_wire", SmartWireBlock::new,
 			// MOD-480 — the monitoring wall. The wire is as fragile as the other conduits; the core and
 			// the panels are machine casings.
-			machine(MapColor.COLOR_GRAY, p -> p.strength(0.2f, 0.5f).sound(SoundType.COPPER).noOcclusion()),
+			machine(MapColor.COLOR_GRAY, p -> p.strength(0.2f, 0.5f).sound(LineSounds.COPPER).noOcclusion()),
 			s -> ModContent.SMART_WIRE = s);
 	public static final BlockDef<MonitorCoreBlock> MONITOR_CORE = block("monitor_core", MonitorCoreBlock::new,
-			machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)), s -> ModContent.MONITOR_CORE = s);
+			machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)), s -> ModContent.MONITOR_CORE = s);
 	public static final BlockDef<MonitorPanelBlock> MONITOR_PANEL = block("monitor_panel", MonitorPanelBlock::new,
-			machine(p -> p.strength(2.0f, 4.0f).sound(SoundType.METAL).noOcclusion()),
+			machine(p -> p.strength(2.0f, 4.0f).sound(LineSounds.METAL).noOcclusion()),
 			s -> ModContent.MONITOR_PANEL = s);
 	// MOD-802 — draws loose drops within reach into a nine-slot buffer that item pipes empty.
 	public static final BlockDef<VacuumCollectorBlock> VACUUM_COLLECTOR =
 			block("vacuum_collector", VacuumCollectorBlock::new,
-					machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)),
+					machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)),
 					s -> ModContent.VACUUM_COLLECTOR = s);
 	// MOD-769 — the elevator (variant A, owner 2026-11-22): a glass shaft of frames that join by themselves, a station
 	// with the doors and the call panel on every floor, and the winch as the shaft's lid. Frames and stations collide
 	// only with their walls and do not occlude (the inside is the cabin's way); the winch is a whole machine cell.
 	public static final BlockDef<ElevatorWinchBlock> ELEVATOR_WINCH =
 			block("elevator_winch", ElevatorWinchBlock::new,
-					machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)), s -> ModContent.ELEVATOR_WINCH = s);
+					machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)), s -> ModContent.ELEVATOR_WINCH = s);
 	public static final BlockDef<ElevatorShaftBlock> ELEVATOR_SHAFT =
 			block("elevator_shaft", ElevatorShaftBlock::new,
-					machine(p -> p.strength(2.0f, 6.0f).sound(SoundType.GLASS).noOcclusion()),
+					machine(p -> p.strength(2.0f, 6.0f).sound(LineSounds.GLASS).noOcclusion()),
 					s -> ModContent.ELEVATOR_SHAFT = s);
 	public static final BlockDef<ElevatorStationBlock> ELEVATOR_STATION =
 			block("elevator_station", ElevatorStationBlock::new,
-					machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL).noOcclusion()),
+					machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL).noOcclusion()),
 					s -> ModContent.ELEVATOR_STATION = s);
 
 	/** This domain's blocks, in declaration order — collected since {@code beginBlocks()} above. */

@@ -1,7 +1,6 @@
 {
 	"replace": false,
 	"values": [
-		"alaindustrial:biofuel",
-		"alaindustrial:flowing_biofuel"
+		"alaindustrial:biofuel"
 	]
 }

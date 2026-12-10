@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "alaindustrial:diesel",
-    "alaindustrial:flowing_diesel"
+    "alaindustrial:diesel"
   ]
 }

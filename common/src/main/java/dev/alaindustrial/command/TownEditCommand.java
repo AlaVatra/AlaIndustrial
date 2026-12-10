@@ -1,14 +1,13 @@
 package dev.alaindustrial.command;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
+import dev.alaindustrial.compat.CommandArgs;
 import dev.alaindustrial.compat.LineStructures;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -42,26 +41,26 @@ final class TownEditCommand {
 
 	static LiteralArgumentBuilder<CommandSourceStack> tree() {
 		return Commands.literal("town")
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.requires(CommandArgs.gamemasters())
 				.then(TownSuppliesCommand.tree())
 				.then(Commands.literal("edit")
-						.then(Commands.argument("style", StringArgumentType.word())
-								.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
-										TownEditBench.styles(templates(ctx.getSource())), builder))
-								.executes(ctx -> run(ctx.getSource(), StringArgumentType.getString(ctx, "style"),
+						.then(Commands.argument("style", CommandArgs.word())
+								.suggests(CommandArgs.serverOnly((server, ctx) ->
+										TownEditBench.styles(LineStructures.templates(server))))
+								.executes(ctx -> run(ctx.getSource(), CommandArgs.getString(ctx, "style"),
 										null))
-								.then(Commands.argument("piece", StringArgumentType.word())
-										.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
-												TownEditBench.pieces(templates(ctx.getSource()),
-														StringArgumentType.getString(ctx, "style")), builder))
+								.then(Commands.argument("piece", CommandArgs.word())
+										.suggests(CommandArgs.serverOnly((server, ctx) ->
+												TownEditBench.pieces(LineStructures.templates(server),
+														CommandArgs.getString(ctx, "style"))))
 										.executes(ctx -> run(ctx.getSource(),
-												StringArgumentType.getString(ctx, "style"),
-												StringArgumentType.getString(ctx, "piece")))
+												CommandArgs.getString(ctx, "style"),
+												CommandArgs.getString(ctx, "piece")))
 										.then(Commands.literal("intact").executes(ctx -> runIntact(ctx, false))
 													.then(Commands.literal("candidate").then(Commands
-															.argument("variant", StringArgumentType.word())
-															.suggests((ctx, builder) -> SharedSuggestionProvider
-																	.suggest(candidates(ctx), builder))
+															.argument("variant", CommandArgs.word())
+															.suggests(CommandArgs.serverOnly((server, ctx) ->
+																	candidates(LineStructures.templates(server), ctx)))
 															.executes(TownEditCommand::runCandidate))))
 										.then(Commands.literal("compare").executes(ctx -> runIntact(ctx, true))))));
 	}
@@ -94,8 +93,8 @@ final class TownEditCommand {
 	/** The intact bench of one piece, with the ruin beside it as a reference when {@code withRuin}. */
 	private static int runIntact(CommandContext<CommandSourceStack> ctx, boolean withRuin) {
 		CommandSourceStack source = ctx.getSource();
-		String style = StringArgumentType.getString(ctx, "style");
-		String piece = StringArgumentType.getString(ctx, "piece");
+		String style = CommandArgs.getString(ctx, "style");
+		String piece = CommandArgs.getString(ctx, "piece");
 		if (!known(source, style, piece)) {
 			return 0;
 		}
@@ -124,9 +123,9 @@ final class TownEditCommand {
 		return slots.size();
 	}
 
-	private static List<String> candidates(CommandContext<CommandSourceStack> ctx) {
-		return TownEditBench.candidates(templates(ctx.getSource()), StringArgumentType.getString(ctx, "style"),
-				StringArgumentType.getString(ctx, "piece"));
+	private static List<String> candidates(StructureTemplateManager templates, CommandContext<?> ctx) {
+		return TownEditBench.candidates(templates, CommandArgs.getString(ctx, "style"),
+				CommandArgs.getString(ctx, "piece"));
 	}
 
 	/**
@@ -135,9 +134,9 @@ final class TownEditCommand {
 	 */
 	private static int runCandidate(CommandContext<CommandSourceStack> ctx) {
 		CommandSourceStack source = ctx.getSource();
-		String style = StringArgumentType.getString(ctx, "style");
-		String piece = StringArgumentType.getString(ctx, "piece");
-		String variant = StringArgumentType.getString(ctx, "variant");
+		String style = CommandArgs.getString(ctx, "style");
+		String piece = CommandArgs.getString(ctx, "piece");
+		String variant = CommandArgs.getString(ctx, "variant");
 		if (!known(source, style, piece)) {
 			return 0;
 		}
@@ -146,7 +145,7 @@ final class TownEditCommand {
 		if (slots.isEmpty()) {
 			source.sendFailure(Component.literal("No candidate " + candidate + " in this world. Write the candidates "
 					+ "with python tools/gen_town_house_candidates.py --world <world folder>. Candidates of '" + style
-					+ "/" + piece + "': " + String.join(", ", candidates(ctx)) + "."));
+					+ "/" + piece + "': " + String.join(", ", candidates(templates(source), ctx)) + "."));
 			return 0;
 		}
 		BlockPos origin = BlockPos.containing(source.getPosition()).offset(AWAY, 0, AWAY);

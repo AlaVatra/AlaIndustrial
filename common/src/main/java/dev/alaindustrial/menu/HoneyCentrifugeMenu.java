@@ -38,14 +38,14 @@ public final class HoneyCentrifugeMenu extends MachineMenu {
 		Container container = machine;
 		// These coordinates ARE the GUI art (tools/gen_honey_centrifuge_textures.py): the input and the
 		// result frame sit on either side of the arrow, the container pair beside the honey gauge.
-		addSlot(new Slot(container, HoneyCentrifugeBlockEntity.INPUT_SLOT, 21, 35) {
+		addSlot(new Slot(container, HoneyCentrifugeBlockEntity.INPUT_SLOT, 21, 35, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return mayEnterInput(container, stack);
 			}
 		});
 		addSlot(new OutputSlot(container, HoneyCentrifugeBlockEntity.REMAINDER_SLOT, 65, 35));
-		addSlot(new Slot(container, HoneyCentrifugeBlockEntity.BUCKET_INPUT_SLOT, 133, 23) {
+		addSlot(new Slot(container, HoneyCentrifugeBlockEntity.BUCKET_INPUT_SLOT, 133, 23, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return !stack.is(Items.GLASS_BOTTLE) && !stack.is(Items.HONEY_BOTTLE)

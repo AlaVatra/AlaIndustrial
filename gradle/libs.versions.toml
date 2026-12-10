@@ -36,8 +36,11 @@ cloth-basic-math = "0.6.1"
 architectury = "22.0.5"
 
 # Build plugins.
-fabric-loom = "1.17.21"
-neoforge-moddev = "2.0.147"
+# 26.4 line (MOD-1059): Fabric names Loom 1.19 and Gradle 9.8.0 for 26.4 (fabricmc.net, 2026-12-08);
+# 1.19.7 is the newest 1.19.x on maven.fabricmc.net. ModDevGradle 2.0.150 is the first release after its
+# "Minecraft versions list to v26.4" commit (2026-12-08).
+fabric-loom = "1.19.7"
+neoforge-moddev = "2.0.150"
 # ForgeGradle 7 for the MinecraftForge module (MOD-962); the Forge 26.2/26.3 MDKs ask for [7.0.17,8).
 # https://plugins.gradle.org/plugin/net.minecraftforge.gradle
 forge-gradle = "7.0.40"

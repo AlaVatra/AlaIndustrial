@@ -5,7 +5,7 @@ import dev.alaindustrial.block.entity.GalvanicBathBlockEntity;
 import dev.alaindustrial.block.entity.GalvanicBathStatus;
 import dev.alaindustrial.menu.GalvanicBathMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -82,7 +82,7 @@ public class GalvanicBathScreen extends MachineScreen<GalvanicBathMenu> {
 			filled = 1; // immediate feedback rather than waiting for the integer fill to reach 1
 		}
 		if (filled > 0) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+			graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
 					x + ARROW_X, y + ARROW_Y, (float) ARROW_U, (float) ARROW_V,
 					filled, ARROW_H, TEX_SIZE, TEX_SIZE);
 		}

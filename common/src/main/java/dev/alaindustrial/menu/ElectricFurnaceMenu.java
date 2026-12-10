@@ -51,7 +51,7 @@ public class ElectricFurnaceMenu extends MachineMenu implements ResultChoiceMenu
 	@Override
 	protected void addMachineSlots() {
 		// Slot positions aligned to the electric_furnace.png GUI atlas.
-		addSlot(new Slot(machine, 0, 56, 35));
+		addSlot(new Slot(machine, 0, 56, 35, Slot.Section.INPUT));
 		// Output slot: result only, no manual insertion (spec).
 		addSlot(new OutputSlot(machine, 1, 117, 35));
 	}

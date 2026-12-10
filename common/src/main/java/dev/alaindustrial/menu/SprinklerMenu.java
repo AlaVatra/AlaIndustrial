@@ -38,7 +38,7 @@ public final class SprinklerMenu extends MachineMenu {
 	protected void addMachineSlots() {
 		Container container = machine;
 		// Beside the gauge: what you pour in, and the empty container that comes back out.
-		addSlot(new Slot(container, SprinklerBlockEntity.FILL_INPUT_SLOT, 80, 26) {
+		addSlot(new Slot(container, SprinklerBlockEntity.FILL_INPUT_SLOT, 80, 26, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return ItemFluidBridge.get().isFluidContainer(stack);

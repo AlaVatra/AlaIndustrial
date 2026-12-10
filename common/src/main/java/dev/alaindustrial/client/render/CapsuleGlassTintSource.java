@@ -3,9 +3,7 @@ package dev.alaindustrial.client.render;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.item.fluid.ItemFluid;
-import dev.alaindustrial.mixin.client.ItemTintSourcesAccessor;
 import net.minecraft.client.color.item.ItemTintSource;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.util.ARGB;
@@ -37,10 +35,8 @@ public record CapsuleGlassTintSource(int glass, int opacity) implements ItemTint
 			Codec.intRange(0, 255).fieldOf("opacity").forGetter(CapsuleGlassTintSource::opacity)
 	).apply(i, CapsuleGlassTintSource::new));
 
-	public static void register() {
-		ItemTintSourcesAccessor.alaindustrial$idMapper()
-				.put(Industrialization.id("capsule_glass"), MAP_CODEC);
-	}
+	/** The {@code type} this source is written under in {@code assets/.../items/*.json}. */
+	public static final String TYPE_PATH = "capsule_glass";
 
 	@Override
 	public int calculate(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity entity) {

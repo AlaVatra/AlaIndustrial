@@ -1,6 +1,7 @@
 package dev.alaindustrial.gametest;
 
 import dev.alaindustrial.Industrialization;
+import dev.alaindustrial.compat.LineStructures;
 import dev.alaindustrial.gametest.compat.TownTerrain;
 import dev.alaindustrial.worldgen.town.AlaTownLabPiece;
 import dev.alaindustrial.worldgen.town.AlaTownStructure;
@@ -132,7 +133,7 @@ public final class AlaTownTerrainScenarios {
 				}
 				StructureStart start = TownTerrain.generate(level, structure, generator, biomes, sampler, randomState,
 						seed, chunk);
-				if (start.isValid()) {
+				if (LineStructures.isValid(start)) {
 					return start;
 				}
 			}

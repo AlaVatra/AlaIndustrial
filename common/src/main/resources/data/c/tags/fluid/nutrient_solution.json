@@ -1,7 +1,6 @@
 {
 	"replace": false,
 	"values": [
-		"alaindustrial:nutrient_solution",
-		"alaindustrial:flowing_nutrient_solution"
+		"alaindustrial:nutrient_solution"
 	]
 }

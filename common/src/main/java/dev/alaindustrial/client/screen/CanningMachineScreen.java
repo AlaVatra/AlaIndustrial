@@ -43,8 +43,8 @@ public final class CanningMachineScreen extends ProgressMachineScreen<CanningMac
 	}
 
 	@Override
-	public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractContents(graphics, mouseX, mouseY, partialTick);
+	public void extractContents(GuiGraphicsExtractor graphics) {
+		super.extractContents(graphics);
 		int perRation = menu.getValuePerRation();
 		if (perRation <= 0) {
 			return;

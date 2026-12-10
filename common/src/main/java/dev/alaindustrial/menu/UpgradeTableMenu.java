@@ -42,7 +42,7 @@ public class UpgradeTableMenu extends MachineMenu {
 	@Override
 	protected void addMachineSlots() {
 		// The tool being upgraded — right-hand position, see the class javadoc.
-		addSlot(new Slot(machine, UpgradeTableBlockEntity.TOOL_SLOT, 117, 35) {
+		addSlot(new Slot(machine, UpgradeTableBlockEntity.TOOL_SLOT, 117, 35, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return machine.canPlaceItem(UpgradeTableBlockEntity.TOOL_SLOT, stack);
@@ -54,7 +54,7 @@ public class UpgradeTableMenu extends MachineMenu {
 			}
 		});
 		// The module — left-hand "input" position, feeds the arrow.
-		addSlot(new Slot(machine, UpgradeTableBlockEntity.MODULE_SLOT, 56, 35) {
+		addSlot(new Slot(machine, UpgradeTableBlockEntity.MODULE_SLOT, 56, 35, Slot.Section.SECOND_INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return machine.canPlaceItem(UpgradeTableBlockEntity.MODULE_SLOT, stack);

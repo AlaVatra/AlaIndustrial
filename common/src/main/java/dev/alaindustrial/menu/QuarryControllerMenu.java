@@ -178,7 +178,7 @@ public class QuarryControllerMenu extends MachineMenu {
 
 	@Override
 	protected void addMachineSlots() {
-		addSlot(new Slot(machine, QuarryControllerBlockEntity.BIT_SLOT, BIT_SLOT_X, BIT_SLOT_Y) {
+		addSlot(new Slot(machine, QuarryControllerBlockEntity.BIT_SLOT, BIT_SLOT_X, BIT_SLOT_Y, Slot.Section.CONTAINER) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return machine instanceof QuarryControllerBlockEntity be
@@ -194,7 +194,7 @@ public class QuarryControllerMenu extends MachineMenu {
 		for (int row = 0; row < 3; row++) {
 			for (int col = 0; col < 9; col++) {
 				int slot = QuarryControllerBlockEntity.BUFFER_START + row * 9 + col;
-				addSlot(new Slot(machine, slot, BUFFER_X + col * 18, BUFFER_Y + row * 18) {
+				addSlot(new Slot(machine, slot, BUFFER_X + col * 18, BUFFER_Y + row * 18, Slot.Section.CONTAINER) {
 					@Override
 					public boolean mayPlace(ItemStack stack) {
 						return false; // the buffer is output only

@@ -37,7 +37,7 @@ public final class GalvanicBathMenu extends MachineMenu {
 		// Layout follows the GUI art: buckets on the top row (in, then out), materials on the bottom
 		// (fibre, then silver). The background hints in each empty slot say which is which, so the
 		// coordinates here have to match that art or the picture would lie to the player.
-		addSlot(new Slot(container, GalvanicBathBlockEntity.FILL_INPUT_SLOT, 40, 23) {
+		addSlot(new Slot(container, GalvanicBathBlockEntity.FILL_INPUT_SLOT, 40, 23, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return ItemFluidBridge.get().isFluidContainer(stack);
@@ -45,13 +45,13 @@ public final class GalvanicBathMenu extends MachineMenu {
 		});
 		// Machine-filled: the emptied bucket lands here through the exchange, not by hand.
 		addSlot(new OutputSlot(container, GalvanicBathBlockEntity.FILL_OUTPUT_SLOT, 62, 23));
-		addSlot(new Slot(container, GalvanicBathBlockEntity.FIBER_SLOT, 40, 47) {
+		addSlot(new Slot(container, GalvanicBathBlockEntity.FIBER_SLOT, 40, 47, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return GalvanicBathBlockEntity.acceptsInput(GalvanicBathBlockEntity.FIBER_SLOT, stack);
 			}
 		});
-		addSlot(new Slot(container, GalvanicBathBlockEntity.SILVER_SLOT, 62, 47) {
+		addSlot(new Slot(container, GalvanicBathBlockEntity.SILVER_SLOT, 62, 47, Slot.Section.SECOND_INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return GalvanicBathBlockEntity.acceptsInput(GalvanicBathBlockEntity.SILVER_SLOT, stack);

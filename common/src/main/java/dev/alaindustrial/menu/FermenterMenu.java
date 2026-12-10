@@ -41,7 +41,7 @@ public final class FermenterMenu extends MachineMenu {
 		// These coordinates ARE the GUI art: the background paints a trough and a slot frame at each
 		// of them, and they were measured off that picture programmatically rather than read off by
 		// eye. Move one without the other and the frame starts lying about where things go.
-		addSlot(new Slot(container, FermenterBlockEntity.WATER_FILL_INPUT_SLOT, 24, 21) {
+		addSlot(new Slot(container, FermenterBlockEntity.WATER_FILL_INPUT_SLOT, 24, 21, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return ItemFluidBridge.get().isFluidContainer(stack);
@@ -49,9 +49,9 @@ public final class FermenterMenu extends MachineMenu {
 		});
 		// Machine-filled: the emptied container lands here through the exchange, not by hand.
 		addSlot(new OutputSlot(container, FermenterBlockEntity.WATER_FILL_OUTPUT_SLOT, 24, 51));
-		addSlot(new Slot(container, FermenterBlockEntity.ORGANIC_SLOT, 47, 35));
+		addSlot(new Slot(container, FermenterBlockEntity.ORGANIC_SLOT, 47, 35, Slot.Section.INPUT));
 		addSlot(new OutputSlot(container, FermenterBlockEntity.OUTPUT_SLOT, 91, 35));
-		addSlot(new Slot(container, FermenterBlockEntity.BIOFUEL_DRAIN_INPUT_SLOT, 133, 23) {
+		addSlot(new Slot(container, FermenterBlockEntity.BIOFUEL_DRAIN_INPUT_SLOT, 133, 23, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return ItemFluidBridge.get().isFluidContainer(stack);

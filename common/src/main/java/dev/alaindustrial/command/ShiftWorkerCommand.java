@@ -1,11 +1,10 @@
 package dev.alaindustrial.command;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.LongArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.alaindustrial.Industrialization;
+import dev.alaindustrial.compat.CommandArgs;
 import dev.alaindustrial.entity.ShiftWorker;
 import dev.alaindustrial.registry.ModDataRegistries;
 import dev.alaindustrial.settlement.ReceptionCapsuleRules;
@@ -58,19 +57,19 @@ public final class ShiftWorkerCommand {
 	/** The {@code worker} branch of the dev tree; public so a gametest can run it on a dispatcher of its own. */
 	public static LiteralArgumentBuilder<CommandSourceStack> tree() {
 		return Commands.literal("worker")
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.requires(CommandArgs.gamemasters())
 				.executes(ctx -> run(ctx.getSource(), null))
 				.then(Commands.literal("spawn")
 						.executes(ctx -> spawn(ctx.getSource(), false))
 						.then(Commands.literal("force").executes(ctx -> spawn(ctx.getSource(), true))))
 				.then(Commands.literal("xp")
-						.then(Commands.argument("number", StringArgumentType.word())
-								.then(Commands.argument("eu", LongArgumentType.longArg(1))
+						.then(Commands.argument("number", CommandArgs.word())
+								.then(Commands.argument("eu", CommandArgs.longArg(1))
 										.executes(ctx -> xp(ctx.getSource(),
-												StringArgumentType.getString(ctx, "number"),
-												LongArgumentType.getLong(ctx, "eu"))))))
-				.then(Commands.argument("look", StringArgumentType.word())
-						.executes(ctx -> run(ctx.getSource(), StringArgumentType.getString(ctx, "look"))));
+												CommandArgs.getString(ctx, "number"),
+												CommandArgs.getLong(ctx, "eu"))))))
+				.then(Commands.argument("look", CommandArgs.word())
+						.executes(ctx -> run(ctx.getSource(), CommandArgs.getString(ctx, "look"))));
 	}
 
 	/** {@code /ala worker xp <number> <eu>}: the lift; a number that is no living worker's fails. */

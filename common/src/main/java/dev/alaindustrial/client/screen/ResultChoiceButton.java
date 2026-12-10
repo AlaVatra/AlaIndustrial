@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -53,7 +53,7 @@ public record ResultChoiceButton(int x, int y) {
 		if (!shown(choices)) {
 			return;
 		}
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos + x, topPos + y, 0.0F, hovered ? SIZE : 0.0F,
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos + x, topPos + y, 0.0F, hovered ? SIZE : 0.0F,
 				SIZE, SIZE, TEXTURE_WIDTH, TEXTURE_HEIGHT);
 	}
 
@@ -77,6 +77,6 @@ public record ResultChoiceButton(int x, int y) {
 			return;
 		}
 		minecraft.gameMode.handleInventoryButtonClick(menu.containerId, ResultChoiceMenu.BUTTON_CYCLE_RESULT);
-		minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+		minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F));
 	}
 }

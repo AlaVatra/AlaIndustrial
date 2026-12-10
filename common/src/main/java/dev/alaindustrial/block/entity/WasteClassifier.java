@@ -1,12 +1,12 @@
 package dev.alaindustrial.block.entity;
 
+import dev.alaindustrial.compat.LineSounds;
 import dev.alaindustrial.core.waste.WasteFraction;
 import dev.alaindustrial.registry.ModTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -94,7 +94,7 @@ public final class WasteClassifier {
 	 * <p>In 26.2 that tag holds exactly three blocks — dirt, coarse dirt, rooted dirt — and grass, podzol,
 	 * mycelium and mud are outside it (the same slimmed tag that once made wild kok-sagyz fail to
 	 * generate). Without this list they fall through to the sound test, where grass block shares
-	 * {@code SoundType.GRASS} with leaves and foliage and would be filed as BURNABLE: a player digging a
+	 * the grass sound set with leaves and foliage and would be filed as BURNABLE: a player digging a
 	 * hillside would be told his dirt is firewood, and the batch would grade as if he had shovelled in
 	 * planks.
 	 */
@@ -109,18 +109,18 @@ public final class WasteClassifier {
 	 * to be better than "unknown", and it covers the long tail of modded blocks for free.
 	 */
 	private static WasteFraction bySound(BlockState state) {
-		SoundType sound = state.getSoundType();
-		if (sound == SoundType.WOOD || sound == SoundType.WOOL || sound == SoundType.BAMBOO
-				|| sound == SoundType.GRASS || sound == SoundType.SCAFFOLDING) {
+		var sound = LineSounds.soundOf(state);
+		if (sound == LineSounds.WOOD || sound == LineSounds.WOOL || sound == LineSounds.BAMBOO
+				|| sound == LineSounds.GRASS || sound == LineSounds.SCAFFOLDING) {
 			return WasteFraction.COMBUSTIBLE;
 		}
-		if (sound == SoundType.METAL || sound == SoundType.COPPER || sound == SoundType.CHAIN
-				|| sound == SoundType.ANVIL || sound == SoundType.LANTERN) {
+		if (sound == LineSounds.METAL || sound == LineSounds.COPPER || sound == LineSounds.CHAIN
+				|| sound == LineSounds.ANVIL || sound == LineSounds.LANTERN) {
 			return WasteFraction.METAL;
 		}
-		if (sound == SoundType.STONE || sound == SoundType.DEEPSLATE || sound == SoundType.GRAVEL
-				|| sound == SoundType.SAND || sound == SoundType.GLASS || sound == SoundType.TUFF
-				|| sound == SoundType.CALCITE || sound == SoundType.BASALT || sound == SoundType.NETHERRACK) {
+		if (sound == LineSounds.STONE || sound == LineSounds.DEEPSLATE || sound == LineSounds.GRAVEL
+				|| sound == LineSounds.SAND || sound == LineSounds.GLASS || sound == LineSounds.TUFF
+				|| sound == LineSounds.CALCITE || sound == LineSounds.BASALT || sound == LineSounds.NETHERRACK) {
 			return WasteFraction.MINERAL;
 		}
 		return null;

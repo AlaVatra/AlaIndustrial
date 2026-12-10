@@ -103,7 +103,10 @@ jobs:
           EXTRA=""
           [ "$RELEASE_CHECK" != true ] || EXTRA="--no-build-cache"
           LANES=(:fabric:runGameTest :neoforge:runGameTests)
-          [ ! -f forge/build.gradle ] || LANES+=(:forge:runGameTests)
+          # MOD-1059: a line with forge_on_this_line=false keeps forge/ but settings.gradle leaves it out of the build.
+          if [ -f forge/build.gradle ] && ! grep -Eq '^forge_on_this_line=false[[:space:]]*$' gradle.properties; then
+            LANES+=(:forge:runGameTests)
+          fi
           ./gradlew "${LANES[@]}" --no-daemon --stacktrace $EXTRA
 
       # MOD-678: release.yml takes these very jars for the tag on this commit instead of building and

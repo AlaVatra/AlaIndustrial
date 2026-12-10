@@ -9,8 +9,8 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -167,7 +167,7 @@ public class AssemblerScreen extends MachineScreen<AssemblerMenu> {
 			filled = 1; // immediate feedback rather than waiting for the integer fill to reach 1
 		}
 		if (filled > 0) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, WORK_TEXTURE, x + ARROW_X, y + ARROW_Y,
+			graphics.blit(GuiPipeline.TEXTURED, WORK_TEXTURE, x + ARROW_X, y + ARROW_Y,
 					(float) ARROW_U, (float) ARROW_V, filled, ARROW_H, TEX_SIZE, TEX_SIZE);
 		}
 
@@ -274,7 +274,7 @@ public class AssemblerScreen extends MachineScreen<AssemblerMenu> {
 		boolean on = enabled && this.menu.substitutes(this.shownBlueprint);
 		// RECORD_TEXTURE, not the tab-dependent one: the toggle is only ever drawn on the Record tab,
 		// and its two glyph sprites are baked into that atlas's service area.
-		graphics.blit(RenderPipelines.GUI_TEXTURED, RECORD_TEXTURE, sx, sy,
+		graphics.blit(GuiPipeline.TEXTURED, RECORD_TEXTURE, sx, sy,
 				(float) (SUB_U + (on ? SUB_W : 0)), (float) SUB_V, SUB_W, SUB_H, TEX_SIZE, TEX_SIZE);
 		if (!enabled) {
 			graphics.fill(sx + 1, sy + 1, sx + SUB_W - 1, sy + SUB_H - 1, COLOR_DISABLED);

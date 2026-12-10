@@ -91,8 +91,8 @@ public final class AlaConfigScreen extends Screen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(graphics, mouseX, mouseY, partialTick);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
 		int panelWidth = Math.min(360, this.width - 32);
 		int x = (this.width - panelWidth) / 2;
 		int y = panelY();

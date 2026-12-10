@@ -174,8 +174,10 @@ public class CreativeEnergySourceScreen extends MachineScreen<CreativeEnergySour
 	}
 
 	@Override
-	public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractContents(graphics, mouseX, mouseY, partialTick);
+	public void extractContents(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		super.extractContents(graphics);
 		boolean on = this.menu.isSourceEnabled();
 		int output = displayedOutput();
 

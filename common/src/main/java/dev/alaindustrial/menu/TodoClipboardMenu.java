@@ -64,11 +64,11 @@ public class TodoClipboardMenu extends AbstractContainerMenu {
 		this.clipboard = clipboard;
 		for (int row = 0; row < 3; row++) {
 			for (int col = 0; col < 9; col++) {
-				addSlot(new Slot(inventory, col + row * 9 + 9, INV_X + col * STRIDE, INV_Y + row * STRIDE));
+				addSlot(new Slot(inventory, col + row * 9 + 9, INV_X + col * STRIDE, INV_Y + row * STRIDE, Slot.Section.INVENTORY));
 			}
 		}
 		for (int col = 0; col < 9; col++) {
-			addSlot(new Slot(inventory, col, INV_X + col * STRIDE, HOTBAR_Y));
+			addSlot(new Slot(inventory, col, INV_X + col * STRIDE, HOTBAR_Y, Slot.Section.HOTBAR));
 		}
 	}
 

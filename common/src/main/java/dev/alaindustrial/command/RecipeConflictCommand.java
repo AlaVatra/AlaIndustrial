@@ -3,6 +3,7 @@ package dev.alaindustrial.command;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import dev.alaindustrial.Industrialization;
+import dev.alaindustrial.compat.CommandArgs;
 import dev.alaindustrial.recipe.RecipeConflictScan;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -38,7 +39,7 @@ final class RecipeConflictCommand {
 
 	static LiteralArgumentBuilder<CommandSourceStack> tree() {
 		return Commands.literal("recipes")
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.requires(CommandArgs.gamemasters())
 				.then(Commands.literal("conflicts").executes(ctx -> run(ctx.getSource())));
 	}
 

@@ -4,9 +4,9 @@ import dev.alaindustrial.block.ChargePadBlock;
 import dev.alaindustrial.block.ChargePadState;
 import dev.alaindustrial.block.ElectricHeaterBlock;
 import dev.alaindustrial.compat.LineBlockProps;
+import dev.alaindustrial.compat.LineSounds;
 import java.util.List;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -126,7 +126,7 @@ public final class ModBlockProperties {
 	 */
 	public static BlockBehaviour.Properties applyTorch(BlockBehaviour.Properties p) {
 		return LineBlockProps.popsOnPush(p).noCollision().instabreak().lightLevel(state -> 14)
-				.sound(SoundType.WOOD).noOcclusion();
+				.sound(LineSounds.WOOD).noOcclusion();
 	}
 
 	/**

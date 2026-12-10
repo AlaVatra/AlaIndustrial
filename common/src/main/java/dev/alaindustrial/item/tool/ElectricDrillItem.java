@@ -10,9 +10,7 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
@@ -113,12 +111,11 @@ public class ElectricDrillItem extends ElectricMiningToolItem {
 	 * {@code durability(...)}, which is where a vanilla tool's max-stack-size of 1 comes from.
 	 */
 	public static Properties electricDrillProperties(Properties props) {
-		HolderGetter<Block> blocks = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
 		return props.stacksTo(1)
-				.component(DataComponents.TOOL, new Tool(
+				.delayedComponent(DataComponents.TOOL, registries -> new Tool(
 						List.of(
-								Tool.Rule.deniesDrops(blocks.getOrThrow(BlockTags.INCORRECT_FOR_DIAMOND_TOOL)),
-								Tool.Rule.minesAndDrops(blocks.getOrThrow(BlockTags.MINEABLE_WITH_PICKAXE), MINING_SPEED)),
+								Tool.Rule.deniesDrops(registries.getOrThrow(BlockTags.INCORRECT_FOR_DIAMOND_TOOL)),
+								Tool.Rule.minesAndDrops(registries.getOrThrow(BlockTags.MINEABLE_WITH_PICKAXE), MINING_SPEED)),
 						1.0f, /*damagePerBlock*/ 0, /*canDestroyBlocksInCreative*/ true))
 				.enchantable(ENCHANT_VALUE)
 				.attributes(ItemAttributeModifiers.builder()

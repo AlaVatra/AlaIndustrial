@@ -34,6 +34,7 @@ import dev.alaindustrial.block.entity.IncubatorBlockEntity;
 import dev.alaindustrial.block.entity.KokSagyzRootBlockEntity;
 import dev.alaindustrial.block.entity.SprinklerBlockEntity;
 import dev.alaindustrial.compat.LineBlockProps;
+import dev.alaindustrial.compat.LineSounds;
 import dev.alaindustrial.item.apiary.ApiaryMapItem;
 import dev.alaindustrial.item.misc.AntiradBarItem;
 import dev.alaindustrial.item.misc.ChewingGumItem;
@@ -53,7 +54,6 @@ import dev.alaindustrial.registry.ModBlockProperties;
 import dev.alaindustrial.registry.ModContent;
 import java.util.List;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
 
 /**
@@ -80,18 +80,18 @@ public final class AgricultureContent {
 			block("garden_drone_station", GardenDroneStationBlock::new,
 					// noOcclusion: the dock is a 4px plate, not a full cube — without it the faces below/around
 					// it would be culled as if a solid block sat there.
-					machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL).noOcclusion()),
+					machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL).noOcclusion()),
 					s -> ModContent.GARDEN_DRONE_STATION = s);
 	public static final BlockDef<IncubatorBlock> INCUBATOR = block("incubator", IncubatorBlock::new,
 			// The emitter ring lights the chamber while an operation runs, so the block emits too.
-			machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)
+			machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)
 					.lightLevel(ModBlockProperties::litLight)), s -> ModContent.INCUBATOR = s);
 	public static final BlockDef<IncubatorDomeBlock> INCUBATOR_DOME = block("incubator_dome", IncubatorDomeBlock::new,
 			// The dome is see-through: noOcclusion keeps the chamber (and the item inside) visible.
 			// A piston must not take it: the dome is half of a multiblock and its glass is remembered
 			// by the base below, so moving it away from its base would strand both.
 			machine(MapColor.NONE, p -> LineBlockProps.pinnedAgainstPistons(p).strength(1.0f, 2.0f)
-					.sound(SoundType.GLASS).noOcclusion()), s -> ModContent.INCUBATOR_DOME = s,
+					.sound(LineSounds.GLASS).noOcclusion()), s -> ModContent.INCUBATOR_DOME = s,
 			hiddenFromPlayers("the incubator places its own dome; the dome has no item"));
 	// Cotton trellis (MOD-280) — the mod's first crop; a two-block plant support, not a machine.
 	public static final BlockDef<TrellisBlock> TRELLIS = block("trellis", TrellisBlock::new,
@@ -101,7 +101,7 @@ public final class AgricultureContent {
 			// noCollision: the trellis is a structure the player builds, so it blocks movement like a fence
 			// post rather than being walked through like wheat. A piston must not drag half a two-block
 			// plant away from its other half.
-			p -> LineBlockProps.popsOnPush(p).strength(0.2f).mapColor(MapColor.PLANT).sound(SoundType.GRASS)
+			p -> LineBlockProps.popsOnPush(p).strength(0.2f).mapColor(MapColor.PLANT).sound(LineSounds.GRASS)
 					.noOcclusion().randomTicks(), s -> ModContent.TRELLIS = s);
 	// MOD-537 — kok sagyz, the rubber dandelion. Two blocks, three states of one plant: the flower
 	// the player plants, and the root column it grows downward (tip=true is the harvestable end).
@@ -110,12 +110,12 @@ public final class AgricultureContent {
 			// MOD-537 — kok sagyz. A vanilla-flower block: instabreak, walked through, and randomTicks()
 			// is load-bearing (the plant advances on the random tick, like the trellis). A piston must
 			// not drag the flower away from the root column it owns.
-			p -> LineBlockProps.popsOnPush(p).instabreak().mapColor(MapColor.PLANT).sound(SoundType.GRASS)
+			p -> LineBlockProps.popsOnPush(p).instabreak().mapColor(MapColor.PLANT).sound(LineSounds.GRASS)
 					.noCollision().randomTicks(), s -> ModContent.KOK_SAGYZ = s);
 	public static final BlockDef<KokSagyzRootBlock> KOK_SAGYZ_ROOT = block("kok_sagyz_root", KokSagyzRootBlock::new,
 			// The root is a full dirt-strength cube and ticks never: growth is driven from the flower
 			// above, so a random tick here would be work nothing reads.
-			p -> p.strength(0.6f).mapColor(MapColor.DIRT).sound(SoundType.ROOTED_DIRT),
+			p -> p.strength(0.6f).mapColor(MapColor.DIRT).sound(LineSounds.ROOTED_DIRT),
 			s -> ModContent.KOK_SAGYZ_ROOT = s,
 			hiddenFromPlayers("dug, never placed: it grows from the flower; the kok_sagyz_root item is the harvest"));
 
@@ -133,25 +133,25 @@ public final class AgricultureContent {
 					// state nothing owns any more — the sweep only reaches the box it remembers (found by audit).
 					// The incubator's dome is pinned for the same class of reason.
 					machine(p -> LineBlockProps.pinnedAgainstPistons(p).strength(3.0f, 6.0f)
-							.sound(SoundType.METAL)), s -> ModContent.CRYSTAL_FARM_FLOOR = s);
+							.sound(LineSounds.METAL)), s -> ModContent.CRYSTAL_FARM_FLOOR = s);
 	/** The glazing above it — same class, same sealed look, so the dome closes with the floor. */
 	public static final BlockDef<CrystalFarmShellBlock> CRYSTAL_FARM_GLASS =
 			block("crystal_farm_glass", CrystalFarmShellBlock::new,
 					// noOcclusion is mandatory on the glazing: a transparent full cube that occludes would cull
 					// the room away behind it and the greenhouse would show nothing (the reactor glass note).
 					machine(MapColor.NONE, p -> LineBlockProps.pinnedAgainstPistons(p).strength(3.0f, 6.0f)
-							.sound(SoundType.GLASS).noOcclusion()), s -> ModContent.CRYSTAL_FARM_GLASS = s);
+							.sound(LineSounds.GLASS).noOcclusion()), s -> ModContent.CRYSTAL_FARM_GLASS = s);
 	/** The way in: a glazed door in the same frame, so the shell is not broken by a wooden one. */
 	public static final BlockDef<CrystalFarmDoorBlock> CRYSTAL_FARM_DOOR =
 			block("crystal_farm_door", CrystalFarmDoorBlock::new,
 					// A door is never a full cube, so noOcclusion is mandatory; popping on a push keeps a piston
 					// from tearing one half of a two-block door away from the other.
 					machine(MapColor.NONE, p -> LineBlockProps.popsOnPush(p).strength(3.0f, 6.0f)
-							.sound(SoundType.COPPER).noOcclusion()), s -> ModContent.CRYSTAL_FARM_DOOR = s);
+							.sound(LineSounds.COPPER).noOcclusion()), s -> ModContent.CRYSTAL_FARM_DOOR = s);
 	/** The room's brain: seals the greenhouse, then grows every seedbed inside it. */
 	public static final BlockDef<CrystalFarmControllerBlock> CRYSTAL_FARM_CONTROLLER =
 			block("crystal_farm_controller", CrystalFarmControllerBlock::new,
-					machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)),
+					machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)),
 					s -> ModContent.CRYSTAL_FARM_CONTROLLER = s);
 	/** Dead until fed amethyst, then buds real vanilla clusters until its charge runs out. */
 	public static final BlockDef<CrystalSeedbedBlock> CRYSTAL_SEEDBED =
@@ -159,28 +159,28 @@ public final class AgricultureContent {
 					// The bed is a block of amethyst that happens to be machinery, so it sounds like the stone
 					// it is made of rather than like metal — the cue that it is the thing crystals come out of.
 					machine(MapColor.DEEPSLATE, p -> LineBlockProps.pinnedAgainstPistons(p).strength(3.0f, 6.0f)
-							.sound(SoundType.AMETHYST)), s -> ModContent.CRYSTAL_SEEDBED = s);
+							.sound(LineSounds.AMETHYST)), s -> ModContent.CRYSTAL_SEEDBED = s);
 	public static final BlockDef<SprinklerBlock> SPRINKLER = block("sprinkler", SprinklerBlock::new,
 			// MOD-525: base plus mast, so the shape is far from a full cube — noOcclusion is mandatory
 			// or it would cull its neighbours' faces as if a solid block stood there (R-PHY-05).
-			machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL).noOcclusion()), s -> ModContent.SPRINKLER = s);
+			machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL).noOcclusion()), s -> ModContent.SPRINKLER = s);
 	// MOD-923 — the hive attachment: a glass jar on a beehive's side or top, the apiary drones' dock. Not a full
 	// cube, so noOcclusion (R-PHY-05); a piston pops it like a torch, since it only makes sense against its hive;
 	// scheduled ticks only (the drain's self-restore), never random ones.
 	public static final BlockDef<HiveAttachmentBlock> HIVE_ATTACHMENT = block("hive_attachment",
 			HiveAttachmentBlock::new,
-			machine(p -> LineBlockProps.popsOnPush(p).strength(2.0f, 3.0f).sound(SoundType.GLASS).noOcclusion()),
+			machine(p -> LineBlockProps.popsOnPush(p).strength(2.0f, 3.0f).sound(LineSounds.GLASS).noOcclusion()),
 			s -> ModContent.HIVE_ATTACHMENT = s);
 	// MOD-923 — the apiary station: the casing below (a full machine block, every face a port) and the hive above (the
 	// four drone pads inside the block, no block entity, not a full cube, so noOcclusion — R-PHY-05). A piston must
 	// move neither half away from the other, so both are pinned.
 	public static final BlockDef<ApiaryDroneStationBlock> APIARY_DRONE_STATION = block("apiary_drone_station",
 			ApiaryDroneStationBlock::new,
-			machine(p -> LineBlockProps.pinnedAgainstPistons(p).strength(3.0f, 6.0f).sound(SoundType.METAL)),
+			machine(p -> LineBlockProps.pinnedAgainstPistons(p).strength(3.0f, 6.0f).sound(LineSounds.METAL)),
 			s -> ModContent.APIARY_DRONE_STATION = s);
 	public static final BlockDef<ApiaryDroneHiveBlock> APIARY_DRONE_HIVE = block("apiary_drone_hive",
 			ApiaryDroneHiveBlock::new,
-			machine(p -> LineBlockProps.pinnedAgainstPistons(p).strength(3.0f, 6.0f).sound(SoundType.METAL)
+			machine(p -> LineBlockProps.pinnedAgainstPistons(p).strength(3.0f, 6.0f).sound(LineSounds.METAL)
 					.noOcclusion()),
 			s -> ModContent.APIARY_DRONE_HIVE = s);
 

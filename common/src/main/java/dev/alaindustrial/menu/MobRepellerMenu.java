@@ -92,7 +92,7 @@ public class MobRepellerMenu extends MachineMenu {
 
 	@Override
 	protected void addMachineSlots() {
-		addSlot(new Slot(machine, MobRepellerBlockEntity.VESSEL_SLOT, VESSEL_SLOT_X, VESSEL_SLOT_Y) {
+		addSlot(new Slot(machine, MobRepellerBlockEntity.VESSEL_SLOT, VESSEL_SLOT_X, VESSEL_SLOT_Y, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				// Server: the block entity's full-vessel gate; client dummy: accept nothing rather

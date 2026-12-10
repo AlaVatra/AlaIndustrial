@@ -45,8 +45,8 @@ public abstract class LayoutMachineScreen<T extends MachineMenu> extends Machine
 	}
 
 	@Override
-	public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractContents(graphics, mouseX, mouseY, partialTick);
+	public void extractContents(GuiGraphicsExtractor graphics) {
+		super.extractContents(graphics);
 		MachineLayout.StatusBand band = layout.statusBand();
 		if (band == null) {
 			return;

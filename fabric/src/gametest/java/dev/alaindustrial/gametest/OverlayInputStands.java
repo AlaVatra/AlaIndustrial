@@ -17,6 +17,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.function.Supplier;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.mixin.client.gametest.input.MouseHandlerAccessor;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -223,8 +224,8 @@ public final class OverlayInputStands {
         Subject sawmill = SUBJECTS.get(0);
         double[] saved = new double[2];
         context.runOnClient(mc -> {
-            saved[0] = mc.mouseHandler.xpos();
-            saved[1] = mc.mouseHandler.ypos();
+            saved[0] = ((MouseHandlerAccessor) mc.mouseHandler).getXpos();
+            saved[1] = ((MouseHandlerAccessor) mc.mouseHandler).getYpos();
         });
         try {
             for (TooltipRig rig : TooltipRig.values()) {

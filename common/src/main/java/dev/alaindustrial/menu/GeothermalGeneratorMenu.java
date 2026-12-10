@@ -47,10 +47,10 @@ public class GeothermalGeneratorMenu extends MachineMenu {
 
 	@Override
 	protected void addMachineSlots() {
-		addSlot(new Slot(machine, GeothermalGeneratorBlockEntity.INPUT_SLOT, 60, 34));   // lava bucket in
-		addSlot(new Slot(machine, GeothermalGeneratorBlockEntity.OUTPUT_SLOT, 98, 34));  // empty bucket out
+		addSlot(new Slot(machine, GeothermalGeneratorBlockEntity.INPUT_SLOT, 60, 34, Slot.Section.FUEL));   // lava bucket in
+		addSlot(new Slot(machine, GeothermalGeneratorBlockEntity.OUTPUT_SLOT, 98, 34, Slot.Section.RESULT));  // empty bucket out
 		addSlot(new OutputSlot(machine, GeothermalGeneratorBlockEntity.SHAVINGS_SLOT, SHAVINGS_X, SHAVINGS_Y));
-		addSlot(new Slot(machine, GeothermalGeneratorBlockEntity.CATALYST_SLOT, CATALYST_X, CATALYST_Y) {
+		addSlot(new Slot(machine, GeothermalGeneratorBlockEntity.CATALYST_SLOT, CATALYST_X, CATALYST_Y, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				// The client rejects anything but blaze powder at once, with no server correction to flicker.

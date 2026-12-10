@@ -1,10 +1,6 @@
 package dev.alaindustrial.client;
 
 import dev.alaindustrial.client.compat.iris.IrisPipelines;
-import dev.alaindustrial.client.render.BlueprintResultItemModel;
-import dev.alaindustrial.client.render.SlingshotAmmoItemModel;
-import dev.alaindustrial.client.render.ModItemTintSources;
-import dev.alaindustrial.client.render.TodoSheetItemModel;
 import dev.alaindustrial.client.sound.MachineHumClientHook;
 import dev.alaindustrial.client.tooltip.TooltipKeysClientHook;
 import java.util.List;
@@ -19,8 +15,8 @@ import java.util.List;
  * inside {@code ClientModLoader.begin}), because Forge fires its {@code FMLClientSetupEvent} from inside the first
  * resource reload ({@code ClientModLoader.onResourceReload}), in parallel with the item-model parsing, and constructs
  * the mods themselves on parallel worker threads. Every one of those moments comes before the item models are
- * parsed, which is what the two item-model hooks need: they add a codec to a vanilla late-bound id mapper that the
- * reload reads when it parses the item models. No step reads a registry, so the earliest of them (Forge's) is safe.
+ * parsed. No step reads a registry, so the earliest of them (Forge's) is safe. The item model and item tint source
+ * types are not steps: on 26.4 they are client registry entries, replayed from {@link ClientCodecTypes}.
  *
  * <p>Only direct calls belong here. A registration bound to a loader event (a screen opening, the client
  * tick, leaving a world, model baking) is a {@link ClientContentManifest} list instead.
@@ -31,13 +27,7 @@ public final class ClientSetup {
 	public record Step(String name, Runnable run) {}
 
 	public static final List<Step> STEPS = List.of(
-			// Item tint sources and the blueprint's product item-model type (MOD-275): before the first reload.
-			new Step("ModItemTintSources.register", ModItemTintSources::register),
-			new Step("BlueprintResultItemModel.register", BlueprintResultItemModel::register),
-			// MOD-978: the torch in a drawn slingshot's pouch.
-			new Step("SlingshotAmmoItemModel.register", SlingshotAmmoItemModel::register),
-			// MOD-905: the to-do clipboard's list written on its sheet in the first-person hand.
-			new Step("TodoSheetItemModel.register", TodoSheetItemModel::register),
+			// The item model and item tint source types are client registry entries since 26.4: ClientCodecTypes.
 			// MOD-248: the submerged-in-oil fog, inserted into vanilla's fog environment list.
 			new Step("OilFogEnvironment.install", OilFogEnvironment::install),
 			// The client-side machine-hum manager (looping ambient sound).

@@ -1,6 +1,8 @@
 package dev.alaindustrial.worldgen.town;
 
 import dev.alaindustrial.Industrialization;
+import dev.alaindustrial.compat.LineStructures;
+import dev.alaindustrial.compat.LineWorldgen;
 import dev.alaindustrial.core.guide.ArchiveRecord;
 import dev.alaindustrial.settlement.record.RecordNumberLedger;
 import dev.alaindustrial.worldgen.AbandonedLabPlacer;
@@ -9,6 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.IntFunction;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,7 +20,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
-import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
@@ -78,7 +80,7 @@ public final class AlaTownLabPiece extends StructurePiece {
 		this.hatch = hatch;
 		this.depth = depth;
 		this.letter = letter;
-		this.template = templates.getOrCreate(templateId(lab));
+		this.template = LineStructures.template(templates, templateId(lab));
 		this.shaft = shaft;
 		this.templateOrigin = hatch.below(depth).subtract(shaft.foot());
 		this.labBox = template.getBoundingBox(settings(), templateOrigin);
@@ -94,7 +96,7 @@ public final class AlaTownLabPiece extends StructurePiece {
 		this.hatch = new BlockPos(tag.getIntOr("HatchX", 0), tag.getIntOr("HatchY", 0), tag.getIntOr("HatchZ", 0));
 		this.depth = tag.getIntOr("Depth", AbandonedLabPlacer.MIN_DEPTH);
 		this.letter = tag.getIntOr("Letter", 0);
-		this.template = templates.getOrCreate(templateId(lab));
+		this.template = LineStructures.template(templates, templateId(lab));
 		AbandonedLabPlacer.Shaft read = AbandonedLabPlacer.Shaft.of(template);
 		this.shaft = read != null ? read : new AbandonedLabPlacer.Shaft(BlockPos.ZERO, 0);
 		this.templateOrigin = hatch.below(depth).subtract(shaft.foot());
@@ -110,7 +112,7 @@ public final class AlaTownLabPiece extends StructurePiece {
 		String lab = AbandonedLabPlacer.LABS.get(random.nextInt(AbandonedLabPlacer.LABS.size()));
 		Rotation rotation = Rotation.getRandom(random);
 		int letter = random.nextInt(AbandonedLabPlacer.BROKEN_LETTERS.size());
-		StructureTemplate template = templates.getOrCreate(templateId(lab));
+		StructureTemplate template = LineStructures.template(templates, templateId(lab));
 		AbandonedLabPlacer.Shaft shaft = AbandonedLabPlacer.Shaft.of(template);
 		if (shaft == null) {
 			Industrialization.LOGGER.error("[ala_town] lab template '{}' is missing or has no entry ladder", lab);
@@ -294,7 +296,7 @@ public final class AlaTownLabPiece extends StructurePiece {
 		private final ChunkGenerator generator;
 		private final LevelHeightAccessor height;
 		private final RandomState randomState;
-		private final Map<Long, NoiseColumn> columns = new HashMap<>();
+		private final Map<Long, IntFunction<BlockState>> columns = new HashMap<>();
 
 		RockColumns(ChunkGenerator generator, LevelHeightAccessor height, RandomState randomState) {
 			this.generator = generator;
@@ -308,10 +310,10 @@ public final class AlaTownLabPiece extends StructurePiece {
 				int x = box.minX() + (box.maxX() - box.minX()) * i / (ROCK_GRID - 1);
 				for (int j = 0; j < ROCK_GRID; j++) {
 					int z = box.minZ() + (box.maxZ() - box.minZ()) * j / (ROCK_GRID - 1);
-					NoiseColumn column = columns.computeIfAbsent(BlockPos.asLong(x, 0, z),
-							key -> generator.getBaseColumn(x, z, height, randomState));
+					IntFunction<BlockState> column = columns.computeIfAbsent(BlockPos.asLong(x, 0, z),
+							key -> LineWorldgen.baseColumn(generator, x, z, height, randomState));
 					for (int y = box.minY(); y <= box.maxY(); y++) {
-						if (!AbandonedLabPlacer.isRock(column.getBlock(y))) {
+						if (!AbandonedLabPlacer.isRock(column.apply(y))) {
 							return false;
 						}
 					}

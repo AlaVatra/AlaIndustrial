@@ -140,7 +140,7 @@ public final class RandomTabPage implements TabPage {
 		this.shown = shown;
 		for (Button button : new Button[] {prevButton, nextButton, jumpButton}) {
 			if (button != null) {
-				button.visible = shown;
+				button.setVisible(shown);
 			}
 		}
 	}

@@ -1,7 +1,7 @@
 # Installed into the PUBLIC repo at: .github/workflows/announce.yml
 #
 # Posts ONE Discord announcement per mod version (MOD-647). A version ships as one tag per
-# Minecraft line (vX.Y.Z-mc26.3, vX.Y.Z-mc26.2); a post per tag repeated the same news twice.
+# Minecraft line (vX.Y.Z-mc26.4, vX.Y.Z-mc26.3); a post per tag repeated the same news twice.
 # The release skill runs this once, after every line of the version is verified on the
 # marketplaces; release.yml no longer announces anything itself.
 #
@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Mod version, e.g. 0.1.183 (every Minecraft line released under it), or one tag, e.g. v0.1.183-mc26.2'
+        description: 'Mod version, e.g. 0.1.183 (every Minecraft line released under it), or one tag, e.g. v0.1.250-mc26.3'
         required: true
         type: string
       text:
@@ -93,9 +93,11 @@ jobs:
             git fetch --quiet --depth 1 origin "refs/tags/$T:refs/tags/$T"
             git show "$T:CHANGELOG.md" > "changelog-$T.md"
             ARGS+=(--line "$T=changelog-$T.md")
-            # The tagged tree decides whether this line shipped a Forge jar (forge/build.gradle and forge/src).
+            # The tagged tree decides whether this line shipped a Forge jar: forge/build.gradle and forge/src, and
+            # no forge_on_this_line=false in its gradle.properties (MOD-1059: 26.4 keeps the module, ships no Forge).
             if [ -n "$(git ls-tree --name-only "$T" -- forge/build.gradle)" ] \
-               && [ -n "$(git ls-tree -d --name-only "$T" -- forge/src)" ]; then
+               && [ -n "$(git ls-tree -d --name-only "$T" -- forge/src)" ] \
+               && ! git show "$T:gradle.properties" | grep -Eq '^forge_on_this_line=false[[:space:]]*$'; then
               ARGS+=(--forge "$T")
             fi
           done

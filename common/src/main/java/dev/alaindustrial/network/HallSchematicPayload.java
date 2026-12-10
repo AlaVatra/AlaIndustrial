@@ -57,7 +57,8 @@ public record HallSchematicPayload(ResourceKey<Level> dimension, BlockPos core, 
 	/** One ghost cell, as the house laying window (MOD-877) carries its house too. */
 	public static final StreamCodec<RegistryFriendlyByteBuf, Ghost> GHOST = StreamCodec.composite(
 			ByteBufCodecs.LONG, Ghost::pos,
-			ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY), Ghost::state,
+			ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY::byIdOrThrow, Block.BLOCK_STATE_REGISTRY::getIdOrThrow),
+			Ghost::state,
 			ByteBufCodecs.BOOL, Ghost::gap,
 			Ghost::new);
 

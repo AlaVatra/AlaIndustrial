@@ -33,7 +33,7 @@ public class MoonlitSolarPanelMenu extends MachineMenu {
 	protected void addMachineSlots() {
 		// Evolution-chip slot (MOD-1031), where the daylight panel has its own; what may go in is the block
 		// entity's call.
-		addSlot(new Slot(machine, MoonlitSolarPanelBlockEntity.CHIP_SLOT, 149, 27) {
+		addSlot(new Slot(machine, MoonlitSolarPanelBlockEntity.CHIP_SLOT, 149, 27, Slot.Section.CONTAINER) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return machine.canPlaceItem(MoonlitSolarPanelBlockEntity.CHIP_SLOT, stack);

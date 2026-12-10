@@ -2,8 +2,8 @@ package dev.alaindustrial.client.screen;
 
 import dev.alaindustrial.menu.AbstractChestMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -57,12 +57,12 @@ public abstract class AbstractStaticChestScreen<M extends AbstractChestMenu> ext
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(graphics, mouseX, mouseY, partialTick);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
 		int x = this.leftPos;
 		int y = this.topPos;
 		// Static panel: the visible imageWidth×imageHeight region at the top-left of the 256×256 texture.
-		graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0.0F, 0.0F,
+		graphics.blit(GuiPipeline.TEXTURED, texture, x, y, 0.0F, 0.0F,
 				this.imageWidth, this.imageHeight, TEX_SIZE, TEX_SIZE);
 	}
 }

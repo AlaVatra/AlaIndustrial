@@ -4,7 +4,7 @@ import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.core.machine.StatusLine;
 import dev.alaindustrial.menu.CompressorMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -80,7 +80,7 @@ public class CompressorScreen extends LayoutMachineScreen<CompressorMenu> {
         if (progress > 0 && fill == 0) fill = 1;
         if (fill > 0) {
             // Left arrow: sample leftmost `fill` pixels of sprite, place at outer left edge.
-            graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+            graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
                     x + ARR_LEFT_X, y + ARR_Y,
                     (float) ARR_LEFT_SU, (float) ARR_SV,
                     fill, ARR_H, TEX_SIZE, TEX_SIZE);
@@ -89,7 +89,7 @@ public class CompressorScreen extends LayoutMachineScreen<CompressorMenu> {
             // As fill grows, dest_x moves left and src_u moves left by the same amount.
             int rightDestX = ARR_RIGHT_LAST_X - fill + 1;
             int rightSrcU  = ARR_RIGHT_SU_END - fill + 1;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+            graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
                     x + rightDestX, y + ARR_Y,
                     (float) rightSrcU, (float) ARR_SV,
                     fill, ARR_H, TEX_SIZE, TEX_SIZE);

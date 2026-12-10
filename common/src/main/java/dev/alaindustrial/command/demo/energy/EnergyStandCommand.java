@@ -1,11 +1,11 @@
 package dev.alaindustrial.command.demo.energy;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.alaindustrial.Industrialization;
+import dev.alaindustrial.compat.CommandArgs;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Locale;
@@ -42,11 +42,8 @@ public final class EnergyStandCommand {
 				}))
 				.then(Commands.literal("check").executes(EnergyStandCommand::check))
 				.then(Commands.literal("report").executes(EnergyStandCommand::report))
-				.then(Commands.literal("tp").then(Commands.argument("bay", StringArgumentType.word())
-						.suggests((ctx, builder) -> {
-							EnergyStand.bayIds().forEach(builder::suggest);
-							return builder.buildFuture();
-						})
+				.then(Commands.literal("tp").then(Commands.argument("bay", CommandArgs.word())
+						.suggests(CommandArgs.serverOnly((server, ctx) -> EnergyStand.bayIds()))
 						.executes(EnergyStandCommand::tp)));
 	}
 
@@ -125,7 +122,7 @@ public final class EnergyStandCommand {
 	}
 
 	private static int tp(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
-		String bay = StringArgumentType.getString(ctx, "bay");
+		String bay = CommandArgs.getString(ctx, "bay");
 		ServerLevel level = ctx.getSource().getLevel();
 		double[] at = EnergyStand.camera(EnergyStand.findOrigin(level), bay);
 		if (at == null) {

@@ -11,6 +11,8 @@ import dev.alaindustrial.client.neoforge.NeoForgeNetworkVisualization;
 import dev.alaindustrial.registry.ModPlayerAttachments;
 import dev.alaindustrial.registry.neoforge.ModAttachmentsNeoForge;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
@@ -23,8 +25,8 @@ import net.neoforged.neoforge.client.event.ExtractBlockOutlineRenderStateEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 /**
@@ -32,11 +34,9 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
  * {@link IndustrializationNeoForge} — NeoForge instantiates it only on the physical client and
  * injects the mod event bus, mirroring the Fabric {@code IndustrializationClient} client initializer.
  *
- * <p>Its job is the machine screen binding: the {@link RegisterMenuScreensEvent} listener is the
- * NeoForge counterpart to the Fabric {@code MenuScreens.register(menuType, Screen::new)} calls. The
- * bindings themselves land in Phase 4 alongside the common menu/screen content (see the listener
- * body); this class wires the verified 26.2 event now so the migration only drops the
- * {@code event.register(...)} lines in.
+ * <p>Its job is the machine screen binding: on 26.4 a screen constructor is an entry of the client registry
+ * {@code ClientRegistries.MENU_SCREEN}, written on that registry's {@link RegisterEvent} — the NeoForge counterpart
+ * to the Fabric {@code Registry.register(BuiltInClientRegistries.MENU_SCREEN, ...)} calls.
  */
 @Mod(value = Industrialization.MOD_ID, dist = {Dist.CLIENT})
 public final class IndustrializationNeoForgeClient {
@@ -85,7 +85,12 @@ public final class IndustrializationNeoForgeClient {
 	 * models and particles, block tints, the pouch tooltip, block-entity renderers and model layers.
 	 */
 	private void registerContentListeners(IEventBus modBus) {
+		// 26.4: menu screens, block-entity and entity renderers, particle providers and the item model / tint source
+		// codecs are entries of the client registries, all written on their RegisterEvent (it fires once per registry,
+		// the client ones after every common registry is filled).
 		modBus.addListener(this::registerMenuScreens);
+		modBus.addListener(this::registerRenderers);
+		modBus.addListener(IndustrializationNeoForgeClient::registerItemModelCodecs);
 		dev.alaindustrial.client.neoforge.NeoForgeRootSoilModels.init();
 		modBus.addListener(dev.alaindustrial.client.neoforge.NeoForgeRootSoilModels::onBake);
 		modBus.addListener(dev.alaindustrial.client.neoforge.NeoForgePiezoPlateModels::onBake);
@@ -118,43 +123,40 @@ public final class IndustrializationNeoForgeClient {
 		modBus.addListener((net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent event) ->
 				event.register(dev.alaindustrial.item.energy.PouchTooltip.class,
 						dev.alaindustrial.client.tooltip.PouchClientTooltip::new));
-		// Iron chest: 3D model + animated lid. Register the BlockEntityRenderer + bake the chest
-		// model layer (vanilla single-body chest geometry), the NeoForge counterpart to the Fabric
-		// BlockEntityRendererRegistry + ModelLayerRegistry calls in IndustrializationClient.
-		modBus.addListener(this::registerRenderers);
+		// The model layers the block-entity renderers bake, the NeoForge counterpart to the Fabric
+		// ModelLayerRegistry calls in IndustrializationClient (the renderers themselves: registerRenderers above).
 		modBus.addListener(this::registerLayerDefinitions);
 	}
 
 	/**
 	 * Fluid models and particle providers from the shared {@link ClientContentManifest} (MOD-238, MOD-706) —
-	 * the same lists the Fabric client replays. A fluid model is registered on the fluids the registry holds
-	 * under the entry's ids; the {@code RegisterFluidModelsEvent} fires after every fluid is registered.
+	 * the same lists the Fabric client replays. A fluid model is registered on the fluid the registry holds
+	 * under the entry's id (26.4: one fluid per liquid); the {@code RegisterFluidModelsEvent} fires after every fluid
+	 * is registered. A particle provider is an entry of the {@code PARTICLE_PROVIDER} client registry on 26.4, its
+	 * sprite set made by NeoForge's {@code ParticleResources.instantiateSpriteParticleRegistration}.
 	 */
 	private void registerFluidModelsAndParticles(IEventBus modBus) {
 		modBus.addListener((net.neoforged.neoforge.client.event.RegisterFluidModelsEvent event) -> {
 			for (ClientContentManifest.FluidModelDef def : ClientContentManifest.FLUID_MODELS) {
-				net.minecraft.world.level.material.Fluid flowing = def.flowingFluid();
-				if (flowing == null) {
-					event.register(def.model(), def.stillFluid());
-				} else {
-					event.register(def.model(), def.stillFluid(), flowing);
-				}
+				event.register(def.stillFluid(), def.model());
 			}
 		});
-		modBus.addListener((net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent event) -> {
+		modBus.addListener((RegisterEvent event) -> event.register(ClientRegistries.PARTICLE_PROVIDER, helper -> {
 			ClientContentManifest.ParticleRegistrar registrar = new ClientContentManifest.ParticleRegistrar() {
 				@Override
 				public <T extends net.minecraft.core.particles.ParticleOptions> void register(
 						net.minecraft.core.particles.ParticleType<T> type,
 						java.util.function.Function<net.minecraft.client.particle.SpriteSet,
 								net.minecraft.client.particle.ParticleProvider<T>> factory) {
-					event.registerSpriteSet(type, factory::apply);
+					helper.register(BuiltInRegistries.PARTICLE_TYPE.getKey(type),
+							net.minecraft.client.particle.ParticleResources.instantiateSpriteParticleRegistration(
+									type, factory::apply));
 				}
 			};
 			for (ClientContentManifest.ParticleProviderDef<?> def : ClientContentManifest.PARTICLE_PROVIDERS) {
 				def.bindTo(registrar);
 			}
-		});
+		}));
 	}
 
 	/** The second slice of {@link #registerClientEvents}: item tooltips and world overlays. */
@@ -226,11 +228,13 @@ public final class IndustrializationNeoForgeClient {
 		});
 
 		// In list order, which is drawing order: the readouts stay legible over the teleport fade. The
-		// drawing is loader-neutral — NeoForge's GuiLayer and Fabric's HudElement take the same pair.
+		// drawing is loader-neutral; on 26.4 NeoForge's GuiLayer and Fabric's HudElement take only the
+		// GuiGraphicsExtractor, so the frame's DeltaTracker is read from the client.
 		modBus.addListener((RegisterGuiLayersEvent event) -> {
 			for (ClientContentManifest.HudLayerDef def : ClientContentManifest.HUD_LAYERS) {
 				switch (def.placement()) {
-					case LAST -> event.registerAboveAll(Industrialization.id(def.id()), def.renderer()::render);
+					case LAST -> event.registerAboveAll(Industrialization.id(def.id()),
+							graphics -> def.renderer().render(graphics, Minecraft.getInstance().getDeltaTracker()));
 				}
 			}
 		});
@@ -260,28 +264,33 @@ public final class IndustrializationNeoForgeClient {
 
 	/**
 	 * Binds each machine {@code MenuType} to its {@code Screen} (MOD-190: from the shared manifest).
-	 * Verified pattern (neoforge-26.2.0.67): {@code event.register(menuType, screen::create)} where
-	 * the screen constructor matches {@code MenuScreens.ScreenConstructor<M, U>} — i.e.
-	 * {@code (M menu, Inventory, Component)}, exactly the common {@code Screen} constructors. The pair
-	 * stays typed end to end through {@code ScreenRegistrar}, so no cast is involved (MOD-198). This is
-	 * the NeoForge counterpart to {@code registerMenuScreens} in {@code IndustrializationClient}.
+	 * 26.4: a screen constructor is an entry of the {@code MENU_SCREEN} client registry keyed by the menu type's id
+	 * (vanilla {@code MenuScreens.menuTypeKey}); NeoForge removed {@code RegisterMenuScreensEvent}. The constructor
+	 * matches {@code MenuScreens.ScreenConstructor<M, U>} — {@code (M menu, Inventory, Component)}, exactly the common
+	 * {@code Screen} constructors. The pair stays typed end to end through {@code ScreenRegistrar}, so no cast is
+	 * involved (MOD-198). This is the NeoForge counterpart to {@code registerMenuScreens} in
+	 * {@code IndustrializationClient}.
 	 */
-	private void registerMenuScreens(RegisterMenuScreensEvent event) {
-		dev.alaindustrial.client.screen.MenuScreenManifest.ScreenRegistrar registrar =
-				new dev.alaindustrial.client.screen.MenuScreenManifest.ScreenRegistrar() {
-					@Override
-					public <M extends net.minecraft.world.inventory.AbstractContainerMenu,
-							U extends net.minecraft.client.gui.screens.Screen
-								& net.minecraft.client.gui.screens.inventory.MenuAccess<M>> void register(
-							net.minecraft.world.inventory.MenuType<M> menuType,
-							dev.alaindustrial.client.screen.MenuScreenManifest.ScreenFactory<M, U> screen) {
-						event.register(menuType, screen::create);
-					}
-				};
-		for (dev.alaindustrial.client.screen.MenuScreenManifest.ScreenDef<?, ?> def
-				: dev.alaindustrial.client.screen.MenuScreenManifest.SCREENS) {
-			def.bindTo(registrar);
-		}
+	private void registerMenuScreens(RegisterEvent event) {
+		event.register(ClientRegistries.MENU_SCREEN, helper -> {
+			dev.alaindustrial.client.screen.MenuScreenManifest.ScreenRegistrar registrar =
+					new dev.alaindustrial.client.screen.MenuScreenManifest.ScreenRegistrar() {
+						@Override
+						public <M extends net.minecraft.world.inventory.AbstractContainerMenu,
+								U extends net.minecraft.client.gui.screens.Screen
+									& net.minecraft.client.gui.screens.inventory.MenuAccess<M>> void register(
+								net.minecraft.world.inventory.MenuType<M> menuType,
+								dev.alaindustrial.client.screen.MenuScreenManifest.ScreenFactory<M, U> screen) {
+							net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<M, U> constructor =
+									screen::create;
+							helper.register(BuiltInRegistries.MENU.getKey(menuType), constructor);
+						}
+					};
+			for (dev.alaindustrial.client.screen.MenuScreenManifest.ScreenDef<?, ?> def
+					: dev.alaindustrial.client.screen.MenuScreenManifest.SCREENS) {
+				def.bindTo(registrar);
+			}
+		});
 	}
 
 	/**
@@ -290,43 +299,65 @@ public final class IndustrializationNeoForgeClient {
 	 * most here: NeoForge has no client test lane, and a line missing from this method used to be noticed
 	 * first by a player looking at an unrendered block.
 	 *
-	 * <p>Verified pattern (neoforge 26.2.0.67): {@code event.registerBlockEntityRenderer(type,
-	 * factory)} where {@code factory} is a {@code BlockEntityRendererProvider<T, S>}. The pair stays typed
-	 * end to end through {@code RendererRegistrar}, so no cast is involved.
+	 * <p>26.4: a renderer is an entry of the {@code BLOCK_ENTITY_RENDERER} / {@code ENTITY_RENDERER} client registry,
+	 * keyed by the block-entity or entity type's id (vanilla {@code BlockEntityRenderers.blockEntityKey},
+	 * {@code EntityRenderers.register}); NeoForge removed {@code EntityRenderersEvent.RegisterRenderers}. The pair
+	 * stays typed end to end through {@code RendererRegistrar}, so no cast is involved.
 	 * The entity renderers follow, replayed the same way from {@code MOB_RENDERERS} and {@code ENTITY_RENDERERS}.
 	 */
-	private void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-		ClientContentManifest.RendererRegistrar registrar = new ClientContentManifest.RendererRegistrar() {
-			@Override
-			public <T extends net.minecraft.world.level.block.entity.BlockEntity,
-					S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState>
-					void register(net.minecraft.world.level.block.entity.BlockEntityType<T> type,
-							net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<T, S> provider) {
-				// NeoForge declares registerBlockEntityRenderer(BlockEntityType<? extends T>,
-				// BlockEntityRendererProvider<T, S>); the witness pins both to this method's own
-				// parameters rather than letting them be inferred through the wildcard.
-				event.<T, S>registerBlockEntityRenderer(type, provider);
+	private void registerRenderers(RegisterEvent event) {
+		event.register(ClientRegistries.BLOCK_ENTITY_RENDERER, helper -> {
+			ClientContentManifest.RendererRegistrar registrar = new ClientContentManifest.RendererRegistrar() {
+				@Override
+				public <T extends net.minecraft.world.level.block.entity.BlockEntity,
+						S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState>
+						void register(net.minecraft.world.level.block.entity.BlockEntityType<T> type,
+								net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<T, S> provider) {
+					helper.register(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), provider);
+				}
+			};
+			for (ClientContentManifest.BlockEntityRendererDef<?, ?> def
+					: ClientContentManifest.BLOCK_ENTITY_RENDERERS) {
+				def.bindTo(registrar);
 			}
-		};
-		for (ClientContentManifest.BlockEntityRendererDef<?, ?> def
-				: ClientContentManifest.BLOCK_ENTITY_RENDERERS) {
-			def.bindTo(registrar);
-		}
+		});
 		// The mobs (MOD-767) and the other entities (MOD-959), replayed from the shared ClientContentManifest.
-		ClientContentManifest.EntityRendererRegistrar entities = new ClientContentManifest.EntityRendererRegistrar() {
-			@Override
-			public <T extends net.minecraft.world.entity.Entity> void register(
-					net.minecraft.world.entity.EntityType<? extends T> type,
-					net.minecraft.client.renderer.entity.EntityRendererProvider<T> provider) {
-				event.registerEntityRenderer(type, provider);
+		event.register(ClientRegistries.ENTITY_RENDERER, helper -> {
+			ClientContentManifest.EntityRendererRegistrar entities = new ClientContentManifest.EntityRendererRegistrar() {
+				@Override
+				public <T extends net.minecraft.world.entity.Entity> void register(
+						net.minecraft.world.entity.EntityType<? extends T> type,
+						net.minecraft.client.renderer.entity.EntityRendererProvider<T> provider) {
+					helper.register(BuiltInRegistries.ENTITY_TYPE.getKey(type), provider);
+				}
+			};
+			for (ClientContentManifest.MobRendererDef<?> def : ClientContentManifest.MOB_RENDERERS) {
+				def.bindTo(entities);
 			}
-		};
-		for (ClientContentManifest.MobRendererDef<?> def : ClientContentManifest.MOB_RENDERERS) {
-			def.bindTo(entities);
-		}
-		for (ClientContentManifest.EntityRendererDef<?> def : ClientContentManifest.ENTITY_RENDERERS) {
-			def.bindTo(entities);
-		}
+			for (ClientContentManifest.EntityRendererDef<?> def : ClientContentManifest.ENTITY_RENDERERS) {
+				def.bindTo(entities);
+			}
+		});
+	}
+
+	/**
+	 * The mod's item model and item tint source types ({@link dev.alaindustrial.client.ClientCodecTypes}), written
+	 * on the RegisterEvent of the two client registries — before the first resource reload parses the item models.
+	 * The Fabric client writes the same lists during its client init.
+	 */
+	private static void registerItemModelCodecs(RegisterEvent event) {
+		event.register(ClientRegistries.ITEM_MODEL_TYPE, helper -> {
+			for (dev.alaindustrial.client.ClientCodecTypes.CodecDef<net.minecraft.client.renderer.item.ItemModel.Unbaked> def
+					: dev.alaindustrial.client.ClientCodecTypes.ITEM_MODEL_TYPES) {
+				helper.register(def.id(), def.codec());
+			}
+		});
+		event.register(ClientRegistries.ITEM_TINT_SOURCE_TYPE, helper -> {
+			for (dev.alaindustrial.client.ClientCodecTypes.CodecDef<net.minecraft.client.color.item.ItemTintSource> def
+					: dev.alaindustrial.client.ClientCodecTypes.ITEM_TINT_SOURCE_TYPES) {
+				helper.register(def.id(), def.codec());
+			}
+		});
 	}
 
 	/**

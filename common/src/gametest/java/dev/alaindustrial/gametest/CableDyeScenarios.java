@@ -188,7 +188,8 @@ public final class CableDyeScenarios {
 		}
 		for (int i = 0; i < grades.length; i++) {
 			BlockPos abs = helper.absolutePos(positions[i]);
-			List<ItemStack> drops = Block.getDrops(level.getBlockState(abs), level, abs, level.getBlockEntity(abs));
+			List<ItemStack> drops = Block.getDrops(level.getBlockState(abs), level, abs, level.getBlockEntity(abs),
+					null, ItemStack.EMPTY);
 			Item item = grades[i].asItem();
 			ItemStack dropped = null;
 			int count = 0;

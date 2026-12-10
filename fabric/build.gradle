@@ -38,63 +38,67 @@ dependencies {
     // Gradle configs and Loom auto-remaps them (see docs/BUILD.md).
     include(implementation("teamreborn:energy:${energy_version}"))
 
-    // REI — optional dev/runtime recipe viewer (MOD-018). The plugin is shared code since MOD-955
-    // (common: compat/rei for the server-side display filler, client/compat/rei for the rest); this
-    // module only names its two classes in fabric.mod.json, and still compiles the common sources, so
-    // it needs the API too. The mod loads fine without REI installed, so REI stays off the shipped jar:
-    // API on the compile classpath, full REI on the dev-run classpath only.
-    compileOnly("me.shedaniel:RoughlyEnoughItems-api-fabric:${rei_version}")
-    // REI's GUI API exposes me.shedaniel.math (Point/Rectangle) via this helper lib, and its display
-    // registry pulls dev.architectury types — both needed on the compile classpath for the category
-    // widgets. (Loom 1.17 here is not split-client, so these map to compileOnly, not clientCompileOnly.)
-    compileOnly(libs.cloth.basic.math)
-    compileOnly(libs.architectury.fabric)
+    // JEI, REI (with Cloth and Architectury) and Mod Menu only where the line has them (`recipe_viewers`,
+    // MOD-1059; build-logic multiloader-common). Off, the compat sources and their fabric.mod.json entrypoints go too.
+    if (recipeViewersOn) {
+        // REI — optional dev/runtime recipe viewer (MOD-018). The plugin is shared code since MOD-955
+        // (common: compat/rei for the server-side display filler, client/compat/rei for the rest); this
+        // module only names its two classes in fabric.mod.json, and still compiles the common sources, so
+        // it needs the API too. The mod loads fine without REI installed, so REI stays off the shipped jar:
+        // API on the compile classpath, full REI on the dev-run classpath only.
+        compileOnly("me.shedaniel:RoughlyEnoughItems-api-fabric:${rei_version}")
+        // REI's GUI API exposes me.shedaniel.math (Point/Rectangle) via this helper lib, and its display
+        // registry pulls dev.architectury types — both needed on the compile classpath for the category
+        // widgets. (Loom 1.17 here is not split-client, so these map to compileOnly, not clientCompileOnly.)
+        compileOnly(libs.cloth.basic.math)
+        compileOnly(libs.architectury.fabric)
 
-    // JEI — the second recipe viewer on Fabric (MOD-541): players who install JEI instead of REI
-    // must see the machine categories too (REI plugins are invisible to JEI and vice versa). Same
-    // shape as REI above: APIs on the compile classpath, full JEI on the dev-run classpath only.
-    compileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}@jar")
-    compileOnly("mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}@jar")
+        // JEI — the second recipe viewer on Fabric (MOD-541): players who install JEI instead of REI
+        // must see the machine categories too (REI plugins are invisible to JEI and vice versa). Same
+        // shape as REI above: APIs on the compile classpath, full JEI on the dev-run classpath only.
+        compileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}@jar")
+        compileOnly("mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}@jar")
 
-    // One viewer at a time in the dev client (MOD-541). JEI is the default; -Pviewer=rei runs REI
-    // instead (REI ships for this game version since 26.3.822, MOD-955). The same switch exists in
-    // neoforge/build.gradle. Both viewers at once stack two overlays over the same screen edge and
-    // hide regressions instead of showing them, so the dev-run classpath carries exactly one of the two.
-    if ((project.findProperty('viewer') ?: 'jei').toString().equalsIgnoreCase('jei')) {
-        runtimeOnly("mezz.jei:jei-${minecraft_version}-fabric:${jei_version}") {
-            // JEI's POM drags its own fabric-api and fabric-loader, and Gradle's highest-wins
-            // resolution would let a viewer's POM, not gradle.properties, decide the Fabric API
-            // the dev run and the L3 lane get. The exclude dates from the <0.156 pin, when such a
-            // silent bump crashed the client gametests (fabric-client-gametest-api 6.x dropped
-            // TestSingleplayerContext.getClientLevel()); MOD-226 lifted that pin and migrated the
-            // harness, and the exclude stays so that fabric_version remains the one place the
-            // version is chosen. The fabric-api umbrella we already depend on covers every module
-            // JEI calls at runtime.
-            exclude group: 'net.fabricmc.fabric-api'
-            exclude group: 'net.fabricmc', module: 'fabric-loader'
+        // One viewer at a time in the dev client (MOD-541). JEI is the default; -Pviewer=rei runs REI
+        // instead (REI ships for this game version since 26.3.822, MOD-955). The same switch exists in
+        // neoforge/build.gradle. Both viewers at once stack two overlays over the same screen edge and
+        // hide regressions instead of showing them, so the dev-run classpath carries exactly one of the two.
+        if ((project.findProperty('viewer') ?: 'jei').toString().equalsIgnoreCase('jei')) {
+            runtimeOnly("mezz.jei:jei-${minecraft_version}-fabric:${jei_version}") {
+                // JEI's POM drags its own fabric-api and fabric-loader, and Gradle's highest-wins
+                // resolution would let a viewer's POM, not gradle.properties, decide the Fabric API
+                // the dev run and the L3 lane get. The exclude dates from the <0.156 pin, when such a
+                // silent bump crashed the client gametests (fabric-client-gametest-api 6.x dropped
+                // TestSingleplayerContext.getClientLevel()); MOD-226 lifted that pin and migrated the
+                // harness, and the exclude stays so that fabric_version remains the one place the
+                // version is chosen. The fabric-api umbrella we already depend on covers every module
+                // JEI calls at runtime.
+                exclude group: 'net.fabricmc.fabric-api'
+                exclude group: 'net.fabricmc', module: 'fabric-loader'
+            }
+        } else {
+            runtimeOnly("me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}")
+            // Architectury is pinned AT RUNTIME to the same version we compile against
+            // (libs.versions.toml). REI drags 21.0.2 transitively, and on that version every character
+            // typed into ANY text field — the new-world name box and the chat included — throws
+            // IllegalStateException out of fabric-screen-api-v1: the current screen (Architectury's own
+            // ScreenInputDelegate$DelegateScreen) is not considered initialised. The exception itself is
+            // harmless; the CONSEQUENCE is not. Minecraft catches it and builds a crash report, and that
+            // report collects a system report by querying WMI — 2-3 seconds on the render thread PER
+            // KEYSTROKE. The symptom reads as "the client freezes while I type" and sends you hunting for
+            // a performance problem in your own mod.
+            // Established by experiment, three runs: REI with 21.0.2 — exceptions within a minute;
+            // -Pviewer=jei (no REI, no Architectury on the classpath) — zero in six minutes of play;
+            // REI with 21.0.7 — zero in four minutes, world entered, typing exercised.
+            runtimeOnly(libs.architectury.fabric)
         }
-    } else {
-        runtimeOnly("me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}")
-        // Architectury is pinned AT RUNTIME to the same version we compile against
-        // (libs.versions.toml). REI drags 21.0.2 transitively, and on that version every character
-        // typed into ANY text field — the new-world name box and the chat included — throws
-        // IllegalStateException out of fabric-screen-api-v1: the current screen (Architectury's own
-        // ScreenInputDelegate$DelegateScreen) is not considered initialised. The exception itself is
-        // harmless; the CONSEQUENCE is not. Minecraft catches it and builds a crash report, and that
-        // report collects a system report by querying WMI — 2-3 seconds on the render thread PER
-        // KEYSTROKE. The symptom reads as "the client freezes while I type" and sends you hunting for
-        // a performance problem in your own mod.
-        // Established by experiment, three runs: REI with 21.0.2 — exceptions within a minute;
-        // -Pviewer=jei (no REI, no Architectury on the classpath) — zero in six minutes of play;
-        // REI with 21.0.7 — zero in four minutes, world entered, typing exercised.
-        runtimeOnly(libs.architectury.fabric)
-    }
 
-    // Mod Menu via Modrinth maven (project id mOgUt4GM). Coordinates differ from the terraformersmc
-    // maven (com.terraformersmc:modmenu) but it is the same jar — the package com.terraformersmc.modmenu
-    // is unchanged, so the compat bridge and dev-run button work identically.
-    compileOnly("maven.modrinth:mOgUt4GM:${modmenu_version}")
-    runtimeOnly("maven.modrinth:mOgUt4GM:${modmenu_version}")
+        // Mod Menu via Modrinth maven (project id mOgUt4GM). Coordinates differ from the terraformersmc
+        // maven (com.terraformersmc:modmenu) but it is the same jar — the package com.terraformersmc.modmenu
+        // is unchanged, so the compat bridge and dev-run button work identically.
+        compileOnly("maven.modrinth:mOgUt4GM:${modmenu_version}")
+        runtimeOnly("maven.modrinth:mOgUt4GM:${modmenu_version}")
+    }
 
     // Tech Reborn in the dev client, opt-in only (MOD-746): `-PwithTechReborn` puts it on the run
     // classpath to try its rubber in our Vulcanizer. Off by default, so the gametest lanes and CI
@@ -114,6 +118,22 @@ dependencies {
     if (project.hasProperty('withWthit')) {
         runtimeOnly("mcp.mobius.waila:wthit:fabric-${wthit_version}")
         runtimeOnly("lol.bai:badpackets:fabric-${badpackets_version}")
+    }
+}
+
+// MOD-1059 — on a line with `recipe_viewers=false` the classes these entrypoints name are not compiled (build-logic
+// multiloader-common), so the packaged fabric.mod.json must not name them either. The source file keeps them for the
+// lines that have the viewers; only the processed copy loses the four keys.
+if (!recipeViewersOn) {
+    tasks.named('processResources', ProcessResources) {
+        def viewerEntrypoints = ['modmenu', 'rei_common', 'rei_client', 'jei_mod_plugin']
+        inputs.property('droppedViewerEntrypoints', viewerEntrypoints)
+        doLast {
+            def modJson = new File(destinationDir, 'fabric.mod.json')
+            def json = new groovy.json.JsonSlurper().parse(modJson, 'UTF-8')
+            viewerEntrypoints.each { json.entrypoints.remove(it) }
+            modJson.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json)) + '\n', 'UTF-8')
+        }
     }
 }
 

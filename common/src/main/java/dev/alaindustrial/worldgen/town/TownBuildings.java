@@ -1,6 +1,7 @@
 package dev.alaindustrial.worldgen.town;
 
 import dev.alaindustrial.Industrialization;
+import dev.alaindustrial.compat.LineStructures;
 import dev.alaindustrial.settlement.SettlementRegistry;
 import dev.alaindustrial.settlement.works.TownBuilding;
 import dev.alaindustrial.settlement.works.TownBuildingDef;
@@ -91,7 +92,7 @@ public final class TownBuildings {
 		}
 		StructureStart start = level.structureManager().getStructureWithPieceAt(core,
 				holder -> holder.value() instanceof AlaTownStructure);
-		if (!start.isValid()) {
+		if (!LineStructures.isValid(start)) {
 			return;
 		}
 		List<TownBuilding> found = resolve(refs(start.getPieces()), level.registryAccess());

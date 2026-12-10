@@ -13,7 +13,6 @@ import java.util.List;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -65,8 +64,7 @@ public final class ReactorCrater {
 			level.explode(null, null, calculator, x, y, z, power, fire, Level.ExplosionInteraction.BLOCK);
 		} else {
 			level.explode(null, null, calculator, x, y, z, power, fire, Level.ExplosionInteraction.BLOCK,
-					ParticleTypes.SMOKE, ParticleTypes.LARGE_SMOKE, WeightedList.of(),
-					Holder.direct(SoundEvents.EMPTY));
+					ParticleTypes.SMOKE, ParticleTypes.LARGE_SMOKE, WeightedList.of(), null);
 		}
 	};
 

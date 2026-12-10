@@ -9,11 +9,12 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -105,12 +106,13 @@ public abstract class MachineScreen<T extends MachineMenu> extends AbstractConta
 
 		@Override
 		public void clickSlot(Slot slot, int button, ContainerInput input) {
-			MachineScreen.this.slotClicked(slot, slot.index, button, input);
+			// Only the upgrade panel clicks a slot this way, and its slots have no widget (see updateSlotWidgets).
+			MachineScreen.this.slotClicked(null, slot.index, button, input);
 		}
 
 		@Override
 		public List<Component> containerTooltip(ItemStack stack) {
-			return MachineScreen.this.getTooltipFromContainerItem(stack);
+			return getTooltipFromItem(MachineScreen.this.minecraft, stack);
 		}
 
 		@Override
@@ -125,6 +127,9 @@ public abstract class MachineScreen<T extends MachineMenu> extends AbstractConta
 	private final BatteryDrawerController drawer = new BatteryDrawerController(host);
 	/** Every overlay, in draw order: handles then bodies follow it, input walks the bodies backwards. */
 	private List<ScreenOverlay> overlays = List.of();
+	/** This screen's slot widgets, and the menu slots they were built for (a moved slot is a new object). */
+	private List<OverlaySlotWidget> slotWidgets = List.of();
+	private List<Slot> widgetSlots = List.of();
 
 	public MachineScreen(T menu, Inventory inventory, Component title) {
 		super(menu, inventory, title);
@@ -152,8 +157,11 @@ public abstract class MachineScreen<T extends MachineMenu> extends AbstractConta
 	// --- Rendering: subclass frame in the background, upgrade panel as a top overlay ---
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(graphics, mouseX, mouseY, partialTick);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
+		int mouseX = layoutMouseX(graphics);
+		int mouseY = layoutMouseY(graphics);
+		float partialTick = graphics.partialTicks();
 		// An overlay may sit behind the frame (the drawer slides out from under its edge) or on it (the key).
 		for (ScreenOverlay overlay : overlays) {
 			overlay.drawBehindFrame(graphics, mouseX, mouseY);
@@ -249,7 +257,7 @@ public abstract class MachineScreen<T extends MachineMenu> extends AbstractConta
 	 * has a transparent interior, so the frame must be blitted <em>after</em> the orange fill.
 	 */
 	protected void blitStaticFrame(GuiGraphicsExtractor graphics) {
-		graphics.blit(RenderPipelines.GUI_TEXTURED, texture(),
+		graphics.blit(GuiPipeline.TEXTURED, texture(),
 				this.leftPos, this.topPos, 0.0F, 0.0F,
 				this.imageWidth, this.imageHeight, TEX_SIZE, TEX_SIZE);
 	}
@@ -293,7 +301,7 @@ public abstract class MachineScreen<T extends MachineMenu> extends AbstractConta
 		if (eFill > 0) {
 			int x = this.leftPos;
 			int y = this.topPos;
-			graphics.blit(RenderPipelines.GUI_TEXTURED, texture(),
+			graphics.blit(GuiPipeline.TEXTURED, texture(),
 					x + spec.barX(), y + spec.barBottom() - eFill,
 					spec.uvX(), spec.uvTop() + (EnergyBarSpec.HEIGHT - eFill),
 					EnergyBarSpec.WIDTH, eFill, TEX_SIZE, TEX_SIZE);
@@ -466,11 +474,17 @@ public abstract class MachineScreen<T extends MachineMenu> extends AbstractConta
 	}
 
 	@Override
-	public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+	public void extractContents(GuiGraphicsExtractor graphics) {
+		int mouseX = layoutMouseX(graphics);
+		int mouseY = layoutMouseY(graphics);
 		for (ScreenOverlay overlay : overlays) {
 			overlay.beginFrame();
 		}
-		super.extractContents(graphics, mouseX, mouseY, partialTick);
+		// The drawer and the upgrade panel move a slot by replacing it in the menu; its widget must follow.
+		if (!widgetSlots.equals(this.menu.slots)) {
+			updateSlotWidgets();
+		}
+		super.extractContents(graphics);
 		// Above the slots (so a hint is not hidden by the slot art), below the panel (so a dragged
 		// panel covers it like it covers everything else).
 		drawGhostHints(graphics);
@@ -537,13 +551,29 @@ public abstract class MachineScreen<T extends MachineMenu> extends AbstractConta
 		};
 	}
 
-	/** Skip the upgrade slots in the normal slot pass — they are painted in the panel overlay instead. */
+	/**
+	 * One widget per slot but the upgrade slots — the panel overlay paints those and routes their clicks itself. A
+	 * slot under an open overlay's footprint is not hovered, and its tooltip waits for {@link #extractTooltip}.
+	 */
 	@Override
-	protected void extractSlot(GuiGraphicsExtractor graphics, Slot slot, int mouseX, int mouseY) {
-		if (slot instanceof MachineMenu.UpgradeSlot) {
-			return;
-		}
-		super.extractSlot(graphics, slot, mouseX, mouseY);
+	protected void updateSlotWidgets() {
+		this.slotWidgets = OverlaySlotWidget.build(this.menu.slots, slot -> !(slot instanceof MachineMenu.UpgradeSlot),
+				this.minecraft, this.imageWidth, this.leftPos, this.topPos, this::overlayCovers);
+		this.widgetSlots = List.copyOf(this.menu.slots);
+		setSlotWidgets(List.<SlotWidget>copyOf(this.slotWidgets));
+	}
+
+	/**
+	 * The mouse in this screen's own layout while it is drawn: the frame's mouse, but for a screen drawn under a
+	 * scale of its own (the reactor tablet, MOD-946). The drawing twin of {@link #layoutX}.
+	 */
+	protected int layoutMouseX(GuiGraphicsExtractor graphics) {
+		return graphics.mouseX();
+	}
+
+	/** The vertical twin of {@link #layoutMouseX}. */
+	protected int layoutMouseY(GuiGraphicsExtractor graphics) {
+		return graphics.mouseY();
 	}
 
 	/**
@@ -555,6 +585,13 @@ public abstract class MachineScreen<T extends MachineMenu> extends AbstractConta
 		return true;
 	}
 
+	/** The frame, then every tooltip in the base's one order ({@link #extractTooltip}), after the carried item. */
+	@Override
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
+		extractTooltip(graphics, layoutMouseX(graphics), layoutMouseY(graphics));
+	}
+
 	/**
 	 * The one order every machine screen's tooltips follow (MOD-762): an overlay's handle, then an open overlay
 	 * body, each the whole tooltip at its point; then the vanilla slot tooltip, the energy bar, this screen's own
@@ -562,7 +599,6 @@ public abstract class MachineScreen<T extends MachineMenu> extends AbstractConta
 	 * gauges ({@link #gaugeTooltip}). Final, so no screen can answer a hover before the overlays or past the
 	 * modality rule; within one frame the first tooltip set is the one shown.
 	 */
-	@Override
 	protected final void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
 		// A handle's tooltip is the whole tooltip; an open body is modal over its footprint and shows only its
 		// own — the top body is asked first.
@@ -576,7 +612,7 @@ public abstract class MachineScreen<T extends MachineMenu> extends AbstractConta
 				return;
 			}
 		}
-		super.extractTooltip(graphics, mouseX, mouseY);
+		OverlaySlotWidget.extractTooltips(slotWidgets, graphics);
 		// Hovering the energy bar shows the exact buffer as "X / max EU" (R-GUI-14).
 		EnergyBarSpec bar = energyBar();
 		if (bar != null && energyTooltip()) {
@@ -796,13 +832,13 @@ public abstract class MachineScreen<T extends MachineMenu> extends AbstractConta
 	}
 
 	@Override
-	protected boolean hasClickedOutside(double mx, double my, int guiLeft, int guiTop) {
+	protected boolean hasClickedOutside(double mx, double my) {
 		// An open panel or drawer sticks out of the frame; a click on it does not drop the held stack.
 		for (ScreenOverlay overlay : overlays) {
 			if (overlay.keepsClickInside(mx, my)) {
 				return false;
 			}
 		}
-		return super.hasClickedOutside(mx, my, guiLeft, guiTop);
+		return super.hasClickedOutside(mx, my);
 	}
 }

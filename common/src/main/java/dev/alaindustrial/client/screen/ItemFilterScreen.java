@@ -9,9 +9,10 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -52,19 +53,21 @@ public class ItemFilterScreen extends AbstractContainerScreen<ItemFilterMenu> {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(graphics, mouseX, mouseY, partialTick);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
 		int x = this.leftPos;
 		int y = this.topPos;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, WIDTH, HEIGHT, TEX_SIZE, TEX_SIZE);
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, WIDTH, HEIGHT, TEX_SIZE, TEX_SIZE);
 		int u = this.menu.filter().allowList() ? ICON_ALLOW_U : ICON_DENY_U;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x + ItemFilterMenu.BUTTON_X + 2,
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x + ItemFilterMenu.BUTTON_X + 2,
 				y + ItemFilterMenu.BUTTON_Y + 2, u, 0, 16, 16, TEX_SIZE, TEX_SIZE);
 	}
 
 	@Override
-	public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractContents(graphics, mouseX, mouseY, partialTick);
+	public void extractContents(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		super.extractContents(graphics);
 		if (overButton(mouseX, mouseY)) {
 			int bx = this.leftPos + ItemFilterMenu.BUTTON_X;
 			int by = this.topPos + ItemFilterMenu.BUTTON_Y;
@@ -72,8 +75,24 @@ public class ItemFilterScreen extends AbstractContainerScreen<ItemFilterMenu> {
 		}
 	}
 
+	/** The slots as widgets whose tooltips wait for {@link #extractTooltip}, so this screen's own come first. */
+	private List<OverlaySlotWidget> slotWidgets = List.of();
+
 	@Override
-	protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void updateSlotWidgets() {
+		this.slotWidgets = OverlaySlotWidget.build(this.menu.slots, slot -> true, this.minecraft, this.imageWidth,
+				this.leftPos, this.topPos, OverlaySlotWidget.NEVER_COVERED);
+		setSlotWidgets(List.<SlotWidget>copyOf(this.slotWidgets));
+	}
+
+	/** The frame, then this screen's tooltips in their own order (26.4 no longer has a tooltip hook). */
+	@Override
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
+		extractTooltip(graphics, graphics.mouseX(), graphics.mouseY());
+	}
+
+	private void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
 		ItemFilter filter = this.menu.filter();
 		int cell = cellAt(mouseX, mouseY);
 		if (cell >= 0) {
@@ -95,7 +114,7 @@ public class ItemFilterScreen extends AbstractContainerScreen<ItemFilterMenu> {
 							.withStyle(ChatFormatting.DARK_GRAY));
 			return;
 		}
-		super.extractTooltip(graphics, mouseX, mouseY);
+		OverlaySlotWidget.extractTooltips(slotWidgets, graphics);
 	}
 
 	private void cellTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY, ItemFilter filter, int cell) {

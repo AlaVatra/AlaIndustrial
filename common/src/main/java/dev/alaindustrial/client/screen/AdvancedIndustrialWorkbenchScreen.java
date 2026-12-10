@@ -4,11 +4,12 @@ import com.mojang.blaze3d.platform.InputConstants;
 import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.menu.AdvancedIndustrialWorkbenchMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.navigation.ScreenPosition;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.gui.screens.recipebook.CraftingRecipeBookComponent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -89,7 +90,9 @@ public class AdvancedIndustrialWorkbenchScreen extends AbstractRecipeBookScreen<
 		}
 		boolean hasItems = filled != null;
 		if (hasItems && !gridHadItems) {
-			this.recipeBook.slotClicked(filled);
+			// Since 26.4 the book takes a slot widget and reads only its slot; the screen's own widgets are private.
+			this.recipeBook.slotClicked(new SlotWidget(filled, this.minecraft, this.imageWidth, this.leftPos,
+					this.topPos, SlotWidget.defaultTooltip(this.minecraft)));
 		}
 		gridHadItems = hasItems;
 	}
@@ -99,7 +102,7 @@ public class AdvancedIndustrialWorkbenchScreen extends AbstractRecipeBookScreen<
 	 * a long name in a long language shrinks instead of running out of the frame.
 	 */
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		int room = this.imageWidth - TITLE_RIGHT_MARGIN - this.titleLabelX;
 		int width = this.font.width(this.title);
 		if (width <= room) {
@@ -117,15 +120,17 @@ public class AdvancedIndustrialWorkbenchScreen extends AbstractRecipeBookScreen<
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(graphics, mouseX, mouseY, partialTick);
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.leftPos, (this.height - this.imageHeight) / 2,
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, this.leftPos, (this.height - this.imageHeight) / 2,
 				0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		super.extractRenderState(graphics);
 		int bx = this.leftPos + BUTTON_X;
 		int by = this.topPos + BUTTON_Y;
 		boolean over = overButton(mouseX, mouseY);
@@ -158,7 +163,7 @@ public class AdvancedIndustrialWorkbenchScreen extends AbstractRecipeBookScreen<
 				&& this.minecraft != null && this.minecraft.gameMode != null) {
 			this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId,
 					AdvancedIndustrialWorkbenchMenu.BUTTON_CLEAR);
-			this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+			this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F));
 			return true;
 		}
 		return super.mouseClicked(event, doubleClick);

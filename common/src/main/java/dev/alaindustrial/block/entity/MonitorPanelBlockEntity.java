@@ -5,7 +5,7 @@ import dev.alaindustrial.core.monitor.MonitorReadout;
 import dev.alaindustrial.registry.ModContent;
 import dev.alaindustrial.block.MonitorPanelBlock;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
@@ -196,7 +196,7 @@ public class MonitorPanelBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider provider) {
 		return saveWithoutMetadata(provider);
 	}
 

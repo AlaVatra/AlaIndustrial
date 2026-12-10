@@ -1,6 +1,7 @@
 package dev.alaindustrial.gametest;
 
 import dev.alaindustrial.Industrialization;
+import dev.alaindustrial.compat.LineSounds;
 import dev.alaindustrial.registry.ContentManifest;
 import dev.alaindustrial.registry.ModContent;
 import dev.alaindustrial.registry.ModCriteria;
@@ -15,6 +16,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -31,13 +33,13 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
@@ -115,8 +117,12 @@ public final class RegistrySnapshotScenarios {
 	private static final List<Class<?>> HANDLE_HOLDERS = List.of(ModContent.class, ModSounds.class,
 			ModDataComponents.class, ModEffects.class, ModCriteria.class);
 
-	/** {@code SoundType} constants by instance; a sound no constant holds is recorded as {@code other}. */
-	private static final Map<SoundType, String> SOUND_NAMES = constantNames(SoundType.class);
+	/**
+	 * Block sound sets by the name of the {@link LineSounds} constant that holds them — the name of the 26.3
+	 * {@code SoundType} constant each one replaces, so a line reads the same on both lines (MOD-1059); a set no
+	 * constant holds is recorded as {@code other}, a block with no sound set as {@code EMPTY}.
+	 */
+	private static final Map<ResourceKey<?>, String> SOUND_NAMES = soundSetNames();
 
 	/** {@code MapColor} constants by instance; a colour no constant holds is recorded as {@code id<N>}. */
 	private static final Map<MapColor, String> MAP_COLOR_NAMES = constantNames(MapColor.class);
@@ -269,7 +275,7 @@ public final class RegistrySnapshotScenarios {
 				lightMax,
 				String.valueOf(state.getPistonPushReaction()),
 				state.canOcclude(),
-				SOUND_NAMES.getOrDefault(state.getSoundType(), "other"),
+				soundName(state),
 				block.getExplosionResistance(),
 				mapColorName(block.defaultMapColor()),
 				block.getFriction(),
@@ -631,6 +637,32 @@ public final class RegistrySnapshotScenarios {
 	 * when two constants hold the same instance the lexicographically smaller name wins, so the line never depends
 	 * on the order {@link Class#getFields()} happens to return.
 	 */
+	/** The sound-set column of a block line: see {@link #SOUND_NAMES}. */
+	private static String soundName(BlockState state) {
+		ResourceKey<?> set = LineSounds.soundOf(state);
+		return set == null ? "EMPTY" : SOUND_NAMES.getOrDefault(set, "other");
+	}
+
+	/**
+	 * The public static final {@code ResourceKey} fields of {@link LineSounds} by value; two names for one set keep
+	 * the alphabetically first, as {@link #constantNames} does.
+	 */
+	private static Map<ResourceKey<?>, String> soundSetNames() {
+		Map<ResourceKey<?>, String> names = new HashMap<>();
+		for (Field field : LineSounds.class.getFields()) {
+			int mods = field.getModifiers();
+			if (!Modifier.isStatic(mods) || !Modifier.isFinal(mods) || field.getType() != ResourceKey.class) {
+				continue;
+			}
+			try {
+				names.merge((ResourceKey<?>) field.get(null), field.getName(), (a, b) -> a.compareTo(b) <= 0 ? a : b);
+			} catch (IllegalAccessException e) {
+				throw new IllegalStateException("cannot read LineSounds." + field.getName(), e);
+			}
+		}
+		return Collections.unmodifiableMap(names);
+	}
+
 	static <T> Map<T, String> constantNames(Class<T> type) {
 		Map<T, String> names = new IdentityHashMap<>();
 		for (Field field : type.getFields()) {

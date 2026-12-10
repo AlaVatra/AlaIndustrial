@@ -43,7 +43,7 @@ public class SawmillMenu extends MachineMenu {
 	protected void addMachineSlots() {
 		// Slot positions aligned to the sawmill's own GUI atlas: the input/saw/output row sits high in
 		// the frame so the band underneath is free for the mode buttons (see SawmillScreen).
-		addSlot(new Slot(machine, 0, 55, 19));
+		addSlot(new Slot(machine, 0, 55, 19, Slot.Section.INPUT));
 		// Output slot: result only, no manual insertion (spec).
 		addSlot(new OutputSlot(machine, 1, 116, 19));
 	}

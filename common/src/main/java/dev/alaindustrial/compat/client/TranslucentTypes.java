@@ -1,20 +1,23 @@
 package dev.alaindustrial.compat.client;
 
-import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.DepthStencilState;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import com.mojang.renderpearl.api.pipeline.ShaderType;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.mixin.client.RenderTypeInvoker;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.oit.OitStage;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.ItemRenderPipelineVariant;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Translucent render types the mod builds itself — a version facade (MOD-777, ADR-036): every Minecraft
@@ -30,13 +33,15 @@ import net.minecraft.resources.Identifier;
  * vanilla beacon beam does. The price is the blend order: water behind the glass is laid over the glass's
  * tint instead of under it, which at the capsule glass's low alpha cannot be seen.
  *
- * <p><b>This twin: Minecraft 26.3.</b> The pipeline is vanilla's {@code RenderPipelines.ITEM_TRANSLUCENT}
- * — its shaders, bindings, vertex format ({@code ENTITY}) and alpha cutout — with depth writes off; the
- * private item snippet vanilla builds it from is out of reach, so the public pipeline is copied the way
- * {@code RootInspectionRenderer} copies its own source. The setup is vanilla's {@code itemTranslucent} on
- * the block atlas, including {@code RenderPipelines.OIT_ITEM}: with the "Improved Transparency" option on,
- * a translucent type without an order-independent pipeline set throws when it is drawn. {@code
- * RenderType.create} is package-private, hence {@link RenderTypeInvoker}.
+ * <p><b>This twin: Minecraft 26.4.</b> Pipelines are dynamic here: vanilla's translucent item pipeline is
+ * {@code RenderPipelines.item(new ItemParameters(ItemRenderPipelineVariant.TRANSLUCENT, stage))}, one per
+ * order-independent-transparency stage, and a render setup takes a function from the stage to the pipeline instead
+ * of a pipeline plus {@code setOitPipelines}. Without "Improved Transparency" (stage {@code null}) this twin hands
+ * over a copy of vanilla's non-OIT translucent item pipeline — its shaders, defines, bindings, vertex format
+ * ({@code ENTITY}), blend and alpha cutout — with depth writes off; with it on, every OIT stage gets vanilla's own
+ * translucent item pipeline unchanged, exactly as the 26.3 twin handed vanilla's {@code OIT_ITEM} over. The setup is
+ * otherwise vanilla's {@code itemTranslucent} on the given sheet. {@code RenderType.create} is package-private,
+ * hence {@link RenderTypeInvoker}.
  *
  * <p><b>A surface with solid texels needs a second pass (MOD-780).</b> A texel at full alpha drawn with
  * {@link #blockSheetNoDepthWrite()} leaves no depth either, so water behind it is later blended over it: the
@@ -49,9 +54,6 @@ import net.minecraft.resources.Identifier;
  * cutout of its own cannot be named so: Iris's program has a cutout of 0.1, and the door's slit would turn solid.
  */
 public final class TranslucentTypes {
-
-	/** Vanilla's {@code itemTranslucent} alpha cutout: a texel this transparent is discarded, not blended. */
-	private static final float ALPHA_CUTOUT = 0.1f;
 
 	private static final RenderPipeline NO_DEPTH_WRITE_PIPELINE = noDepthWritePipeline();
 	// The block atlas, as the block sprite mapper names it: TextureAtlas.LOCATION_BLOCKS names the same sheet but is
@@ -95,25 +97,31 @@ public final class TranslucentTypes {
 	}
 
 	private static RenderPipeline noDepthWritePipeline() {
-		RenderPipeline source = RenderPipelines.ITEM_TRANSLUCENT;
-		var builder = RenderPipeline.builder()
+		RenderPipeline source = vanillaTranslucentItem(null);
+		// The source copied whole as a snippet — shaders, defines, bind groups, blend, vertex format, topology —
+		// then only the depth state replaced: same test, no write.
+		DepthStencilState depth = source.getDepthStencilState();
+		RenderPipeline.Snippet copy = new RenderPipeline.Snippet(source.getShaders(),
+				Optional.of(source.getShaderDefines()), Optional.of(source.getBindGroupLayouts()),
+				source.getColorTargetStates().toArray(new ColorTargetState[0]),
+				source.getColorTargetStates().size(), Optional.ofNullable(depth),
+				Optional.of(source.getPolygonMode()), Optional.of(source.isCull()),
+				source.getVertexFormatBindings().toArray(new VertexFormat[0]),
+				Optional.of(source.getPrimitiveTopology()), source.pushConstantSize());
+		return RenderPipeline.builder(copy)
 				.withLocation(Industrialization.id("pipeline/item_translucent_no_depth_write"))
-				.withVertexShader(source.getShaders().get(ShaderType.VERTEX))
-				.withFragmentShader(source.getShaders().get(ShaderType.FRAGMENT))
-				.withVertexBinding(0, source.getVertexFormatBinding(0))
-				.withPrimitiveTopology(source.getPrimitiveTopology())
-				.withPolygonMode(source.getPolygonMode())
-				.withCull(source.isCull())
-				.withShaderDefine("ALPHA_CUTOUT", ALPHA_CUTOUT)
-				.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-				.withDepthStencilState(new DepthStencilState(source.getDepthStencilState().depthTest(), false));
-		source.getBindGroupLayouts().forEach(builder::withBindGroupLayout);
-		return builder.build();
+				.withDepthStencilState(new DepthStencilState(depth == null
+						? DepthStencilState.DEFAULT.depthTest() : depth.depthTest(), false))
+				.build();
+	}
+
+	private static RenderPipeline vanillaTranslucentItem(@Nullable OitStage stage) {
+		return RenderPipelines.item(new RenderPipelines.ItemParameters(ItemRenderPipelineVariant.TRANSLUCENT, stage));
 	}
 
 	private static RenderType noDepthWriteType(Identifier texture, String name) {
-		RenderSetup setup = RenderSetup.builder(NO_DEPTH_WRITE_PIPELINE)
-				.setOitPipelines(RenderPipelines.OIT_ITEM)
+		RenderSetup setup = RenderSetup.builder(stage -> stage == null ? NO_DEPTH_WRITE_PIPELINE
+						: vanillaTranslucentItem(stage))
 				.withTexture("Sampler0", texture)
 				.useLightmap()
 				.useOverlay()

@@ -249,7 +249,7 @@ public final class DroneAccess {
 			return true;
 		}
 		// Someone filled the cell meanwhile: the lifted block is kept, never lost.
-		for (ItemStack drop : Block.getDrops(kept, level, spot.pos(), null)) {
+		for (ItemStack drop : Block.getDrops(kept, level, spot.pos(), null, null, ItemStack.EMPTY)) {
 			ItemStack rest = buffer == null ? drop : buffer.insert(drop);
 			if (!rest.isEmpty()) {
 				Block.popResource(level, spot.pos(), rest);

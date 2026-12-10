@@ -6,7 +6,7 @@ import java.util.Objects;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.transfer.ItemAccessResourceHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
@@ -19,7 +19,7 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
  *
  * <p>Ported from the vanilla {@code BucketResourceHandler} shape (verified 26.2): a single-slot
  * {@link ItemAccessResourceHandler} whose {@link #update} is strictly all-or-nothing — a whole bucket
- * ({@link FluidType#BUCKET_VOLUME} = 1000 mB, the NeoForge item-capability unit) or nothing. Emptying maps
+ * ({@link FluidInstance#BUCKET_VOLUME} = 1000 mB, the NeoForge item-capability unit) or nothing. Emptying maps
  * to a component-free empty capsule (so it stacks with crafted ones); filling maps to a filled capsule
  * carrying the new fluid in its {@code capsule_fluid} component.
  */
@@ -44,7 +44,7 @@ public final class CapsuleResourceHandler extends ItemAccessResourceHandler<Flui
 
 	@Override
 	protected int getAmountFrom(ItemResource accessResource, int index) {
-		return getResourceFrom(accessResource, index).isEmpty() ? 0 : FluidType.BUCKET_VOLUME;
+		return getResourceFrom(accessResource, index).isEmpty() ? 0 : FluidInstance.BUCKET_VOLUME;
 	}
 
 	@Override
@@ -52,7 +52,7 @@ public final class CapsuleResourceHandler extends ItemAccessResourceHandler<Flui
 		if (newAmount == 0) {
 			return ItemResource.of(ModContent.VACUUM_CAPSULE.get());
 		}
-		if (newAmount != FluidType.BUCKET_VOLUME) {
+		if (newAmount != FluidInstance.BUCKET_VOLUME) {
 			return ItemResource.EMPTY;
 		}
 		ItemStack filled = new ItemStack(ModContent.FILLED_VACUUM_CAPSULE.get());
@@ -63,6 +63,6 @@ public final class CapsuleResourceHandler extends ItemAccessResourceHandler<Flui
 	@Override
 	protected int getCapacity(int index, FluidResource resource) {
 		Objects.checkIndex(index, size());
-		return FluidType.BUCKET_VOLUME;
+		return FluidInstance.BUCKET_VOLUME;
 	}
 }

@@ -2,8 +2,6 @@ package dev.alaindustrial.fluid;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Blocks;
@@ -32,14 +30,16 @@ public class ExperienceFluid extends Fluid {
 	/** Millibuckets of this fluid per point of experience — the rate other mods use. */
 	public static final long MB_PER_POINT = 20L;
 
-	/** No bucket exists: it is a pipe-and-tank fluid. {@code Items.AIR} is vanilla's "no bucket". */
-	@Override
-	public Item getBucket() {
-		return Items.AIR;
+	/**
+	 * Vanilla's default {@link Fluid.Properties} say everything this fluid needs: no bucket (its key is
+	 * vanilla's "no bucket", air), no pickup sound, explosion resistance 0.
+	 */
+	public ExperienceFluid(Fluid.Properties properties) {
+		super(properties);
 	}
 
 	@Override
-	public boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, Fluid other,
+	public boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, FluidState other,
 			Direction direction) {
 		return true;
 	}
@@ -52,11 +52,6 @@ public class ExperienceFluid extends Fluid {
 	@Override
 	public int getTickDelay(LevelReader level) {
 		return 0;
-	}
-
-	@Override
-	protected float getExplosionResistance() {
-		return 0.0F;
 	}
 
 	@Override
@@ -79,6 +74,12 @@ public class ExperienceFluid extends Fluid {
 	@Override
 	public boolean isSource(FluidState fluidState) {
 		return true;
+	}
+
+	/** Never: a fluid that is never in the world never falls. */
+	@Override
+	public boolean isFalling(FluidState fluidState) {
+		return false;
 	}
 
 	@Override

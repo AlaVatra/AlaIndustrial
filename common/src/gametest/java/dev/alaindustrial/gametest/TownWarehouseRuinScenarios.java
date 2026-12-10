@@ -84,7 +84,7 @@ public final class TownWarehouseRuinScenarios {
 				}
 			}
 		}
-		LineStructures.templates(level).getOrCreate(RUIN).placeInWorld(level, at, at,
+		LineStructures.template(LineStructures.templates(level), RUIN).placeInWorld(level, at, at,
 				new StructurePlaceSettings().setRotation(Rotation.NONE)
 						.addProcessor(JigsawReplacementProcessor.INSTANCE)
 						.addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK),

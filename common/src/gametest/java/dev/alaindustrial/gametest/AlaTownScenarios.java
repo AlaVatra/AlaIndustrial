@@ -4,6 +4,7 @@ import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.block.EngravedPlateBlock;
 import dev.alaindustrial.block.ReceptionCapsuleBlock;
 import dev.alaindustrial.block.entity.ReceptionCapsuleBlockEntity;
+import dev.alaindustrial.compat.LineStructures;
 import dev.alaindustrial.registry.ModContent;
 import dev.alaindustrial.registry.ModDataRegistries;
 import dev.alaindustrial.settlement.ReceptionCapsuleRules;
@@ -236,7 +237,7 @@ public final class AlaTownScenarios {
 
 	/** What is wrong with the laid-out town, or {@code null}. */
 	private static String checkLayout(ServerLevel level, StructureStart start, String style) {
-		if (!start.isValid()) {
+		if (!LineStructures.isValid(start)) {
 			return "no town on flat ground of its own biome";
 		}
 		List<Identifier> placed = new ArrayList<>();
@@ -306,7 +307,7 @@ public final class AlaTownScenarios {
 	/** A saved town reads back with the same pieces in the same places — the lab piece's type included. */
 	private static String checkSaveRoundTrip(ServerLevel level, StructureStart start, ChunkPos chunk) {
 		StructurePieceSerializationContext context = StructurePieceSerializationContext.fromLevel(level);
-		StructureStart back = StructureStart.loadStaticStart(context, start.createTag(context, chunk), SEED);
+		StructureStart back = StructureStart.load(context, start.createTag(context, chunk), SEED, start.getStructure());
 		if (back == null || back.getPieces().size() != start.getPieces().size()) {
 			return "the town did not read back from its save";
 		}
@@ -469,7 +470,7 @@ public final class AlaTownScenarios {
 		ChunkGenerator generator = AlaTownSite.generator(level, Biomes.PLAINS);
 		ChunkPos chunk = new ChunkPos(5000, 5024);
 		StructureStart start = AlaTownSite.generate(level, structure, generator, chunk, SEED);
-		if (!start.isValid() || AlaTownSite.poolPieces(start).isEmpty()) {
+		if (!LineStructures.isValid(start) || AlaTownSite.poolPieces(start).isEmpty()) {
 			helper.fail(THIRD + " was not laid out on flat ground of its biome");
 			return;
 		}
@@ -504,7 +505,7 @@ public final class AlaTownScenarios {
 		StructureStart start = AlaTownSite.generate(level, AlaTownSite.structure(level, id),
 				AlaTownSite.generator(level, biome), chunk, SEED);
 		List<String> lines = new ArrayList<>();
-		if (!start.isValid()) {
+		if (!LineStructures.isValid(start)) {
 			lines.add(style + " no town");
 			return lines;
 		}

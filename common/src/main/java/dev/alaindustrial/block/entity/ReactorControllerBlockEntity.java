@@ -893,7 +893,7 @@ public class ReactorControllerBlockEntity extends MachineBlockEntity implements 
 	 * a player only through the controller's screen, while it is open.
 	 */
 	@Override
-	public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider provider) {
+	public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider provider) {
 		net.minecraft.nbt.CompoundTag tag = super.getUpdateTag(provider);
 		ReactorEventLog.stripFromUpdateTag(tag);
 		return tag;

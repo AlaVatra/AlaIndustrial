@@ -191,7 +191,7 @@ public final class TownDroneScenarios {
 		// Kept loaded for the case: the hall lies far from the test's own structure, whose chunks alone the lane
 		// force-loads, and a drone flies for hundreds of ticks. Held from here, so a setup that throws lets go too.
 		ChunkHold hold = ChunkHold.forTest(helper, level, origin);
-		StructureTemplate template = LineStructures.templates(level).getOrCreate(HALL_INTACT);
+		StructureTemplate template = LineStructures.template(LineStructures.templates(level), HALL_INTACT);
 		StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(Rotation.NONE)
 				.addProcessor(JigsawReplacementProcessor.INSTANCE).addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK);
 		template.placeInWorld(level, origin, origin, settings, RandomSource.create(858L), Block.UPDATE_CLIENTS);

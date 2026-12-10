@@ -184,7 +184,7 @@ public abstract class AbstractModChestBlock extends HorizontalMachineBlock
 			type = getChestType(context.getLevel(), context.getClickedPos(), facing);
 		}
 		return defaultBlockState().setValue(FACING, facing).setValue(TYPE, type)
-				.setValue(WATERLOGGED, replaced.is(Fluids.WATER));
+				.setValue(WATERLOGGED, replaced.isSourceOfType(Fluids.WATER));
 	}
 
 	/**
@@ -222,7 +222,7 @@ public abstract class AbstractModChestBlock extends HorizontalMachineBlock
 
 	@Override
 	protected FluidState getFluidState(BlockState state) {
-		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
 	}
 
 	@Override

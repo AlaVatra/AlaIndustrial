@@ -141,10 +141,9 @@ public final class IndustrializationNeoForge {
 		// DeferredRegister objects must register on the mod bus here (verified split constraint). The
 		// Blocks register drives BlockItems/BlockEntityTypes/MenuTypes that depend on the blocks existing,
 		// so it goes first.
-		// MOD-238: fluids + fluid types. Declared before blocks for readability; the actual safety is
-		// the RegisterEvent order (FLUID before BLOCK), which lets the oil block factory resolve its
-		// still fluid eagerly.
-		dev.alaindustrial.registry.neoforge.ModFluidsNeoForge.FLUID_TYPES.register(modBus);
+		// MOD-238: fluids. Declared before blocks for readability; the actual safety is the RegisterEvent
+		// order (FLUID before BLOCK), which lets the oil block factory resolve its fluid eagerly. Since 26.4
+		// NeoForge has no FluidType registry: a fluid's extra properties ride on its Fluid.Properties.
 		dev.alaindustrial.registry.neoforge.ModFluidsNeoForge.FLUIDS.register(modBus);
 		ModBlocksNeoForge.BLOCKS.register(modBus);
 		// Entity types before items only for readability — the frame item resolves its EntityType
@@ -165,6 +164,8 @@ public final class IndustrializationNeoForge {
 		dev.alaindustrial.registry.neoforge.ModCriteriaNeoForge.TRIGGERS.register(modBus);
 		// MOD-119, MOD-942: the shared loot conditions (ModLootConditions.CONDITIONS) the mod's loot data names.
 		dev.alaindustrial.registry.neoforge.ModLootConditionsNeoForge.LOOT_CONDITION_TYPES.register(modBus);
+		// MOD-1059: the shared dispense behaviour types (ModDispenseBehaviors.TYPES) the mod's dispense lists name.
+		dev.alaindustrial.registry.neoforge.ModDispenseBehaviorsNeoForge.DISPENSE_BEHAVIOR_TYPES.register(modBus);
 		// MOD-062: Industrialist POI + profession (frozen registries → DeferredRegister only).
 		dev.alaindustrial.registry.neoforge.ModProfessionsNeoForge.POI_TYPES.register(modBus);
 		dev.alaindustrial.registry.neoforge.ModProfessionsNeoForge.PROFESSIONS.register(modBus);
@@ -192,7 +193,7 @@ public final class IndustrializationNeoForge {
 	 * gametest instances can exist, i.e. only in dev where the listener below also runs), the
 	 * {@code RegisterGameTestsEvent} listener, and the MOD-084 foreign-energy stand-in capability.
 	 * In production the class is absent, no gametest instance is ever registered, so the codec type
-	 * is not needed either — the silent no-op is the correct behaviour, not a swallowed error.
+	 * is not needed either — the no-op (one debug line) is the correct behaviour, not a swallowed error.
 	 */
 	private static void bootstrapGameTests(IEventBus modBus) {
 		try {
@@ -201,6 +202,7 @@ public final class IndustrializationNeoForge {
 					.invoke(null, modBus);
 		} catch (ClassNotFoundException e) {
 			// Shipped jar: the gametest source set is not packed — nothing to register.
+			Industrialization.LOGGER.debug("Gametest bootstrap absent (shipped jar): no gametest wiring.");
 		} catch (ReflectiveOperationException e) {
 			// The class IS present (dev run) but the hook broke — that is a real wiring defect, not
 			// an expected environment difference. Fail loudly instead of silently losing the test lane.
@@ -223,6 +225,7 @@ public final class IndustrializationNeoForge {
 		dev.alaindustrial.registry.neoforge.ModEffectsNeoForge.init(); // MOD-470 radiation effect
 		dev.alaindustrial.registry.neoforge.ModParticlesNeoForge.init(); // MOD-085 — replay guard only
 		dev.alaindustrial.registry.neoforge.ModLootConditionsNeoForge.init(); // MOD-942 — replay guard only
+		dev.alaindustrial.registry.neoforge.ModDispenseBehaviorsNeoForge.init(); // MOD-1059 — replay guard only
 		dev.alaindustrial.registry.neoforge.ModDataComponentsNeoForge.init();
 		dev.alaindustrial.registry.neoforge.ModAttachmentsNeoForge.init(); // MOD-133 player-stats store seam
 		dev.alaindustrial.registry.neoforge.ModRecipesNeoForge.init();
@@ -263,8 +266,8 @@ public final class IndustrializationNeoForge {
 		// and lab-piece types (two DeferredRegisters — before datapack load and the first saved town).
 		modBus.addListener(dev.alaindustrial.registry.neoforge.ModDataRegistriesNeoForge::addAll);
 		dev.alaindustrial.registry.neoforge.ModWorldGenNeoForge.registerTownTypes(modBus);
-		// MOD-962: the one-off setup calls Fabric replays at the end of its init. DispenserBlock.registerBehavior
-		// writes an unsynchronised map and NeoForge runs mod setup in parallel, hence enqueueWork (main thread).
+		// MOD-962: the one-off setup calls Fabric replays at the end of its init (empty on 26.4). NeoForge runs mod
+		// setup in parallel, so a step that writes an unsynchronised map needs enqueueWork (main thread).
 		modBus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event) -> event.enqueueWork(() -> {
 			for (CommonSetup.Step step : CommonSetup.STEPS) {
 				step.run().run();
@@ -363,6 +366,8 @@ public final class IndustrializationNeoForge {
 		NeoForge.EVENT_BUS.addListener(
 				(RegisterCommandsEvent event) -> AlaCommandCommon.register(event.getDispatcher(),
 						!net.neoforged.fml.loading.FMLEnvironment.isProduction()));
+		// MOD-1059: air refills in the mod's harmless fluids, as vanilla's baseTick does on Fabric.
+		dev.alaindustrial.core.neoforge.NeoForgeFluidBreathing.install();
 	}
 
 	/**

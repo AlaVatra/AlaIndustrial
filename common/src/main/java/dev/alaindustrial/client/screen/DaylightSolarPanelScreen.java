@@ -5,7 +5,7 @@ import dev.alaindustrial.block.entity.DaylightSolarPanelBlockEntity;
 import dev.alaindustrial.menu.DaylightSolarPanelMenu;
 import dev.alaindustrial.registry.ModContent;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -67,7 +67,7 @@ public class DaylightSolarPanelScreen extends LayoutMachineScreen<DaylightSolarP
         boolean sunActive = mode == DaylightSolarPanelBlockEntity.MODE_DAY
                          || mode == DaylightSolarPanelBlockEntity.MODE_DAY_PARTIAL;
         if (sunActive) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+            graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
                     x + SUN_FRAME_X, y + SUN_FRAME_Y,
                     SUN_UV_X, SUN_UV_Y,
                     SUN_FRAME_W, SUN_FRAME_H,
@@ -82,7 +82,7 @@ public class DaylightSolarPanelScreen extends LayoutMachineScreen<DaylightSolarP
             // proportional fill floors to zero for the first ~22 s and reads as "not working", while
             // evoProg > 0 already means the server counted a qualifying tick.
             int evoFill = Math.max(1, Math.min(evoProg * EVO_MAX_W / evoMax, EVO_MAX_W));
-            graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+            graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
                     x + EVO_X, y + EVO_Y,
                     EVO_UV_X, EVO_UV_Y_DAY,
                     evoFill, EVO_H,

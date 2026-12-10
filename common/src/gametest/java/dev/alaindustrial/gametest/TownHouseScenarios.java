@@ -403,7 +403,7 @@ public final class TownHouseScenarios {
 		ServerLevel level = rig.level();
 		BlockPos at = rig.origin().offset(HOUSE_OFFSET);
 		ChunkHold hold = ChunkHold.forTest(helper, level, at);
-		LineStructures.templates(level).getOrCreate(HOUSE_INTACT).placeInWorld(level, at, at,
+		LineStructures.template(LineStructures.templates(level), HOUSE_INTACT).placeInWorld(level, at, at,
 				new StructurePlaceSettings().setRotation(Rotation.NONE)
 						.addProcessor(JigsawReplacementProcessor.INSTANCE)
 						.addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK),

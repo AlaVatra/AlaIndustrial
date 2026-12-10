@@ -6,9 +6,7 @@ import dev.alaindustrial.item.energy.ItemEnergy;
 
 import java.util.List;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -19,7 +17,6 @@ import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FarmlandBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import dev.alaindustrial.core.tooltip.MachineTooltipSpec;
@@ -110,12 +107,11 @@ public class ElectricHoeDiamondTipItem extends ElectricHoeItem {
 	 * irrigation code and never tills (MOD-226) — the exact shape of the defect this replaced, one tier up.
 	 */
 	public static Properties electricHoeDiamondTipProperties(Properties props) {
-		HolderGetter<Block> blocks = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
 		return RightClickTransform.HOE.declare(props.stacksTo(1))
-				.component(DataComponents.TOOL, new Tool(
+				.delayedComponent(DataComponents.TOOL, registries -> new Tool(
 						List.of(
-								Tool.Rule.deniesDrops(blocks.getOrThrow(BlockTags.INCORRECT_FOR_DIAMOND_TOOL)),
-								Tool.Rule.minesAndDrops(blocks.getOrThrow(BlockTags.MINEABLE_WITH_HOE), MINING_SPEED)),
+								Tool.Rule.deniesDrops(registries.getOrThrow(BlockTags.INCORRECT_FOR_DIAMOND_TOOL)),
+								Tool.Rule.minesAndDrops(registries.getOrThrow(BlockTags.MINEABLE_WITH_HOE), MINING_SPEED)),
 						1.0f, /*damagePerBlock*/ 0, /*canDestroyBlocksInCreative*/ true))
 				.enchantable(ENCHANT_VALUE)
 				.attributes(ItemAttributeModifiers.builder()

@@ -1,6 +1,7 @@
 package dev.alaindustrial.block;
 
 import dev.alaindustrial.block.entity.MobWheelBlockEntity;
+import dev.alaindustrial.compat.LineSounds;
 import dev.alaindustrial.core.environment.MobWheelLayout;
 import dev.alaindustrial.registry.ModContent;
 import net.minecraft.core.BlockPos;
@@ -8,7 +9,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.Level;
@@ -343,7 +343,7 @@ public final class MobWheelStructure {
 				}
 			}
 		}
-		level.playSound(null, controller, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1.0f, 0.8f);
+		level.playSound(null, controller, LineSounds.woodPlace(), SoundSource.BLOCKS, 1.0f, 0.8f);
 		if (level.getBlockEntity(controller) instanceof MobWheelBlockEntity drive) {
 			drive.onFormed();
 		}

@@ -247,9 +247,9 @@ public final class WithdrawnConcentratorScenarios {
 				"placing the section item puts down " + placedSection);
 
 		List<ItemStack> coreDrops = Block.getDrops(ModContent.RADIANT_SOLAR_PANEL.get().defaultBlockState(),
-				helper.getLevel(), helper.absolutePos(CORE), null);
+				helper.getLevel(), helper.absolutePos(CORE), null, null, ItemStack.EMPTY);
 		List<ItemStack> sectionDrops = Block.getDrops(ModContent.CONCENTRATOR_SECTION.get().defaultBlockState(),
-				helper.getLevel(), helper.absolutePos(CORE), null);
+				helper.getLevel(), helper.absolutePos(CORE), null, null, ItemStack.EMPTY);
 		helper.assertTrue(coreDrops.size() == 1 && coreDrops.get(0).is(ModContent.REINFORCED_SOLAR_PANEL_ITEM.get()),
 				"the concentrator drops " + coreDrops);
 		helper.assertTrue(sectionDrops.size() == 1 && sectionDrops.get(0).is(ModContent.MACHINE_CASING_ITEM.get()),

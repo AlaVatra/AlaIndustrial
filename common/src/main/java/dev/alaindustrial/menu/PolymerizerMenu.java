@@ -31,7 +31,7 @@ public class PolymerizerMenu extends MachineMenu {
 		// Positions match the polymerizer.png atlas: the tank gauge occupies the left edge, the two
 		// container slots stack beside it (full bucket in at the top, emptied one below), and the result
 		// sits at the far end of the progress arrow.
-		addSlot(new Slot(machine, PolymerizerBlockEntity.FILL_INPUT_SLOT, 44, 23));
+		addSlot(new Slot(machine, PolymerizerBlockEntity.FILL_INPUT_SLOT, 44, 23, Slot.Section.INPUT));
 		// The emptied container lands here; nothing is placed by hand.
 		addSlot(new OutputSlot(machine, PolymerizerBlockEntity.FILL_OUTPUT_SLOT, 44, 47));
 		// Result only, no manual insertion (spec).

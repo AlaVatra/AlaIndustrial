@@ -20,11 +20,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.gui.screens.social.EntityPortraitWidget;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -173,8 +174,10 @@ public final class SkillTreeScreen extends Screen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(g, mouseX, mouseY, partialTick);
+	public void extractBackground(GuiGraphicsExtractor g) {
+		int mouseX = g.mouseX();
+		int mouseY = g.mouseY();
+		super.extractBackground(g);
 		SkillBuild build = SkillClientCache.current();
 		PlayerModStats stats = PlayerStatsClientCache.current();
 		int points = SkillPoints.forLevel(MasteryReadout.level(stats.euUsefulConsumedTotal(),
@@ -209,8 +212,8 @@ public final class SkillTreeScreen extends Screen {
 		if (player != null && ay1 - ay0 > 24) {
 			// The same call the dashboard uses, so the model follows the mouse exactly as it does there.
 			int scale = Math.max(12, (ay1 - ay0) / 3);
-			InventoryScreen.extractEntityInInventoryFollowsMouse(g,
-					ax0 + 2, ay0 + 4, ax1 - 2, ay1 - 4, scale, 0.0625F, mouseX, mouseY, player);
+			EntityPortraitWidget.extractEntityInInventoryFollowsMouse(g,
+					ax0 + 2, ay0 + 4, ax1 - 2, ay1 - 4, scale, 0.0625F, player);
 			g.text(this.font, Component.literal(player.getName().getString()),
 					panelX + PAD + 4, panelY + 7, HOVER_RING);
 		}
@@ -565,6 +568,6 @@ public final class SkillTreeScreen extends Screen {
 	}
 
 	private void playClick(SoundEvent sound) {
-		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, 1.0F));
+		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(sound), 1.0F, 0.25F));
 	}
 }

@@ -2,9 +2,7 @@ package dev.alaindustrial.client.render;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
-import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.item.tool.SlingshotItem;
-import dev.alaindustrial.mixin.client.ItemModelsAccessor;
 import dev.alaindustrial.mixin.client.ItemStackRenderStateAccessor;
 import dev.alaindustrial.mixin.client.LayerRenderStateAccessor;
 import java.util.ArrayList;
@@ -55,12 +53,6 @@ public final class SlingshotAmmoItemModel implements ItemModel {
 
 	private SlingshotAmmoItemModel(float footPixels) {
 		this.foot = footPixels / 16.0f;
-	}
-
-	/** Adds the type to the vanilla late-bound registry. Called from every loader's client init. */
-	public static void register() {
-		ItemModelsAccessor.alaindustrial$idMapper()
-				.put(Industrialization.id(TYPE_PATH), Unbaked.MAP_CODEC);
 	}
 
 	@Override

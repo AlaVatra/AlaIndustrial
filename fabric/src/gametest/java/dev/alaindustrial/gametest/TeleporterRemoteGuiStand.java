@@ -20,6 +20,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.mixin.client.gametest.input.MouseHandlerAccessor;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -158,8 +159,8 @@ public final class TeleporterRemoteGuiStand {
 	public static void shootMap(ClientGameTestContext context) {
 		double[] saved = new double[3];
 		context.runOnClient(mc -> {
-			saved[0] = mc.mouseHandler.xpos();
-			saved[1] = mc.mouseHandler.ypos();
+			saved[0] = ((MouseHandlerAccessor) mc.mouseHandler).getXpos();
+			saved[1] = ((MouseHandlerAccessor) mc.mouseHandler).getYpos();
 			saved[2] = mc.player.getYRot();
 		});
 		try {
@@ -215,8 +216,8 @@ public final class TeleporterRemoteGuiStand {
 	public static void shootRandom(ClientGameTestContext context) {
 		double[] saved = new double[3];
 		context.runOnClient(mc -> {
-			saved[0] = mc.mouseHandler.xpos();
-			saved[1] = mc.mouseHandler.ypos();
+			saved[0] = ((MouseHandlerAccessor) mc.mouseHandler).getXpos();
+			saved[1] = ((MouseHandlerAccessor) mc.mouseHandler).getYpos();
 			saved[2] = mc.player.getYRot();
 		});
 		try {
@@ -280,8 +281,8 @@ public final class TeleporterRemoteGuiStand {
 	public static void shootLog(ClientGameTestContext context) {
 		double[] saved = new double[2];
 		context.runOnClient(mc -> {
-			saved[0] = mc.mouseHandler.xpos();
-			saved[1] = mc.mouseHandler.ypos();
+			saved[0] = ((MouseHandlerAccessor) mc.mouseHandler).getXpos();
+			saved[1] = ((MouseHandlerAccessor) mc.mouseHandler).getYpos();
 		});
 		try {
 			shootLogFrame(context, "log_all",

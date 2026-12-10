@@ -9,8 +9,10 @@ import dev.alaindustrial.core.fluid.FluidHolder;
 import dev.alaindustrial.core.fluid.FluidHostRedirect;
 import dev.alaindustrial.core.item.ItemHostRedirect;
 import dev.alaindustrial.core.structure.QuarryFrameScan;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -26,8 +28,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -234,7 +236,7 @@ public class QuarryFoundationBlock extends Block
 
 	/** Metal underfoot once formed ({@link QuarryFramePart#sound}). */
 	@Override
-	protected SoundType getSoundType(BlockState state) {
-		return QuarryFramePart.sound(state, super.getSoundType(state));
+	protected Optional<ResourceKey<BlockSoundSet>> getSounds(BlockState state) {
+		return QuarryFramePart.sound(state, super.getSounds(state));
 	}
 }

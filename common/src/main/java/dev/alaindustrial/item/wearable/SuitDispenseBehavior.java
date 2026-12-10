@@ -1,18 +1,24 @@
 package dev.alaindustrial.item.wearable;
 
+import com.mojang.serialization.MapCodec;
+import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.core.radiation.RadiationMobs;
-import dev.alaindustrial.registry.ModContent;
 import java.util.Comparator;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.block.DispenserBlock;
@@ -39,28 +45,38 @@ import net.minecraft.world.phys.Vec3;
  * gets {@code setGuaranteedDrop} + {@code setPersistenceRequired}. The leather equip sound plays on
  * success — now meaning exactly one thing: a convertible mob got the piece.
  *
- * <p>Registered from BOTH loaders — Fabric during mod init, NeoForge inside
- * {@code FMLCommonSetupEvent#enqueueWork} because {@code DispenserBlock.registerBehavior} writes a
- * plain map and mod setup runs in parallel there (same arrangement as
- * {@link dev.alaindustrial.item.fluid.OilBucketDispenseBehavior}).
+ * <p>Minecraft 26.4 made dispensing data-driven: an item carries a {@code minecraft:dispense_behavior} component
+ * naming a list in the {@code dispense_behavior} datapack registry, and the dispenser runs that list until an
+ * entry stops it. The suit pieces name {@link #BEHAVIOR} ({@link #declare}), whose list is this behaviour
+ * followed by {@code minecraft:drop_item} ({@code data/alaindustrial/dispense_behavior/shielding_suit.json}): a
+ * miss here answers {@code failure()} and the next entry spits the piece out, exactly where the old
+ * {@code DefaultDispenseItemBehavior} fallback put it, with the same click and smoke. The behaviour's type
+ * {@link #TYPE_ID} is one entry of {@link dev.alaindustrial.registry.ModDispenseBehaviors#TYPES}, replayed into
+ * {@code BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE} by every loader.
  */
-public class SuitDispenseBehavior extends DefaultDispenseItemBehavior {
+public final class SuitDispenseBehavior implements DispenseBehavior {
 
-	/** Installs the behavior for all four suit pieces. Idempotent — the registry is a map. */
-	public static void register() {
-		SuitDispenseBehavior behavior = new SuitDispenseBehavior();
-		DispenserBlock.registerBehavior(ModContent.SHIELDING_HELMET.get(), behavior);
-		DispenserBlock.registerBehavior(ModContent.SHIELDING_CHESTPLATE.get(), behavior);
-		DispenserBlock.registerBehavior(ModContent.SHIELDING_LEGGINGS.get(), behavior);
-		DispenserBlock.registerBehavior(ModContent.SHIELDING_BOOTS.get(), behavior);
+	public static final SuitDispenseBehavior INSTANCE = new SuitDispenseBehavior();
+	public static final MapCodec<SuitDispenseBehavior> MAP_CODEC = MapCodec.unit(INSTANCE);
+	/** The behaviour type, {@code alaindustrial:shielding_suit_equip}. */
+	public static final Identifier TYPE_ID = Industrialization.id("shielding_suit_equip");
+	/** The list the four suit pieces dispense with: this behaviour, then {@code minecraft:drop_item}. */
+	public static final ResourceKey<List<DispenseBehavior>> BEHAVIOR = ResourceKey.create(
+			Registries.DISPENSE_BEHAVIOR, Industrialization.id("shielding_suit"));
+
+	private SuitDispenseBehavior() {
+	}
+
+	/** Gives a suit piece the suit's dispense list instead of the vanilla equipment one. */
+	public static Item.Properties declare(Item.Properties props) {
+		return props.dispensed(BEHAVIOR);
 	}
 
 	@Override
-	@SuppressWarnings("deprecation") // NeoForge deprecates this overload for an ItemStack-aware one
-	public ItemStack execute(BlockSource source, ItemStack dispensed) {
+	public DispenseBehavior.DispenseResult execute(BlockSource source, ItemStack dispensed) {
 		LivingEntity wearer = findWearer(source, dispensed);
 		if (wearer == null) {
-			return super.execute(source, dispensed);
+			return DispenseBehavior.DispenseResult.failure();
 		}
 		ServerLevel level = source.level();
 		EquipmentSlot slot = wearer.getEquipmentSlotForItem(dispensed);
@@ -71,10 +87,15 @@ public class SuitDispenseBehavior extends DefaultDispenseItemBehavior {
 		}
 		Equippable equippable = dispensed.get(DataComponents.EQUIPPABLE);
 		if (equippable != null) {
-			level.playSound(null, wearer.getX(), wearer.getY(), wearer.getZ(),
-					equippable.equipSound().value(), SoundSource.NEUTRAL, 1.0f, 1.0f);
+			equippable.equipSound().ifPresent(sound -> level.playSound(null, wearer.getX(), wearer.getY(),
+					wearer.getZ(), sound, SoundSource.NEUTRAL, 1.0f, 1.0f));
 		}
-		return dispensed;
+		return DispenseBehavior.DispenseResult.success(dispensed);
+	}
+
+	@Override
+	public MapCodec<SuitDispenseBehavior> codec() {
+		return MAP_CODEC;
 	}
 
 	/**

@@ -2,6 +2,7 @@ package dev.alaindustrial.worldgen;
 
 import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.block.EngravedPlateBlock;
+import dev.alaindustrial.compat.LineStructures;
 import dev.alaindustrial.core.guide.ArchiveRecord;
 import dev.alaindustrial.registry.ModContent;
 import java.util.ArrayList;
@@ -134,7 +135,7 @@ public final class AbandonedLabPlacer {
 			StructureTemplateManager templates) {
 		String lab = LABS.get(random.nextInt(LABS.size()));
 		Rotation rotation = Rotation.getRandom(random);
-		StructureTemplate template = templates.getOrCreate(Industrialization.id("abandoned_lab/" + lab));
+		StructureTemplate template = LineStructures.template(templates, Industrialization.id("abandoned_lab/" + lab));
 		Shaft shaft = Shaft.of(template);
 		if (shaft == null) {
 			Industrialization.LOGGER.error("[abandoned_lab] template '{}' is missing or has no entry ladder", lab);

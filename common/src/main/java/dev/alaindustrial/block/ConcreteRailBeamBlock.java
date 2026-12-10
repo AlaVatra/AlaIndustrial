@@ -1,7 +1,9 @@
 package dev.alaindustrial.block;
 
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -10,7 +12,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -90,7 +92,7 @@ public class ConcreteRailBeamBlock extends Block {
 
 	/** Metal underfoot once formed ({@link QuarryFramePart#sound}). */
 	@Override
-	protected SoundType getSoundType(BlockState state) {
-		return QuarryFramePart.sound(state, super.getSoundType(state));
+	protected Optional<ResourceKey<BlockSoundSet>> getSounds(BlockState state) {
+		return QuarryFramePart.sound(state, super.getSounds(state));
 	}
 }

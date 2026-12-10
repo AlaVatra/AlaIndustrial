@@ -69,7 +69,7 @@ public class ApiaryMapScreen extends AbstractContainerScreen<ApiaryMapMenu> {
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		graphics.text(this.font, this.title, PAD, 4, GuiStyle.LABEL, false);
 		Component count = Component.translatable("gui.alaindustrial.apiary_map.count", this.menu.points().size(),
 				ApiaryMapPoints.MAX);
@@ -77,7 +77,9 @@ public class ApiaryMapScreen extends AbstractContainerScreen<ApiaryMapMenu> {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
 		GuiStyle.panel(graphics, this.leftPos, this.topPos, PANEL_W, PANEL_H);
 		ApiaryMapPoints points = this.menu.points();
 		if (points.isEmpty()) {
@@ -147,7 +149,7 @@ public class ApiaryMapScreen extends AbstractContainerScreen<ApiaryMapMenu> {
 			int row = buttonAt(event.x(), event.y());
 			if (row >= 0) {
 				this.minecraft.getSoundManager()
-						.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.0F));
+						.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F));
 				this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, row);
 				return true;
 			}

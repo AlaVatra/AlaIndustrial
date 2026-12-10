@@ -1,6 +1,7 @@
 package dev.alaindustrial.worldgen.town;
 
 import dev.alaindustrial.Industrialization;
+import dev.alaindustrial.compat.LineStructures;
 import dev.alaindustrial.registry.ModContent;
 import dev.alaindustrial.settlement.SettlementStyle;
 import dev.alaindustrial.settlement.plan.PlanSheetRules;
@@ -176,7 +177,7 @@ final class TownPlanSheets {
 				|| single.getProjection() != StructureTemplatePool.Projection.RIGID) {
 			return null;
 		}
-		return templates.getOrCreate(single.getTemplateLocation());
+		return LineStructures.template(templates, single.getTemplateLocation());
 	}
 
 	/** The first barrel, else the first chest, of a house's template as placed. */

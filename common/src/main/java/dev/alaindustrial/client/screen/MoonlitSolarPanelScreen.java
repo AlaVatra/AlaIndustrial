@@ -5,7 +5,7 @@ import dev.alaindustrial.block.entity.MoonlitSolarPanelBlockEntity;
 import dev.alaindustrial.menu.MoonlitSolarPanelMenu;
 import dev.alaindustrial.registry.ModContent;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -63,7 +63,7 @@ public class MoonlitSolarPanelScreen extends LayoutMachineScreen<MoonlitSolarPan
         boolean moonActive = mode == MoonlitSolarPanelBlockEntity.MODE_NIGHT
                           || mode == MoonlitSolarPanelBlockEntity.MODE_NIGHT_PARTIAL;
         if (moonActive) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+            graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
                     x + SUN_FRAME_X, y + SUN_FRAME_Y,
                     SUN_UV_X, SUN_UV_Y,
                     SUN_FRAME_W, SUN_FRAME_H,
@@ -75,7 +75,7 @@ public class MoonlitSolarPanelScreen extends LayoutMachineScreen<MoonlitSolarPan
         int evoProg = this.menu.getEvolveProgress();
         if (evoMax > 0 && evoProg > 0) {
             int evoFill = Math.max(1, Math.min(evoProg * EVO_MAX_W / evoMax, EVO_MAX_W));
-            graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+            graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
                     x + EVO_X, y + EVO_Y,
                     EVO_UV_X, EVO_UV_Y_NIGHT,
                     evoFill, EVO_H,

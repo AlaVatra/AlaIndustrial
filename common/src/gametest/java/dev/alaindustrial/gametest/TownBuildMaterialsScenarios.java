@@ -305,7 +305,7 @@ public final class TownBuildMaterialsScenarios {
 
 	/** Places template {@code id} at {@code origin} as a town shows it: jigsaws turned, no structure blocks. */
 	private static void place(ServerLevel level, Identifier id, BlockPos origin, Rotation rotation) {
-		StructureTemplate template = LineStructures.templates(level).getOrCreate(id);
+		StructureTemplate template = LineStructures.template(LineStructures.templates(level), id);
 		StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(rotation)
 				.addProcessor(JigsawReplacementProcessor.INSTANCE).addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK);
 		template.placeInWorld(level, origin, origin, settings, RandomSource.create(860L), Block.UPDATE_CLIENTS);

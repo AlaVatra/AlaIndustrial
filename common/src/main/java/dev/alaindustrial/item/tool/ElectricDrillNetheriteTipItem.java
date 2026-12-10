@@ -1,9 +1,7 @@
 package dev.alaindustrial.item.tool;
 
 import java.util.List;
-import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -11,7 +9,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.Tool;
-import net.minecraft.world.level.block.Block;
 import dev.alaindustrial.item.energy.PoweredToolTooltip;
 
 /**
@@ -76,12 +73,11 @@ public class ElectricDrillNetheriteTipItem extends ElectricDrillDiamondTipItem {
 	 * {@code stacksTo(1)}) is the base drill's reasoning verbatim; see its javadoc for why.
 	 */
 	public static Properties electricDrillNetheriteTipProperties(Properties props) {
-		HolderGetter<Block> blocks = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
 		return props.stacksTo(1)
-				.component(DataComponents.TOOL, new Tool(
+				.delayedComponent(DataComponents.TOOL, registries -> new Tool(
 						List.of(
-								Tool.Rule.deniesDrops(blocks.getOrThrow(BlockTags.INCORRECT_FOR_DIAMOND_TOOL)),
-								Tool.Rule.minesAndDrops(blocks.getOrThrow(BlockTags.MINEABLE_WITH_PICKAXE), MINING_SPEED)),
+								Tool.Rule.deniesDrops(registries.getOrThrow(BlockTags.INCORRECT_FOR_DIAMOND_TOOL)),
+								Tool.Rule.minesAndDrops(registries.getOrThrow(BlockTags.MINEABLE_WITH_PICKAXE), MINING_SPEED)),
 						1.0f, /*damagePerBlock*/ 0, /*canDestroyBlocksInCreative*/ true))
 				.enchantable(ENCHANT_VALUE)
 				.attributes(ItemAttributeModifiers.builder()

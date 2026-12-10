@@ -48,7 +48,7 @@ public class BlockBreakerMenu extends MachineMenu {
 
 	@Override
 	protected void addMachineSlots() {
-		addSlot(new Slot(machine, BlockBreakerBlockEntity.TOOL_SLOT, TOOL_SLOT_X, TOOL_SLOT_Y) {
+		addSlot(new Slot(machine, BlockBreakerBlockEntity.TOOL_SLOT, TOOL_SLOT_X, TOOL_SLOT_Y, Slot.Section.CONTAINER) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				// Server: the block entity's verdict; the client stub sees the tag the same way.

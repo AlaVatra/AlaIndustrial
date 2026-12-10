@@ -8,7 +8,6 @@ import dev.alaindustrial.registry.ModContent;
 import dev.alaindustrial.settlement.drone.DroneNestRules;
 import java.util.function.Consumer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -81,7 +80,7 @@ public class ConstructionDroneItem extends Item {
 
 	@Override
 	public int getBarWidth(ItemStack stack) {
-		return Mth.clamp(Math.round(MAX_BAR_WIDTH * (float) shownCharge(stack) / shownCapacity()), 0, MAX_BAR_WIDTH);
+		return Math.clamp(Math.round(MAX_BAR_WIDTH * (float) shownCharge(stack) / shownCapacity()), 0, MAX_BAR_WIDTH);
 	}
 
 	@Override

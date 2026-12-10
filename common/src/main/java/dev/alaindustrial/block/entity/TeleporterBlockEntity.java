@@ -310,7 +310,7 @@ public class TeleporterBlockEntity extends MachineBlockEntity {
 			return target;
 		}
 		float span = Math.max(1.0f, Config.teleporterCapsuleDoorSlideTicks * distance);
-		float t = net.minecraft.util.Mth.clamp(((float) (gameTime - doorTransitionStart) + partialTicks) / span,
+		float t = Math.clamp(((float) (gameTime - doorTransitionStart) + partialTicks) / span,
 				0.0f, 1.0f);
 		float eased = t * t * (3.0f - 2.0f * t);
 		return doorFrom + (target - doorFrom) * eased;

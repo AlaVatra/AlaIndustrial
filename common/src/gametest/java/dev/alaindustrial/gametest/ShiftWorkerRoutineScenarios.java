@@ -245,8 +245,10 @@ public final class ShiftWorkerRoutineScenarios {
 			workers.forEach(ShiftWorkerRoutineScenarios::live);
 			turning[0]++;
 			for (ShiftWorker worker : workers) {
-				Vec3 wanted = new Vec3(worker.getLookControl().getWantedX(), 0, worker.getLookControl().getWantedZ());
-				boolean facesPeer = worker.getNavigation().isDone() && workers.stream().filter(other -> other != worker)
+				Vec3 look = worker.getLookControl().getWantedPosition();
+				Vec3 wanted = look == null ? null : new Vec3(look.x, 0, look.z);
+				boolean facesPeer = wanted != null && worker.getNavigation().isDone()
+						&& workers.stream().filter(other -> other != worker)
 						.anyMatch(other -> new Vec3(other.getX(), 0, other.getZ()).distanceTo(wanted) < 1.0);
 				if (!facesPeer) {
 					throw helper.assertionException("a worker of the gathering does not face another: looks at "

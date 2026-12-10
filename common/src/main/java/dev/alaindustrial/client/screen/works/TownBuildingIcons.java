@@ -3,7 +3,7 @@ package dev.alaindustrial.client.screen.works;
 import dev.alaindustrial.Industrialization;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 
 /**
@@ -47,7 +47,7 @@ public final class TownBuildingIcons {
 		graphics.pose().pushMatrix();
 		graphics.pose().translate(x, y);
 		graphics.pose().scale(scale, scale);
-		graphics.blit(RenderPipelines.GUI_TEXTURED, ATLAS, 0, 0, (index % COLUMNS) * CELL, (index / COLUMNS) * CELL,
+		graphics.blit(GuiPipeline.TEXTURED, ATLAS, 0, 0, (index % COLUMNS) * CELL, (index / COLUMNS) * CELL,
 				CELL, CELL, TEX, TEX);
 		graphics.pose().popMatrix();
 	}

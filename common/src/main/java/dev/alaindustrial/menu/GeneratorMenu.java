@@ -32,7 +32,7 @@ public class GeneratorMenu extends MachineMenu {
 
 	@Override
 	protected void addMachineSlots() {
-		addSlot(new Slot(machine, 0, 79, 35) {
+		addSlot(new Slot(machine, 0, 79, 35, Slot.Section.FUEL) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				// Explicit client-side check so the client rejects immediately without

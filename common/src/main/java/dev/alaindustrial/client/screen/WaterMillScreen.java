@@ -5,7 +5,7 @@ import dev.alaindustrial.block.entity.WaterMillBlockEntity;
 import dev.alaindustrial.core.environment.WaterMillCells;
 import dev.alaindustrial.menu.WaterMillMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -65,7 +65,7 @@ public class WaterMillScreen extends MachineScreen<WaterMillMenu> {
 		// Progress carries the number of horizontal faces touching water (0..4). The slot check keeps
 		// the indicator inactive when water is present but the required wheel has not been installed.
 		if (this.menu.getSlot(0).hasItem() && this.menu.getProgress() > 0) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+			graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
 					this.leftPos + STATUS_FRAME_X, this.topPos + STATUS_FRAME_Y,
 					STATUS_UV_X, STATUS_UV_Y,
 					STATUS_FRAME_W, STATUS_FRAME_H,

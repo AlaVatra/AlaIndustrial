@@ -34,7 +34,7 @@ public class LightningRodGeneratorMenu extends MachineMenu {
 		// (80, 19) is read off the shipped atlas, not chosen here: the hand-drawn frame paints the
 		// well there, and MachineScreen.ghostHint positions its hint from THIS slot. When the two
 		// disagree the hint floats beside an empty well, which is exactly what the first playtest saw.
-		addSlot(new Slot(machine, LightningRodGeneratorBlockEntity.TIP_SLOT, 80, 19) {
+		addSlot(new Slot(machine, LightningRodGeneratorBlockEntity.TIP_SLOT, 80, 19, Slot.Section.CONTAINER) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return machine.canPlaceItem(LightningRodGeneratorBlockEntity.TIP_SLOT, stack);

@@ -34,7 +34,7 @@ public final class TownBiographyFacts {
 	public static TownFacts at(ServerLevel level, BlockPos pos) {
 		StructureStart start = level.structureManager().getStructureWithPieceAt(pos,
 				holder -> holder.value() instanceof AlaTownStructure);
-		return start.isValid() ? of(level.getSeed(), LineStructures.templates(level), start) : TownFacts.UNKNOWN;
+		return LineStructures.isValid(start) ? of(level.getSeed(), LineStructures.templates(level), start) : TownFacts.UNKNOWN;
 	}
 
 	/** The facts of the town {@code start} in the world with {@code worldSeed}. */

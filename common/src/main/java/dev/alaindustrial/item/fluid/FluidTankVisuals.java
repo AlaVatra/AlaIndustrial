@@ -83,30 +83,30 @@ public final class FluidTankVisuals {
 		if (fluid == Fluids.LAVA) {
 			return OptionalInt.of(LAVA);
 		}
-		// isSame covers each fluid's flowing form too: a pipe or tank can hold either, and the two must
-		// not read as different liquids. Reading the ModContent facade here is runtime-only, as required.
-		if (ModContent.OIL.get().isSame(fluid)) {
+		// One fluid per liquid since Minecraft 26.4 (flowing is a state of it), so identity is the whole test.
+		// Reading the ModContent facade here is runtime-only, as required.
+		if (fluid == ModContent.OIL.get()) {
 			return OptionalInt.of(OIL);
 		}
-		if (ModContent.DIESEL.get().isSame(fluid)) {
+		if (fluid == ModContent.DIESEL.get()) {
 			return OptionalInt.of(DIESEL);
 		}
-		if (ModContent.FUEL_OIL.get().isSame(fluid)) {
+		if (fluid == ModContent.FUEL_OIL.get()) {
 			return OptionalInt.of(FUEL_OIL);
 		}
-		if (ModContent.BIOFUEL.get().isSame(fluid)) {
+		if (fluid == ModContent.BIOFUEL.get()) {
 			return OptionalInt.of(BIOFUEL);
 		}
-		if (ModContent.NUTRIENT_SOLUTION.get().isSame(fluid)) {
+		if (fluid == ModContent.NUTRIENT_SOLUTION.get()) {
 			return OptionalInt.of(NUTRIENT_SOLUTION);
 		}
-		if (ModContent.HONEY.get().isSame(fluid)) {
+		if (fluid == ModContent.HONEY.get()) {
 			return OptionalInt.of(HONEY);
 		}
-		if (ModContent.STEAM.get().isSame(fluid)) {
+		if (fluid == ModContent.STEAM.get()) {
 			return OptionalInt.of(STEAM);
 		}
-		if (ModContent.EXPERIENCE.get().isSame(fluid)) {
+		if (fluid == ModContent.EXPERIENCE.get()) {
 			return OptionalInt.of(EXPERIENCE);
 		}
 		return OptionalInt.empty();

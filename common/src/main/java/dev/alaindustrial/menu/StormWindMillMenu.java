@@ -26,7 +26,7 @@ public class StormWindMillMenu extends MachineMenu implements WindMillReadout {
 
 	@Override
 	protected void addMachineSlots() {
-		addSlot(new Slot(machine, StormWindMillBlockEntity.ROTOR_SLOT, 84, 23) {
+		addSlot(new Slot(machine, StormWindMillBlockEntity.ROTOR_SLOT, 84, 23, Slot.Section.CONTAINER) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return machine.canPlaceItem(StormWindMillBlockEntity.ROTOR_SLOT, stack);

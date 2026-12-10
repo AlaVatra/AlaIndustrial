@@ -1,29 +1,26 @@
 package dev.alaindustrial.registry.neoforge;
 
 import dev.alaindustrial.Industrialization;
+import dev.alaindustrial.fluid.FluidImmersion;
 import dev.alaindustrial.registry.ModContent;
 import dev.alaindustrial.registry.ModFluidsManifest;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
  * NeoForge fluid registration: a replay of the shared {@link ModFluidsManifest#FLUIDS} list (MOD-708)
- * through two {@link DeferredRegister}s — the vanilla FLUID registry and NeoForge's FLUID_TYPES, one
- * {@link FluidType} per entry, under the entry's id.
+ * through a {@link DeferredRegister} of the vanilla FLUID registry, one fluid per entry under the entry's id.
  *
- * <p><b>No subclass per fluid.</b> NeoForge patches {@code Fluid.getFluidType()} to throw for a fluid it
- * does not know ({@code CommonHooks.getVanillaFluidType}). Instead of a subclass of every common fluid
- * class overriding it, the common fluid instances are registered as they are and recorded here with their
- * type's holder ({@link NeoForgeFluidTypes}); {@code FluidTypeLookupMixin} answers {@code getFluidType()} from that
- * record the first time NeoForge asks. The holder resolves lazily — FLUID_TYPES is a modded registry and
- * fires after the vanilla ones, exactly as the old subclasses' {@code OIL_TYPE.get()} did.
+ * <p><b>No fluid type any more.</b> NeoForge for Minecraft 26.4 removed {@code FluidType}: what a type used to
+ * say is now part of the fluid's own {@link Fluid.Properties}, through NeoForge's extension of that class
+ * ({@code FluidPropertiesExtension}). So the common properties of an entry get NeoForge's settings added here,
+ * {@link #extendedProperties}, and the common fluid class is built from them — no subclass, no lookup table,
+ * no mixin (MOD-1059). Density, viscosity and temperature have no NeoForge counterpart on 26.4; only the Fabric
+ * Transfer API still reports them.
  *
  * <p><b>Event order:</b> the FLUID RegisterEvent fires before BLOCK (vanilla registration order in
  * {@code BuiltInRegistries}), so the liquid block factories may resolve their fluids while they build the
@@ -32,8 +29,6 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 public final class ModFluidsNeoForge {
 	public static final DeferredRegister<Fluid> FLUIDS =
 			DeferredRegister.create(Registries.FLUID, Industrialization.MOD_ID);
-	public static final DeferredRegister<FluidType> FLUID_TYPES =
-			DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, Industrialization.MOD_ID);
 
 	/** The {@link ModContent} bindings, run by {@link #init()}. */
 	private static final List<Runnable> BINDERS = new ArrayList<>();
@@ -47,60 +42,46 @@ public final class ModFluidsNeoForge {
 	private ModFluidsNeoForge() {
 	}
 
-	/** One entry: its fluid type, then its still and flowing fluids, each recorded with that type. */
+	/**
+	 * One entry: its fluid, bound into its slot — and, for a world fluid, into the slot its 26.3 flowing form
+	 * had, which is the same fluid since 26.4.
+	 */
 	private static <T extends Fluid> void register(ModFluidsManifest.FluidDef<T> def) {
-		DeferredHolder<FluidType, FluidType> type =
-				FLUID_TYPES.register(def.id(), () -> new FluidType(typeProperties(def)));
-		DeferredHolder<Fluid, T> source = FLUIDS.register(def.id(), () -> withType(def.source().get(), type));
-		BINDERS.add(() -> def.bindSource().accept(source::get));
-		if (def.hasFlowing()) {
-			DeferredHolder<Fluid, T> flowing =
-					FLUIDS.register(def.flowingId(), () -> withType(def.flowing().get(), type));
-			BINDERS.add(() -> def.bindFlowing().accept(flowing::get));
+		DeferredHolder<Fluid, T> fluid =
+				FLUIDS.register(def.id(), () -> def.factory().apply(extendedProperties(def.properties().get(), def)));
+		BINDERS.add(() -> def.bindSource().accept(fluid::get));
+		if (def.bindFlowing() != null) {
+			BINDERS.add(() -> def.bindFlowing().accept(fluid::get));
 		}
 	}
 
-	private static <T extends Fluid> T withType(T fluid, Supplier<FluidType> type) {
-		NeoForgeFluidTypes.record(fluid, type);
-		return fluid;
-	}
-
 	/**
-	 * The {@link FluidType.Properties} of an entry, split out so the L1.5 guards can build a type without
-	 * booting the registries (see {@code NeoForgeOilWorldGenTest}).
+	 * NeoForge's settings for an entry, added to its common {@link Fluid.Properties}.
 	 *
-	 * <p><b>Every entity-physics field is set explicitly, and that is the point (MOD-238 audit, MOD-495).</b>
-	 * The defaults are {@code canSwim=true}, {@code canDrown=true}, {@code canPushEntity=true},
-	 * {@code motionScale=0.014}, {@code fallDistanceModifier=0.5F} — i.e. "behaves like water". NeoForge
-	 * runs its {@code IEntityExtension} fluid-type integration ({@code Entity#getFallDistanceModifier},
-	 * {@code isInFluidMatching} / {@code canSwimInFluidType}, {@code LivingEntity#getFluidTypeHeight}), so
-	 * implicit defaults would let NeoForge players swim and drown in oil while Fabric players — whose custom
-	 * fluids have no entity physics at all — fall through it. The common fluid classes carry the shared
-	 * immersion physics ({@code FluidImmersion}) instead, on both loaders. The guard is
-	 * {@code NeoForgeOilWorldGenTest#oilFluidTypeDeclaresItsEntityPhysics}.
+	 * <p><b>Every entity-physics setting is explicit, and that is the point (MOD-238 audit, MOD-495).</b> The
+	 * defaults are {@code canPushEntity=true}, {@code canDrown=true}, path type {@code WATER} — "behaves like
+	 * water" — and NeoForge acts on them (its breathing hook drowns in any fluid whose {@code canDrownIn} is
+	 * true, a pushing fluid shoves). The common fluid classes carry the shared immersion physics
+	 * ({@code FluidImmersion}) instead, on both loaders, so here:
+	 * <ul>
+	 *   <li>no fluid pushes an entity (the flow scale of the vanilla properties is 0 as well);</li>
+	 *   <li>a fluid drowns exactly when its immersion profile does — crude oil. On Fabric the same answer comes
+	 *       from {@code LivingEntityOilDrowningMixin}; on NeoForge that redirect has no target, because
+	 *       NeoForge moved vanilla's breathing into its own hook, which reads this flag;</li>
+	 *   <li>no boat floats on it and it puts no fire out.</li>
+	 * </ul>
 	 *
 	 * <p>{@code descriptionId} comes from the entry: the block's existing key for a world fluid, rather than
-	 * the derived {@code fluid_type.alaindustrial.<id>} that has no translation — any foreign GUI naming the
-	 * fluid type (JEI/EMI fluid entries, other mods' tanks) would print the raw key.
+	 * the derived {@code fluid.alaindustrial.<id>} that has no translation for a world fluid — any foreign GUI
+	 * naming the fluid would print the raw key.
 	 */
-	public static FluidType.Properties typeProperties(ModFluidsManifest.FluidDef<?> def) {
-		return FluidType.Properties.create()
+	public static Fluid.Properties extendedProperties(Fluid.Properties properties, ModFluidsManifest.FluidDef<?> def) {
+		return properties
 				.descriptionId(def.descriptionId())
-				.density(def.physics().density())
-				.temperature(def.physics().temperature())
-				.viscosity(def.physics().viscosity())
-				.canConvertToSource(false)
-				.canSwim(false)
-				.canDrown(false)
 				.canPushEntity(false)
-				.motionScale(0.0D)
-				.fallDistanceModifier(1.0F)
+				.canDrown(FluidImmersion.drowns(def.id()))
+				.canExtinguish(false)
 				.supportsBoating(false);
-	}
-
-	/** The crude-oil type properties (MOD-238) — what {@code NeoForgeOilWorldGenTest} asserts. */
-	public static FluidType.Properties oilTypeProperties() {
-		return typeProperties(ModFluidsManifest.byId("oil"));
 	}
 
 	/**

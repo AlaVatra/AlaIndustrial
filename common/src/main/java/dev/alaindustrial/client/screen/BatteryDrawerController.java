@@ -6,9 +6,9 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -150,7 +150,7 @@ public final class BatteryDrawerController implements ScreenOverlay {
 	public void drawBehindFrame(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
 		shownThisFrame = host.menu().hasBatteryDrawer() && placed();
 		if (shownThisFrame && host.menu().isBatteryDrawerOpen()) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, ATLAS, host.left() + drawerX(), host.top() + drawerY(),
+			graphics.blit(GuiPipeline.TEXTURED, ATLAS, host.left() + drawerX(), host.top() + drawerY(),
 					(float) drawerU(), (float) DRAWER_V, DRAWER_W, DRAWER_H, ATLAS_W, ATLAS_H);
 		}
 	}
@@ -163,7 +163,7 @@ public final class BatteryDrawerController implements ScreenOverlay {
 		}
 		int u = host.menu().isBatteryDrawerOpen() ? KEY_U_ON
 				: isOverKey(mouseX, mouseY, host.left(), host.top()) ? KEY_U_HOVER : KEY_U_OFF;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, ATLAS, host.left() + keyX(), host.top() + keyY(),
+		graphics.blit(GuiPipeline.TEXTURED, ATLAS, host.left() + keyX(), host.top() + keyY(),
 				(float) u, (float) KEY_V, KEY_W, KEY_H, ATLAS_W, ATLAS_H);
 	}
 

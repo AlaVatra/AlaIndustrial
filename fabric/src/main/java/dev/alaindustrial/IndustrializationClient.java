@@ -18,7 +18,10 @@ import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
 /**
@@ -36,6 +39,7 @@ public class IndustrializationClient implements ClientModInitializer {
 		dev.alaindustrial.client.PiezoPlateModels.init();
 		initClientConfig();
 		registerFluidRendering();
+		registerItemModelCodecs();
 		// MOD-962: the one-off client setup calls (item tints, oil fog, machine hum, ...), the list NeoForge
 		// replays in its client setup. Still inside client init, so before the first resource reload.
 		for (ClientSetup.Step step : ClientSetup.STEPS) {
@@ -86,12 +90,6 @@ public class IndustrializationClient implements ClientModInitializer {
 		Industrialization.LOGGER.info("Dev window title set: {}", title);
 	}
 
-	/**
-	 * Registers every fluid model of the shared {@link ClientContentManifest#FLUID_MODELS} (MOD-238,
-	 * MOD-706) through Fabric's {@code FluidRenderingRegistry}; NeoForge replays the same list on its
-	 * {@code RegisterFluidModelsEvent}. A fluid with a flowing form registers the pair, one without (steam)
-	 * the single-fluid overload.
-	 */
 	/** Binds one attachment's client cache: a read that never installs the default (getAttachedOrElse). */
 	private static <T> void bindClientCache(ModPlayerAttachments.PlayerAttachmentDef<T> def) {
 		AttachmentType<T> type = ModAttachments.type(def);
@@ -101,16 +99,32 @@ public class IndustrializationClient implements ClientModInitializer {
 		});
 	}
 
+	/**
+	 * Registers every fluid model of the shared {@link ClientContentManifest#FLUID_MODELS} (MOD-238,
+	 * MOD-706) through Fabric's {@code FluidRenderingRegistry}; NeoForge replays the same list on its
+	 * {@code RegisterFluidModelsEvent}. On 26.4 a liquid is one fluid, so each model is bound to that one.
+	 */
 	private void registerFluidRendering() {
 		for (ClientContentManifest.FluidModelDef def : ClientContentManifest.FLUID_MODELS) {
-			net.minecraft.world.level.material.Fluid flowing = def.flowingFluid();
-			if (flowing == null) {
-				net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry.register(
-						def.stillFluid(), def.model());
-			} else {
-				net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry.register(
-						def.stillFluid(), flowing, def.model());
-			}
+			net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry.register(
+					def.stillFluid(), def.model());
+		}
+	}
+
+	/**
+	 * Writes the mod's item model and item tint source types ({@link dev.alaindustrial.client.ClientCodecTypes})
+	 * into the client registries. fabric-registry-sync keeps those registries open through client init and
+	 * freezes them right after it, before the first resource reload reads the item models; NeoForge writes the
+	 * same lists on the registries' {@code RegisterEvent}.
+	 */
+	private void registerItemModelCodecs() {
+		for (dev.alaindustrial.client.ClientCodecTypes.CodecDef<net.minecraft.client.renderer.item.ItemModel.Unbaked> def
+				: dev.alaindustrial.client.ClientCodecTypes.ITEM_MODEL_TYPES) {
+			Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, def.id(), def.codec());
+		}
+		for (dev.alaindustrial.client.ClientCodecTypes.CodecDef<net.minecraft.client.color.item.ItemTintSource> def
+				: dev.alaindustrial.client.ClientCodecTypes.ITEM_TINT_SOURCE_TYPES) {
+			Registry.register(BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, def.id(), def.codec());
 		}
 	}
 
@@ -132,7 +146,11 @@ public class IndustrializationClient implements ClientModInitializer {
 								& net.minecraft.client.gui.screens.inventory.MenuAccess<M>> void register(
 							net.minecraft.world.inventory.MenuType<M> menuType,
 							dev.alaindustrial.client.screen.MenuScreenManifest.ScreenFactory<M, U> screen) {
-						MenuScreens.register(menuType, screen::create);
+						// 26.4: screen constructors are entries of the MENU_SCREEN client registry, keyed by the
+						// menu type's id (vanilla MenuScreens.menuTypeKey); the registry is open during client init.
+						MenuScreens.ScreenConstructor<M, U> constructor = screen::create;
+						Registry.register(BuiltInClientRegistries.MENU_SCREEN,
+								BuiltInRegistries.MENU.getKey(menuType), constructor);
 					}
 				};
 		for (dev.alaindustrial.client.screen.MenuScreenManifest.ScreenDef<?, ?> def
@@ -159,8 +177,8 @@ public class IndustrializationClient implements ClientModInitializer {
 	 */
 	private void registerHudAndKeys() {
 		// MOD-706: the key mappings and the HUD layers are ClientContentManifest lists, the same ones the
-		// NeoForge client replays. The drawing is loader-neutral — Fabric's HudElement and NeoForge's
-		// GuiLayer take the same (GuiGraphicsExtractor, DeltaTracker) pair.
+		// NeoForge client replays. The drawing is loader-neutral; on 26.4 Fabric's HudElement and NeoForge's
+		// GuiLayer take only the GuiGraphicsExtractor, so the frame's DeltaTracker is read from the client.
 		for (net.minecraft.client.KeyMapping mapping : ClientContentManifest.KEY_MAPPINGS) {
 			KeyMappingHelper.registerKeyMapping(mapping);
 		}
@@ -180,7 +198,8 @@ public class IndustrializationClient implements ClientModInitializer {
 		// In list order, which is drawing order: the readouts stay legible over the teleport fade.
 		for (ClientContentManifest.HudLayerDef def : ClientContentManifest.HUD_LAYERS) {
 			switch (def.placement()) {
-				case LAST -> HudElementRegistry.addLast(Industrialization.id(def.id()), def.renderer()::render);
+				case LAST -> HudElementRegistry.addLast(Industrialization.id(def.id()),
+						graphics -> def.renderer().render(graphics, Minecraft.getInstance().getDeltaTracker()));
 			}
 		}
 	}
@@ -313,21 +332,11 @@ public class IndustrializationClient implements ClientModInitializer {
 					S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState>
 					void register(net.minecraft.world.level.block.entity.BlockEntityType<T> type,
 							net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<T, S> provider) {
-				// MOD-498 — vanilla's own registry, not Fabric's BlockEntityRendererRegistry wrapper,
-				// which Fabric has deprecated. `BlockEntityRenderers.register` is private in vanilla;
-				// fabric-transitive-access-wideners-v1 opens it (`transitive-accessible method
-				// net/minecraft/client/renderer/blockentity/BlockEntityRenderers register`, line 42 of
-				// fabric-transitive-access-wideners-v1.classtweaker). Line 45 of that same file widens
-				// EntityRenderers#register, which the entity renderer further down already ships through —
-				// a different entry, so it is strong evidence rather than proof that this one resolves at
-				// runtime; the client gametest lane booting is what actually exercises it.
-				// Not a pure rename: the wrapper buffered registrations in its own map and let a mixin on
-				// BlockEntityRenderers.<clinit> flush them, so calling vanilla directly forces that clinit
-				// here, during client init, instead of later. The resulting provider map — and therefore
-				// what is rendered — is the same either way; what moves is when those classes load.
-				// The witness pins both variables to this method's own parameters rather than letting
-				// the render state be inferred from the `BlockEntityType<? extends T>` bound.
-				net.minecraft.client.renderer.blockentity.BlockEntityRenderers.<T, S>register(type, provider);
+				// 26.4: block-entity renderers are entries of the BLOCK_ENTITY_RENDERER client registry, keyed by
+				// the block-entity type's id (vanilla BlockEntityRenderers.blockEntityKey). Fabric removed its
+				// BlockEntityRendererRegistry wrapper; the registry is open during client init.
+				Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+						BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), provider);
 			}
 		};
 		for (ClientContentManifest.BlockEntityRendererDef<?, ?> def
@@ -338,15 +347,16 @@ public class IndustrializationClient implements ClientModInitializer {
 			ModelLayerRegistry.registerModelLayer(def.location(), def.definition()::get);
 		}
 
-		// The mobs (MOD-767) and the other entities (MOD-959), replayed from the shared ClientContentManifest. Vanilla
-		// EntityRenderers.register is the path Fabric's own docs recommend (their EntityRendererRegistry is a thin
-		// legacy wrapper).
+		// The mobs (MOD-767) and the other entities (MOD-959), replayed from the shared ClientContentManifest. 26.4: an
+		// entity renderer is an entry of the ENTITY_RENDERER client registry keyed by the entity type's id, exactly
+		// what vanilla EntityRenderers.register writes; Fabric removed its EntityRendererRegistry wrapper.
 		ClientContentManifest.EntityRendererRegistrar entities = new ClientContentManifest.EntityRendererRegistrar() {
 			@Override
 			public <T extends net.minecraft.world.entity.Entity> void register(
 					net.minecraft.world.entity.EntityType<? extends T> type,
 					net.minecraft.client.renderer.entity.EntityRendererProvider<T> provider) {
-				net.minecraft.client.renderer.entity.EntityRenderers.register(type, provider);
+				Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type),
+						provider);
 			}
 		};
 		for (ClientContentManifest.MobRendererDef<?> def : ClientContentManifest.MOB_RENDERERS) {

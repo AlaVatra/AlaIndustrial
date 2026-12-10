@@ -2,10 +2,8 @@ package dev.alaindustrial.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.serialization.MapCodec;
-import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.client.TodoInventoryTally;
 import dev.alaindustrial.core.todo.TodoList;
-import dev.alaindustrial.mixin.client.ItemModelsAccessor;
 import dev.alaindustrial.mixin.client.ItemStackRenderStateAccessor;
 import dev.alaindustrial.mixin.client.LayerRenderStateAccessor;
 import dev.alaindustrial.registry.ModContent;
@@ -74,11 +72,6 @@ public final class TodoSheetItemModel implements ItemModel {
 
 	private TodoSheetItemModel(Matrix4fc transformation) {
 		this.transformation = transformation;
-	}
-
-	/** Adds the type to the vanilla late-bound registry; a {@code ClientSetup} step on every loader. */
-	public static void register() {
-		ItemModelsAccessor.alaindustrial$idMapper().put(Industrialization.id(TYPE_PATH), Unbaked.MAP_CODEC);
 	}
 
 	@Override

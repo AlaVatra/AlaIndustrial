@@ -1,6 +1,7 @@
 package dev.alaindustrial.block;
 
 import dev.alaindustrial.Config;
+import dev.alaindustrial.compat.LineSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
@@ -163,7 +164,7 @@ public class CrystalSeedbedBlock extends Block {
 			int arg) {
 		if (!level.isClientSide()) {
 			player.sendOverlayMessage(Component.translatable(key, arg));
-			level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.BLOCKS, 0.7f, 0.6f);
+			level.playSound(null, pos, LineSounds.amethystBlockHit(), SoundSource.BLOCKS, 0.7f, 0.6f);
 		}
 		return InteractionResult.SUCCESS;
 	}

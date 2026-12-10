@@ -81,8 +81,8 @@ public final class AlaTownPlanSheetScenarios {
 	public static void everyLabHasABarrelForSheetThree(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
 		for (String lab : AbandonedLabPlacer.LABS) {
-			StructureTemplate template = LineStructures.templates(level)
-					.getOrCreate(Industrialization.id("abandoned_lab/" + lab));
+			StructureTemplate template = LineStructures.template(LineStructures.templates(level),
+					Industrialization.id("abandoned_lab/" + lab));
 			if (template.filterBlocks(BlockPos.ZERO, new StructurePlaceSettings(), Blocks.BARREL).isEmpty()) {
 				helper.fail("lab '" + lab + "' has no barrel for the town hall plan's sheet 3");
 				return;
@@ -189,7 +189,7 @@ public final class AlaTownPlanSheetScenarios {
 		ChunkGenerator generator = AlaTownSite.generator(level, biome);
 		StructureStart start = AlaTownSite.generate(level, AlaTownSite.structure(level, id), generator, chunk,
 				AlaTownScenarios.SEED);
-		if (!start.isValid()) {
+		if (!LineStructures.isValid(start)) {
 			helper.fail(id + ": no town on flat ground of its own biome");
 			return;
 		}

@@ -91,7 +91,7 @@ public class ReceptionCapsuleMenu extends MachineMenu {
 		Container container = machine;
 		for (Material material : Material.values()) {
 			int slot = ReceptionCapsuleBlockEntity.slotOf(material);
-			addSlot(new Slot(container, slot, SLOTS_X, SLOTS_Y + slot * SLOT_STEP) {
+			addSlot(new Slot(container, slot, SLOTS_X, SLOTS_Y + slot * SLOT_STEP, Slot.Section.CONTAINER) {
 				@Override
 				public boolean mayPlace(ItemStack stack) {
 					return stack.is(ReceptionCapsuleBlockEntity.itemOf(material))

@@ -2,8 +2,6 @@ package dev.alaindustrial.fluid;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Blocks;
@@ -22,11 +20,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * <p><b>Why this is a plain {@link Fluid} and not a {@code FlowingFluid}</b> like the mod's other four
  * (oil, diesel, fuel oil, distillate). Steam has no terrain form at all: no bucket, no
  * {@code LiquidBlock}, nothing to place. Extending {@code FlowingFluid} would mean inventing a
- * source/flowing pair and a liquid block for a fluid that must never reach the world, and every one of
+ * world form and a liquid block for a fluid that must never reach the world, and every one of
  * those would be a way for it to leak out. Staying on the bare {@link Fluid} contract makes the three
  * prohibitions fall out of the existing code instead of needing guards of their own:
  * <ul>
- *   <li><b>no bucket</b> — {@link #getBucket()} is {@link Items#AIR}, so
+ *   <li><b>no bucket</b> — {@link #getBucket()} is the key of air (vanilla's default property), so
  *       {@code BucketFluids.filledBucket} hands back an empty stack (it already documents this case);</li>
  *   <li><b>cannot be poured from a capsule</b> — {@code FilledCapsuleItem} places only a
  *       {@code FlowingFluid}, and steam is not one;</li>
@@ -47,15 +45,16 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class SteamFluid extends Fluid {
 
-	/** No bucket exists: steam is a pipe-and-tank fluid. {@code Items.AIR} is vanilla's "no bucket". */
-	@Override
-	public Item getBucket() {
-		return Items.AIR;
+	/**
+	 * Vanilla's default {@link Fluid.Properties} say everything this fluid needs: no bucket (its key is
+	 * vanilla's "no bucket", air), no pickup sound, explosion resistance 0.
+	 */
+	public SteamFluid(Fluid.Properties properties) {
+		super(properties);
 	}
 
-	/** Never in the world, so nothing ever asks — answered as vanilla answers for a blockless fluid. */
 	@Override
-	public boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, Fluid other,
+	public boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, FluidState other,
 			Direction direction) {
 		return true;
 	}
@@ -68,11 +67,6 @@ public class SteamFluid extends Fluid {
 	@Override
 	public int getTickDelay(LevelReader level) {
 		return 0;
-	}
-
-	@Override
-	protected float getExplosionResistance() {
-		return 0.0F;
 	}
 
 	@Override
@@ -98,6 +92,12 @@ public class SteamFluid extends Fluid {
 	@Override
 	public boolean isSource(FluidState fluidState) {
 		return true;
+	}
+
+	/** Never: a fluid that is never in the world never falls. */
+	@Override
+	public boolean isFalling(FluidState fluidState) {
+		return false;
 	}
 
 	/** A full source's level, matching {@link #isSource}. */

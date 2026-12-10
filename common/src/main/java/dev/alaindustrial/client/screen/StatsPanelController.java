@@ -7,12 +7,11 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 /**
  * State, geometry and drag handling for the statistics panel (MOD-125) — the mirror image of
@@ -56,8 +55,8 @@ public final class StatsPanelController implements ScreenOverlay {
 			int screenHeight) {
 		this.host = host;
 		this.menu = menu;
-		this.panelDX = Mth.clamp(AlaClientConfig.statsPanelDX, minDX(leftPos), maxDX(leftPos, screenWidth));
-		this.panelDY = Mth.clamp(AlaClientConfig.statsPanelDY, minDY(topPos), maxDY(topPos, screenHeight));
+		this.panelDX = clamp(AlaClientConfig.statsPanelDX, minDX(leftPos), maxDX(leftPos, screenWidth));
+		this.panelDY = clamp(AlaClientConfig.statsPanelDY, minDY(topPos), maxDY(topPos, screenHeight));
 	}
 
 	public int panelDX() {
@@ -182,8 +181,8 @@ public final class StatsPanelController implements ScreenOverlay {
 	}
 
 	public void dragTo(double mouseX, double mouseY, int leftPos, int topPos, int screenWidth, int screenHeight) {
-		this.panelDX = Mth.clamp((int) Math.round(mouseX - this.grabX), minDX(leftPos), maxDX(leftPos, screenWidth));
-		this.panelDY = Mth.clamp((int) Math.round(mouseY - this.grabY), minDY(topPos), maxDY(topPos, screenHeight));
+		this.panelDX = clamp((int) Math.round(mouseX - this.grabX), minDX(leftPos), maxDX(leftPos, screenWidth));
+		this.panelDY = clamp((int) Math.round(mouseY - this.grabY), minDY(topPos), maxDY(topPos, screenHeight));
 	}
 
 	public void endDrag() {
@@ -235,7 +234,7 @@ public final class StatsPanelController implements ScreenOverlay {
 		int by = tabY(host.top());
 		boolean flash = System.currentTimeMillis() < tabPressUntil();
 		int off = flash ? 1 : 0;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, MachineScreen.UPGRADES_ATLAS, bx + off, by + off,
+		graphics.blit(GuiPipeline.TEXTURED, MachineScreen.UPGRADES_ATLAS, bx + off, by + off,
 				(float) TAB_U, (float) TAB_V, TAB_W, TAB_H,
 				UpgradePanelController.ATLAS, UpgradePanelController.ATLAS);
 		if (flash) {
@@ -263,7 +262,7 @@ public final class StatsPanelController implements ScreenOverlay {
 		int ph = PANEL_H;
 		Font font = host.font();
 
-		graphics.blit(RenderPipelines.GUI_TEXTURED, MachineScreen.STATS_PANEL_TEXTURE, px, py,
+		graphics.blit(GuiPipeline.TEXTURED, MachineScreen.STATS_PANEL_TEXTURE, px, py,
 				0.0F, 0.0F, pw, ph, MachineScreen.TEX_SIZE, MachineScreen.TEX_SIZE);
 
 		graphics.text(font, Component.translatable("gui.alaindustrial.stats.title"),
@@ -365,5 +364,13 @@ public final class StatsPanelController implements ScreenOverlay {
 		if (this.menu.isStatsPanelOpen()) {
 			areas.add(panelArea(host.left(), host.top()));
 		}
+	}
+
+	/**
+	 * The old {@code Mth.clamp} rule, which 26.4 removed: a window narrower than the panel gives {@code max < min},
+	 * and {@code Math.clamp} would throw there instead of keeping the panel as far in as it goes.
+	 */
+	private static int clamp(int value, int min, int max) {
+		return value < min ? min : Math.min(value, max);
 	}
 }

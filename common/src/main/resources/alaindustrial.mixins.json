@@ -7,6 +7,7 @@
   "mixins": [
     "PistonQuenchPressMixin",
     "LivingEntityModFluidTravelMixin",
+    "RegistryLegacyFluidIdMixin",
     "ItemStackLavaCapsuleHealMixin",
     "ExperienceOrbAccessor",
     "MobTargetSelectorAccessor",
@@ -22,9 +23,7 @@
     "client.RootInspectionRendererMixin",
     "client.AbstractContainerScreenAccessor",
     "client.GuiGraphicsExtractorAccessor",
-    "client.ItemModelsAccessor",
     "client.ItemStackRenderStateAccessor",
-    "client.ItemTintSourcesAccessor",
     "client.LayerRenderStateAccessor",
     "client.RenderTypeInvoker"
   ],

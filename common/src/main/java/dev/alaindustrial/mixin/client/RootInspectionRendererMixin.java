@@ -18,10 +18,10 @@ public abstract class RootInspectionRendererMixin {
 		var state = ((GameRenderer) (Object) this).gameRenderState().levelRenderState;
 		((RootInspectionState) state).alaindustrial$roots(renderLevel ? RootInspection.extract(delta) : RootInspection.Frame.EMPTY);
 	}
-	// 26.3: renderLevel takes no arguments any more (the DeltaTracker moved into the extracted state),
-	// and LevelRenderer.render dropped its DeltaTracker and Matrix4fc parameters while GpuBufferSlice
-	// moved to com.mojang.renderpearl.api.buffers — the whole descriptor below is the 26.3 one.
-	@Inject(method = "renderLevel()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;render(Lcom/mojang/blaze3d/resource/GraphicsResourceAllocator;ZLnet/minecraft/client/renderer/state/level/CameraRenderState;Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;Lorg/joml/Vector4f;ZZ)V", shift = At.Shift.AFTER))
+	// 26.4: LevelRenderer.render lost its Vector4f and one of its two booleans (GameRenderer.renderLevel passes
+	// the resource pool, renderOutline, the camera state, the fog buffer and consistentDepthRequired) — the whole
+	// descriptor below is the 26.4 one.
+	@Inject(method = "renderLevel()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;render(Lcom/mojang/blaze3d/resource/GraphicsResourceAllocator;ZLnet/minecraft/client/renderer/state/level/CameraRenderState;Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;Z)V", shift = At.Shift.AFTER))
 	private void drawRoots(CallbackInfo ci) {
 		GameRenderer renderer = (GameRenderer) (Object) this;
 		var state = renderer.gameRenderState().levelRenderState;

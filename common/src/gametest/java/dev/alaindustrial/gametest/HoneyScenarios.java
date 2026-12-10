@@ -67,7 +67,7 @@ public final class HoneyScenarios {
 	}
 
 	private static boolean isHoney(FluidState state) {
-		return !state.isEmpty() && state.getType().isSame(ModContent.HONEY.get());
+		return !state.isEmpty() && state.getType() == ModContent.HONEY.get();
 	}
 
 	/** A stone floor at rel y=1 and a one-high wall ring at y=2 round the interior rectangle. */

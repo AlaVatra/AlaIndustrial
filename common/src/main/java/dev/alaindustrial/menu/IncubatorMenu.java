@@ -52,7 +52,7 @@ public class IncubatorMenu extends MachineMenu {
 	@Override
 	protected void addMachineSlots() {
 		Container machineContainer = this.machine;
-		addSlot(new Slot(machineContainer, IncubatorBlockEntity.CHIP_SLOT, 36, 20) {
+		addSlot(new Slot(machineContainer, IncubatorBlockEntity.CHIP_SLOT, 36, 20, Slot.Section.CONTAINER) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return getItem().isEmpty() && IncubatorMode.forChip(stack) != null;
@@ -63,14 +63,14 @@ public class IncubatorMenu extends MachineMenu {
 				return 1;
 			}
 		});
-		addSlot(new Slot(machineContainer, IncubatorBlockEntity.FUEL_SLOT, 36, 62) {
+		addSlot(new Slot(machineContainer, IncubatorBlockEntity.FUEL_SLOT, 36, 62, Slot.Section.FUEL) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return stack.is(ModTags.Items.INCUBATOR_FUEL);
 			}
 		});
-		addSlot(new Slot(machineContainer, IncubatorBlockEntity.INPUT_SLOT, 87, 20));
-		addSlot(new Slot(machineContainer, IncubatorBlockEntity.OUTPUT_SLOT, 144, 20) {
+		addSlot(new Slot(machineContainer, IncubatorBlockEntity.INPUT_SLOT, 87, 20, Slot.Section.INPUT));
+		addSlot(new Slot(machineContainer, IncubatorBlockEntity.OUTPUT_SLOT, 144, 20, Slot.Section.RESULT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return false;

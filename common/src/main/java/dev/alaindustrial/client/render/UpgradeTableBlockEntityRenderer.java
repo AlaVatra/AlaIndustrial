@@ -20,7 +20,6 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.SpriteGetter;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.core.Direction;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -113,7 +112,7 @@ public final class UpgradeTableBlockEntityRenderer
 	}
 
 	private static float smooth(float t) {
-		float c = Mth.clamp(t, 0.0F, 1.0F);
+		float c = Math.clamp(t, 0.0F, 1.0F);
 		return c * c * (3.0F - 2.0F * c);
 	}
 

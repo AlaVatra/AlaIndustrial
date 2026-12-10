@@ -1,5 +1,6 @@
 package dev.alaindustrial.block;
 
+import dev.alaindustrial.compat.LineDyes;
 import net.minecraft.world.item.DyeColor;
 import org.jspecify.annotations.Nullable;
 
@@ -33,6 +34,6 @@ public final class CableColors {
 		if (dye == DyeColor.BLACK) {
 			return BLACK;
 		}
-		return 0xFF000000 | (dye.getTextureDiffuseColor() & 0x00FFFFFF);
+		return 0xFF000000 | (LineDyes.textureColor(dye) & 0x00FFFFFF);
 	}
 }

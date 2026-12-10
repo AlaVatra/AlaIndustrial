@@ -93,7 +93,7 @@ public final class TownWorksScenarios {
 		ChunkGenerator generator = AlaTownSite.generator(level, Biomes.PLAINS);
 		StructureStart start = AlaTownSite.generate(level, AlaTownSite.structure(level, PLAINS), generator,
 				new ChunkPos(5400, 5400), AlaTownScenarios.SEED);
-		if (!start.isValid()) {
+		if (!LineStructures.isValid(start)) {
 			helper.fail("no plains town on flat ground of its biome");
 			return;
 		}
@@ -124,7 +124,7 @@ public final class TownWorksScenarios {
 		ChunkGenerator generator = AlaTownSite.generator(level, Biomes.DESERT);
 		StructureStart start = AlaTownSite.generate(level, AlaTownSite.structure(level, DESERT), generator,
 				new ChunkPos(5400, 5412), AlaTownScenarios.SEED);
-		if (!start.isValid()) {
+		if (!LineStructures.isValid(start)) {
 			helper.fail("no desert town on flat ground of its biome");
 			return;
 		}
@@ -343,7 +343,7 @@ public final class TownWorksScenarios {
 
 	/** Places template {@code id} at {@code origin} as a town shows it: jigsaws turned, no structure blocks. */
 	private static void placeTemplate(ServerLevel level, Identifier id, BlockPos origin) {
-		StructureTemplate template = LineStructures.templates(level).getOrCreate(id);
+		StructureTemplate template = LineStructures.template(LineStructures.templates(level), id);
 		StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(Rotation.NONE)
 				.addProcessor(JigsawReplacementProcessor.INSTANCE).addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK);
 		template.placeInWorld(level, origin, origin, settings, RandomSource.create(857L),

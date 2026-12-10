@@ -3,6 +3,7 @@ package dev.alaindustrial.block.entity;
 import dev.alaindustrial.Config;
 import dev.alaindustrial.block.MobWheelControllerBlock;
 import dev.alaindustrial.block.MobWheelGateBlock;
+import dev.alaindustrial.block.MobWheelMemberBlock;
 import dev.alaindustrial.block.MobWheelStructure;
 import dev.alaindustrial.block.entity.machine.SyncChannels;
 import dev.alaindustrial.core.energy.EnergyRole;
@@ -19,7 +20,7 @@ import java.util.Comparator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.Mob;
@@ -30,7 +31,6 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
@@ -149,7 +149,7 @@ public class MobWheelBlockEntity extends AbstractGeneratorBlockEntity implements
 
 	/** Recolour the wheel (D2); an unknown family is refused rather than stored. */
 	public void setWood(String family) {
-		if (family.equals(wood) || WoodType.values().noneMatch(type -> type.name().equals(family))) {
+		if (family.equals(wood) || !MobWheelMemberBlock.isWoodFamily(family)) {
 			return;
 		}
 		wood = family;
@@ -478,7 +478,7 @@ public class MobWheelBlockEntity extends AbstractGeneratorBlockEntity implements
 	protected void loadMachineData(ValueInput input) {
 		super.loadMachineData(input);
 		String family = input.getStringOr("Wood", DEFAULT_WOOD);
-		wood = WoodType.values().anyMatch(type -> type.name().equals(family)) ? family : DEFAULT_WOOD;
+		wood = MobWheelMemberBlock.isWoodFamily(family) ? family : DEFAULT_WOOD;
 		occupant.load(input);
 		status = MobWheelStatus.byOrdinal(input.getIntOr("Status", 0));
 		// Only the update packet carries these; a save never does, so a reload starts them afresh.
@@ -489,7 +489,7 @@ public class MobWheelBlockEntity extends AbstractGeneratorBlockEntity implements
 
 	/** The update packet adds what only a watching client needs: the live occupant id and whether it runs. */
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider provider) {
 		CompoundTag tag = super.getUpdateTag(provider);
 		tag.putInt("OccupantNetId", occupant.ref == null ? NO_OCCUPANT : occupantNetworkId);
 		tag.putBoolean("Running", running);

@@ -64,7 +64,7 @@ public abstract class AbstractChestMenu extends AbstractContainerMenu {
 			for (int col = 0; col < COLS; col++) {
 				addSlot(new Slot(chest, row * COLS + col,
 						GRID_LEFT_X + col * SLOT_STRIDE,
-						CHEST_TOP_Y + row * SLOT_STRIDE));
+						CHEST_TOP_Y + row * SLOT_STRIDE, Slot.Section.CONTAINER));
 			}
 		}
 		// Player inventory.
@@ -72,12 +72,12 @@ public abstract class AbstractChestMenu extends AbstractContainerMenu {
 			for (int col = 0; col < COLS; col++) {
 				addSlot(new Slot(playerInventory, COLS + row * COLS + col,
 						GRID_LEFT_X + col * SLOT_STRIDE,
-						playerInvTopY + row * SLOT_STRIDE));
+						playerInvTopY + row * SLOT_STRIDE, Slot.Section.INVENTORY));
 			}
 		}
 		// Hotbar.
 		for (int col = 0; col < COLS; col++) {
-			addSlot(new Slot(playerInventory, col, GRID_LEFT_X + col * SLOT_STRIDE, hotbarTopY));
+			addSlot(new Slot(playerInventory, col, GRID_LEFT_X + col * SLOT_STRIDE, hotbarTopY, Slot.Section.HOTBAR));
 		}
 		// Notify the container a player opened it — this drives the opener counter on the chest block
 		// entity, which broadcasts a block event so the lid lifts (matches vanilla ChestMenu).

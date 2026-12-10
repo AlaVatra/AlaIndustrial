@@ -43,7 +43,7 @@ import java.util.OptionalLong;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -524,7 +524,7 @@ public final class TownDispatcherBlockEntity extends MachineBlockEntity implemen
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider provider) {
 		CompoundTag tag = super.getUpdateTag(provider);
 		binding.writeUpdate(tag, level);
 		tag.store(KEY_VIEW, DispatcherView.CODEC, view);

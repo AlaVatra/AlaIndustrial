@@ -7,11 +7,13 @@ import dev.alaindustrial.registry.ContentManifest;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import net.minecraft.commands.ParseContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.tags.TagKey;
@@ -465,8 +467,10 @@ public final class AlaCommonScenarios {
 	 * @implements ALA_COMMAND (build/command visibility) — see docs/testing/RULES.md
 	 */
 	public static void alaCommandRegistered(GameTestHelper helper) {
-		boolean alaRegistered = helper.getLevel().getServer().getCommands()
-				.getDispatcher().getRoot().getChild("ala") != null;
+		// 26.4 no longer exposes the dispatcher: the root literal "ala" parses to a node exactly when it is registered.
+		MinecraftServer server = helper.getLevel().getServer();
+		boolean alaRegistered = !server.getCommands().parseBox()
+				.parse("ala", ParseContext.of(server.createCommandSourceStack())).isEmpty();
 		if (!alaRegistered) {
 			helper.fail("/ala command is not registered on the server dispatcher (ALA_COMMAND)");
 		}

@@ -26,7 +26,7 @@ public class HighAltitudeWindMillMenu extends MachineMenu implements WindMillRea
 
 	@Override
 	protected void addMachineSlots() {
-		addSlot(new Slot(machine, HighAltitudeWindMillBlockEntity.ROTOR_SLOT, 84, 23) {
+		addSlot(new Slot(machine, HighAltitudeWindMillBlockEntity.ROTOR_SLOT, 84, 23, Slot.Section.CONTAINER) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return machine.canPlaceItem(HighAltitudeWindMillBlockEntity.ROTOR_SLOT, stack);

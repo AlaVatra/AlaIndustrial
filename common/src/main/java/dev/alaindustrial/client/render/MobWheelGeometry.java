@@ -37,7 +37,7 @@ package dev.alaindustrial.client.render;
  * in front of the gate cell, so a render box built from the cells alone culls it.
  *
  * <p>Textures: {@code alaindustrial:textures/entity/mob_wheel/<wood>.png}, one per entry of
- * {@link #WOODS} (the {@code WoodType} families of Minecraft 26.3, in declaration order). Only the
+ * {@link #WOODS} (the {@code WoodType} families of Minecraft 26.4, in declaration order). Only the
  * four wood tiles differ between them.
  */
 final class MobWheelGeometry {

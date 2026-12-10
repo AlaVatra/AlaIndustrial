@@ -68,7 +68,7 @@ public final class AlloySmelterMenu extends MachineMenu {
 	 */
 	private static final class ComponentSlot extends Slot {
 		private ComponentSlot(Container container, int index, int x, int y) {
-			super(container, index, x, y);
+			super(container, index, x, y, Slot.Section.INPUT);
 		}
 
 		@Override

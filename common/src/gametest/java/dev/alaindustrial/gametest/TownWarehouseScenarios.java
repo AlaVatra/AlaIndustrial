@@ -348,7 +348,7 @@ public final class TownWarehouseScenarios {
 		ServerLevel level = rig.level();
 		BlockPos at = rig.origin().offset(OFFSET);
 		ChunkHold hold = ChunkHold.forTest(helper, level, at);
-		LineStructures.templates(level).getOrCreate(WAREHOUSE_INTACT).placeInWorld(level, at, at,
+		LineStructures.template(LineStructures.templates(level), WAREHOUSE_INTACT).placeInWorld(level, at, at,
 				new StructurePlaceSettings().setRotation(Rotation.NONE)
 						.addProcessor(JigsawReplacementProcessor.INSTANCE)
 						.addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK),

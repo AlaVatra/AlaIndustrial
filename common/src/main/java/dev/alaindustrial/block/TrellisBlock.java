@@ -1,6 +1,7 @@
 package dev.alaindustrial.block;
 
 import dev.alaindustrial.Config;
+import dev.alaindustrial.compat.LineSounds;
 import dev.alaindustrial.loot.Trellis;
 import dev.alaindustrial.registry.ModContent;
 import net.minecraft.core.BlockPos;
@@ -8,7 +9,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -190,7 +190,7 @@ public class TrellisBlock extends DoublePlantBlock implements BonemealableBlock 
 	 * way this block can visibly desync, so every age change goes through here.
 	 */
 	private static void setAge(Level level, BlockPos lowerPos, BlockState lowerState, int age) {
-		int clamped = Mth.clamp(age, AGE_EMPTY, MAX_AGE);
+		int clamped = Math.clamp(age, AGE_EMPTY, MAX_AGE);
 		if (clamped == lowerState.getValue(AGE)) {
 			return;
 		}
@@ -261,7 +261,7 @@ public class TrellisBlock extends DoublePlantBlock implements BonemealableBlock 
 		if (level instanceof ServerLevel server) {
 			dropFromBlockInteractLootTable(server, Trellis.HARVEST_TABLE, base, baseState, null,
 					player.getMainHandItem(), player, (dropLevel, drop) -> popResource(dropLevel, base, drop));
-			server.playSound(null, base, SoundEvents.WOOL_BREAK, SoundSource.BLOCKS, 1.0f, 0.9f);
+			server.playSound(null, base, LineSounds.woolBreak(), SoundSource.BLOCKS, 1.0f, 0.9f);
 			setAge(server, base, baseState, AGE_MATURE);
 		}
 		return InteractionResult.SUCCESS;

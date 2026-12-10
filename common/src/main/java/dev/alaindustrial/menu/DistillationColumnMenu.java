@@ -34,14 +34,14 @@ public class DistillationColumnMenu extends MachineMenu {
 	@Override
 	protected void addMachineSlots() {
 		// Left column: oil intake pair beside the oil gauge (full container in, emptied out below).
-		addSlot(new Slot(machine, DistillationColumnBlockEntity.OIL_FILL_INPUT_SLOT, 30, 28));
+		addSlot(new Slot(machine, DistillationColumnBlockEntity.OIL_FILL_INPUT_SLOT, 30, 28, Slot.Section.INPUT));
 		addSlot(new MachineFilledSlot(machine, DistillationColumnBlockEntity.OIL_FILL_OUTPUT_SLOT, 30, 62));
 		// Right column, top: diesel drain pair (empty container in above, filled diesel out below),
 		// stacked vertically between the diesel gauge and the energy bar.
-		addSlot(new Slot(machine, DistillationColumnBlockEntity.DIESEL_DRAIN_INPUT_SLOT, 122, 24));
+		addSlot(new Slot(machine, DistillationColumnBlockEntity.DIESEL_DRAIN_INPUT_SLOT, 122, 24, Slot.Section.INPUT));
 		addSlot(new MachineFilledSlot(machine, DistillationColumnBlockEntity.DIESEL_DRAIN_OUTPUT_SLOT, 122, 42));
 		// Right column, bottom: fuel-oil drain pair.
-		addSlot(new Slot(machine, DistillationColumnBlockEntity.FUEL_OIL_DRAIN_INPUT_SLOT, 122, 62));
+		addSlot(new Slot(machine, DistillationColumnBlockEntity.FUEL_OIL_DRAIN_INPUT_SLOT, 122, 62, Slot.Section.INPUT));
 		addSlot(new MachineFilledSlot(machine, DistillationColumnBlockEntity.FUEL_OIL_DRAIN_OUTPUT_SLOT, 122, 80));
 	}
 
@@ -69,7 +69,7 @@ public class DistillationColumnMenu extends MachineMenu {
 	/** A machine-filled slot: the exchange puts the container here, the player only takes it. */
 	private static final class MachineFilledSlot extends Slot {
 		MachineFilledSlot(net.minecraft.world.Container container, int slot, int x, int y) {
-			super(container, slot, x, y);
+			super(container, slot, x, y, Slot.Section.RESULT);
 		}
 
 		@Override

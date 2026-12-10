@@ -5,7 +5,7 @@ import dev.alaindustrial.block.entity.SolarPanelBlockEntity;
 import dev.alaindustrial.menu.SolarPanelMenu;
 import dev.alaindustrial.registry.ModContent;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import java.util.List;
 import net.minecraft.resources.Identifier;
@@ -71,7 +71,7 @@ public class SolarPanelScreen extends LayoutMachineScreen<SolarPanelMenu> {
         boolean directSun = mode == SolarPanelBlockEntity.MODE_DAY
                          || mode == SolarPanelBlockEntity.MODE_PARTIAL;
         if (directSun) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+            graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
                     x + SUN_FRAME_X, y + SUN_FRAME_Y,
                     SUN_UV_X, SUN_UV_Y,
                     SUN_FRAME_W, SUN_FRAME_H,
@@ -90,7 +90,7 @@ public class SolarPanelScreen extends LayoutMachineScreen<SolarPanelMenu> {
             int evoFill = Math.max(1, Math.min(evoProg * EVO_MAX_W / evoMax, EVO_MAX_W));
             boolean nightChip = this.menu.getSlot(0).getItem().is(ModContent.ALIGNMENT_CHIP_NIGHT.get());
             float evoUvY = nightChip ? EVO_UV_Y_NIGHT : EVO_UV_Y_DAY;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+            graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
                     x + EVO_X, y + EVO_Y,
                     EVO_UV_X, evoUvY,
                     evoFill, EVO_H,

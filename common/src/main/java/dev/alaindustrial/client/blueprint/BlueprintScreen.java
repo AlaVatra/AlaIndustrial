@@ -207,13 +207,15 @@ public final class BlueprintScreen extends Screen {
 	// ─── drawing ────────────────────────────────────────────────────────────────────────────────
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+	public void extractBackground(GuiGraphicsExtractor g) {
 		BlueprintPaper.sheet(g, width, height);
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(g, mouseX, mouseY, partialTick);
+	public void extractRenderState(GuiGraphicsExtractor g) {
+		int mouseX = g.mouseX();
+		int mouseY = g.mouseY();
+		super.extractRenderState(g);
 		((GuiGraphicsExtractorAccessor) g).alaindustrial$guiRenderState().addPicturesInPictureState(
 				BlueprintSceneState.of(def, step, reveal(), viewCamera(), pixelsPerBlock(),
 						PICTURE_INSET, PICTURE_INSET, width - PICTURE_INSET, height - PICTURE_INSET));

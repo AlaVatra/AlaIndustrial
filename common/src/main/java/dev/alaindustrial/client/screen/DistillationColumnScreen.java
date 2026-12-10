@@ -7,7 +7,7 @@ import dev.alaindustrial.menu.DistillationColumnMenu;
 import dev.alaindustrial.registry.ModContent;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -130,7 +130,7 @@ public class DistillationColumnScreen extends MachineScreen<DistillationColumnMe
 
 		// Rectification Section installed on the real tower ⇒ the schematic grows a 4th storey.
 		if (this.menu.hasSection()) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+			graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
 					x + SECTION_X, y + SECTION_Y, (float) SECTION_U, (float) SECTION_V,
 					SECTION_W, SECTION_H, TEX_SIZE, TEX_SIZE);
 		}
@@ -139,7 +139,7 @@ public class DistillationColumnScreen extends MachineScreen<DistillationColumnMe
 		int fouling = this.menu.getFouling();
 		int fill = fouling * FOUL_H / DistillationColumnBlockEntity.FOULING_MAX;
 		if (fill > 0) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+			graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
 					x + FOUL_X, y + FOUL_TOP + (FOUL_H - fill),
 					(float) FOUL_U, (float) (FOUL_V + (FOUL_H - fill)),
 					FOUL_W, fill, TEX_SIZE, TEX_SIZE);
@@ -147,8 +147,8 @@ public class DistillationColumnScreen extends MachineScreen<DistillationColumnMe
 	}
 
 	@Override
-	public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractContents(graphics, mouseX, mouseY, partialTick);
+	public void extractContents(GuiGraphicsExtractor graphics) {
+		super.extractContents(graphics);
 		graphics.text(this.font, statusLine(), this.leftPos + STATUS_X, this.topPos + STATUS_Y,
 				0xFF404040, false);
 		drawVolumesLine(graphics);

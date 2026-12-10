@@ -3,6 +3,7 @@ package dev.alaindustrial.client;
 import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.fluid.FluidImmersion;
 import dev.alaindustrial.mixin.client.FogRendererAccessor;
+import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
@@ -60,7 +61,8 @@ public final class OilFogEnvironment extends FogEnvironment {
 	}
 
 	/**
-	 * Installs the environment ahead of the atmospheric fallback, once. Failure is swallowed and
+	 * Installs the environment ahead of the atmospheric fallback, once, by replacing the vanilla list
+	 * with a copy that carries it (the list itself is immutable since 26.4). Failure is swallowed and
 	 * logged: this is a cosmetic effect riding an accessor mixin from the OPTIONAL mixin config, so a
 	 * conflict with a rendering overhaul must cost the tint and nothing else.
 	 */
@@ -79,7 +81,11 @@ public final class OilFogEnvironment extends FogEnvironment {
 					break;
 				}
 			}
-			environments.add(insertAt, new OilFogEnvironment());
+			// 26.4 made the vanilla list immutable (List.of), so it is replaced by a copy rather than
+			// added to; the copy is immutable again, like the list it replaces.
+			List<FogEnvironment> extended = new ArrayList<>(environments);
+			extended.add(insertAt, new OilFogEnvironment());
+			FogRendererAccessor.alaindustrial$setFogEnvironments(List.copyOf(extended));
 		} catch (RuntimeException | LinkageError | AssertionError failure) {
 			// AssertionError is the one that actually matters and it was missing: an unapplied
 			// @Accessor leaves the interface's own stub body in place, and that stub throws exactly

@@ -46,14 +46,14 @@ public class RecyclerMenu extends MachineMenu {
 
 	@Override
 	protected void addMachineSlots() {
-		addSlot(new Slot(machine, RecyclerBlockEntity.INPUT_SLOT, INPUT_X, INPUT_Y) {
+		addSlot(new Slot(machine, RecyclerBlockEntity.INPUT_SLOT, INPUT_X, INPUT_Y, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return machine.canPlaceItem(RecyclerBlockEntity.INPUT_SLOT, stack);
 			}
 		});
 		// Blades: one at a time, wear shows as the vanilla durability bar right in the slot.
-		addSlot(new Slot(machine, RecyclerBlockEntity.BLADE_SLOT, BLADE_X, BLADE_Y) {
+		addSlot(new Slot(machine, RecyclerBlockEntity.BLADE_SLOT, BLADE_X, BLADE_Y, Slot.Section.CONTAINER) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return machine.canPlaceItem(RecyclerBlockEntity.BLADE_SLOT, stack);

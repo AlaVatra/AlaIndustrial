@@ -5,9 +5,7 @@ import dev.alaindustrial.item.energy.ItemEnergy;
 
 import dev.alaindustrial.compat.RightClickTransform;
 import java.util.List;
-import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -17,7 +15,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.block.Block;
 import dev.alaindustrial.client.ServerBalance;
 import dev.alaindustrial.item.energy.PoweredToolTooltip;
 
@@ -114,12 +111,11 @@ public class ElectricShovelItem extends ElectricMiningToolItem {
 	 * the half that carries path-making (see {@link RightClickTransform#declare}).
 	 */
 	public static Properties electricShovelProperties(Properties props) {
-		HolderGetter<Block> blocks = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
 		return RightClickTransform.SHOVEL.declare(props.stacksTo(1))
-				.component(DataComponents.TOOL, new Tool(
+				.delayedComponent(DataComponents.TOOL, registries -> new Tool(
 						List.of(
-								Tool.Rule.deniesDrops(blocks.getOrThrow(BlockTags.INCORRECT_FOR_DIAMOND_TOOL)),
-								Tool.Rule.minesAndDrops(blocks.getOrThrow(BlockTags.MINEABLE_WITH_SHOVEL), MINING_SPEED)),
+								Tool.Rule.deniesDrops(registries.getOrThrow(BlockTags.INCORRECT_FOR_DIAMOND_TOOL)),
+								Tool.Rule.minesAndDrops(registries.getOrThrow(BlockTags.MINEABLE_WITH_SHOVEL), MINING_SPEED)),
 						1.0f, /*damagePerBlock*/ 0, /*canDestroyBlocksInCreative*/ true))
 				.enchantable(ENCHANT_VALUE)
 				.attributes(ItemAttributeModifiers.builder()

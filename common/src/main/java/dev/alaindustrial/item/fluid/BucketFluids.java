@@ -1,5 +1,6 @@
 package dev.alaindustrial.item.fluid;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -25,7 +26,8 @@ import net.minecraft.world.level.material.Fluids;
  * instance of it: the next fluid the mod ships works without touching either route.
  *
  * <p>Both directions are plain vanilla API — {@link BucketItem#getContent()} and
- * {@link Fluid#getBucket()} — so this needs no loader-specific fluid type on either side.
+ * {@link Fluid#getBucket()} — so this needs no loader-specific fluid type on either side. Since Minecraft
+ * 26.4 a fluid names its bucket by registry key; {@link #bucketItem} turns that key into the item.
  */
 public final class BucketFluids {
 	private BucketFluids() {
@@ -40,7 +42,7 @@ public final class BucketFluids {
 	 * {@link Fluids#WATER} — the mob rides along in the stack's components. Accepting every
 	 * {@link BucketItem} would therefore let a player deposit "water" from a bucket of cod, hand back
 	 * an ordinary empty bucket, and destroy the fish. Requiring the fluid to name this very item as
-	 * its own bucket ({@code fluid.getBucket() == stack.getItem()}) rejects every bucket that carries
+	 * its own bucket ({@code bucketItem(fluid) == stack.getItem()}) rejects every bucket that carries
 	 * something besides the fluid — the four vanilla mob buckets today, and any modded variant later —
 	 * without this class having to know they exist.
 	 */
@@ -49,7 +51,7 @@ public final class BucketFluids {
 			return Fluids.EMPTY;
 		}
 		Fluid fluid = bucket.getContent();
-		if (fluid == Fluids.EMPTY || fluid.getBucket() != stack.getItem()) {
+		if (fluid == Fluids.EMPTY || bucketItem(fluid) != stack.getItem()) {
 			return Fluids.EMPTY;
 		}
 		return fluid;
@@ -57,7 +59,7 @@ public final class BucketFluids {
 
 	/**
 	 * A filled bucket holding {@code fluid}, or {@link ItemStack#EMPTY} when the fluid has no bucket to
-	 * fill. Fluids with no bucket item are real: {@code EmptyFluid#getBucket} returns {@link Items#AIR},
+	 * fill. Fluids with no bucket item are real: {@code EmptyFluid#getBucket} names {@link Items#AIR},
 	 * and a modded fluid reachable only through pipes may do the same, so the caller must be able to
 	 * tell "cannot be bottled" apart from a successful exchange.
 	 */
@@ -65,7 +67,15 @@ public final class BucketFluids {
 		if (fluid == null || fluid == Fluids.EMPTY) {
 			return ItemStack.EMPTY;
 		}
-		Item bucket = fluid.getBucket();
-		return (bucket == null || bucket == Items.AIR) ? ItemStack.EMPTY : new ItemStack(bucket);
+		Item bucket = bucketItem(fluid);
+		return bucket == Items.AIR ? ItemStack.EMPTY : new ItemStack(bucket);
+	}
+
+	/**
+	 * The bucket item {@code fluid} names ({@link Fluid#getBucket()} is a registry key since Minecraft 26.4), or
+	 * {@link Items#AIR} for a fluid with no bucket or one whose bucket is not registered.
+	 */
+	public static Item bucketItem(Fluid fluid) {
+		return BuiltInRegistries.ITEM.getValue(fluid.getBucket());
 	}
 }

@@ -40,8 +40,8 @@ public class DieselGeneratorMenu extends MachineMenu {
 
 	@Override
 	protected void addMachineSlots() {
-		addSlot(new Slot(machine, DieselGeneratorBlockEntity.INPUT_SLOT, 60, 34));   // fuel bucket or capsule in
-		addSlot(new Slot(machine, DieselGeneratorBlockEntity.OUTPUT_SLOT, 98, 34));  // empty container out
+		addSlot(new Slot(machine, DieselGeneratorBlockEntity.INPUT_SLOT, 60, 34, Slot.Section.FUEL));   // fuel bucket or capsule in
+		addSlot(new Slot(machine, DieselGeneratorBlockEntity.OUTPUT_SLOT, 98, 34, Slot.Section.RESULT));  // empty container out
 		addSlot(new OutputSlot(machine, DieselGeneratorBlockEntity.SOOT_SLOT, SOOT_X, SOOT_Y));
 	}
 

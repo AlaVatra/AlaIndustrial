@@ -1,6 +1,6 @@
 package dev.alaindustrial.client;
 
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import dev.alaindustrial.client.render.NetworkOverlayRenderer;
 
@@ -9,9 +9,10 @@ import dev.alaindustrial.client.render.NetworkOverlayRenderer;
  * world-render hook and delegates everything — topology, geometry, animation — to the common
  * {@link NetworkOverlayRenderer}.
  *
- * <p>The seam is genuinely Fabric-only: {@link LevelRenderEvents#AFTER_TRANSLUCENT_FEATURES} for the
- * render-time {@code SubmitNodeCollector} (NeoForge exposes the same collector at the same frame point
- * through {@code SubmitCustomGeometryEvent}). The payloads that feed the overlays arrive through the
+ * <p>The seam is genuinely Fabric-only: {@link LevelRenderEvents#COLLECT_SUBMITS} for the render-time
+ * {@code SubmitNodeCollector} (NeoForge exposes the same collector through {@code SubmitCustomGeometryEvent}).
+ * Fabric API for 26.4 split the old after-translucent-features context: that event now hands over the live render
+ * pass, and the collector moved to this one, fired while the level's features are submitted. The payloads that feed the overlays arrive through the
  * shared {@code ClientPayloadManifest}, replayed by {@code IndustrializationClient} (MOD-706).
  */
 public final class NetworkVisualizationClient {
@@ -19,10 +20,10 @@ public final class NetworkVisualizationClient {
 	}
 
 	public static void init() {
-		LevelRenderEvents.AFTER_TRANSLUCENT_FEATURES.register(NetworkVisualizationClient::render);
+		LevelRenderEvents.COLLECT_SUBMITS.register(NetworkVisualizationClient::render);
 	}
 
-	private static void render(LevelRenderContext context) {
+	private static void render(LevelSubmitContext context) {
 		for (ClientContentManifest.WorldOverlay overlay : ClientContentManifest.WORLD_OVERLAYS) {
 			overlay.submitFrame(context.submitNodeCollector(),
 					context.levelState().cameraRenderState);

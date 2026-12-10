@@ -34,7 +34,7 @@ public class MobWheelMenu extends MachineMenu {
 
 	@Override
 	protected void addMachineSlots() {
-		addSlot(new Slot(machine, MobWheelBlockEntity.FEED_SLOT, FEED_SLOT_X, FEED_SLOT_Y) {
+		addSlot(new Slot(machine, MobWheelBlockEntity.FEED_SLOT, FEED_SLOT_X, FEED_SLOT_Y, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return machine.canPlaceItem(MobWheelBlockEntity.FEED_SLOT, stack);

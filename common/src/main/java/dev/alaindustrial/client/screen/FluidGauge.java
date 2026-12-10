@@ -4,7 +4,7 @@ import dev.alaindustrial.item.fluid.FluidDisplayNames;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
@@ -53,7 +53,7 @@ public final class FluidGauge {
 		graphics.enableScissor(leftX, topY, leftX + width, bottomY);
 		for (int tileY = bottomY - TILE; tileY > topY - TILE; tileY -= TILE) {
 			for (int tileX = leftX; tileX < leftX + width; tileX += TILE) {
-				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, tileX, tileY, TILE, TILE, tint);
+				graphics.blitSprite(GuiPipeline.TEXTURED, sprite, tileX, tileY, TILE, TILE, tint);
 			}
 		}
 		graphics.disableScissor();

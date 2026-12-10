@@ -5,6 +5,9 @@ import net.minecraft.world.level.material.Fluid;
 /**
  * Which of the mod's fluids must keep an entity on vanilla's AIR movement path (MOD-495).
  *
+ * <p>Since Minecraft 26.4 the same question decides vanilla's own routing on both loaders: 26.4 treats every
+ * fluid as a liquid and would move an entity in oil as in lava (see {@code LivingEntityModFluidTravelMixin}).
+ *
  * <p><b>The bug this exists to prevent.</b> {@code LivingEntity#travel} picks one of two paths:
  * {@code travelInFluid} when {@code shouldTravelInFluid} says the entity is in a fluid, otherwise
  * {@code travelInAir}. On NeoForge, {@code shouldTravelInFluid} also asks
@@ -30,7 +33,7 @@ import net.minecraft.world.level.material.Fluid;
  * Fabric, where no such path exists at all.
  *
  * <p><b>Scope.</b> Exactly the fluids that carry an immersion profile ({@link FluidImmersion}) —
- * oil, diesel and fuel oil, each in both its source and flowing form. Since MOD-496 that roster is
+ * oil, diesel and fuel oil and the later liquids. Since MOD-496 that roster is
  * the single list, so a new fluid cannot be given physics while being forgotten here (or the other
  * way round). Steam is deliberately absent — it is a plain {@code Fluid} with no liquid block, so no
  * entity is ever inside it.

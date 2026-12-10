@@ -30,7 +30,7 @@ public class WindMillMenu extends MachineMenu {
 		// Rotor slot (center) — only a windmill_rotor may be inserted, one at a time. Since MOD-189 the
 		// rotor is a durability component (non-stackable), so its wear shows as the vanilla durability bar
 		// right here in the slot; the getMaxStackSize=1 below is redundant with that but kept explicit.
-		addSlot(new Slot(machine, WindMillBlockEntity.ROTOR_SLOT, 84, 23) {
+		addSlot(new Slot(machine, WindMillBlockEntity.ROTOR_SLOT, 84, 23, Slot.Section.CONTAINER) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return machine.canPlaceItem(WindMillBlockEntity.ROTOR_SLOT, stack);
@@ -42,7 +42,7 @@ public class WindMillMenu extends MachineMenu {
 			}
 		});
 		// Evolution-chip slot (right) — only altitude/storm chips may be inserted, one at a time.
-		addSlot(new Slot(machine, WindMillBlockEntity.CHIP_SLOT, 149, 39) {
+		addSlot(new Slot(machine, WindMillBlockEntity.CHIP_SLOT, 149, 39, Slot.Section.CONTAINER) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return machine.canPlaceItem(WindMillBlockEntity.CHIP_SLOT, stack);

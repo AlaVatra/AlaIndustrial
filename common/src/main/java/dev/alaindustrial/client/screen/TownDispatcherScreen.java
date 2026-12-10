@@ -29,10 +29,11 @@ import java.util.Optional;
 import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -192,7 +193,7 @@ public class TownDispatcherScreen extends MachineScreen<TownDispatcherMenu> {
 	/** The window is 256 wide, so its atlas is twice the usual size (owner's round 2). */
 	@Override
 	protected void blitStaticFrame(GuiGraphicsExtractor graphics) {
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.leftPos, this.topPos, 0.0F, 0.0F, this.imageWidth,
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, this.leftPos, this.topPos, 0.0F, 0.0F, this.imageWidth,
 				this.imageHeight, ATLAS_W, ATLAS_H);
 	}
 
@@ -215,7 +216,7 @@ public class TownDispatcherScreen extends MachineScreen<TownDispatcherMenu> {
 
 	/** The block's name over the «Task» tab, the tab's name over the others; the inventory label as usual. */
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		Component heading = tab == Tab.TASK ? this.title : Component.translatable(tab.key());
 		graphics.text(this.font, heading, (this.imageWidth - this.font.width(heading)) / 2, TITLE_Y, GuiStyle.LABEL,
 				false);
@@ -229,7 +230,7 @@ public class TownDispatcherScreen extends MachineScreen<TownDispatcherMenu> {
 		strip.draw(graphics, this.leftPos, this.topPos, PAGES, tab.ordinal());
 		for (Slot slot : this.menu.slots) {
 			if (!(slot.container instanceof Inventory) && slot.isActive()) {
-				graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.leftPos + slot.x - 1,
+				graphics.blit(GuiPipeline.TEXTURED, TEXTURE, this.leftPos + slot.x - 1,
 						this.topPos + slot.y - 1, WELL_U, 0, 18, 18, ATLAS_W, ATLAS_H);
 			}
 		}
@@ -362,10 +363,10 @@ public class TownDispatcherScreen extends MachineScreen<TownDispatcherMenu> {
 	private int step(GuiGraphicsExtractor graphics, int y, boolean done, Component title, List<Component> notes,
 			int mouseX, int mouseY) {
 		if (done) {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, DONE, this.leftPos + INNER_LEFT + 4, this.topPos + y - 1,
+			graphics.blitSprite(GuiPipeline.TEXTURED, DONE, this.leftPos + INNER_LEFT + 4, this.topPos + y - 1,
 					10, 10, GuiStyle.STATUS_GOOD_TICK);
 		} else {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, OPEN, this.leftPos + INNER_LEFT + 4, this.topPos + y - 1,
+			graphics.blitSprite(GuiPipeline.TEXTURED, OPEN, this.leftPos + INNER_LEFT + 4, this.topPos + y - 1,
 					10, 10);
 		}
 		int width = INNER_RIGHT - STEP_TEXT_X - 4 - SCROLLBAR_W;
@@ -536,11 +537,11 @@ public class TownDispatcherScreen extends MachineScreen<TownDispatcherMenu> {
 			int x = this.leftPos + GRID_LEFT + (cell % GRID_COLUMNS) * CELL_W;
 			int y = this.topPos + GRID_TOP + (cell / GRID_COLUMNS) * CELL_H;
 			DispatcherView.BillLine line = bill.get(i);
-			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x + (CELL_W - 18) / 2, y, WELL_U, 0, 18, 18, ATLAS_W,
+			graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x + (CELL_W - 18) / 2, y, WELL_U, 0, 18, 18, ATLAS_W,
 					ATLAS_H);
 			graphics.item(stackOf(line.item()), x + (CELL_W - 16) / 2, y + 1);
 			if (line.covered()) {
-				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, DONE, x + CELL_W - 10, y - 2, 9, 9,
+				graphics.blitSprite(GuiPipeline.TEXTURED, DONE, x + CELL_W - 10, y - 2, 9, 9,
 						GuiStyle.STATUS_GOOD_TICK);
 			}
 			String count = Math.min(line.have(), 9999) + "/" + line.need();
@@ -639,7 +640,7 @@ public class TownDispatcherScreen extends MachineScreen<TownDispatcherMenu> {
 	private void button(GuiGraphicsExtractor graphics, int x, int y, int width, Component label, boolean enabled,
 			int mouseX, int mouseY) {
 		boolean hovered = enabled && isHovering(x, y, width, BUTTON_H, mouseX, mouseY);
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, !enabled ? BUTTON_OFF : hovered ? BUTTON_HOVER : BUTTON,
+		graphics.blitSprite(GuiPipeline.TEXTURED, !enabled ? BUTTON_OFF : hovered ? BUTTON_HOVER : BUTTON,
 				this.leftPos + x, this.topPos + y, width, BUTTON_H);
 		drawFittedStatus(graphics, label, y + 4, x + 3, x + width - 3,
 				enabled ? GuiStyle.HEADER_TEXT : GuiStyle.TEXT_DIM);
@@ -854,7 +855,8 @@ public class TownDispatcherScreen extends MachineScreen<TownDispatcherMenu> {
 
 	/** The number of the empty sheet slot under the mouse, or 0: its tooltip says where that sheet lies. */
 	private int emptySheetSlot() {
-		Slot slot = this.hoveredSlot;
+		SlotWidget hovered = getHoveredSlot();
+		Slot slot = hovered == null ? null : hovered.slot();
 		if (slot == null || slot.hasItem() || !slot.isActive()) {
 			return 0;
 		}

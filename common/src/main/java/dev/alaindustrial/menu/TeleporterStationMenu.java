@@ -69,11 +69,11 @@ public class TeleporterStationMenu extends AbstractContainerMenu {
 	private void addPlayerInventory(Inventory inventory) {
 		for (int row = 0; row < 3; row++) {
 			for (int col = 0; col < 9; col++) {
-				addSlot(new Slot(inventory, col + row * 9 + 9, INV_X + col * 18, INV_Y + row * 18));
+				addSlot(new Slot(inventory, col + row * 9 + 9, INV_X + col * 18, INV_Y + row * 18, Slot.Section.INVENTORY));
 			}
 		}
 		for (int col = 0; col < 9; col++) {
-			addSlot(new Slot(inventory, col, INV_X + col * 18, HOTBAR_Y));
+			addSlot(new Slot(inventory, col, INV_X + col * 18, HOTBAR_Y, Slot.Section.HOTBAR));
 		}
 	}
 

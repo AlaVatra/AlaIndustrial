@@ -343,8 +343,8 @@ public final class GuideBookScreen extends Screen {
 	// ── Rendering ─────────────────────────────────────────────────────────────────────────────────
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(g, mouseX, mouseY, partialTick);
+	public void extractBackground(GuiGraphicsExtractor g) {
+		super.extractBackground(g);
 		drawPanel(g, panelX, panelY, panelW, panelH);
 		// Dark header bar with a light, readable title; a thin recess line separates it from the body.
 		g.fill(panelX + 1, panelY + 1, panelX + panelW - 1, panelY + HEADER, HEADER_BG);
@@ -369,8 +369,8 @@ public final class GuideBookScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(g, mouseX, mouseY, partialTick); // draws the widgets (buttons)
+	public void extractRenderState(GuiGraphicsExtractor g) {
+		super.extractRenderState(g); // draws the widgets (buttons)
 		// A knowledge-book icon on top of the (icon-only) Wiki button — reads as "open external guide".
 		g.item(new ItemStack(Items.KNOWLEDGE_BOOK), wikiIconX + 3, panelY + 3);
 	}

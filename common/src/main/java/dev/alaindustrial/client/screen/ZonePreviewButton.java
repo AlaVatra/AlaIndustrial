@@ -111,7 +111,8 @@ public record ZonePreviewButton(int x, int y, int buttonId, String showKey, Stri
 		}
 		minecraft.gameMode.handleInventoryButtonClick(containerId, buttonId);
 		// A click needs to be heard as well as seen — the same UI click the teleporter's toggle uses.
-		minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, shown() ? 0.9F : 1.1F));
+		minecraft.getSoundManager()
+				.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, shown() ? 0.9F : 1.1F, 0.25F));
 		return true;
 	}
 }

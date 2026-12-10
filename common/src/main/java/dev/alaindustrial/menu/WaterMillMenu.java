@@ -50,7 +50,7 @@ public class WaterMillMenu extends MachineMenu {
 
 	@Override
 	protected void addMachineSlots() {
-		addSlot(new Slot(machine, WaterMillBlockEntity.WHEEL_SLOT, 84, 23) {
+		addSlot(new Slot(machine, WaterMillBlockEntity.WHEEL_SLOT, 84, 23, Slot.Section.CONTAINER) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return machine.canPlaceItem(WaterMillBlockEntity.WHEEL_SLOT, stack);

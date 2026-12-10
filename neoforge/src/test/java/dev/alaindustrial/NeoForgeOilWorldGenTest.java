@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import dev.alaindustrial.fluid.FluidImmersion;
 import dev.alaindustrial.registry.ModContent;
 import dev.alaindustrial.registry.neoforge.ModFluidsNeoForge;
 import dev.alaindustrial.worldgen.OilLakeFilter;
@@ -24,7 +25,7 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.structure.Structure;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.minecraft.world.level.material.Fluid;
 import net.neoforged.testframework.junit.EphemeralTestServerProvider;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -37,7 +38,7 @@ import org.junit.jupiter.params.provider.ValueSource;
  *
  * <p>Boots a real {@link MinecraftServer} through {@link EphemeralTestServerProvider}, which means
  * every mod-bus {@code RegisterEvent} has fired and the datapacks are loaded — the placed features,
- * the structure tag and the fluid type are asserted as the game itself would see them. Four
+ * the structure tag and the fluid settings are asserted as the game itself would see them. Four
  * regressions are covered:
  *
  * <ul>
@@ -47,7 +48,7 @@ import org.junit.jupiter.params.provider.ValueSource;
  *       structures it is supposed to protect;</li>
  *   <li>the surface and underground biome tags are separate keys (a modpack must be able to keep one
  *       and drop the other);</li>
- *   <li>the oil {@link FluidType} declares its entity physics explicitly, and {@code oil_bucket} is
+ *   <li>the oil fluid declares its entity physics explicitly, and {@code oil_bucket} is
  *       EXACTLY a {@link BucketItem}.</li>
  * </ul>
  */
@@ -185,27 +186,36 @@ class NeoForgeOilWorldGenTest {
 	}
 
 	/**
-	 * The oil {@link FluidType} declares its entity physics explicitly instead of inheriting
-	 * water-like defaults ({@code canSwim/canDrown/canPushEntity = true}, {@code motionScale 0.014},
-	 * {@code fallDistanceModifier 0.5}). Those defaults were inert on NeoForge 26.2.0.8-beta — the
-	 * whole {@code IEntityExtension} fluid-type integration was commented out — which is exactly why
-	 * this guard was written: the day it is re-enabled, silent defaults would make NeoForge players
-	 * swim and drown in oil while Fabric players fall through it, and nothing else in the build would
-	 * fail. <b>That day was 26.2.0.49-beta, live for us since the 26.2.0.67 upgrade (MOD-495)</b> —
-	 * the call sites run again and this guard is now load-bearing rather than anticipatory.
+	 * The oil declares its entity physics explicitly instead of inheriting water-like defaults
+	 * ({@code canDrown/canPushEntity = true}, path type {@code WATER}). The defaults were inert on NeoForge
+	 * 26.2.0.8-beta — the whole {@code IEntityExtension} fluid integration was commented out — which is exactly
+	 * why this guard was written: the day it is re-enabled, silent defaults would make NeoForge players drown in
+	 * or be pushed by oil differently from Fabric players, and nothing else in the build would fail. <b>That day
+	 * was 26.2.0.49-beta, live for us since the 26.2.0.67 upgrade (MOD-495)</b> — the call sites run, and this
+	 * guard is load-bearing rather than anticipatory.
+	 *
+	 * <p>Minecraft 26.4 NeoForge (MOD-1059) has no {@code FluidType}: the settings are the registered fluid's own
+	 * {@code ExtendedFluidProperties}, built by {@code ModFluidsNeoForge.extendedProperties}, and the fall and
+	 * flow numbers are vanilla {@code Fluid} properties. Swimming has no NeoForge flag any more (it was
+	 * {@code canSwim=false}); drowning is now asked of this flag by NeoForge's breathing hook, so it is true for
+	 * crude oil exactly as {@code FluidImmersion} says — the same answer Fabric gives through its own mixin.
 	 */
 	@Test
-	void oilFluidTypeDeclaresItsEntityPhysics() {
-		FluidType type = new FluidType(ModFluidsNeoForge.oilTypeProperties());
-		assertFalse(type.canSwim(null), "oil must not be swimmable (Fabric has no swimming in it)");
-		assertFalse(type.canDrownIn(null), "oil must not drown entities (Fabric cannot)");
-		assertFalse(type.canPushEntity(null), "oil must not push entities (Fabric does not)");
-		assertEquals(0.0D, type.motionScale(null), "oil must not impart motion");
-		assertEquals(1.0F, type.getFallDistanceModifier(null), "oil must not soften a fall");
-		assertFalse(type.supportsBoating(null), "boats must not float on oil");
-		assertEquals("block.alaindustrial.oil", type.getDescriptionId(),
-				"the fluid type must reuse the block's translated name; the derived"
-						+ " fluid_type.alaindustrial.oil key has no translation in any locale");
+	void oilFluidTypeDeclaresItsEntityPhysics(MinecraftServer server) {
+		Fluid oil = ModContent.OIL.get();
+		var settings = oil.getExtendedProperties();
+		assertEquals(FluidImmersion.drowns("oil"), settings.canDrown(),
+				"oil must drown entities exactly as its immersion profile says (as on Fabric)");
+		assertTrue(settings.canDrown(), "crude oil drowns (FluidImmersion.OIL) — on both loaders");
+		assertFalse(settings.canPushEntity(), "oil must not push entities (Fabric does not)");
+		assertEquals(0.0D, oil.getFlowScale(server.overworld()), "oil must not impart motion");
+		assertEquals(0.0F, oil.getFallDistanceMultiplier(),
+				"inside oil the fall distance is reset, as the mod's immersion physics do on both loaders");
+		assertFalse(settings.supportsBoating(), "boats must not float on oil");
+		assertFalse(settings.canExtinguish(), "oil must not put fire out");
+		assertEquals("block.alaindustrial.oil", settings.getDescriptionId(),
+				"the fluid must reuse the block's translated name; the derived"
+						+ " fluid.alaindustrial.oil key has no translation in any locale");
 	}
 
 	/**

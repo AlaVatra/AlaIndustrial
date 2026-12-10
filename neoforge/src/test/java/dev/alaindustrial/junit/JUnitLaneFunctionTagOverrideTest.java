@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.neoforged.testframework.junit.EphemeralTestServerProvider;
@@ -50,14 +51,15 @@ class JUnitLaneFunctionTagOverrideTest {
 	private static final Identifier SETUP =
 			Identifier.fromNamespaceAndPath("alaindustrial_veinminer", "setup");
 
+	// 26.4: getTag returns Optional<List>; the tag must be present AND empty (an absent tag is not the override).
 	@Test
 	void tickAndLoadTagsAreEmptyInThisLane(MinecraftServer server) {
-		assertEquals(List.of(), server.getFunctions().getTag(TICK),
+		assertEquals(Optional.of(List.of()), server.getFunctions().getTag(TICK),
 				"#minecraft:tick must be empty in the :neoforge:test lane — otherwise the level-less "
 						+ "server starts failing with a NullPointerException every tick again (MOD-485). "
 						+ "Check that neoforge/src/test/resources/data/minecraft/tags/function/tick.json "
 						+ "still overrides the file from common/src/main/resources.");
-		assertEquals(List.of(), server.getFunctions().getTag(LOAD),
+		assertEquals(Optional.of(List.of()), server.getFunctions().getTag(LOAD),
 				"#minecraft:load must be empty in the :neoforge:test lane for the same reason (MOD-485).");
 	}
 

@@ -5,6 +5,7 @@ import static dev.alaindustrial.registry.content.ContentDeclarations.block;
 import static dev.alaindustrial.registry.content.ContentDeclarations.blockEntity;
 import static dev.alaindustrial.registry.content.ContentDeclarations.blockItem;
 import static dev.alaindustrial.registry.content.ContentDeclarations.bucket;
+import static dev.alaindustrial.registry.content.ContentDeclarations.dispensedBucket;
 import static dev.alaindustrial.registry.content.ContentDeclarations.endBlocks;
 import static dev.alaindustrial.registry.content.ContentDeclarations.hiddenFromPlayers;
 import static dev.alaindustrial.registry.content.ContentDeclarations.item;
@@ -39,6 +40,7 @@ import dev.alaindustrial.block.entity.FluidPipeBlockEntity;
 import dev.alaindustrial.block.entity.FluidTankBlockEntity;
 import dev.alaindustrial.block.entity.PumpBlockEntity;
 import dev.alaindustrial.compat.LineBlockProps;
+import dev.alaindustrial.compat.LineSounds;
 import dev.alaindustrial.item.fluid.FilledCapsuleItem;
 import dev.alaindustrial.item.fluid.FluidTankBlockItem;
 import dev.alaindustrial.item.fluid.VacuumCapsuleItem;
@@ -56,7 +58,6 @@ import dev.alaindustrial.registry.CreativeTabContent.Sink;
 import dev.alaindustrial.registry.ModBlockProperties;
 import dev.alaindustrial.registry.ModContent;
 import java.util.List;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
 
 /**
@@ -80,9 +81,9 @@ public final class FluidContent {
 	}
 
 	public static final BlockDef<PumpBlock> PUMP = block("pump", PumpBlock::new,
-			machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)), s -> ModContent.PUMP = s);
+			machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)), s -> ModContent.PUMP = s);
 	public static final BlockDef<FluidTankBlock> FLUID_TANK = block("fluid_tank", FluidTankBlock::new,
-			machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL).noOcclusion()), s -> ModContent.FLUID_TANK = s);
+			machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL).noOcclusion()), s -> ModContent.FLUID_TANK = s);
 	/**
 	 * The second grade (MOD-612). Same block class: the tank has no behaviour that differs by grade —
 	 * the capacity comes from {@link dev.alaindustrial.core.fluid.FluidTankTier}, which reads the
@@ -92,33 +93,34 @@ public final class FluidContent {
 			// MOD-612: the advanced grade is harder to break and twice as hard to blow up. A tank of lava
 			// next to a creeper is the way this block is actually lost, so resistance is a real upgrade
 			// and not a decorative number.
-			machine(p -> p.strength(4.0f, 12.0f).sound(SoundType.METAL).noOcclusion()),
+			machine(p -> p.strength(4.0f, 12.0f).sound(LineSounds.METAL).noOcclusion()),
 			s -> ModContent.FLUID_TANK_ADVANCED = s);
 	public static final BlockDef<FluidPipeBlock> FLUID_PIPE = block("fluid_pipe", FluidPipeBlock::new,
-			machine(p -> p.strength(0.2f, 0.5f).sound(SoundType.COPPER).noOcclusion()), s -> ModContent.FLUID_PIPE = s);
+			machine(p -> p.strength(0.2f, 0.5f).sound(LineSounds.COPPER).noOcclusion()),
+			s -> ModContent.FLUID_PIPE = s);
 	// MOD-660 — the fluid pipe in a shielding jacket, the one pipe a running reactor room does not melt.
 	// MOD-675 — the fluid pipe's second grade: twice the segment, twice the throughput, thicker body.
 	public static final BlockDef<AdvancedFluidPipeBlock> FLUID_PIPE_ADVANCED = block("fluid_pipe_advanced",
 			AdvancedFluidPipeBlock::new,
 			// MOD-675 — the advanced grade takes the advanced item pipe's numbers: a sturdier body, same family.
-			machine(MapColor.TERRACOTTA_YELLOW, p -> p.strength(0.3f, 0.6f).sound(SoundType.COPPER).noOcclusion()),
+			machine(MapColor.TERRACOTTA_YELLOW, p -> p.strength(0.3f, 0.6f).sound(LineSounds.COPPER).noOcclusion()),
 			s -> ModContent.FLUID_PIPE_ADVANCED = s);
 
 	public static final BlockDef<ReinforcedFluidPipeBlock> REINFORCED_FLUID_PIPE =
 			block("reinforced_fluid_pipe", ReinforcedFluidPipeBlock::new,
 					// MOD-660 — a pipe in shielding plate is tougher to break, not a reactor wall: well short of
 					// the casing's 5.0 / 30.0, well above the bare pipe it is built from.
-					machine(p -> p.strength(1.5f, 12.0f).sound(SoundType.METAL).noOcclusion()),
+					machine(p -> p.strength(1.5f, 12.0f).sound(LineSounds.METAL).noOcclusion()),
 					s -> ModContent.REINFORCED_FLUID_PIPE = s);
 	// MOD-662 — the steam family: same pipe and block entity, steam only, never joined to a fluid pipe.
 	public static final BlockDef<SteamPipeBlock> STEAM_PIPE = block("steam_pipe", SteamPipeBlock::new,
 			// MOD-662 — the steam pipes take their fluid twins' numbers: the family changes what a pipe
 			// carries, not how hard it is to break.
-			machine(MapColor.TERRACOTTA_LIGHT_GRAY, p -> p.strength(0.2f, 0.5f).sound(SoundType.COPPER).noOcclusion()),
+			machine(MapColor.TERRACOTTA_LIGHT_GRAY, p -> p.strength(0.2f, 0.5f).sound(LineSounds.COPPER).noOcclusion()),
 			s -> ModContent.STEAM_PIPE = s);
 	public static final BlockDef<ReinforcedSteamPipeBlock> REINFORCED_STEAM_PIPE =
 			block("reinforced_steam_pipe", ReinforcedSteamPipeBlock::new,
-					machine(p -> p.strength(1.5f, 12.0f).sound(SoundType.METAL).noOcclusion()),
+					machine(p -> p.strength(1.5f, 12.0f).sound(LineSounds.METAL).noOcclusion()),
 					s -> ModContent.REINFORCED_STEAM_PIPE = s);
 	// Distillation Column (MOD-251): the 1×1×3 tower. Only the base has a BlockItem; the two segment
 	// blocks are placed by the base (setPlacedBy) and are never carried.
@@ -128,25 +130,25 @@ public final class FluidContent {
 					// windows while working (litLight). The base drops the item; the segments have no loot.
 					// noOcclusion: the tower is a chamfered ~12px column (round-2 voxel models), not a full
 					// cube — a non-full collision shape MUST not occlude (R-PHY-05).
-					machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)
+					machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)
 							.noOcclusion().lightLevel(ModBlockProperties::litLight)),
 					s -> ModContent.DISTILLATION_COLUMN = s);
 	public static final BlockDef<DistillationColumnMiddleBlock> DISTILLATION_COLUMN_MIDDLE =
 			block("distillation_column_middle", DistillationColumnMiddleBlock::new,
-					machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)
+					machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)
 							.noOcclusion().lightLevel(ModBlockProperties::litLight)),
 					s -> ModContent.DISTILLATION_COLUMN_MIDDLE = s,
 					hiddenFromPlayers("a storey the column's base places above itself; only the base has an item"));
 	public static final BlockDef<DistillationColumnTopBlock> DISTILLATION_COLUMN_TOP =
 			block("distillation_column_top", DistillationColumnTopBlock::new,
-					machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)
+					machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)
 							.noOcclusion().lightLevel(ModBlockProperties::litLight)),
 					s -> ModContent.DISTILLATION_COLUMN_TOP = s,
 					hiddenFromPlayers("a storey the column's base places above itself; only the base has an item"));
 	// Rectification Section (MOD-251 round 2): the optional fourth storey, crafted and placed by hand.
 	public static final BlockDef<RectificationSectionBlock> RECTIFICATION_SECTION =
 			block("rectification_section", RectificationSectionBlock::new,
-					machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)
+					machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)
 							.noOcclusion().lightLevel(ModBlockProperties::litLight)),
 					s -> ModContent.RECTIFICATION_SECTION = s);
 	// Oil (MOD-238) + the two distillation fractions (MOD-251): in-world liquid blocks, no BlockItem —
@@ -156,9 +158,10 @@ public final class FluidContent {
 	public static final BlockDef<OilLiquidBlock> OIL = block("oil", p -> new OilLiquidBlock(ModContent.OIL.get(), p),
 			// Oil (MOD-238): the vanilla liquid-block chain (see Blocks.WATER in 26.2), dark map colour.
 			// Not machine(...) - a liquid needs no tool and has no drops.
-			p -> LineBlockProps.popsOnPush(p)
-					.mapColor(MapColor.COLOR_BLACK).replaceable().noCollision().strength(100.0F).noLootTable().liquid()
-					.sound(SoundType.EMPTY), s -> ModContent.OIL_BLOCK = s,
+			p -> LineBlockProps.silent(LineBlockProps.popsOnPush(p))
+					.mapColor(MapColor.COLOR_BLACK).replaceable().noCollision().strength(100.0F).noLootTable()
+					.liquid(),
+			s -> ModContent.OIL_BLOCK = s,
 			hiddenFromPlayers("a liquid block is never held: the player places it from its bucket"));
 	// ModLiquidBlock, not LiquidBlock: the vanilla constructor is protected and `common` compiles
 	// against the un-widened jar (see ModLiquidBlock's javadoc). No behaviour difference.
@@ -166,40 +169,48 @@ public final class FluidContent {
 			p -> new ModLiquidBlock(ModContent.DIESEL.get(), p),
 			// Distillation fractions (MOD-251): same vanilla liquid-block chain as oil, their own
 			// map colours (diesel golden-yellow, fuel oil dark brown).
-			p -> LineBlockProps.popsOnPush(p)
-					.mapColor(MapColor.COLOR_YELLOW).replaceable().noCollision().strength(100.0F).noLootTable().liquid()
-					.sound(SoundType.EMPTY), s -> ModContent.DIESEL_BLOCK = s,
+			p -> LineBlockProps.silent(LineBlockProps.popsOnPush(p))
+					.mapColor(MapColor.COLOR_YELLOW).replaceable().noCollision().strength(100.0F).noLootTable()
+					.liquid(),
+			s -> ModContent.DIESEL_BLOCK = s,
 			hiddenFromPlayers("a liquid block is never held: the player places it from its bucket"));
 	public static final BlockDef<ModLiquidBlock> FUEL_OIL =
-			block("fuel_oil", p -> new ModLiquidBlock(ModContent.FUEL_OIL.get(), p), p -> LineBlockProps.popsOnPush(p)
-					.mapColor(MapColor.TERRACOTTA_BROWN).replaceable().noCollision().strength(100.0F).noLootTable().liquid()
-					.sound(SoundType.EMPTY), s -> ModContent.FUEL_OIL_BLOCK = s,
+			block("fuel_oil", p -> new ModLiquidBlock(ModContent.FUEL_OIL.get(), p),
+					p -> LineBlockProps.silent(LineBlockProps.popsOnPush(p))
+							.mapColor(MapColor.TERRACOTTA_BROWN).replaceable().noCollision().strength(100.0F)
+							.noLootTable().liquid(),
+					s -> ModContent.FUEL_OIL_BLOCK = s,
 					hiddenFromPlayers("a liquid block is never held: the player places it from its bucket"));
 	// The organic chain (MOD-146/MOD-525): the machine that brews waste into biofuel, and the block
 	// that sprays what the column cracks out of it.
 	public static final BlockDef<FermenterBlock> FERMENTER = block("fermenter", FermenterBlock::new,
 			// MOD-146: an ordinary machine cube, lit while a batch brews.
-			machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)
+			machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)
 					.lightLevel(ModBlockProperties::litLight)), s -> ModContent.FERMENTER = s);
 	// The two fluids' liquid blocks. Same treatment as the fractions above — pourable, never held.
 	public static final BlockDef<ModLiquidBlock> BIOFUEL = block("biofuel",
 			p -> new ModLiquidBlock(ModContent.BIOFUEL.get(), p),
 			// The organic chain's two fluids (MOD-146/MOD-525): same vanilla liquid-block chain, their
 			// own map colours — biofuel olive, nutrient solution a brighter green.
-			p -> LineBlockProps.popsOnPush(p)
-					.mapColor(MapColor.COLOR_GREEN).replaceable().noCollision().strength(100.0F).noLootTable().liquid()
-					.sound(SoundType.EMPTY), s -> ModContent.BIOFUEL_BLOCK = s,
+			p -> LineBlockProps.silent(LineBlockProps.popsOnPush(p))
+					.mapColor(MapColor.COLOR_GREEN).replaceable().noCollision().strength(100.0F).noLootTable()
+					.liquid(),
+			s -> ModContent.BIOFUEL_BLOCK = s,
 			hiddenFromPlayers("a liquid block is never held: the player places it from its bucket"));
 	public static final BlockDef<ModLiquidBlock> NUTRIENT_SOLUTION = block("nutrient_solution",
-			p -> new ModLiquidBlock(ModContent.NUTRIENT_SOLUTION.get(), p), p -> LineBlockProps.popsOnPush(p)
-					.mapColor(MapColor.EMERALD).replaceable().noCollision().strength(100.0F).noLootTable().liquid()
-					.sound(SoundType.EMPTY), s -> ModContent.NUTRIENT_SOLUTION_BLOCK = s,
+			p -> new ModLiquidBlock(ModContent.NUTRIENT_SOLUTION.get(), p),
+			p -> LineBlockProps.silent(LineBlockProps.popsOnPush(p))
+					.mapColor(MapColor.EMERALD).replaceable().noCollision().strength(100.0F).noLootTable()
+					.liquid(),
+			s -> ModContent.NUTRIENT_SOLUTION_BLOCK = s,
 			hiddenFromPlayers("a liquid block is never held: the player places it from its bucket"));
 	// MOD-922: liquid honey's pool — the same liquid-block chain, an amber map colour.
 	public static final BlockDef<ModLiquidBlock> HONEY = block("honey",
-			p -> new ModLiquidBlock(ModContent.HONEY.get(), p), p -> LineBlockProps.popsOnPush(p)
-					.mapColor(MapColor.COLOR_ORANGE).replaceable().noCollision().strength(100.0F).noLootTable().liquid()
-					.sound(SoundType.EMPTY), s -> ModContent.HONEY_BLOCK = s,
+			p -> new ModLiquidBlock(ModContent.HONEY.get(), p),
+			p -> LineBlockProps.silent(LineBlockProps.popsOnPush(p))
+					.mapColor(MapColor.COLOR_ORANGE).replaceable().noCollision().strength(100.0F).noLootTable()
+					.liquid(),
+			s -> ModContent.HONEY_BLOCK = s,
 			hiddenFromPlayers("a liquid block is never held: the player places it from its bucket"));
 	// MOD-638 — burning oil and what it leaves behind: the fire a burning oil cell turns into (its own
 	// block so "burnt out by itself" is unambiguous), and the soot layer that fire may leave on a
@@ -208,18 +219,18 @@ public final class FluidContent {
 			// MOD-638 — oil fire: vanilla Blocks.FIRE's chain in 26.2 (replaceable, no collision, breaks
 			// instantly, full light, no drops).
 			p -> LineBlockProps.popsOnPush(p).mapColor(MapColor.FIRE).replaceable().noCollision()
-					.instabreak().lightLevel(state -> 15).sound(SoundType.WOOL).noLootTable(),
+					.instabreak().lightLevel(state -> 15).sound(LineSounds.WOOL).noLootTable(),
 			s -> ModContent.OIL_FIRE = s,
 			hiddenFromPlayers("fire is never held: a burning oil cell turns into it"));
 	public static final BlockDef<SootLayerBlock> SOOT_LAYER = block("soot_layer", SootLayerBlock::new,
 			// MOD-638 — the soot layer: snow-like — no collision, breaks with anything, drops only to a
 			// shovel (machine(...) adds requiresCorrectToolForDrops), destroyed by a piston.
 			machine(p -> LineBlockProps.popsOnPush(p).mapColor(MapColor.COLOR_BLACK)
-					.noCollision().noOcclusion().strength(0.1F).sound(SoundType.SAND)), s -> ModContent.SOOT_LAYER = s,
+					.noCollision().noOcclusion().strength(0.1F).sound(LineSounds.SAND)), s -> ModContent.SOOT_LAYER = s,
 			hiddenFromPlayers("left behind only by burnt-out oil fire; a shovel takes the soot item off it"));
 	// MOD-924 — the honey centrifuge: an ordinary machine cube, lit while the drum spins.
 	public static final BlockDef<HoneyCentrifugeBlock> HONEY_CENTRIFUGE = block("honey_centrifuge",
-			HoneyCentrifugeBlock::new, machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)),
+			HoneyCentrifugeBlock::new, machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)),
 			s -> ModContent.HONEY_CENTRIFUGE = s);
 
 	/** This domain's blocks, in declaration order — collected since {@code beginBlocks()} above. */
@@ -232,8 +243,9 @@ public final class FluidContent {
 					.craftRemainder(registeredItem("vacuum_capsule"))), s -> ModContent.FILLED_VACUUM_CAPSULE = s,
 					hiddenFromPlayers("the result of filling an empty vacuum_capsule, not an item to hand out")),
 			// Oil Bucket (MOD-238): the vanilla WATER_BUCKET pattern — BucketItem(fluid, props with
-			// craftRemainder(BUCKET).stacksTo(1)); the still fluid is resolved by id (see bucket()).
-			bucket("oil_bucket", "oil", s -> ModContent.OIL_BUCKET = s),
+			// craftRemainder(BUCKET).stacksTo(1)); the still fluid is resolved by id (see bucket()). A dispenser
+			// empties it, as it does a water bucket (dispensedBucket()).
+			dispensedBucket("oil_bucket", "oil", s -> ModContent.OIL_BUCKET = s),
 			// Distillation fraction buckets (MOD-251) — same pattern, filled by the column's output tanks.
 			bucket("diesel_bucket", "diesel", s -> ModContent.DIESEL_BUCKET = s),
 			bucket("fuel_oil_bucket", "fuel_oil", s -> ModContent.FUEL_OIL_BUCKET = s),

@@ -27,7 +27,7 @@ public class ExtractorMenu extends MachineMenu {
 	protected void addMachineSlots() {
 		// Slot positions match the extractor.png atlas: input left (56,35), output right (117,35),
 		// flanking the central progress arrow (input → arrow → output, all on one row).
-		addSlot(new Slot(machine, 0, 56, 35));
+		addSlot(new Slot(machine, 0, 56, 35, Slot.Section.INPUT));
 		// Output slot: result only, no manual insertion (spec).
 		addSlot(new OutputSlot(machine, 1, 117, 35));
 	}

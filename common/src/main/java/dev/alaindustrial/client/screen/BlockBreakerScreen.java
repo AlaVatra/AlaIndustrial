@@ -107,7 +107,7 @@ public class BlockBreakerScreen extends ProgressMachineScreen<BlockBreakerMenu> 
 				&& this.minecraft != null && this.minecraft.gameMode != null) {
 			this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId,
 					BlockBreakerMenu.BUTTON_REDSTONE_MODE);
-			this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+			this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F));
 			return true;
 		}
 		return false;

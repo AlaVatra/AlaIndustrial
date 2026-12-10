@@ -1,11 +1,8 @@
 package dev.alaindustrial.fluid;
 
-import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
@@ -34,12 +31,16 @@ import net.minecraft.world.level.material.FluidState;
  * {@code canConvertToSource} hard {@code false} (a spilled bucket never becomes an infinite
  * source — the anti-dup rule shared with oil).
  *
- * <p>Structured exactly like {@link OilFluid}: one abstract base per fluid with nested
- * {@code Source}/{@code Flowing} subclasses, registered per loader (eager on Fabric,
- * {@code DeferredRegister} + {@code FluidType} subclasses on NeoForge). Cross-references go through
- * the {@code ModContent} facade at runtime only.
+ * <p>Structured exactly like {@link OilFluid}: since Minecraft 26.4 one fluid class per liquid, whose states
+ * carry {@code source} and {@code level} (MOD-1059); bucket, pickup sound and explosion resistance are its
+ * {@link Fluid.Properties} from {@code ModFluidsManifest}. Cross-references go through the
+ * {@code ModContent} facade at runtime only.
  */
 public abstract class DistillateFluid extends FlowingFluid {
+
+	protected DistillateFluid(Fluid.Properties properties) {
+		super(properties);
+	}
 
 	// MOD-498 — canConvertToSource(ServerLevel) is protected abstract on FlowingFluid, so it MUST be
 	// implemented; vanilla does not deprecate it, only NeoForge's patch does, pointing at its own
@@ -89,17 +90,8 @@ public abstract class DistillateFluid extends FlowingFluid {
 	}
 
 	@Override
-	public boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, Fluid other, Direction direction) {
-		return direction == Direction.DOWN && !isSame(other);
-	}
-
-	@Override
-	protected float getExplosionResistance() {
-		return 100.0F;
-	}
-
-	@Override
-	public Optional<SoundEvent> getPickupSound() {
-		return Optional.of(SoundEvents.BUCKET_FILL);
+	public boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, FluidState other,
+			Direction direction) {
+		return direction == Direction.DOWN && !other.is(this);
 	}
 }

@@ -71,7 +71,7 @@ public class CreativeEnergySourceMenu extends MachineMenu {
 	protected void addMachineSlots() {
 		// Powered-item filter in BOTH places: here for client prediction, and in the block entity's
 		// canPlaceItem for the server. A server-only check is what makes an item visibly flicker back.
-		addSlot(new Slot(machine, CreativeEnergySourceBlockEntity.CHARGE_SLOT, CHARGE_SLOT_X, CHARGE_SLOT_Y) {
+		addSlot(new Slot(machine, CreativeEnergySourceBlockEntity.CHARGE_SLOT, CHARGE_SLOT_X, CHARGE_SLOT_Y, Slot.Section.CONTAINER) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return ItemEnergy.capacity(stack) > 0;

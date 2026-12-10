@@ -43,7 +43,7 @@ public class ComponentRepairBenchMenu extends MachineMenu {
 	@Override
 	protected void addMachineSlots() {
 		// Component being repaired — right-hand position, see the class javadoc.
-		addSlot(new Slot(machine, ComponentRepairBenchBlockEntity.TARGET_SLOT, 117, 35) {
+		addSlot(new Slot(machine, ComponentRepairBenchBlockEntity.TARGET_SLOT, 117, 35, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return machine.canPlaceItem(ComponentRepairBenchBlockEntity.TARGET_SLOT, stack);
@@ -55,7 +55,7 @@ public class ComponentRepairBenchMenu extends MachineMenu {
 			}
 		});
 		// Repair material — left-hand "input" position, feeds the arrow.
-		addSlot(new Slot(machine, ComponentRepairBenchBlockEntity.MATERIAL_SLOT, 56, 35) {
+		addSlot(new Slot(machine, ComponentRepairBenchBlockEntity.MATERIAL_SLOT, 56, 35, Slot.Section.SECOND_INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return machine.canPlaceItem(ComponentRepairBenchBlockEntity.MATERIAL_SLOT, stack);

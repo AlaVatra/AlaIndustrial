@@ -5,7 +5,7 @@ import dev.alaindustrial.block.entity.LightningRodGeneratorBlockEntity;
 import dev.alaindustrial.menu.LightningRodGeneratorMenu;
 import dev.alaindustrial.registry.ModContent;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -65,7 +65,7 @@ public class LightningRodGeneratorScreen extends MachineScreen<LightningRodGener
 		// bits and a capacitor holds up to 32 000, so the raw number would wrap on the way here.
 		int fill = this.menu.getCapacitorPermille() * CAP_H / 1000;
 		if (fill > 0) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+			graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
 					x + CAP_X, y + CAP_BOTTOM - fill,
 					CAP_UV_X, CAP_UV_Y + (CAP_H - fill),
 					CAP_W, fill, TEX_SIZE, TEX_SIZE);

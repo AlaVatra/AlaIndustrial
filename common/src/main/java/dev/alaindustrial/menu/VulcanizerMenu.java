@@ -27,13 +27,13 @@ public final class VulcanizerMenu extends MachineMenu {
 	@Override
 	protected void addMachineSlots() {
 		Container container = machine;
-		addSlot(new Slot(container, VulcanizerBlockEntity.RAW_RUBBER_SLOT, 46, 19) {
+		addSlot(new Slot(container, VulcanizerBlockEntity.RAW_RUBBER_SLOT, 46, 19, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return VulcanizerBlockEntity.acceptsInput(VulcanizerBlockEntity.RAW_RUBBER_SLOT, stack);
 			}
 		});
-		addSlot(new Slot(container, VulcanizerBlockEntity.SULFUR_SLOT, 46, 42) {
+		addSlot(new Slot(container, VulcanizerBlockEntity.SULFUR_SLOT, 46, 42, Slot.Section.SECOND_INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return VulcanizerBlockEntity.acceptsInput(VulcanizerBlockEntity.SULFUR_SLOT, stack);

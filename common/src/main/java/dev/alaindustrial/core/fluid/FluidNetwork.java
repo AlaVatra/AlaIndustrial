@@ -440,14 +440,13 @@ public final class FluidNetwork implements GraphNetwork<FluidNetwork, BlockPos> 
 		return move(port, pipe.lineBuffer(), wanted, room, simulate);
 	}
 
-	/** Normalise a flowing fluid to its source form so identity comparisons match (MOD-151). */
+	/**
+	 * Normalise a fluid so identity comparisons match (MOD-151): an empty holder to {@link FluidHolder#EMPTY}.
+	 * Up to 26.3 this also folded a flowing fluid into its source; since Minecraft 26.4 flowing is a state of the
+	 * one fluid, so there is nothing else to fold.
+	 */
 	private static FluidHolder normalise(FluidHolder holder) {
-		if (holder.isEmpty()) {
-			return FluidHolder.EMPTY;
-		}
-		return holder.fluid() instanceof net.minecraft.world.level.material.FlowingFluid flowing
-				? FluidHolder.of(flowing.getSource())
-				: holder;
+		return holder.isEmpty() ? FluidHolder.EMPTY : holder;
 	}
 
 	private void moveFluid(FluidPort from, FluidPort to, FluidHolder fluid, long amount) {

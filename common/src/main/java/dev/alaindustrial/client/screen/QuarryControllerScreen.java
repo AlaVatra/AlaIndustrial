@@ -18,9 +18,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
@@ -127,7 +127,7 @@ public class QuarryControllerScreen extends MachineScreen<QuarryControllerMenu> 
 			filled = 1; // a started operation shows at once, not when the rounded fill reaches a pixel
 		}
 		if (filled > 0 && this.menu.workStatus().working()) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.leftPos + DRILL_X, this.topPos + DRILL_Y,
+			graphics.blit(GuiPipeline.TEXTURED, TEXTURE, this.leftPos + DRILL_X, this.topPos + DRILL_Y,
 					(float) DRILL_U, (float) DRILL_V, filled, DRILL_H, TEX_SIZE, TEX_SIZE);
 		}
 	}
@@ -512,17 +512,17 @@ public class QuarryControllerScreen extends MachineScreen<QuarryControllerMenu> 
 	/** Shows {@code view} in the buffer's place, or the buffer again when it is already shown. */
 	private void switchView(View view) {
 		this.menu.setView(this.menu.view() == view ? View.BUFFER : view);
-		this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+		this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F));
 	}
 
 	private void press(int button) {
 		this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, button);
-		this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+		this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F));
 	}
 
 	@Override
-	public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractContents(graphics, mouseX, mouseY, partialTick);
+	public void extractContents(GuiGraphicsExtractor graphics) {
+		super.extractContents(graphics);
 		Component reason = blockingReason();
 		if (reason != null) {
 			drawFittedStatus(graphics, reason, STATUS_BAND.y(), STATUS_BAND.left(), STATUS_BAND.right(),

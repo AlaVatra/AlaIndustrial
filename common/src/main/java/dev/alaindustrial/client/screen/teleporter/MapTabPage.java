@@ -20,13 +20,13 @@ import java.util.Locale;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -180,10 +180,10 @@ public final class MapTabPage implements TabPage {
 	public void setShown(boolean shown) {
 		this.shown = shown;
 		if (teleportButton != null) {
-			teleportButton.visible = shown;
+			teleportButton.setVisible(shown);
 		}
 		if (rtpButton != null) {
-			rtpButton.visible = shown;
+			rtpButton.setVisible(shown);
 		}
 	}
 
@@ -713,7 +713,7 @@ public final class MapTabPage implements TabPage {
 		graphics.fill(x, y, x + width, y + BAR_H, BOX_BACK);
 		int filled = (int) (width * Math.max(0.0, Math.min(1.0, share)));
 		if (filled > 0) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, STATION_TEXTURE, x, y, (float) FILL_U, (float) FILL_V, filled, BAR_H,
+			graphics.blit(GuiPipeline.TEXTURED, STATION_TEXTURE, x, y, (float) FILL_U, (float) FILL_V, filled, BAR_H,
 					Math.max(1, Math.round((float) FILL_SRC_W * filled / width)), BAR_H, 256, 256);
 		}
 		if (spend > 0) {

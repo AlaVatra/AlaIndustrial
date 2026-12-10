@@ -8,7 +8,7 @@ import dev.alaindustrial.core.environment.MobWheelStatus;
 import dev.alaindustrial.menu.MobWheelMenu;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -78,13 +78,13 @@ public class MobWheelScreen extends MachineScreen<MobWheelMenu> {
 		blitStaticFrame(graphics);
 		int fill = Math.min(1000, Math.max(0, this.menu.getStaminaPermille())) * EnergyBarSpec.HEIGHT / 1000;
 		if (fill > 0) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+			graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
 					this.leftPos + STAMINA_X, this.topPos + STAMINA_BOTTOM - fill,
 					STAMINA_UV_X, EnergyBarSpec.HEIGHT - fill,
 					EnergyBarSpec.WIDTH, fill, TEX_SIZE, TEX_SIZE);
 		}
 		if (this.menu.getStatus() == MobWheelStatus.RUNNING) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+			graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
 					this.leftPos + ICON_X, this.topPos + ICON_Y, ICON_UV_X, ICON_UV_Y,
 					ICON_SIZE, ICON_SIZE, TEX_SIZE, TEX_SIZE);
 		}

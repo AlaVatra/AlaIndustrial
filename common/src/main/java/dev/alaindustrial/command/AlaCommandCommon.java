@@ -2,9 +2,6 @@ package dev.alaindustrial.command;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.FloatArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.alaindustrial.BuildInfo;
@@ -12,6 +9,7 @@ import dev.alaindustrial.Config;
 import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.command.demo.DemoStand;
 import dev.alaindustrial.command.demo.energy.EnergyStandCommand;
+import dev.alaindustrial.compat.CommandArgs;
 import dev.alaindustrial.compat.ServerDrops;
 import dev.alaindustrial.core.energy.NetworkManager;
 import dev.alaindustrial.network.ConfigSync;
@@ -67,7 +65,7 @@ public final class AlaCommandCommon {
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher, boolean devEnvironment) {
 		boolean demoEnabled = devEnvironment || Boolean.getBoolean("alaindustrial.demo");
 		LiteralArgumentBuilder<CommandSourceStack> tree = Commands.literal("ala")
-				.requires(Commands.hasPermission(Commands.LEVEL_ALL))
+				.requires(CommandArgs.everyone())
 				.then(Commands.literal("version")
 						.executes(ctx -> {
 							ctx.getSource().sendSuccess(AlaCommandCommon::versionLine, false);
@@ -120,7 +118,7 @@ public final class AlaCommandCommon {
 	 */
 	private static LiteralArgumentBuilder<CommandSourceStack> configTree() {
 		return Commands.literal("config")
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.requires(CommandArgs.gamemasters())
 				.then(Commands.literal("reload").executes(ctx -> {
 					// MOD-695: the re-read balance goes to every connected client as well.
 					Config.LoadResult result = ConfigSync.reloadAndBroadcast(ctx.getSource().getServer());
@@ -165,16 +163,16 @@ public final class AlaCommandCommon {
 	 */
 	private static LiteralArgumentBuilder<CommandSourceStack> profileTree() {
 		return Commands.literal("profile")
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.requires(CommandArgs.gamemasters())
 				.then(Commands.literal("show").executes(ctx -> {
 					ServerPlayer player = ctx.getSource().getPlayerOrException();
 					ctx.getSource().sendSuccess(() -> profileBody(player), false);
 					return Command.SINGLE_SUCCESS;
 				}))
 				.then(Commands.literal("set")
-						.then(Commands.argument("xp", IntegerArgumentType.integer(0)).executes(ctx -> {
+						.then(Commands.argument("xp", CommandArgs.integer(0)).executes(ctx -> {
 							ServerPlayer player = ctx.getSource().getPlayerOrException();
-							long targetXp = IntegerArgumentType.getInteger(ctx, "xp");
+							long targetXp = CommandArgs.getInteger(ctx, "xp");
 							PlayerModStats before = PlayerStatsStore.get(player);
 							long consumed = LevelMath.consumedForTargetXp(targetXp, before.euProducedTotal(),
 									Config.euPerXp, Config.euPerXpGenerated);
@@ -231,15 +229,15 @@ public final class AlaCommandCommon {
 	 */
 	private static LiteralArgumentBuilder<CommandSourceStack> flyTree() {
 		return Commands.literal("fly")
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.requires(CommandArgs.gamemasters())
 				.executes(ctx -> {
 					ServerPlayer player = ctx.getSource().getPlayerOrException();
 					boolean fast = player.getAbilities().getFlyingSpeed() > VANILLA_FLY_SPEED * 1.5F;
 					return setFlySpeed(ctx.getSource(), player, fast ? 1.0F : FAST_FLY_MULTIPLIER);
 				})
-				.then(Commands.argument("multiplier", FloatArgumentType.floatArg(0.1F, 200.0F))
+				.then(Commands.argument("multiplier", CommandArgs.floatArg(0.1F, 200.0F))
 						.executes(ctx -> setFlySpeed(ctx.getSource(), ctx.getSource().getPlayerOrException(),
-								FloatArgumentType.getFloat(ctx, "multiplier"))));
+								CommandArgs.getFloat(ctx, "multiplier"))));
 	}
 
 	private static int setFlySpeed(CommandSourceStack source, ServerPlayer player, float multiplier) {
@@ -263,7 +261,7 @@ public final class AlaCommandCommon {
 	 */
 	private static LiteralArgumentBuilder<CommandSourceStack> demoTree() {
 		return Commands.literal("demo")
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.requires(CommandArgs.gamemasters())
 				.then(Commands.literal("build").executes(ctx -> {
 					ServerLevel level = ctx.getSource().getLevel();
 					BlockPos origin = DemoStand.findOrigin(level);
@@ -290,13 +288,9 @@ public final class AlaCommandCommon {
 					return Command.SINGLE_SUCCESS;
 				}))
 				.then(Commands.literal("tp")
-						.then(Commands.argument("zone", StringArgumentType.word())
-								.suggests((ctx, builder) -> {
-									for (DemoStand.TpPoint p : DemoStand.TP_POINTS) {
-										builder.suggest(p.name());
-									}
-									return builder.buildFuture();
-								})
+						.then(Commands.argument("zone", CommandArgs.word())
+								.suggests(CommandArgs.serverOnly((server, ctx) ->
+										DemoStand.TP_POINTS.stream().map(DemoStand.TpPoint::name).toList()))
 								.executes(AlaCommandCommon::demoTp)))
 				// MOD-799, MOD-950: the energy test stand north of the showcase, the quarry stand west of it.
 				.then(EnergyStandCommand.tree()).then(dev.alaindustrial.command.demo.QuarryStandCommand.tree());
@@ -323,7 +317,7 @@ public final class AlaCommandCommon {
 	/** Teleport the calling player to the named stand camera point (and set the matching time of day). */
 	private static int demoTp(com.mojang.brigadier.context.CommandContext<CommandSourceStack> ctx)
 			throws CommandSyntaxException {
-		String zone = StringArgumentType.getString(ctx, "zone");
+		String zone = CommandArgs.getString(ctx, "zone");
 		DemoStand.TpPoint point = DemoStand.TP_POINTS.stream()
 				.filter(p -> p.name().equals(zone)).findFirst().orElse(null);
 		if (point == null) {

@@ -5,7 +5,7 @@ import dev.alaindustrial.core.environment.FuelRuntime;
 import dev.alaindustrial.menu.GeneratorMenu;
 import dev.alaindustrial.network.MachineStatsPayload;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -52,7 +52,7 @@ public class GeneratorScreen extends LayoutMachineScreen<GeneratorMenu> {
 		int maxBurn = this.menu.getMaxProgress();
 		int flameFill = maxBurn > 0 ? this.menu.getProgress() * FLAME_H / maxBurn : 0;
 		if (flameFill > 0) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+			graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
 					x + FLAME_X, y + FLAME_Y + FLAME_H - flameFill,
 					(float) FLAME_SU, (float) (FLAME_SV + FLAME_H - flameFill),
 					FLAME_W, flameFill, TEX_SIZE, TEX_SIZE);

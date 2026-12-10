@@ -46,8 +46,10 @@ public class IronFurnaceScreen extends AbstractFurnaceScreen<IronFurnaceMenu> {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(graphics, mouseX, mouseY, partialTick);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		super.extractBackground(graphics);
 		RESULT_BUTTON.draw(graphics, this.leftPos, this.topPos, this.menu.resultChoices(),
 				resultButtonLit(mouseX, mouseY));
 	}
@@ -62,9 +64,14 @@ public class IronFurnaceScreen extends AbstractFurnaceScreen<IronFurnaceMenu> {
 				ResultChoiceButton.SIZE, ResultChoiceButton.SIZE, mouseX, mouseY);
 	}
 
+	/** The frame, then this screen's tooltips in their own order (26.4 no longer has a tooltip hook). */
 	@Override
-	protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-		super.extractTooltip(graphics, mouseX, mouseY);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
+		extractTooltip(graphics, graphics.mouseX(), graphics.mouseY());
+	}
+
+	private void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
 		if (resultButtonLit(mouseX, mouseY)) {
 			List<Component> lines = ResultChoiceButton.tooltip(this.menu.resultChoices());
 			if (!lines.isEmpty()) {

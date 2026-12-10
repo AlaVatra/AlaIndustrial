@@ -33,7 +33,7 @@ public final class IncubatorDomeTint implements BlockTintSource {
 	 * The tint for a dome built from {@code glass}.
 	 *
 	 * <p>Only the sixteen {@link StainedGlassBlock} variants carry a {@link net.minecraft.world.item.DyeColor},
-	 * and their {@code getTextureDiffuseColor()} is already opaque ARGB — the same constant vanilla
+	 * and their {@code getColor()} (the beacon-beam colour) is already opaque ARGB — the same constant vanilla
 	 * uses to paint the dyed glass texture, so the dome reads as the block the player spent.
 	 *
 	 * <p>Plain glass has no colour, and neither does tinted glass: it is not a stained-glass block,
@@ -44,7 +44,7 @@ public final class IncubatorDomeTint implements BlockTintSource {
 	 */
 	public static int colorOf(BlockState glass) {
 		return glass.getBlock() instanceof StainedGlassBlock stained
-				? stained.getColor().getTextureDiffuseColor()
+				? stained.getColor()
 				: UNTINTED;
 	}
 

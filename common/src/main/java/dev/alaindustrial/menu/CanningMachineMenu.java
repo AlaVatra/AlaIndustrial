@@ -31,13 +31,13 @@ public final class CanningMachineMenu extends MachineMenu {
 		// The same predicate the block entity enforces for hoppers and pipes. Both layers are needed:
 		// this one keeps the player from placing by hand, the block entity's canPlaceItem keeps
 		// automation out, and neither covers the other.
-		addSlot(new Slot(container, CanningMachineBlockEntity.FOOD_SLOT, 46, 19) {
+		addSlot(new Slot(container, CanningMachineBlockEntity.FOOD_SLOT, 46, 19, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return CanningRules.isCannable(stack);
 			}
 		});
-		addSlot(new Slot(container, CanningMachineBlockEntity.CAN_SLOT, 46, 42) {
+		addSlot(new Slot(container, CanningMachineBlockEntity.CAN_SLOT, 46, 42, Slot.Section.SECOND_INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return stack.is(ModContent.EMPTY_CAN.get());

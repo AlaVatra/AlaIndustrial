@@ -288,7 +288,7 @@ public class TownDispatcherMenu extends MachineMenu {
 		private final boolean bufferSlot;
 
 		OwnerSlot(Container container, int slot, int x, int y, boolean bufferSlot) {
-			super(container, slot, x, y);
+			super(container, slot, x, y, Slot.Section.CONTAINER);
 			this.bufferSlot = bufferSlot;
 		}
 

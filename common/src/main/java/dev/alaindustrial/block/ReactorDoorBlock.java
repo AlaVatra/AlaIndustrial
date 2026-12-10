@@ -322,7 +322,7 @@ public class ReactorDoorBlock extends Block implements EntityBlock {
 			BlockPos below = pos.below();
 			BlockState belowState = level.getBlockState(below);
 			if (belowState.is(state.getBlock()) && belowState.getValue(HALF) == DoubleBlockHalf.LOWER) {
-				BlockState replacement = belowState.getFluidState().is(Fluids.WATER)
+				BlockState replacement = belowState.getFluidState().isSourceOfType(Fluids.WATER)
 						? Blocks.WATER.defaultBlockState()
 						: Blocks.AIR.defaultBlockState();
 				level.setBlock(below, replacement, 35); // UPDATE_ALL | UPDATE_SUPPRESS_DROPS

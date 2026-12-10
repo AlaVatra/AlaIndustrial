@@ -33,7 +33,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * signature is the same on both (javap; the NeoForge patch only wraps the call site).
  *
  * <p><b>26.3 names the class {@link FirstPersonHandsAndItemsRenderer}</b>; 26.2's twin targets
- * {@code ItemInHandRenderer}, whose {@code renderMapHand} has no player-state argument.
+ * {@code ItemInHandRenderer}, whose {@code renderMapHand} has no player-state argument. 26.4 renamed the map-hand
+ * method {@code renderMapHand} to {@code submitMapHand}, same signature.
  *
  * <p>Cosmetic by nature, so it lives in the optional config: a conflict costs the pose, never the game.
  */
@@ -49,7 +50,7 @@ public abstract class FirstPersonHandsAndItemsRendererReactorTabletMixin {
 	private final ItemStackRenderState alaindustrial$tablet = new ItemStackRenderState();
 
 	@Shadow
-	private void renderMapHand(PoseStack poseStack, SubmitNodeCollector collector, int light, HumanoidArm arm,
+	private void submitMapHand(PoseStack poseStack, SubmitNodeCollector collector, int light, HumanoidArm arm,
 			PlayerRenderState playerState) {
 		throw new AssertionError();
 	}
@@ -73,7 +74,7 @@ public abstract class FirstPersonHandsAndItemsRendererReactorTabletMixin {
 		AvatarRenderState avatar = playerState.avatarRenderState;
 		boolean armsShown = avatar != null && !avatar.isInvisible;
 		ReactorTabletHands.submit(poseStack, raise,
-				armsShown ? arm -> renderMapHand(poseStack, collector, light, arm, playerState) : null,
+				armsShown ? arm -> submitMapHand(poseStack, collector, light, arm, playerState) : null,
 				() -> {
 					minecraft.getItemModelResolver().updateForTopItem(alaindustrial$tablet, stack,
 							ItemDisplayContext.NONE, minecraft.level, minecraft.player, 0);

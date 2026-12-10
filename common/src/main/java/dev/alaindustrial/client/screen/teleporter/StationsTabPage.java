@@ -14,11 +14,11 @@ import com.mojang.blaze3d.platform.InputConstants;
 import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
@@ -165,7 +165,7 @@ public final class StationsTabPage implements TabPage {
 		this.shown = shown;
 		for (var widget : new net.minecraft.client.gui.components.AbstractWidget[] {nameBox, renameButton, deleteButton}) {
 			if (widget != null) {
-				widget.visible = shown;
+				widget.setVisible(shown);
 			}
 		}
 	}
@@ -490,7 +490,7 @@ public final class StationsTabPage implements TabPage {
 
 	private void drawLock(GuiGraphicsExtractor graphics, int x, int y) {
 		int lockH = deleteUnlocked ? LOCK_OPEN_H : LOCK_CLOSED_H;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TeleporterRemoteScreen.TEXTURE, x + LOCK_X, y + LOCK_BASELINE - lockH,
+		graphics.blit(GuiPipeline.TEXTURED, TeleporterRemoteScreen.TEXTURE, x + LOCK_X, y + LOCK_BASELINE - lockH,
 				(float) (deleteUnlocked ? LOCK_OPEN_U : LOCK_CLOSED_U),
 				(float) (deleteUnlocked ? LOCK_OPEN_V : LOCK_CLOSED_V),
 				LOCK_W, lockH, TeleporterRemoteScreen.TEX_SIZE, TeleporterRemoteScreen.TEX_SIZE);

@@ -140,7 +140,7 @@ public final class OilScenarios {
 	}
 
 	private static boolean isOil(FluidState state) {
-		return !state.isEmpty() && state.getType().isSame(ModContent.OIL.get());
+		return !state.isEmpty() && state.getType() == ModContent.OIL.get();
 	}
 
 	/**
@@ -1356,7 +1356,7 @@ public final class OilScenarios {
 				"a LevelChunk must not be asked to flag a cell: ChunkAccess answers with a WARN line per call");
 
 		int[] imposterCalls = {0};
-		ImposterProtoChunk imposter = new ImposterProtoChunk(new LevelChunk(level, chunkPos), true) {
+		ImposterProtoChunk imposter = new ImposterProtoChunk(new LevelChunk(level, chunkPos)) {
 			@Override
 			public void markPosForPostProcessing(BlockPos pos) {
 				imposterCalls[0]++;

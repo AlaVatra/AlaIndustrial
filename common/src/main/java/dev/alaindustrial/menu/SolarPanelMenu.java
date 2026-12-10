@@ -25,7 +25,7 @@ public class SolarPanelMenu extends MachineMenu {
 	@Override
 	protected void addMachineSlots() {
 		// Evolution-chip slot; only chips may be inserted (delegated to the block entity).
-		addSlot(new Slot(machine, 0, 149, 27) {
+		addSlot(new Slot(machine, 0, 149, 27, Slot.Section.CONTAINER) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return machine.canPlaceItem(0, stack);

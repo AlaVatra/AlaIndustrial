@@ -246,7 +246,7 @@ public final class ElectricMobTrapBlockEntityRenderer
 
 	/** Linear blend of two opaque ARGB colours: {@code t = 0} is {@code from}, {@code t = 1} is {@code to}. */
 	private static int lerp(int from, int to, float t) {
-		float k = Mth.clamp(t, 0.0F, 1.0F);
+		float k = Math.clamp(t, 0.0F, 1.0F);
 		int r = Math.round(Mth.lerp(k, (from >> 16) & 0xFF, (to >> 16) & 0xFF));
 		int g = Math.round(Mth.lerp(k, (from >> 8) & 0xFF, (to >> 8) & 0xFF));
 		int b = Math.round(Mth.lerp(k, from & 0xFF, to & 0xFF));

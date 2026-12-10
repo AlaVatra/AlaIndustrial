@@ -3,14 +3,17 @@ package dev.alaindustrial.registry.content;
 import dev.alaindustrial.Config;
 import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.compat.LineBlockProps;
+import dev.alaindustrial.compat.LineBoats;
 import dev.alaindustrial.entity.ChestBoatVariants;
 import dev.alaindustrial.entity.StockDisplayFrameEntity;
+import dev.alaindustrial.item.material.ModArmorMaterials;
 import dev.alaindustrial.item.misc.DurableComponentItem;
 import dev.alaindustrial.item.misc.HintItem;
 import dev.alaindustrial.item.misc.OverclockerChipItem;
 import dev.alaindustrial.item.tool.ScytheItem;
 import dev.alaindustrial.item.tool.ScytheTier;
 import dev.alaindustrial.item.tool.ScytheTiers;
+import dev.alaindustrial.item.wearable.SuitDispenseBehavior;
 import dev.alaindustrial.registry.ContentManifest;
 import dev.alaindustrial.registry.ContentManifest.BlockDef;
 import dev.alaindustrial.registry.ContentManifest.BlockEntityDef;
@@ -28,6 +31,7 @@ import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
@@ -35,7 +39,6 @@ import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -246,7 +249,11 @@ final class ContentDeclarations {
 	 * material) and the repair tag in one call — exactly how vanilla {@code Items.IRON_HELMET} is built.
 	 */
 	static ItemDef armor(String id, ArmorMaterial material, ArmorType type, Consumer<Supplier<Item>> bind) {
-		return item(id, p -> new Item(p.humanoidArmor(material, type)), bind);
+		// The shielding suit dispenses onto a villager or a cow around the facing block (MOD-535), not only onto
+		// whoever stands in it as the vanilla equipment behaviour does.
+		return item(id, p -> new Item(material == ModArmorMaterials.SHIELDING
+				? SuitDispenseBehavior.declare(p.humanoidArmor(material, type))
+				: p.humanoidArmor(material, type)), bind);
 	}
 
 	/**
@@ -271,6 +278,17 @@ final class ContentDeclarations {
 	static ItemDef bucket(String id, String fluidId, Consumer<Supplier<Item>> bind) {
 		return item(id, p -> new BucketItem(registeredFluid(fluidId),
 				p.craftRemainder(Items.BUCKET).stacksTo(1)), bind);
+	}
+
+	/**
+	 * A filled bucket a dispenser empties into the world (MOD-238): {@link #bucket} plus vanilla's
+	 * {@code minecraft:filled_bucket} dispense list, the one {@code Items.WATER_BUCKET} names — empty the bucket in
+	 * front of the nozzle, or spit it out. Only the oil bucket has it, as on 26.3, where it was the one mod bucket
+	 * with a registered dispenser behaviour.
+	 */
+	static ItemDef dispensedBucket(String id, String fluidId, Consumer<Supplier<Item>> bind) {
+		return item(id, p -> new BucketItem(registeredFluid(fluidId),
+				p.craftRemainder(Items.BUCKET).stacksTo(1).dispensed(DispenseBehaviorIds.FILLED_BUCKET)), bind);
 	}
 
 	/**
@@ -429,7 +447,7 @@ final class ContentDeclarations {
 	 */
 	static ItemDef chestBoat(String id, Consumer<Supplier<Item>> bind) {
 		ChestBoatVariants.byId(id);
-		return new ItemDef(id, p -> new BoatItem(chestBoatType(id), p.stacksTo(1)), bind, null);
+		return new ItemDef(id, p -> LineBoats.boatItem(chestBoatType(id), p.stacksTo(1)), bind, null);
 	}
 
 	/**

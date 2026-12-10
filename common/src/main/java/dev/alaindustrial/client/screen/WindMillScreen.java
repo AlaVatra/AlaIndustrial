@@ -5,7 +5,7 @@ import dev.alaindustrial.block.entity.WindMillBlockEntity;
 import dev.alaindustrial.menu.WindMillMenu;
 import dev.alaindustrial.registry.ModContent;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -94,7 +94,7 @@ public class WindMillScreen extends MachineScreen<WindMillMenu> {
 				|| mode == WindMillBlockEntity.MODE_GALE
 				|| mode == WindMillBlockEntity.MODE_STORM;
 		if (generating) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+			graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
 					x + STATUS_FRAME_X, y + STATUS_FRAME_Y,
 					STATUS_UV_X, STATUS_UV_Y,
 					STATUS_FRAME_W, STATUS_FRAME_H,
@@ -109,7 +109,7 @@ public class WindMillScreen extends MachineScreen<WindMillMenu> {
 			// The wind mill shares the solar chips: day → high-altitude (orange), night → storm (blue).
 			boolean nightChip = this.menu.getSlot(1).getItem().is(ModContent.ALIGNMENT_CHIP_NIGHT.get());
 			float evoUvY = nightChip ? EVO_UV_Y_STORM : EVO_UV_Y_ALT;
-			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+			graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
 					x + EVO_X, y + EVO_Y,
 					EVO_UV_X, evoUvY,
 					evoFill, EVO_H,

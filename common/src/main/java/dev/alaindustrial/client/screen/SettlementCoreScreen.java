@@ -216,7 +216,7 @@ public class SettlementCoreScreen extends MachineScreen<SettlementCoreMenu> {
 
 	/** The block's plain name as the heading — the owner's name has a row of its own — and no "Inventory". */
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		Component heading = selected == TAB_CORE ? Component.translatable("block.alaindustrial.settlement_core")
 				: TABS.get(selected).title();
 		graphics.text(this.font, heading, (this.imageWidth - this.font.width(heading)) / 2,
@@ -579,7 +579,8 @@ public class SettlementCoreScreen extends MachineScreen<SettlementCoreMenu> {
 			int tab = strip.tabAt(event.x(), event.y(), this.leftPos, this.topPos, TABS.size());
 			if (tab >= 0) {
 				if (tab != selected) {
-					this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+					this.minecraft.getSoundManager()
+							.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F));
 				}
 				selectTab(tab);
 				return true;
@@ -590,7 +591,8 @@ public class SettlementCoreScreen extends MachineScreen<SettlementCoreMenu> {
 			int row = rosterRowAt(event.x(), event.y());
 			List<ShiftWorkerRosterPayload.Row> rows = rosterRows();
 			if (locateAt(event.x(), event.y()) >= 0 && rows != null) {
-				this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+				this.minecraft.getSoundManager()
+						.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F));
 				ShiftWorkerCardClient.locate(rows.get(row).number());
 				return true;
 			}

@@ -63,7 +63,9 @@ public class IrradiatedSoilBlock extends Block {
 	@Override
 	protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
 		int chance = Math.max(1, ReactorConfig.reactorFalloutDecayChancePercent);
-		if (level.getFluidState(pos.above()).is(net.minecraft.world.level.material.Fluids.WATER)) {
+		// Standing water only, as on 26.3, where Fluids.WATER was the source fluid alone: since 26.4 one water
+		// fluid carries both states, so the check names the source state.
+		if (level.getFluidState(pos.above()).isSourceOfType(net.minecraft.world.level.material.Fluids.WATER)) {
 			chance = Math.min(100, chance * 2);
 		}
 		if (random.nextInt(100) >= chance) {

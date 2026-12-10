@@ -2,15 +2,11 @@ package dev.alaindustrial.fluid;
 
 import dev.alaindustrial.entity.OilSlimeConversion;
 import dev.alaindustrial.registry.ModContent;
-import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -19,18 +15,17 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 
 /**
  * Oil (MOD-238) — the mod's first custom fluid, structured exactly like vanilla
- * {@code WaterFluid}/{@code LavaFluid}: one abstract base with {@link Source} and {@link Flowing}
- * subclasses. Registered per loader (eager on Fabric, {@code DeferredRegister} on NeoForge, which
- * additionally subclasses both to attach its {@code FluidType}); all cross-references (source,
- * flowing, block, bucket) go through the loader-neutral {@link ModContent} facade and are only read
- * at runtime, never during class init.
+ * {@code WaterFluid}/{@code LavaFluid}: since Minecraft 26.4 one fluid whose states carry {@code source}
+ * and {@code level} (the 26.3 {@code Source}/{@code Flowing} pair is gone, MOD-1059). Its bucket, pickup
+ * sound and explosion resistance are {@link Fluid.Properties} declared in {@code ModFluidsManifest};
+ * the liquid block goes through the loader-neutral {@link ModContent} facade and is only read at runtime,
+ * never during class init.
  *
  * <p>Balance (PERFORMANCE.md): viscous — tick delay {@value #TICK_DELAY}, slope find distance 2,
  * drop-off 2 (water is 5/4/1, Overworld lava 30/2/2). {@link #canConvertToSource} is hard
@@ -38,7 +33,7 @@ import net.minecraft.world.level.material.FluidState;
  * decision of the visible-lakes model). Entities inside oil are dragged down to a wade — see
  * {@link #entityInside}.
  */
-public abstract class OilFluid extends FlowingFluid {
+public class OilFluid extends FlowingFluid {
 
 	/**
 	 * Ticks between spread steps. Water is 5 and Overworld lava is 30; oil is deliberately slower
@@ -50,19 +45,8 @@ public abstract class OilFluid extends FlowingFluid {
 	 */
 	public static final int TICK_DELAY = 40;
 
-	@Override
-	public Fluid getFlowing() {
-		return ModContent.FLOWING_OIL.get();
-	}
-
-	@Override
-	public Fluid getSource() {
-		return ModContent.OIL.get();
-	}
-
-	@Override
-	public Item getBucket() {
-		return ModContent.OIL_BUCKET.get();
+	public OilFluid(Fluid.Properties properties) {
+		super(properties);
 	}
 
 	// MOD-498 — deprecated by NeoForge only; vanilla does not mark it. NeoForge points at its own
@@ -90,11 +74,6 @@ public abstract class OilFluid extends FlowingFluid {
 	public BlockState createLegacyBlock(FluidState fluidState) {
 		return ModContent.OIL_BLOCK.get().defaultBlockState()
 				.setValue(LiquidBlock.LEVEL, getLegacyLevel(fluidState));
-	}
-
-	@Override
-	public boolean isSame(Fluid other) {
-		return other == ModContent.OIL.get() || other == ModContent.FLOWING_OIL.get();
 	}
 
 	@Override
@@ -138,49 +117,8 @@ public abstract class OilFluid extends FlowingFluid {
 	}
 
 	@Override
-	public boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, Fluid other, Direction direction) {
-		return direction == Direction.DOWN && !isSame(other);
-	}
-
-	@Override
-	protected float getExplosionResistance() {
-		return 100.0F;
-	}
-
-	@Override
-	public Optional<SoundEvent> getPickupSound() {
-		return Optional.of(SoundEvents.BUCKET_FILL);
-	}
-
-	/** The flowing variant ({@code alaindustrial:flowing_oil}) — carries the LEVEL property, never a source. */
-	public static class Flowing extends OilFluid {
-		@Override
-		protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> builder) {
-			super.createFluidStateDefinition(builder);
-			builder.add(LEVEL);
-		}
-
-		@Override
-		public int getAmount(FluidState fluidState) {
-			return fluidState.getValue(LEVEL);
-		}
-
-		@Override
-		public boolean isSource(FluidState fluidState) {
-			return false;
-		}
-	}
-
-	/** The source variant ({@code alaindustrial:oil}) — always full, the bucket-visible fluid. */
-	public static class Source extends OilFluid {
-		@Override
-		public int getAmount(FluidState fluidState) {
-			return 8;
-		}
-
-		@Override
-		public boolean isSource(FluidState fluidState) {
-			return true;
-		}
+	public boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, FluidState other,
+			Direction direction) {
+		return direction == Direction.DOWN && !other.is(this);
 	}
 }

@@ -15,7 +15,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.gui.screens.social.EntityPortraitWidget;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -78,8 +78,10 @@ public final class DashboardScreen extends Screen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(g, mouseX, mouseY, partialTick);
+	public void extractBackground(GuiGraphicsExtractor g) {
+		int mouseX = g.mouseX();
+		int mouseY = g.mouseY();
+		super.extractBackground(g);
 		PlayerModStats stats = PlayerStatsClientCache.current();
 		LocalPlayer player = Minecraft.getInstance().player;
 
@@ -113,9 +115,9 @@ public final class DashboardScreen extends Screen {
 		if (player != null) {
 			// Name now lives in the header; the avatar fills the whole frame.
 			int scale = (avatarY1 - avatarY0) / 3; // fills the frame at ~full-body height
-			InventoryScreen.extractEntityInInventoryFollowsMouse(g,
+			EntityPortraitWidget.extractEntityInInventoryFollowsMouse(g,
 					avatarX0 + 2, avatarY0 + 6, avatarX1 - 2, avatarY1 - 6,
-					scale, 0.0625F, mouseX, mouseY, player);
+					scale, 0.0625F, player);
 		}
 	}
 

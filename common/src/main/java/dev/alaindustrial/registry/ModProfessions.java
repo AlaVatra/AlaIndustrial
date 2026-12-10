@@ -19,8 +19,8 @@ import net.minecraft.world.item.trading.TradeSet;
 /**
  * Loader-neutral core of the Industrialist villager profession (MOD-062): the registry keys and the
  * profession record factory. Registration itself is loader-specific and lives outside common —
- * Fabric registers eagerly in {@code IndustrializationFabric#registerVillagerProfession()} (PoiHelper +
- * Registry.register), NeoForge via the two {@code DeferredRegister}s in {@code ModProfessionsNeoForge}
+ * Fabric registers eagerly in {@code IndustrializationFabric#registerVillagerProfession()} ({@code PoiTypes.register}
+ * + Registry.register), NeoForge via the two {@code DeferredRegister}s in {@code ModProfessionsNeoForge}
  * (built-in registries are frozen before NeoForge mod init, so nothing here may register eagerly —
  * ResourceKey constants are safe, they don't touch registries).
  *

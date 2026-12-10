@@ -15,7 +15,7 @@ import dev.alaindustrial.core.energy.FaceEnergyPort;
 // FabricEnergyPort / NeoForgeEnergyPort adapters and its own transaction system.
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -333,7 +333,7 @@ public abstract class EnergyBlockEntity extends BlockEntity implements EnergyPor
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider provider) {
 		return saveWithoutMetadata(provider);
 	}
 

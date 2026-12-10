@@ -2,6 +2,7 @@ package dev.alaindustrial.block;
 
 import com.mojang.serialization.MapCodec;
 import dev.alaindustrial.block.entity.FuelRodAssemblyBlockEntity;
+import dev.alaindustrial.compat.LineSounds;
 import dev.alaindustrial.compat.ServerDrops;
 import dev.alaindustrial.core.structure.RoomValidator;
 import dev.alaindustrial.registry.ModContent;
@@ -386,7 +387,7 @@ public class FuelRodAssemblyBlock extends BaseEntityBlock implements MachineHumP
 			if (!player.hasInfiniteMaterials()) {
 				stack.shrink(1);
 			}
-			level.playSound(null, pos, SoundEvents.METAL_PLACE, SoundSource.BLOCKS, 0.8f, 1.4f);
+			level.playSound(null, pos, LineSounds.metalPlace(), SoundSource.BLOCKS, 0.8f, 1.4f);
 			return InteractionResult.SUCCESS;
 		}
 		return InteractionResult.CONSUME;

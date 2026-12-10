@@ -82,8 +82,8 @@ public class ApiaryDroneStationScreen extends MachineScreen<ApiaryDroneStationMe
 	}
 
 	@Override
-	public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractContents(graphics, mouseX, mouseY, partialTick);
+	public void extractContents(GuiGraphicsExtractor graphics) {
+		super.extractContents(graphics);
 		for (int row = 0; row < ApiaryMapPoints.MAX; row++) {
 			ApiaryEntryStatus entry = this.menu.entryStatus(row);
 			if (entry == ApiaryEntryStatus.NONE) {

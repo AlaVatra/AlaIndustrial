@@ -18,7 +18,7 @@ public final class NeoForgeBlockExperience implements BlockExperience {
 
 	@Override
 	public void drop(ServerLevel level, BlockPos pos, BlockState state, ItemStack tool) {
-		state.spawnAfterBreak(level, pos, tool, false);
+		state.spawnAfterBreak(level, pos, tool, false, null);
 		int points = EnchantmentHelper.processBlockExperience(level, tool,
 				state.getExpDrop(level, pos, null, null, tool));
 		if (points > 0) {

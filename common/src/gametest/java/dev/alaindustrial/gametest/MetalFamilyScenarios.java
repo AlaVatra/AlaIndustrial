@@ -108,7 +108,7 @@ public final class MetalFamilyScenarios {
 		BlockPos abs = helper.absolutePos(RACK);
 		for (SlabType type : List.of(SlabType.BOTTOM, SlabType.DOUBLE)) {
 			helper.setBlock(RACK, block("tin_slab").defaultBlockState().setValue(SlabBlock.TYPE, type));
-			int count = Block.getDrops(level.getBlockState(abs), level, abs, null).stream()
+			int count = Block.getDrops(level.getBlockState(abs), level, abs, null, null, ItemStack.EMPTY).stream()
 					.mapToInt(ItemStack::getCount).sum();
 			int want = type == SlabType.DOUBLE ? 2 : 1;
 			helper.assertTrue(count == want, type + " tin slab drops " + count + ", want " + want);

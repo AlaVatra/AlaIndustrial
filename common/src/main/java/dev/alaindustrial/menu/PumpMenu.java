@@ -29,10 +29,10 @@ public class PumpMenu extends MachineMenu {
 		// 2×2 grid matching the pump.png texture (frame 176×166), aligned to the slot-recess borders:
 		//   top row (y=23)   = fill the tank:  full-bucket in → empty-bucket out
 		//   bottom row (y=47) = drain the tank: empty-bucket in → full-bucket out
-		addSlot(new Slot(machine, 0, 60, 23));   // FILL_INPUT  (top-left)
-		addSlot(new Slot(machine, 1, 98, 23));   // FILL_OUTPUT (top-right)
-		addSlot(new Slot(machine, 2, 98, 47));   // DRAIN_INPUT (bottom-right)
-		addSlot(new Slot(machine, 3, 60, 47));   // DRAIN_OUTPUT (bottom-left)
+		addSlot(new Slot(machine, 0, 60, 23, Slot.Section.INPUT));   // FILL_INPUT  (top-left)
+		addSlot(new Slot(machine, 1, 98, 23, Slot.Section.RESULT));   // FILL_OUTPUT (top-right)
+		addSlot(new Slot(machine, 2, 98, 47, Slot.Section.INPUT));   // DRAIN_INPUT (bottom-right)
+		addSlot(new Slot(machine, 3, 60, 47, Slot.Section.RESULT));   // DRAIN_OUTPUT (bottom-left)
 	}
 
 	/** Tank fill permille (0..1000) — sync channel 4. */

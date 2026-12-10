@@ -124,7 +124,7 @@ public final class PouchScenarios {
 	private static Slot pouchSlot(ItemStack pouch) {
 		SimpleContainer container = new SimpleContainer(1);
 		container.setItem(0, pouch);
-		return new Slot(container, 0, 0, 0);
+		return new Slot(container, 0, 0, 0, Slot.Section.INVENTORY);
 	}
 
 	private static BatteryBoxBlockEntity placeBox(GameTestHelper helper) {

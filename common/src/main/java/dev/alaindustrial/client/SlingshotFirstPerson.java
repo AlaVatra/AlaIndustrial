@@ -129,10 +129,10 @@ public final class SlingshotFirstPerson {
 		Identifier skin = player.getSkin().body().texturePath();
 		if (arm == HumanoidArm.RIGHT) {
 			boolean sleeve = player.isModelPartShown(PlayerModelPart.RIGHT_SLEEVE);
-			renderer.renderRightHand(pose, collector, light, skin, sleeve);
+			renderer.submitRightHand(pose, collector, light, skin, sleeve);
 		} else {
 			boolean sleeve = player.isModelPartShown(PlayerModelPart.LEFT_SLEEVE);
-			renderer.renderLeftHand(pose, collector, light, skin, sleeve);
+			renderer.submitLeftHand(pose, collector, light, skin, sleeve);
 		}
 		pose.popPose();
 	}

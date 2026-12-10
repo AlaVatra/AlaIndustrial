@@ -3,7 +3,9 @@ package dev.alaindustrial.loot;
 import com.mojang.serialization.MapCodec;
 import dev.alaindustrial.Config;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import org.jspecify.annotations.Nullable;
 
 /**
  * MOD-942: a no-argument loot condition that passes only when {@link Config#structureLootEnabled} is
@@ -26,6 +28,17 @@ public final class StructureLootEnabledCondition implements LootItemCondition {
 	@Override
 	public MapCodec<? extends LootItemCondition> codec() {
 		return MAP_CODEC;
+	}
+
+	/** Never constant: the config flag is read when the table rolls, so loot validation must not fold it. */
+	@Override
+	public @Nullable Boolean constantValue(LootItemCondition.ConstantConditionEvaluationContext context) {
+		return null;
+	}
+
+	/** Reads no loot-context parameter, so there is nothing to validate. */
+	@Override
+	public void validate(ValidationContext context) {
 	}
 
 	@Override

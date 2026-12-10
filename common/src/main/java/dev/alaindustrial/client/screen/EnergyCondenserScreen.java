@@ -7,7 +7,6 @@ import java.util.List;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 
 /**
@@ -95,7 +94,7 @@ public class EnergyCondenserScreen extends MachineScreen<EnergyCondenserMenu> {
 		blitStaticFrame(graphics);
 
 		int tier = this.menu.currentTier();
-		int progress = Mth.clamp(this.menu.nextTierPermille(), 0, 1000);
+		int progress = Math.clamp(this.menu.nextTierPermille(), 0, 1000);
 		drawArc(graphics, progress, tier);
 		drawPips(graphics, tier);
 

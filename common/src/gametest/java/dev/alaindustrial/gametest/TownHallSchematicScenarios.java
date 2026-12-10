@@ -101,7 +101,7 @@ public final class TownHallSchematicScenarios {
 
 	/** Places template {@code id} at {@code origin} as a town shows it: jigsaws turned, no structure blocks. */
 	private static void placeTemplate(ServerLevel level, Identifier id, BlockPos origin) {
-		StructureTemplate template = LineStructures.templates(level).getOrCreate(id);
+		StructureTemplate template = LineStructures.template(LineStructures.templates(level), id);
 		StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(Rotation.NONE)
 				.addProcessor(JigsawReplacementProcessor.INSTANCE).addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK);
 		template.placeInWorld(level, origin, origin, settings, RandomSource.create(857L),

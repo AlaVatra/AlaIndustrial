@@ -2,7 +2,7 @@ package dev.alaindustrial.client.skill;
 
 import dev.alaindustrial.Industrialization;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 
 /**
@@ -60,7 +60,7 @@ public final class SkillTexture {
 
 	/** Straight blit of one atlas region. */
 	public static void piece(GuiGraphicsExtractor g, int u, int v, int w, int h, int x, int y) {
-		g.blit(RenderPipelines.GUI_TEXTURED, ATLAS, x, y, (float) u, (float) v, w, h, SIZE, SIZE);
+		g.blit(GuiPipeline.TEXTURED, ATLAS, x, y, (float) u, (float) v, w, h, SIZE, SIZE);
 	}
 
 	/** Blit one atlas region scaled into a target rectangle. */
@@ -73,7 +73,7 @@ public final class SkillTexture {
 		//   blit(pipeline, id, x, y, float u, float v, w, h, regionW, regionH, texW, texH)
 		// Getting it wrong is silent — every parameter here is a number and int widens to float, so a
 		// swapped pair compiles cleanly and simply draws the wrong part of the atlas.
-		g.blit(RenderPipelines.GUI_TEXTURED, ATLAS, x, y, (float) u, (float) v, w, h, su, sv, SIZE, SIZE);
+		g.blit(GuiPipeline.TEXTURED, ATLAS, x, y, (float) u, (float) v, w, h, su, sv, SIZE, SIZE);
 	}
 
 	/**

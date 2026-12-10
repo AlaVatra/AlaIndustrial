@@ -11,9 +11,10 @@ import net.minecraft.world.level.chunk.ChunkAccess;
  * there (the two lines' gametest worlds are generated differently). The signature of {@link #fill} is the
  * same on both lines; the body is this line's.
  *
- * <p><b>This twin: Minecraft 26.3</b>, where {@code ChunkAccess.fillBiomesFromNoise} takes only a
- * {@code BiomeResolver}, whose one abstract method is {@code getNoiseBiome(int, int, int)} (verified by
- * javap of the 26.3 {@code minecraft-merged.jar}).
+ * <p><b>This twin: Minecraft 26.4</b>, where {@code ChunkAccess.fillBiomesFromNoise} is gone and the chunk is
+ * painted by {@code fillBiomes(BiomeResolver)}, the call vanilla {@code FillBiomeCommand} makes; the resolver's one
+ * abstract method is {@code getBiome(int, int, int)} (verified against the 26.4 sources). A constant resolver
+ * ignores the coordinates, so the result is the 26.3 one.
  */
 public final class SiteBiome {
 
@@ -21,7 +22,7 @@ public final class SiteBiome {
 
 	/** Every biome cell of {@code chunk} becomes {@code biome}; the chunk is marked for saving. */
 	public static void fill(ServerLevel level, ChunkAccess chunk, Holder<Biome> biome) {
-		chunk.fillBiomesFromNoise((x, y, z) -> biome);
+		chunk.fillBiomes((x, y, z) -> biome);
 		chunk.markUnsaved();
 	}
 }

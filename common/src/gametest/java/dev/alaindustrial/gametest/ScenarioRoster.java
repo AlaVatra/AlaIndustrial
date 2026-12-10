@@ -313,7 +313,8 @@ public final class ScenarioRoster {
 			WorldgenInjectionScenarios.Roster.ENTRIES,
 			WornComponentCueScenarios.Roster.ENTRIES,
 			ThermoelectricGeneratorScenarios.Roster.ENTRIES,
-			ThermoelectricRowScenarios.Roster.ENTRIES);
+			ThermoelectricRowScenarios.Roster.ENTRIES,
+			FluidBreathingScenarios.Roster.ENTRIES);
 
 	/** Every entry, in declaration order. */
 	public static final List<RosterEntry> ALL = flatten(PARTS);

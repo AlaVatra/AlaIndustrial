@@ -108,7 +108,9 @@ public class ItemFilterMenu extends AbstractContainerMenu {
 	}
 
 	private void addPlayerSlot(Inventory inventory, int index, int x, int y) {
-		addSlot(index == lockedSlot ? new LockedSlot(inventory, index, x, y) : new Slot(inventory, index, x, y));
+		Slot.Section section = index < 9 ? Slot.Section.HOTBAR : Slot.Section.INVENTORY;
+		addSlot(index == lockedSlot ? new LockedSlot(inventory, index, x, y, section)
+				: new Slot(inventory, index, x, y, section));
 	}
 
 	/**
@@ -320,8 +322,8 @@ public class ItemFilterMenu extends AbstractContainerMenu {
 
 	/** The edited filter's own inventory slot: shown, but it cannot be taken, replaced or swapped away. */
 	public static final class LockedSlot extends Slot {
-		LockedSlot(Container container, int index, int x, int y) {
-			super(container, index, x, y);
+		LockedSlot(Container container, int index, int x, int y, Slot.Section section) {
+			super(container, index, x, y, section);
 		}
 
 		@Override
@@ -338,7 +340,7 @@ public class ItemFilterMenu extends AbstractContainerMenu {
 	/** A sample cell: shows a copy, never holds an item. */
 	public static final class CellSlot extends Slot {
 		CellSlot(Container cells, int index, int x, int y) {
-			super(cells, index, x, y);
+			super(cells, index, x, y, Slot.Section.CONTAINER);
 		}
 
 		@Override
@@ -355,7 +357,7 @@ public class ItemFilterMenu extends AbstractContainerMenu {
 	/** The synced copy of the filter stack: never drawn, never clicked, never a shift-click target. */
 	private static final class HiddenSlot extends Slot {
 		HiddenSlot(Container proxy) {
-			super(proxy, 0, -1000, -1000);
+			super(proxy, 0, -1000, -1000, Slot.Section.CONTAINER);
 		}
 
 		@Override

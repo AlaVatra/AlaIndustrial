@@ -10,7 +10,7 @@ import dev.alaindustrial.core.environment.GeneratorConfig;
 import dev.alaindustrial.registry.ModContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -201,7 +201,7 @@ public class PiezoPlateBlockEntity extends EnergyBlockEntity implements SharedSt
 	// --- client sync -------------------------------------------------------------------------------
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider provider) {
 		CompoundTag tag = super.getUpdateTag(provider);
 		tag.putInt("GroupStatus", viewStatus.ordinal());
 		tag.putInt("GroupSize", viewSize);

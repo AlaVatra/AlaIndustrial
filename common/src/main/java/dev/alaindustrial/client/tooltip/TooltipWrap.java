@@ -60,7 +60,7 @@ public final class TooltipWrap {
 		}
 		List<Style> styles = new ArrayList<>();
 		StringBuilder text = new StringBuilder();
-		line.visit((style, piece) -> {
+		line.visitUnbounded((style, piece) -> {
 			text.append(piece);
 			for (int i = 0; i < piece.length(); i++) {
 				styles.add(style);

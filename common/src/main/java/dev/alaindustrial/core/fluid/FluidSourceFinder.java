@@ -5,7 +5,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.material.FlowingFluid;
 
 /**
  * Breadth-first search for the closest fluid <em>source</em> block connected to a start position.
@@ -116,15 +115,14 @@ public final class FluidSourceFinder {
 	}
 
 	/**
-	 * Helper to check if two fluids share the same source type.
+	 * Helper to check if two fluids share the same source type — the same fluid since Minecraft 26.4, where
+	 * flowing is a state of the one fluid.
 	 *
 	 * @param a first fluid to compare
 	 * @param b second fluid to compare
 	 * @return true if both fluids share the same source type
 	 */
 	private static boolean isSameFluid(Fluid a, Fluid b) {
-		Fluid aSource = (a instanceof FlowingFluid flowing) ? flowing.getSource() : a;
-		Fluid bSource = (b instanceof FlowingFluid flowing) ? flowing.getSource() : b;
-		return aSource == bSource;
+		return a == b;
 	}
 }

@@ -1,5 +1,6 @@
 package dev.alaindustrial.worldgen.town;
 
+import dev.alaindustrial.compat.LineStructures;
 import dev.alaindustrial.settlement.SettlementTerritory;
 import java.util.List;
 import java.util.Optional;
@@ -44,6 +45,6 @@ public final class TownFootprint {
 	public static Optional<SettlementTerritory.Area> at(ServerLevel level, BlockPos pos) {
 		StructureStart start = level.structureManager().getStructureWithPieceAt(pos,
 				holder -> holder.value() instanceof AlaTownStructure);
-		return start.isValid() ? of(start.getPieces()) : Optional.empty();
+		return LineStructures.isValid(start) ? of(start.getPieces()) : Optional.empty();
 	}
 }

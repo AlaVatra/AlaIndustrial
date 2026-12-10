@@ -122,7 +122,9 @@ public class MagnetMenu extends AbstractContainerMenu {
 	}
 
 	private void addPlayerSlot(Inventory inventory, int index, int x, int y) {
-		addSlot(index == magnetSlot ? new LockedSlot(inventory, index, x, y) : new Slot(inventory, index, x, y));
+		Slot.Section section = index < 9 ? Slot.Section.HOTBAR : Slot.Section.INVENTORY;
+		addSlot(index == magnetSlot ? new LockedSlot(inventory, index, x, y, section)
+				: new Slot(inventory, index, x, y, section));
 	}
 
 	/**
@@ -327,7 +329,7 @@ public class MagnetMenu extends AbstractContainerMenu {
 		private final MagnetMenu menu;
 
 		ModuleSlot(MagnetMenu menu, int index, int x, int y) {
-			super(menu.modules, index, x, y);
+			super(menu.modules, index, x, y, Slot.Section.CONTAINER);
 			this.menu = menu;
 		}
 
@@ -362,8 +364,8 @@ public class MagnetMenu extends AbstractContainerMenu {
 
 	/** The magnet's own inventory slot: shown, but it cannot be taken, replaced or swapped away. */
 	public static final class LockedSlot extends Slot {
-		LockedSlot(Container container, int index, int x, int y) {
-			super(container, index, x, y);
+		LockedSlot(Container container, int index, int x, int y, Slot.Section section) {
+			super(container, index, x, y, section);
 		}
 
 		@Override
@@ -382,7 +384,7 @@ public class MagnetMenu extends AbstractContainerMenu {
 		private final MagnetMenu menu;
 
 		CellSlot(MagnetMenu menu, Container cells, int index, int x, int y) {
-			super(cells, index, x, y);
+			super(cells, index, x, y, Slot.Section.CONTAINER);
 			this.menu = menu;
 		}
 

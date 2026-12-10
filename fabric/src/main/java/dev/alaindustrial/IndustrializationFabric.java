@@ -77,6 +77,7 @@ public class IndustrializationFabric implements ModInitializer {
 		registerDataComponents();
 		registerParticles();
 		registerLootConditions();
+		registerDispenseBehaviorTypes();
 		registerContent();
 		registerEffects();
 		registerSounds();
@@ -89,7 +90,7 @@ public class IndustrializationFabric implements ModInitializer {
 		registerServerLifecycle();
 		registerGameplayHooks();
 		registerCommands();
-		// MOD-962: the one-off setup calls (dispenser behaviours, ...), the list NeoForge replays in its common setup.
+		// MOD-962: the one-off setup calls, the list NeoForge replays in its common setup (empty on 26.4).
 		for (CommonSetup.Step step : CommonSetup.STEPS) {
 			step.run().run();
 		}
@@ -197,6 +198,20 @@ public class IndustrializationFabric implements ModInitializer {
 	}
 
 	/**
+	 * Registers every shared dispense behaviour type (MOD-1059). Must run before the first data load: the mod's
+	 * {@code dispense_behavior} lists name these types, and an unknown type fails the list. NeoForge replays the
+	 * same list through a {@code DeferredRegister} ({@code ModDispenseBehaviorsNeoForge}).
+	 */
+	private void registerDispenseBehaviorTypes() {
+		for (dev.alaindustrial.registry.ModDispenseBehaviors.Entry entry
+				: dev.alaindustrial.registry.ModDispenseBehaviors.TYPES) {
+			net.minecraft.core.Registry.register(
+					net.minecraft.core.registries.BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE, entry.id(),
+					entry.codec().get());
+		}
+	}
+
+	/**
 	 * Eagerly registers all content (blocks, block entities, menus, entities, items, recipes,
 	 * criteria, worldgen) plus the item-side fluid/energy capabilities that need the items to exist.
 	 */
@@ -255,19 +270,23 @@ public class IndustrializationFabric implements ModInitializer {
 	}
 
 	/**
-	 * Registers the Industrialist POI + profession (MOD-062). PoiHelper both registers the PoiType
-	 * and fills the internal blockstate→POI map the acquisition system queries (a bare
-	 * Registry.register would leave that map empty — verified 26.2). The profession record itself is
+	 * Registers the Industrialist POI + profession (MOD-062). Vanilla's {@code PoiTypes.register} both
+	 * registers the PoiType and fills the internal blockstate→POI map the acquisition system queries (a bare
+	 * Registry.register would leave that map empty — verified 26.2). It is private in vanilla; Fabric removed
+	 * its {@code PoiHelper} wrapper in 26.4 and opens the vanilla method instead (fabric-transitive-access-wideners-v1,
+	 * {@code transitive-accessible method net/minecraft/world/entity/ai/village/poi/PoiTypes register}). The
+	 * profession record itself is
 	 * loader-neutral ({@link dev.alaindustrial.registry.ModProfessions#createIndustrialist()}), and so is its
 	 * job-site block ({@link dev.alaindustrial.registry.ModProfessions#POI_BLOCK}), read back from the registry.
 	 */
 	private void registerVillagerProfession() {
-		net.fabricmc.fabric.api.object.builder.v1.world.poi.PoiHelper.register(
-				dev.alaindustrial.registry.ModProfessions.INDUSTRIALIST_POI.identifier(),
+		net.minecraft.world.level.block.Block poiBlock = BuiltInRegistries.BLOCK.getOptional(Industrialization.id(
+				dev.alaindustrial.registry.ModProfessions.POI_BLOCK.id())).orElseThrow();
+		net.minecraft.world.entity.ai.village.poi.PoiTypes.register(
+				dev.alaindustrial.registry.ModProfessions.INDUSTRIALIST_POI,
+				com.google.common.collect.ImmutableSet.copyOf(poiBlock.getStateDefinition().getPossibleStates()),
 				dev.alaindustrial.registry.ModProfessions.POI_MAX_TICKETS,
-				dev.alaindustrial.registry.ModProfessions.POI_VALID_RANGE,
-				BuiltInRegistries.BLOCK.getOptional(Industrialization.id(
-						dev.alaindustrial.registry.ModProfessions.POI_BLOCK.id())).orElseThrow());
+				dev.alaindustrial.registry.ModProfessions.POI_VALID_RANGE);
 		Registry.register(
 				net.minecraft.core.registries.BuiltInRegistries.VILLAGER_PROFESSION,
 				dev.alaindustrial.registry.ModProfessions.INDUSTRIALIST,

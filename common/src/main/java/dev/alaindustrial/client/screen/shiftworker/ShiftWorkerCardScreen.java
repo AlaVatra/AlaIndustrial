@@ -17,8 +17,9 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.gui.screens.social.EntityPortraitWidget;
 import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
 import org.jspecify.annotations.Nullable;
@@ -331,8 +332,10 @@ public final class ShiftWorkerCardScreen extends Screen {
 	// ── drawing ─────────────────────────────────────────────────────────────────────────────────
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(g, mouseX, mouseY, partialTick);
+	public void extractBackground(GuiGraphicsExtractor g) {
+		int mouseX = g.mouseX();
+		int mouseY = g.mouseY();
+		super.extractBackground(g);
 		int panelW = Math.min(this.width - 24, PANEL_W);
 		GuiStyle.panel(g, panelX, panelY, panelW, panelH);
 		g.fill(panelX + 1, panelY + 1, panelX + panelW - 1, panelY + HEADER, GuiStyle.HEADER_BAR);
@@ -376,10 +379,18 @@ public final class ShiftWorkerCardScreen extends Screen {
 		LivingEntity body = body();
 		boolean alive = card.alive();
 		if (body != null) {
-			int lookX = alive ? mouseX : (x0 + x1) / 2;
-			int lookY = alive ? mouseY : y0 + (y1 - y0) / 3;
-			InventoryScreen.extractEntityInInventoryFollowsMouse(g, x0 + 2, y0 + 4, x1 - 2, y1 - 4,
-					(y1 - y0) / 3, 0.0625F, lookX, lookY, body);
+			int size = (y1 - y0) / 3;
+			if (alive) {
+				EntityPortraitWidget.extractEntityInInventoryFollowsMouse(g, x0 + 2, y0 + 4, x1 - 2, y1 - 4,
+						size, 0.0625F, body);
+			} else {
+				// Since 26.4 the portrait follows the frame's own mouse; a zero rotation scale keeps the dead
+				// worker looking straight ahead instead.
+				EntityRenderState still = this.minecraft.getEntityRenderDispatcher().getRenderer(body)
+						.createRenderState(body, 1.0F);
+				EntityPortraitWidget.extractEntityInInventoryFollowsMouse(g, x0 + 2, y0 + 4, x1 - 2, y1 - 4,
+						size, 0.0625F, 0.0F, still);
+			}
 		}
 		g.nextStratum();
 		if (!alive) {

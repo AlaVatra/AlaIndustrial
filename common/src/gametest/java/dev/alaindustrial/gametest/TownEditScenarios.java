@@ -130,8 +130,8 @@ public final class TownEditScenarios {
 		try {
 			StructureBlockEntity.saveStructure(level, copy, corner, block.getStructureSize(), true, "gametest", false,
 					List.of());
-			StructureTemplate original = templates.getOrCreate(slot.template());
-			StructureTemplate saved = templates.getOrCreate(copy);
+			StructureTemplate original = LineStructures.template(templates, slot.template());
+			StructureTemplate saved = LineStructures.template(templates, copy);
 			if (!saved.getSize().equals(original.getSize())) {
 				helper.fail("saved size " + saved.getSize() + " differs from the template's " + original.getSize());
 				return;
@@ -182,7 +182,7 @@ public final class TownEditScenarios {
 		}
 		Identifier stand = TownEditBench.intact("plains", "town_hall");
 		List<TownEditBench.Slot> slots = TownEditBench.planCandidate(templates, "plains", "town_hall", stand);
-		StructureTemplate ruin = templates.getOrCreate(TownEditBench.ruin("plains", "town_hall"));
+		StructureTemplate ruin = LineStructures.template(templates, TownEditBench.ruin("plains", "town_hall"));
 		if (slots.size() != 2) {
 			helper.fail("the candidate bench has " + slots.size() + " slots, not the ruin and the candidate");
 			return;
@@ -212,7 +212,7 @@ public final class TownEditScenarios {
 		StructureTemplateManager templates = LineStructures.templates(level);
 		Identifier intact = TownEditBench.intact("plains", "town_hall");
 		List<TownEditBench.Slot> slots = TownEditBench.planIntact(templates, "plains", "town_hall", false);
-		StructureTemplate ruin = templates.getOrCreate(TownEditBench.ruin("plains", "town_hall"));
+		StructureTemplate ruin = LineStructures.template(templates, TownEditBench.ruin("plains", "town_hall"));
 		if (slots.size() != 1 || !slots.getFirst().template().equals(intact)
 				|| !slots.getFirst().saveAs().equals(intact) || slots.getFirst().mode() != StructureMode.SAVE) {
 			helper.fail("the intact bench is " + slots + ", not one SAVE slot of " + intact);
@@ -237,8 +237,8 @@ public final class TownEditScenarios {
 		Identifier copy = Identifier.fromNamespaceAndPath("alaindustrial_gametest", "town_edit_intact_round_trip");
 		try {
 			StructureBlockEntity.saveStructure(level, copy, corner, size, true, "gametest", false, List.of());
-			StructureTemplate original = templates.getOrCreate(intact);
-			StructureTemplate saved = templates.getOrCreate(copy);
+			StructureTemplate original = LineStructures.template(templates, intact);
+			StructureTemplate saved = LineStructures.template(templates, copy);
 			Set<Block> kinds = new HashSet<>();
 			BlockPos.betweenClosed(corner, corner.offset(size).offset(-1, -1, -1))
 					.forEach(pos -> kinds.add(level.getBlockState(pos).getBlock()));

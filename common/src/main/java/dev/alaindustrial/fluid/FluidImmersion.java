@@ -2,6 +2,7 @@ package dev.alaindustrial.fluid;
 
 import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.registry.ModContent;
+import java.util.Locale;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
@@ -196,6 +197,21 @@ public enum FluidImmersion {
 			}
 		}
 		return null;
+	}
+
+	/**
+	 * Whether the mod's fluid with this registry path drowns an entity whose eyes are in it — the
+	 * {@link #drowns()} of its profile, read by id for a loader that states drowning as a property of the
+	 * fluid before the fluid exists (NeoForge's {@code canDrown}, MOD-1059). {@code false} for a fluid with
+	 * no profile.
+	 */
+	public static boolean drowns(String fluidId) {
+		for (FluidImmersion profile : values()) {
+			if (profile.name().toLowerCase(Locale.ROOT).equals(fluidId)) {
+				return profile.drowns;
+			}
+		}
+		return false;
 	}
 
 	/** Whether this fluid is one the mod gives immersion physics to. */

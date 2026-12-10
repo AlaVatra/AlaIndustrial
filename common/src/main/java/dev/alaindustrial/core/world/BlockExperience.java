@@ -20,7 +20,7 @@ public interface BlockExperience {
 	void drop(ServerLevel level, BlockPos pos, BlockState state, ItemStack tool);
 
 	/** The vanilla path: {@code spawnAfterBreak} with its experience. */
-	BlockExperience VANILLA = (level, pos, state, tool) -> state.spawnAfterBreak(level, pos, tool, true);
+	BlockExperience VANILLA = (level, pos, state, tool) -> state.spawnAfterBreak(level, pos, tool, true, null);
 
 	BlockExperience[] INSTANCE = {VANILLA};
 

@@ -5,7 +5,7 @@ import dev.alaindustrial.block.entity.ThermalCentrifugeStatus;
 import dev.alaindustrial.menu.ThermalCentrifugeMenu;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -64,7 +64,7 @@ public class ThermalCentrifugeScreen extends ProgressMachineScreen<ThermalCentri
 			return;
 		}
 		// Fills bottom-up, so both the source V and the destination Y walk up together with the fill.
-		graphics.blit(RenderPipelines.GUI_TEXTURED, texture(),
+		graphics.blit(GuiPipeline.TEXTURED, texture(),
 				leftPos + SPIN_X, topPos + SPIN_BOTTOM - filled,
 				SPIN_U, (float) (SPIN_V + SPIN_H - filled), SPIN_W, filled, TEX_SIZE, TEX_SIZE);
 	}
@@ -81,8 +81,8 @@ public class ThermalCentrifugeScreen extends ProgressMachineScreen<ThermalCentri
 	}
 
 	@Override
-	public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractContents(graphics, mouseX, mouseY, partialTick);
+	public void extractContents(GuiGraphicsExtractor graphics) {
+		super.extractContents(graphics);
 		ThermalCentrifugeStatus status = menu.getStatus();
 		if (!status.isBlocking()) {
 			return;

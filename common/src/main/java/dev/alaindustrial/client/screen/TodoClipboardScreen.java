@@ -59,12 +59,13 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -402,7 +403,7 @@ public class TodoClipboardScreen extends AbstractContainerScreen<TodoClipboardMe
 			if (index == list.size() && roomForAnother()) {
 				if (!carried.isEmpty()) {
 					send(Edit.addItem(idOf(carried), carried.getCount()));
-				} else if (field != null && field.visible) {
+				} else if (field != null && field.isVisible()) {
 					backToNote();
 					setMode(Mode.SEARCH);
 					focusField();
@@ -417,7 +418,7 @@ public class TodoClipboardScreen extends AbstractContainerScreen<TodoClipboardMe
 			send(Edit.remove(index));
 		} else if (localX >= ICON_X && localX < ICON_X + 16 && !carried.isEmpty()) {
 			send(Edit.setItem(index, idOf(carried), carried.getCount()));
-		} else if (field != null && field.visible && localX >= ICON_X && localX < REMOVE_X) {
+		} else if (field != null && field.isVisible() && localX >= ICON_X && localX < REMOVE_X) {
 			backToNote();
 			editing = index;
 			setMode(entry.isNote() ? Mode.NOTE : Mode.COUNT);
@@ -526,11 +527,13 @@ public class TodoClipboardScreen extends AbstractContainerScreen<TodoClipboardMe
 	// ── drawing ──────────────────────────────────────────────────────────────────────────────────────────
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(graphics, mouseX, mouseY, partialTick);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		super.extractBackground(graphics);
 		int x = this.leftPos;
 		int y = this.topPos;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, this.imageWidth, this.imageHeight, TEX_SIZE,
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, this.imageWidth, this.imageHeight, TEX_SIZE,
 				TEX_SIZE);
 		if (canEdit()) {
 			int left = x + FIELD_WELL_X;
@@ -546,10 +549,10 @@ public class TodoClipboardScreen extends AbstractContainerScreen<TodoClipboardMe
 			}
 			int bx = x + control.x;
 			int by = y + CONTROLS_Y;
-			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, bx - 1, by - 1, PLATE_U, PLATE_V, PLATE, PLATE,
+			graphics.blit(GuiPipeline.TEXTURED, TEXTURE, bx - 1, by - 1, PLATE_U, PLATE_V, PLATE, PLATE,
 					TEX_SIZE, TEX_SIZE);
 			int v = control == Control.ACCESS ? ACCESS_ROW_V : ICON_ROW_V;
-			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, bx + 2, by + 2, iconU(control), v, ICON, ICON,
+			graphics.blit(GuiPipeline.TEXTURED, TEXTURE, bx + 2, by + 2, iconU(control), v, ICON, ICON,
 					TEX_SIZE, TEX_SIZE);
 			if (!enabled(control)) {
 				graphics.fill(bx, by, bx + BUTTON, by + BUTTON, BUTTON_VEIL);
@@ -560,8 +563,10 @@ public class TodoClipboardScreen extends AbstractContainerScreen<TodoClipboardMe
 	}
 
 	@Override
-	public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractContents(graphics, mouseX, mouseY, partialTick);
+	public void extractContents(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		super.extractContents(graphics);
 		int x = this.leftPos;
 		int y = this.topPos;
 		if (mode == Mode.SEARCH) {
@@ -613,8 +618,8 @@ public class TodoClipboardScreen extends AbstractContainerScreen<TodoClipboardMe
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-		super.extractLabels(graphics, mouseX, mouseY);
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
+		super.extractLabels(graphics);
 		TodoClipboardSnapshotPayload shown = this.menu.snapshot();
 		if (shown != null && !shown.canEdit()) {
 			drawRights(graphics, shown.canTick() ? "tick_only" : "read_only");
@@ -661,10 +666,27 @@ public class TodoClipboardScreen extends AbstractContainerScreen<TodoClipboardMe
 
 	// ── help on hover ────────────────────────────────────────────────────────────────────────────────────
 
+	/** The slots as widgets whose tooltips wait for {@link #extractTooltip}, so this screen's own come first. */
+	private List<OverlaySlotWidget> slotWidgets = List.of();
+
 	@Override
-	protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-		super.extractTooltip(graphics, mouseX, mouseY);
-		if (this.hoveredSlot != null && this.hoveredSlot.hasItem() || mode == Mode.SEARCH && rowAt(mouseX,
+	protected void updateSlotWidgets() {
+		this.slotWidgets = OverlaySlotWidget.build(this.menu.slots, slot -> true, this.minecraft, this.imageWidth,
+				this.leftPos, this.topPos, OverlaySlotWidget.NEVER_COVERED);
+		setSlotWidgets(List.<SlotWidget>copyOf(this.slotWidgets));
+	}
+
+	/** The frame, then this screen's tooltips in their own order (26.4 no longer has a tooltip hook). */
+	@Override
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
+		extractTooltip(graphics, graphics.mouseX(), graphics.mouseY());
+	}
+
+	private void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+		OverlaySlotWidget.extractTooltips(slotWidgets, graphics);
+		SlotWidget hovered = getHoveredSlot();
+		if (hovered != null && hovered.slot().hasItem() || mode == Mode.SEARCH && rowAt(mouseX,
 				mouseY) >= 0) {
 			return;
 		}

@@ -1,6 +1,7 @@
 package dev.alaindustrial.client.render;
 
 import com.google.gson.Gson;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -11,7 +12,7 @@ import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPassLayout;
 import com.mojang.renderpearl.api.pipeline.ShaderType;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import dev.alaindustrial.Industrialization;
@@ -27,15 +28,16 @@ import java.util.Optional;
 import java.util.OptionalDouble;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.builders.UVPair;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.StagedVertexBuffer;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.GuiRenderPipelineVariant;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -84,8 +86,17 @@ public final class RootInspectionRenderer {
 	private static final float ROOT_GAIN = 1.9f;
 	private RootInspectionRenderer() { }
 
+	/**
+	 * The private target's colour and depth formats. 26.4 moved the attachment formats from the pipeline's colour
+	 * target onto the render pass layout; the target is created in exactly these formats, the main target's own
+	 * ({@code MainTarget}: RGBA8_UNORM + D32_FLOAT), and the composite onto the main target is a colour-only pass.
+	 */
+	private static final RenderPassLayout TARGET_LAYOUT = RenderPassLayouts.COLOR_DEPTH;
+	private static final RenderPassLayout MAIN_COLOR_LAYOUT = RenderPassLayouts.COLOR_ONLY;
+
 	private static RenderPipeline geometryPipeline(String name, boolean blend, boolean depthWrite) {
-		RenderPipeline source = RenderPipelines.GUI_TEXTURED;
+		// Vanilla's textured GUI pipeline (26.3: RenderPipelines.GUI_TEXTURED) — its shaders and bindings are borrowed.
+		RenderPipeline source = RenderPipelines.gui(new RenderPipelines.GuiParameters(GuiRenderPipelineVariant.TEXTURED));
 		var builder = RenderPipeline.builder().withLocation(Industrialization.id("pipeline/root_inspect_" + name))
 				.withVertexShader(source.getShaders().get(ShaderType.VERTEX))
 				.withFragmentShader(source.getShaders().get(ShaderType.FRAGMENT))
@@ -93,19 +104,9 @@ public final class RootInspectionRenderer {
 				.withPrimitiveTopology(PrimitiveTopology.TRIANGLES).withCull(true)
 				.withDepthStencilState(new DepthStencilState(DepthStencilState.DEFAULT.depthTest(), depthWrite))
 				.withColorTargetState(new ColorTargetState(blend ? Optional.of(BlendFunction.TRANSLUCENT) : Optional.empty(),
-						sourceColorFormat(source), ColorTargetState.WRITE_ALL));
+						ColorTargetState.WRITE_ALL));
 		source.getBindGroupLayouts().forEach(builder::withBindGroupLayout);
 		return builder.build();
-	}
-
-	/**
-	 * The colour format the borrowed pipeline writes. 26.3 replaced {@code getColorTargetState()} with
-	 * a list of up to eight attachments; this renderer borrows a single-target vanilla pipeline, so the
-	 * first entry is the one it copied before.
-	 */
-	private static GpuFormat sourceColorFormat(RenderPipeline source) {
-		ColorTargetState state = source.getColorTargetStates().getFirst();
-		return state == null ? ColorTargetState.DEFAULT.format() : state.format();
 	}
 
 	private static RenderPipeline compositePipeline() {
@@ -135,12 +136,12 @@ public final class RootInspectionRenderer {
 		if (vertices == null) vertices = new StagedVertexBuffer(() -> "Ala root inspection", 65536);
 		// 26.3 names both attachment formats instead of taking a "useDepth" flag; D32_FLOAT is exactly
 		// what the old flag created (26.2 RenderTarget#resize bytecode).
-		if (target == null) target = new TextureTarget("Ala root inspection", main.width, main.height, main.getColorTexture().getFormat(), GpuFormat.D32_FLOAT);
+		if (target == null) target = new TextureTarget("Ala root inspection", main.width, main.height, GpuFormat.RGBA8_UNORM, GpuFormat.D32_FLOAT);
 		else if (target.width != main.width || target.height != main.height) target.resize(main.width, main.height);
 		// 26.2 uses reversed depth (GREATER_THAN_OR_EQUAL), so the empty target is cleared to zero.
 		// The clear IS the dim: everything the inspection does not draw composites as this wash, so
 		// the world behind it survives at (100 - rootInspectionDim) percent.
-		float dim = Mth.clamp(AlaClientConfig.rootInspectionDim, 10, 95) / 100f * frame.opacity();
+		float dim = Math.clamp(AlaClientConfig.rootInspectionDim, 10, 95) / 100f * frame.opacity();
 		RenderSystem.getDevice().createCommandEncoder().clearColorAndDepthTextures(
 				target.getColorTexture(), new Vector4f(0, 0, 0, dim), target.getDepthTexture(), 0);
 		Map<Identifier, StagedVertexBuffer.Draw> roots = new LinkedHashMap<>();
@@ -173,8 +174,9 @@ public final class RootInspectionRenderer {
 					new Vector4f(ROOT_GAIN * frame.opacity(), ROOT_GAIN * frame.opacity(),
 							ROOT_GAIN * frame.opacity(), frame.opacity()));
 			drawBatches(shells, SHELL, camera, new Vector4f(1));
-			try (var pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Ala root composite", main.getColorTextureView(), Optional.empty())) {
-				pass.setPipeline(RenderSystem.getCompiledPipeline(COMPOSITE));
+			try (var pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Ala root composite",
+					MAIN_COLOR_LAYOUT, main.getColorTextureView(), Optional.empty())) {
+				pass.setPipeline(RenderSystem.getCompiledPipeline(COMPOSITE, pass.activeSubpass()));
 				RenderSystem.bindDefaultUniforms(pass);
 				pass.setUniform("InSampler", target.getColorTextureView(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST));
 				pass.draw(3, 1, 0, 0);
@@ -197,11 +199,12 @@ public final class RootInspectionRenderer {
 			if (info == null) continue;
 			var texture = Minecraft.getInstance().getTextureManager().getTexture(entry.getKey());
 			try (var pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Ala root layer",
-					target.getColorTextureView(), Optional.empty(), target.getDepthTextureView(), OptionalDouble.empty())) {
-				pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
+					TARGET_LAYOUT, target.getColorTextureView(), Optional.empty(), target.getDepthTextureView(),
+					OptionalDouble.empty())) {
+				pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline, pass.activeSubpass()));
 				RenderSystem.bindDefaultUniforms(pass);
 				pass.setUniform("DynamicTransforms", transforms);
-				pass.setUniform("Sampler0", texture.getTextureView(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST));
+				pass.setUniform("Sampler0", texture.textureView(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST));
 				pass.setVertexBuffer(0, info.vertexBuffer().slice());
 				if (info.indexBuffer() != null) {
 					pass.setIndexBuffer(info.indexBuffer(), info.indexType());

@@ -9,7 +9,6 @@ import dev.alaindustrial.core.fluid.FluidLookup;
 import dev.alaindustrial.core.fluid.FluidPort;
 import dev.alaindustrial.core.machine.MachineRates;
 import dev.alaindustrial.registry.ModContent;
-import dev.alaindustrial.registry.ModTags;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -63,8 +62,6 @@ public final class PolymerizerScenarios {
 						.fabricId("PolymerizerGameTest", "tcPoly001Con01_fullOutputKeepsOil").ticks(400),
 				RosterEntry.of(PolymerizerScenarios::reg01TankRefusesNonOil, "polymerizer_tank_refuses_non_oil")
 						.fabricId("PolymerizerGameTest", "tcPoly001Reg01_tankRefusesNonOil").ticks(20, 60),
-				RosterEntry.of(PolymerizerScenarios::reg02TankRefusesFlowingOil, "polymerizer_tank_refuses_flowing_oil")
-						.fabricId("PolymerizerGameTest", "tcPoly001Reg02_tankRefusesFlowingOil").ticks(20, 60),
 				RosterEntry.of(PolymerizerScenarios::con03NeighbourFillsThroughFluidPort,
 								"polymerizer_neighbour_fills_through_fluid_port")
 						.fabricId("PolymerizerGameTest", "tcPoly001Con03_neighbourFillsThroughFluidPort")
@@ -289,35 +286,6 @@ public final class PolymerizerScenarios {
 				oil[0] = be.fluidTank.insert(FluidHolder.of(ModContent.OIL.get()), FluidAmounts.BUCKET, txn));
 		if (oil[0] != FluidAmounts.BUCKET || be.fluidTank.amount != FluidAmounts.BUCKET) {
 			helper.fail("the tank must accept oil, inserted " + oil[0] + " mB");
-			return;
-		}
-		helper.succeed();
-	}
-
-	// ── REG02: the tank takes source oil and refuses the flowing variant ────────────────────────────
-
-	/**
-	 * The {@code c:oil} tag names the flowing variant as well (the pump's world search needs it), but a
-	 * tank must not hold it: it is single-variant, so a partial amount of flowing oil could never be
-	 * topped up by ordinary oil and would strand the machine below the recipe volume for good.
-	 *
-	 * @implements TC-POLY-001-REG02 — the tank takes source oil and refuses the flowing variant.
-	 */
-	public static void reg02TankRefusesFlowingOil(GameTestHelper helper) {
-		PolymerizerBlockEntity be = place(helper);
-
-		long[] flowing = {0};
-		EnergyTransactions.get().runCommitting(txn ->
-				flowing[0] = be.fluidTank.insert(FluidHolder.of(ModContent.FLOWING_OIL.get()),
-						FluidAmounts.BUCKET, txn));
-		if (flowing[0] != 0 || be.fluidTank.amount != 0) {
-			helper.fail("the tank must refuse flowing oil, inserted " + flowing[0] + " mB");
-			return;
-		}
-		// Sanity: the tag itself does accept it, so the guard above is the filter's doing, not a typo.
-		if (!ModContent.FLOWING_OIL.get().defaultFluidState().is(ModTags.Fluids.C_OIL)) {
-			helper.fail("flowing oil is expected to carry the c:oil tag — this test guards the source-only "
-					+ "filter, and without the tag it would pass for the wrong reason");
 			return;
 		}
 		helper.succeed();

@@ -5,8 +5,8 @@ import dev.alaindustrial.block.entity.MonitorCoreBlockEntity;
 import dev.alaindustrial.client.screen.tabs.PageText;
 import dev.alaindustrial.menu.MonitorCoreMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -83,18 +83,18 @@ public class MonitorCoreScreen extends AbstractContainerScreen<MonitorCoreMenu> 
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(graphics, mouseX, mouseY, partialTick);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
 		int x = this.leftPos;
 		int y = this.topPos;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0,
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0,
 				this.imageWidth, this.imageHeight, TEX_SIZE, TEX_SIZE);
 
 		int capacity = this.menu.getCapacity();
 		int energy = this.menu.getEnergy();
 		int fill = capacity > 0 ? (int) ((long) energy * BAR_H / capacity) : 0;
 		if (fill > 0) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+			graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
 					x + BAR_X, y + BAR_Y + (BAR_H - fill),
 					BAR_UV_X, BAR_UV_Y + (BAR_H - fill), BAR_W, fill, TEX_SIZE, TEX_SIZE);
 		}
@@ -107,7 +107,7 @@ public class MonitorCoreScreen extends AbstractContainerScreen<MonitorCoreMenu> 
 		meter(graphics, x, y, CARDS_METER_Y,
 				(float) this.menu.getSeatedCards() / MonitorCoreBlockEntity.CARD_SLOTS);
 
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x + LAMP_X, y + LAMP_Y,
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x + LAMP_X, y + LAMP_Y,
 				LAMP_UV_X + lampIndex() * 8, LAMP_UV_Y, LAMP_SIZE, LAMP_SIZE, TEX_SIZE, TEX_SIZE);
 	}
 
@@ -117,7 +117,7 @@ public class MonitorCoreScreen extends AbstractContainerScreen<MonitorCoreMenu> 
 		int drawn = 0;
 		while (drawn < filled) {
 			int step = Math.min(METER_SPRITE_W, filled - drawn);
-			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+			graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
 					x + METER_X + drawn, y + meterY, METER_UV_X, METER_UV_Y,
 					step, METER_H, TEX_SIZE, TEX_SIZE);
 			drawn += step;
@@ -133,8 +133,8 @@ public class MonitorCoreScreen extends AbstractContainerScreen<MonitorCoreMenu> 
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-		super.extractLabels(graphics, mouseX, mouseY);
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
+		super.extractLabels(graphics);
 		int allowance = this.menu.getAllowance();
 		fit(graphics, Component.translatable("gui.alaindustrial.monitor_core.capacity"),
 				74, 22, TEXT);

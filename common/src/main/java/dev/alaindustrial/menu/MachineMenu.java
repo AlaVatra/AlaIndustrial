@@ -489,11 +489,11 @@ public abstract class MachineMenu extends AbstractContainerMenu {
 		for (int row = 0; row < 3; row++) {
 			for (int col = 0; col < 9; col++) {
 				addSlot(new Slot(inventory, 9 + row * 9 + col,
-						playerInventoryX() + col * 18, playerInventoryY() + row * 18));
+						playerInventoryX() + col * 18, playerInventoryY() + row * 18, Slot.Section.INVENTORY));
 			}
 		}
 		for (int col = 0; col < 9; col++) {
-			addSlot(new Slot(inventory, col, playerInventoryX() + col * 18, hotbarY()));
+			addSlot(new Slot(inventory, col, playerInventoryX() + col * 18, hotbarY(), Slot.Section.HOTBAR));
 		}
 	}
 
@@ -664,7 +664,7 @@ public abstract class MachineMenu extends AbstractContainerMenu {
 
 		public UpgradeSlot(Container container, int index, int x, int y, BooleanSupplier visible,
 				UpgradeSlotKind kind) {
-			super(container, index, x, y);
+			super(container, index, x, y, Slot.Section.CONTAINER);
 			this.visible = visible;
 			this.kind = kind;
 		}
@@ -715,7 +715,7 @@ public abstract class MachineMenu extends AbstractContainerMenu {
 		private final BooleanSupplier visible;
 
 		public BatterySlot(Container container, int index, int x, int y, BooleanSupplier visible) {
-			super(container, index, x, y);
+			super(container, index, x, y, Slot.Section.CONTAINER);
 			this.visible = visible;
 		}
 
@@ -744,7 +744,7 @@ public abstract class MachineMenu extends AbstractContainerMenu {
 	 */
 	public static class OutputSlot extends Slot {
 		public OutputSlot(Container container, int index, int x, int y) {
-			super(container, index, x, y);
+			super(container, index, x, y, Slot.Section.RESULT);
 		}
 
 		@Override

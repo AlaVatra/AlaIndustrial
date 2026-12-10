@@ -1,5 +1,6 @@
 package dev.alaindustrial.worldgen.town;
 
+import dev.alaindustrial.compat.LineStructures;
 import dev.alaindustrial.settlement.record.RecordNumber;
 import dev.alaindustrial.settlement.record.RecordNumberLedger;
 import dev.alaindustrial.worldgen.AbandonedLabPlacer;
@@ -113,7 +114,7 @@ final class TownPlaques {
 				|| single.getProjection() != StructureTemplatePool.Projection.RIGID) {
 			return plates;
 		}
-		StructureTemplate template = templates.getOrCreate(single.getTemplateLocation());
+		StructureTemplate template = LineStructures.template(templates, single.getTemplateLocation());
 		StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(piece.getRotation());
 		for (Supplier<Block> plate : plateBlocks()) {
 			for (StructureTemplate.StructureBlockInfo info : template.filterBlocks(piece.getPosition(), settings,

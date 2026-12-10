@@ -159,7 +159,7 @@ public final class LogTabPage implements TabPage {
 
 	private void setFilterButton(@Nullable Button button, RemoteLog.@Nullable Group group) {
 		if (button != null) {
-			button.visible = shown;
+			button.setVisible(shown);
 			button.active = shown && filter != group;
 		}
 	}

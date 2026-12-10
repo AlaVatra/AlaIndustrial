@@ -116,11 +116,11 @@ public final class LogTabPage implements ReactorTabPage {
 	/** The pressed filter is the disabled one: a vanilla toggle read at a glance. */
 	private void updateControls() {
 		if (all != null) {
-			all.visible = shown;
+			all.setVisible(shown);
 			all.active = shown && attentionOnly;
 		}
 		if (attention != null) {
-			attention.visible = shown;
+			attention.setVisible(shown);
 			attention.active = shown && !attentionOnly;
 		}
 	}

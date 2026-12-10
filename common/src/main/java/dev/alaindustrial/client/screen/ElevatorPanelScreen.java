@@ -112,12 +112,14 @@ public class ElevatorPanelScreen extends AbstractContainerScreen<ElevatorPanelMe
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
 		// The panel moves with its size, so its text is drawn with it in extractBackground.
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
 		place();
 		int width = panelWidth();
 		GuiStyle.panel(graphics, this.leftPos, this.topPos, width, panelHeight());
@@ -189,11 +191,16 @@ public class ElevatorPanelScreen extends AbstractContainerScreen<ElevatorPanelMe
 		};
 	}
 
+	/** The frame, then this screen's tooltips in their own order (26.4 no longer has a tooltip hook). */
 	@Override
-	protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
+		extractTooltip(graphics, graphics.mouseX(), graphics.mouseY());
+	}
+
+	private void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
 		int row = buttonAt(mouseX, mouseY);
 		if (row < 0) {
-			super.extractTooltip(graphics, mouseX, mouseY);
 			return;
 		}
 		List<FormattedCharSequence> lines = new ArrayList<>(this.font.split(reason(row), TOOLTIP_WIDTH));
@@ -207,7 +214,7 @@ public class ElevatorPanelScreen extends AbstractContainerScreen<ElevatorPanelMe
 			if (row >= 0) {
 				if (this.menu.pressable(row)) {
 					this.minecraft.getSoundManager()
-							.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.0F));
+							.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F));
 					this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId,
 							this.menu.firstShown() + row);
 				}

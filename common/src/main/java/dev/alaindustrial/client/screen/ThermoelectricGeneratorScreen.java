@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -97,7 +97,7 @@ public class ThermoelectricGeneratorScreen extends MachineScreen<ThermoelectricG
 			drawMark(graphics, right, this.leftPos + ThermoelectricGeneratorLayout.ICON_RIGHT_X, y);
 			if (left * right < 0) {
 				boolean hotLeft = left > 0;
-				graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+				graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
 						this.leftPos + ThermoelectricGeneratorLayout.BAR_X + 1,
 						y + ThermoelectricGeneratorLayout.BAR_TOP_IN_ROW + 1,
 						hotLeft ? ThermoelectricGeneratorLayout.STRIP_HOT_LEFT_U
@@ -136,7 +136,7 @@ public class ThermoelectricGeneratorScreen extends MachineScreen<ThermoelectricG
 		if (temperature == 0) {
 			return;
 		}
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, rowTop + ThermoelectricGeneratorLayout.ICON_TOP_IN_ROW,
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, rowTop + ThermoelectricGeneratorLayout.ICON_TOP_IN_ROW,
 				temperature > 0 ? ThermoelectricGeneratorLayout.FLAME_U : ThermoelectricGeneratorLayout.FLAKE_U,
 				ThermoelectricGeneratorLayout.ICON_V, ThermoelectricGeneratorLayout.ICON,
 				ThermoelectricGeneratorLayout.ICON, TEX_SIZE, TEX_SIZE);
@@ -224,7 +224,8 @@ public class ThermoelectricGeneratorScreen extends MachineScreen<ThermoelectricG
 		Item item = state.getBlock().asItem();
 		if (item == Items.AIR) {
 			FluidState fluid = state.getFluidState();
-			item = fluid.isEmpty() ? Items.AIR : fluid.getType().getBucket();
+			// Since 26.4 a fluid names its bucket by key; an unknown key reads as no icon, like the empty fluid.
+			item = fluid.isEmpty() ? Items.AIR : dev.alaindustrial.item.fluid.BucketFluids.bucketItem(fluid.getType());
 		}
 		return item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item);
 	}

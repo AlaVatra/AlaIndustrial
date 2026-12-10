@@ -13,6 +13,7 @@ import dev.alaindustrial.block.CableBlock;
 import dev.alaindustrial.block.TownRoadBlock;
 import dev.alaindustrial.block.entity.CableBlockEntity;
 import dev.alaindustrial.block.entity.TownRoadBlockEntity;
+import dev.alaindustrial.compat.LineSounds;
 import dev.alaindustrial.core.energy.CableType;
 import dev.alaindustrial.registry.ContentManifest.BlockDef;
 import dev.alaindustrial.registry.ContentManifest.BlockEntityDef;
@@ -22,7 +23,6 @@ import dev.alaindustrial.registry.ContentManifest.MenuDef;
 import dev.alaindustrial.registry.CreativeTabContent.Sink;
 import dev.alaindustrial.registry.ModContent;
 import java.util.List;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
 
 /**
@@ -49,37 +49,37 @@ public final class EnergyGridContent {
 	// conductor's tier/cap/buffer and halves its attenuation.
 	public static final BlockDef<CableBlock> COPPER_CABLE =
 			block("copper_cable", p -> new CableBlock(CableType.COPPER, p),
-					machine(MapColor.COLOR_ORANGE, p -> p.strength(0.2f, 0.5f).sound(SoundType.COPPER).noOcclusion()),
+					machine(MapColor.COLOR_ORANGE, p -> p.strength(0.2f, 0.5f).sound(LineSounds.COPPER).noOcclusion()),
 					s -> ModContent.COPPER_CABLE = s);
 	public static final BlockDef<CableBlock> TIN_CABLE = block("tin_cable", p -> new CableBlock(CableType.TIN, p),
-			machine(MapColor.COLOR_LIGHT_GRAY, p -> p.strength(0.2f, 0.5f).sound(SoundType.COPPER).noOcclusion()),
+			machine(MapColor.COLOR_LIGHT_GRAY, p -> p.strength(0.2f, 0.5f).sound(LineSounds.COPPER).noOcclusion()),
 			s -> ModContent.TIN_CABLE = s);
 	public static final BlockDef<CableBlock> GOLD_CABLE = block("gold_cable", p -> new CableBlock(CableType.GOLD, p),
-			machine(MapColor.GOLD, p -> p.strength(0.2f, 0.5f).sound(SoundType.COPPER).noOcclusion()),
+			machine(MapColor.GOLD, p -> p.strength(0.2f, 0.5f).sound(LineSounds.COPPER).noOcclusion()),
 			s -> ModContent.GOLD_CABLE = s);
 	public static final BlockDef<CableBlock> ELECTRUM_CABLE =
 			block("electrum_cable", p -> new CableBlock(CableType.ELECTRUM, p),
-					machine(MapColor.RAW_IRON, p -> p.strength(0.2f, 0.5f).sound(SoundType.COPPER).noOcclusion()),
+					machine(MapColor.RAW_IRON, p -> p.strength(0.2f, 0.5f).sound(LineSounds.COPPER).noOcclusion()),
 					s -> ModContent.ELECTRUM_CABLE = s);
 	public static final BlockDef<CableBlock> INSULATED_COPPER_CABLE =
 			block("insulated_copper_cable", p -> new CableBlock(CableType.INSULATED_COPPER, p),
-					machine(MapColor.COLOR_BLACK, p -> p.strength(0.2f, 0.5f).sound(SoundType.WOOL).noOcclusion()),
+					machine(MapColor.COLOR_BLACK, p -> p.strength(0.2f, 0.5f).sound(LineSounds.WOOL).noOcclusion()),
 					s -> ModContent.INSULATED_COPPER_CABLE = s);
 	public static final BlockDef<CableBlock> INSULATED_TIN_CABLE =
 			block("insulated_tin_cable", p -> new CableBlock(CableType.INSULATED_TIN, p),
-					machine(MapColor.COLOR_BLACK, p -> p.strength(0.2f, 0.5f).sound(SoundType.WOOL).noOcclusion()),
+					machine(MapColor.COLOR_BLACK, p -> p.strength(0.2f, 0.5f).sound(LineSounds.WOOL).noOcclusion()),
 					s -> ModContent.INSULATED_TIN_CABLE = s);
 	public static final BlockDef<CableBlock> INSULATED_GOLD_CABLE =
 			block("insulated_gold_cable", p -> new CableBlock(CableType.INSULATED_GOLD, p),
-					machine(MapColor.COLOR_BLACK, p -> p.strength(0.2f, 0.5f).sound(SoundType.WOOL).noOcclusion()),
+					machine(MapColor.COLOR_BLACK, p -> p.strength(0.2f, 0.5f).sound(LineSounds.WOOL).noOcclusion()),
 					s -> ModContent.INSULATED_GOLD_CABLE = s);
 	public static final BlockDef<CableBlock> INSULATED_ELECTRUM_CABLE =
 			block("insulated_electrum_cable", p -> new CableBlock(CableType.INSULATED_ELECTRUM, p),
-					machine(MapColor.COLOR_BLACK, p -> p.strength(0.2f, 0.5f).sound(SoundType.WOOL).noOcclusion()),
+					machine(MapColor.COLOR_BLACK, p -> p.strength(0.2f, 0.5f).sound(LineSounds.WOOL).noOcclusion()),
 					s -> ModContent.INSULATED_ELECTRUM_CABLE = s);
 	// Town road (MOD-861): a full block with an insulated copper wire under its grate, one more segment of the line.
 	public static final BlockDef<TownRoadBlock> TOWN_ROAD = block("town_road", TownRoadBlock::new,
-			machine(MapColor.METAL, p -> p.strength(2.0f, 6.0f).sound(SoundType.METAL)
+			machine(MapColor.METAL, p -> p.strength(2.0f, 6.0f).sound(LineSounds.METAL)
 					.lightLevel(TownRoadBlock::lightOf)),
 			s -> ModContent.TOWN_ROAD = s);
 

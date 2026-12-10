@@ -17,11 +17,11 @@ import net.minecraft.world.level.material.Fluid;
 /**
  * Fabric fluid registration: a replay of the shared {@link ModFluidsManifest#FLUIDS} list (MOD-708).
  * Eager {@code Registry.register} like the vanilla {@code Fluids} class; NeoForge queues the same entries
- * through {@code ModFluidsNeoForge}, with a {@code FluidType} each.
+ * through {@code ModFluidsNeoForge}, with its extended fluid properties.
  *
  * <p><b>Order is load-bearing:</b> the fluids must be registered and bound before {@code ModBlocks}
- * builds the liquid blocks — the oil {@code LiquidBlock} constructor builds its fluid-state cache through
- * {@code OilFluid.getSource()/getFlowing()}, which read the {@link ModContent} fluid handles bound here.
+ * builds the liquid blocks — each liquid block's factory reads its fluid from the {@link ModContent} handle
+ * bound here, and the {@code LiquidBlock} constructor builds its fluid-state cache from that fluid.
  */
 public final class ModFluids {
 	private ModFluids() {
@@ -47,16 +47,17 @@ public final class ModFluids {
 		return Map.copyOf(registered);
 	}
 
-	/** One entry: the still fluid, then the flowing form, each bound into its slot as a constant supplier. */
+	/**
+	 * One entry: its fluid, bound into its slot as a constant supplier — and, for a world fluid, into the slot
+	 * its 26.3 flowing form had, which is the same fluid since Minecraft 26.4.
+	 */
 	private static <T extends Fluid> void register(ModFluidsManifest.FluidDef<T> def, Map<String, Fluid> registered) {
-		T source = Registry.register(BuiltInRegistries.FLUID, key(def.id()), def.source().get());
-		def.bindSource().accept(() -> source);
-		put(registered, def.id(), source);
-		if (def.hasFlowing()) {
-			T flowing = Registry.register(BuiltInRegistries.FLUID, key(def.flowingId()), def.flowing().get());
-			def.bindFlowing().accept(() -> flowing);
-			put(registered, def.flowingId(), flowing);
+		T fluid = Registry.register(BuiltInRegistries.FLUID, key(def.id()), def.create());
+		def.bindSource().accept(() -> fluid);
+		if (def.bindFlowing() != null) {
+			def.bindFlowing().accept(() -> fluid);
 		}
+		put(registered, def.id(), fluid);
 	}
 
 	private static void put(Map<String, Fluid> registered, String id, Fluid fluid) {
@@ -80,10 +81,9 @@ public final class ModFluids {
 	}
 
 	/**
-	 * Registers one Transfer API attribute handler per entry, serving its still and flowing form (MOD-728).
-	 * Every number and the name come from the entry, the same {@link ModFluidsManifest.FluidPhysics} and
-	 * description key NeoForge's {@code FluidType} is built from, so the two loaders cannot report different
-	 * attributes for one fluid. Light emission, sounds and colour keep the Transfer API defaults.
+	 * Registers one Transfer API attribute handler per entry (MOD-728). Every number and the name come from the
+	 * entry's {@link ModFluidsManifest.FluidPhysics} and description key — the key NeoForge names the fluid by
+	 * too. Light emission, sounds and colour keep the Transfer API defaults.
 	 */
 	public static void registerTransferAttributes() {
 		for (ModFluidsManifest.FluidDef<?> def : ModFluidsManifest.FLUIDS) {
@@ -111,9 +111,6 @@ public final class ModFluids {
 				}
 			};
 			FluidVariantAttributes.register(REGISTERED.get(def.id()), handler);
-			if (def.hasFlowing()) {
-				FluidVariantAttributes.register(REGISTERED.get(def.flowingId()), handler);
-			}
 		}
 	}
 }

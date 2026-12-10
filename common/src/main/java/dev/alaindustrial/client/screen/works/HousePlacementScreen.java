@@ -94,8 +94,8 @@ public final class HousePlacementScreen extends Screen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(g, mouseX, mouseY, partialTick);
+	public void extractBackground(GuiGraphicsExtractor g) {
+		super.extractBackground(g);
 		GuiStyle.panel(g, panelX, panelY, PANEL_W, PANEL_H);
 		g.fill(panelX + 1, panelY + 1, panelX + PANEL_W - 1, panelY + HEADER, GuiStyle.HEADER_BAR);
 		g.text(this.font, this.title, panelX + 8, panelY + 6, GuiStyle.HEADER_TEXT, false);

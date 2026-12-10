@@ -4,6 +4,8 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.alaindustrial.Industrialization;
+import dev.alaindustrial.compat.LineStructures;
+import dev.alaindustrial.compat.LineWorldgen;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -140,7 +142,7 @@ public final class OilLakeFilter implements PlacementFilter {
 	@SuppressWarnings("deprecation")
 	@Override
 	public boolean shouldPlace(PlacementContext context, RandomSource random, BlockPos origin) {
-		WorldGenLevel level = context.getLevel();
+		WorldGenLevel level = LineWorldgen.level(context);
 		if (!(level instanceof WorldGenRegion region)) {
 			// Not the chunk-decoration path (e.g. a /place command against a live level): there is no
 			// region to scope the lookup to, so do not guess — let the placement through.
@@ -224,7 +226,7 @@ public final class OilLakeFilter implements PlacementFilter {
 		@Override
 		public boolean startCovers(ChunkAccess startChunk, Structure structure) {
 			StructureStart start = startChunk.getStartForStructure(structure);
-			return start != null && start.isValid() && coversPosition(start, pos);
+			return LineStructures.isValid(start) && coversPosition(start, pos);
 		}
 	}
 

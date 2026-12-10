@@ -34,6 +34,7 @@ import dev.alaindustrial.block.entity.ReactorOutletBlockEntity;
 import dev.alaindustrial.block.entity.ReactorPortBlockEntity;
 import dev.alaindustrial.block.entity.SteamNozzleBlockEntity;
 import dev.alaindustrial.compat.LineBlockProps;
+import dev.alaindustrial.compat.LineSounds;
 import dev.alaindustrial.core.structure.FuelRodMath;
 import dev.alaindustrial.item.misc.ReactorTabletItem;
 import dev.alaindustrial.menu.ReactorControllerMenu;
@@ -47,7 +48,6 @@ import dev.alaindustrial.registry.CreativeTabContent.Sink;
 import dev.alaindustrial.registry.ModContent;
 import java.util.List;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
 
 /**
@@ -77,64 +77,64 @@ public final class ReactorContent {
 			// harder to blow up (30.0): the room is what stands between a meltdown and the world, so a
 			// creeper must not be able to open it. Glass and door are the same material, hence the same
 			// numbers — a window is not a weak point, it just costs the same palladium as a wall.
-			machine(MapColor.COLOR_GRAY, p -> p.strength(5.0f, 30.0f).sound(SoundType.METAL)),
+			machine(MapColor.COLOR_GRAY, p -> p.strength(5.0f, 30.0f).sound(LineSounds.METAL)),
 			s -> ModContent.REACTOR_CASING = s);
 	/** A window that still counts as shell; capped by share, so a room cannot be all windows. */
 	public static final BlockDef<ReactorShellBlock> REACTOR_GLASS = block("reactor_glass", ReactorShellBlock::new,
-			machine(MapColor.NONE, p -> p.strength(5.0f, 30.0f).sound(SoundType.GLASS)
+			machine(MapColor.NONE, p -> p.strength(5.0f, 30.0f).sound(LineSounds.GLASS)
 					.noOcclusion()), s -> ModContent.REACTOR_GLASS = s);
 	/** Feedthrough: pipes and cables cross the shell here instead of breaking it (live in stage 3). */
 	public static final BlockDef<ReactorPortBlock> REACTOR_PORT = block("reactor_port", ReactorPortBlock::new,
-			machine(MapColor.COLOR_GRAY, p -> p.strength(5.0f, 30.0f).sound(SoundType.METAL)),
+			machine(MapColor.COLOR_GRAY, p -> p.strength(5.0f, 30.0f).sound(LineSounds.METAL)),
 			s -> ModContent.REACTOR_PORT = s);
 	/** The airlock — pulse-only, self-closing; a room without one cannot be entered and does not form. */
 	public static final BlockDef<ReactorDoorBlock> REACTOR_DOOR = block("reactor_door", ReactorDoorBlock::new,
 			machine(MapColor.COLOR_GRAY, p -> LineBlockProps.popsOnPush(p).strength(5.0f, 30.0f)
-					.sound(SoundType.METAL).noOcclusion()), s -> ModContent.REACTOR_DOOR = s);
+					.sound(LineSounds.METAL).noOcclusion()), s -> ModContent.REACTOR_DOOR = s);
 	/** The room's brain: scans the shell, reports what is wrong and where. */
 	public static final BlockDef<ReactorControllerBlock> REACTOR_CONTROLLER =
 			block("reactor_controller", ReactorControllerBlock::new,
-					machine(MapColor.COLOR_GRAY, p -> p.strength(5.0f, 30.0f).sound(SoundType.METAL)),
+					machine(MapColor.COLOR_GRAY, p -> p.strength(5.0f, 30.0f).sound(LineSounds.METAL)),
 					s -> ModContent.REACTOR_CONTROLLER = s);
 	/** Shell block that lights the inside of the room — and only once the room is sealed. */
 	public static final BlockDef<ReactorLampBlock> REACTOR_LAMP = block("reactor_lamp", ReactorLampBlock::new,
 			// The lamp glows only while its shell passes the scan — light is the room's "done" signal.
-			machine(MapColor.COLOR_GRAY, p -> p.strength(5.0f, 30.0f).sound(SoundType.METAL)
+			machine(MapColor.COLOR_GRAY, p -> p.strength(5.0f, 30.0f).sound(LineSounds.METAL)
 					.lightLevel(ReactorLampBlock::lightLevel)), s -> ModContent.REACTOR_LAMP = s);
 	/** The way out: a shielded button that survives what the room is built to contain. */
 	public static final BlockDef<ReactorButtonBlock> REACTOR_BUTTON = block("reactor_button", ReactorButtonBlock::new,
 			// A button is not a wall: no tool requirement, no collision, and it must not resist an
 			// explosion the way the shell does, or it would survive a blast that took the wall with it.
-			p -> LineBlockProps.popsOnPush(p).strength(0.5f).sound(SoundType.METAL)
+			p -> LineBlockProps.popsOnPush(p).strength(0.5f).sound(LineSounds.METAL)
 					.noCollision(), s -> ModContent.REACTOR_BUTTON = s);
 	/** MOD-468 stage 2 — the fuel rack: stands on the floor, fills with rods, shows its level. */
 	public static final BlockDef<FuelRodAssemblyBlock> FUEL_ROD_ASSEMBLY =
 			block("fuel_rod_assembly", FuelRodAssemblyBlock::new,
 					// A rack, not armour: it lives inside the shell, so it needs none of the shell's toughness.
 					// noOcclusion because the casing is transparent and the rods inside have to be drawn.
-					machine(MapColor.COLOR_GRAY, p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)
+					machine(MapColor.COLOR_GRAY, p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)
 							.noOcclusion()), s -> ModContent.FUEL_ROD_ASSEMBLY = s);
 
 	public static final BlockDef<ReactorOutletBlock> REACTOR_OUTLET = block("reactor_outlet", ReactorOutletBlock::new,
-			machine(MapColor.COLOR_GRAY, p -> p.strength(5.0f, 30.0f).sound(SoundType.METAL)),
+			machine(MapColor.COLOR_GRAY, p -> p.strength(5.0f, 30.0f).sound(LineSounds.METAL)),
 			s -> ModContent.REACTOR_OUTLET = s);
 	/** MOD-941 — a shell block the tablet listens to; the shell's own numbers, as the outlet. */
 	public static final BlockDef<ReactorAntennaBlock> REACTOR_ANTENNA = block("reactor_antenna",
 			ReactorAntennaBlock::new,
 			// A piston must not take it: its boom stands in the next cell and would be left behind.
 			machine(MapColor.COLOR_GRAY, p -> LineBlockProps.pinnedAgainstPistons(p).strength(5.0f, 30.0f)
-					.sound(SoundType.METAL)), s -> ModContent.REACTOR_ANTENNA = s);
+					.sound(LineSounds.METAL)), s -> ModContent.REACTOR_ANTENNA = s);
 	/** MOD-941 — the antenna's boom, a block of its own in the cell in front: light, collision, outline. */
 	public static final BlockDef<ReactorAntennaMastBlock> REACTOR_ANTENNA_MAST = block("reactor_antenna_mast",
 			ReactorAntennaMastBlock::new,
 			machine(MapColor.METAL, p -> LineBlockProps.pinnedAgainstPistons(p).strength(5.0f, 30.0f)
-					.sound(SoundType.METAL).noOcclusion()), s -> ModContent.REACTOR_ANTENNA_MAST = s,
+					.sound(LineSounds.METAL).noOcclusion()), s -> ModContent.REACTOR_ANTENNA_MAST = s,
 			hiddenFromPlayers("the antenna places its own boom; the boom has no item"));
 	/** MOD-945 — a red beacon that glows and flashes on any redstone signal, the antenna boom's alarm included. */
 	public static final BlockDef<ReactorAlarmLampBlock> REACTOR_ALARM_LAMP = block("reactor_alarm_lamp",
 			ReactorAlarmLampBlock::new,
 			// A metal fixture, not a wall: none of the shell's toughness. The cage is see-through.
-			machine(MapColor.COLOR_RED, p -> p.strength(1.5f, 6.0f).sound(SoundType.METAL).noOcclusion()
+			machine(MapColor.COLOR_RED, p -> p.strength(1.5f, 6.0f).sound(LineSounds.METAL).noOcclusion()
 					.lightLevel(ReactorAlarmLampBlock::lightLevel)), s -> ModContent.REACTOR_ALARM_LAMP = s);
 	/**
 	 * MOD-471 — ground a reactor accident poisoned. No block item: it is left behind, never placed.
@@ -145,19 +145,19 @@ public final class ReactorContent {
 					// to be shovelled away by a player who would rather not wait for it to fade. randomTicks()
 					// is load-bearing — without it the decay in IrradiatedSoilBlock would never run and the
 					// contamination would be permanent.
-					p -> p.strength(0.6f).mapColor(MapColor.TERRACOTTA_GRAY).sound(SoundType.GRAVEL).randomTicks(),
+					p -> p.strength(0.6f).mapColor(MapColor.TERRACOTTA_GRAY).sound(LineSounds.GRAVEL).randomTicks(),
 					s -> ModContent.IRRADIATED_SOIL = s);
 
 	public static final BlockDef<SteamNozzleBlock> STEAM_NOZZLE = block("steam_nozzle", SteamNozzleBlock::new,
 			// Bolted to the outside of the shell: the shell's toughness, none of its bulk.
-			machine(p -> p.strength(4.0f, 20.0f).sound(SoundType.METAL)
+			machine(p -> p.strength(4.0f, 20.0f).sound(LineSounds.METAL)
 					.noOcclusion()), s -> ModContent.STEAM_NOZZLE = s);
 	/** The button's twin for a signal that stays on: scram switch, throttle, any held redstone. */
 	public static final BlockDef<ReactorLeverBlock> REACTOR_LEVER = block("reactor_lever", ReactorLeverBlock::new,
 			// The lever is the button's twin down to the numbers: vanilla's own lever is noCollision +
 			// strength 0.5 + popped by a piston, and ours differs only in the sound family. It must not
 			// out-live the wall it hangs on either.
-			p -> LineBlockProps.popsOnPush(p).strength(0.5f).sound(SoundType.METAL)
+			p -> LineBlockProps.popsOnPush(p).strength(0.5f).sound(LineSounds.METAL)
 					.noCollision(), s -> ModContent.REACTOR_LEVER = s);
 
 	/** This domain's blocks, in declaration order — collected since {@code beginBlocks()} above. */

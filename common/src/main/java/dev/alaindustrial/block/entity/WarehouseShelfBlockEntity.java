@@ -5,7 +5,7 @@ import dev.alaindustrial.storage.MostHeldKinds;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -131,7 +131,7 @@ public class WarehouseShelfBlockEntity extends BaseContainerBlockEntity {
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider provider) {
 		forClient = true;
 		try {
 			return saveCustomOnly(provider);

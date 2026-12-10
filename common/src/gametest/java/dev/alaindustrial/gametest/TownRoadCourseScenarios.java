@@ -163,7 +163,7 @@ public final class TownRoadCourseScenarios {
 		for (BlockPos offset : TWO_HOUSES) {
 			BlockPos at = rig.origin().offset(offset);
 			holds.add(ChunkHold.forTest(helper, level, at));
-			LineStructures.templates(level).getOrCreate(HOUSE_INTACT).placeInWorld(level, at, at,
+			LineStructures.template(LineStructures.templates(level), HOUSE_INTACT).placeInWorld(level, at, at,
 					new StructurePlaceSettings().setRotation(Rotation.NONE)
 							.addProcessor(JigsawReplacementProcessor.INSTANCE)
 							.addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK),

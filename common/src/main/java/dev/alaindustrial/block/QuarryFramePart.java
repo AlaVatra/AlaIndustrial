@@ -1,14 +1,17 @@
 package dev.alaindustrial.block;
 
 import dev.alaindustrial.block.entity.quarry.QuarryFrameShapes;
+import dev.alaindustrial.compat.LineSounds;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -56,8 +59,9 @@ public final class QuarryFramePart {
 	 * A formed frame is the designer's steel model, so it sounds like metal underfoot (owner, 2026-11-05) — a path of
 	 * concrete rail beams too; a loose block keeps its own sound.
 	 */
-	public static SoundType sound(BlockState state, SoundType loose) {
-		return formed(state) ? SoundType.METAL : loose;
+	public static Optional<ResourceKey<BlockSoundSet>> sound(BlockState state,
+			Optional<ResourceKey<BlockSoundSet>> loose) {
+		return formed(state) ? Optional.of(LineSounds.METAL) : loose;
 	}
 
 	/** Skylight passes once formed; {@code loose} otherwise. */

@@ -78,6 +78,7 @@ import dev.alaindustrial.block.entity.UpgradeTableBlockEntity;
 import dev.alaindustrial.block.entity.VulcanizerBlockEntity;
 import dev.alaindustrial.block.entity.WorkstationBlockEntity;
 import dev.alaindustrial.compat.LineBlockProps;
+import dev.alaindustrial.compat.LineSounds;
 import dev.alaindustrial.item.misc.ConstructionDroneItem;
 import dev.alaindustrial.item.misc.RestorationPlan;
 import dev.alaindustrial.item.misc.HousePlanItem;
@@ -120,7 +121,6 @@ import dev.alaindustrial.settlement.plan.PlanSheetRules;
 import java.util.List;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
 
 // size-justified: a declarative table under the §10 norm of 600 lines per domain (MOD-711); the ALA towns' items
@@ -146,66 +146,66 @@ public final class ProcessingContent {
 	}
 
 	public static final BlockDef<MaceratorBlock> MACERATOR = block("macerator", MaceratorBlock::new,
-			machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)), s -> ModContent.MACERATOR = s);
+			machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)), s -> ModContent.MACERATOR = s);
 	// Teleporter station (MOD-091); visible since MOD-093 completed the feature.
 	public static final BlockDef<TeleporterBlock> TELEPORTER = block("teleporter", TeleporterBlock::new,
-			machine(p -> p.strength(5.0f, 12.0f).sound(SoundType.METAL)), s -> ModContent.TELEPORTER = s);
+			machine(p -> p.strength(5.0f, 12.0f).sound(LineSounds.METAL)), s -> ModContent.TELEPORTER = s);
 	// MOD-112 — the two glass cells of an assembled teleporter capsule; placed by the station, never held.
 	public static final BlockDef<dev.alaindustrial.block.TeleporterCapsuleBlock> TELEPORTER_CAPSULE =
 			block("teleporter_capsule", dev.alaindustrial.block.TeleporterCapsuleBlock::new,
 					// MOD-112 — the capsule's glass cells, on the dome's terms: see-through, and not for a piston,
 					// which would carry a cell away from the station it belongs to.
 					machine(MapColor.NONE, p -> LineBlockProps.pinnedAgainstPistons(p).strength(1.0f, 2.0f)
-							.sound(SoundType.GLASS).noOcclusion()), s -> ModContent.TELEPORTER_CAPSULE = s,
+							.sound(LineSounds.GLASS).noOcclusion()), s -> ModContent.TELEPORTER_CAPSULE = s,
 					hiddenFromPlayers("a cell of an assembled capsule: the station places it, nobody holds one"));
 	public static final BlockDef<ElectricFurnaceBlock> ELECTRIC_FURNACE =
 			block("electric_furnace", ElectricFurnaceBlock::new,
-					machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)), s -> ModContent.ELECTRIC_FURNACE = s);
+					machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)), s -> ModContent.ELECTRIC_FURNACE = s);
 	// Iron Furnace (MOD-115) — fuel-burning smelter between the stone and electric furnaces.
 	public static final BlockDef<IronFurnaceBlock> IRON_FURNACE = block("iron_furnace", IronFurnaceBlock::new,
-			machine(p -> p.strength(3.5f, 6.0f).sound(SoundType.METAL)
+			machine(p -> p.strength(3.5f, 6.0f).sound(LineSounds.METAL)
 					.lightLevel(ModBlockProperties::litLight)), s -> ModContent.IRON_FURNACE = s);
 	public static final BlockDef<ExtractorBlock> EXTRACTOR = block("extractor", ExtractorBlock::new,
-			machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)), s -> ModContent.EXTRACTOR = s);
+			machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)), s -> ModContent.EXTRACTOR = s);
 	public static final BlockDef<CompressorBlock> COMPRESSOR = block("compressor", CompressorBlock::new,
-			machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)), s -> ModContent.COMPRESSOR = s);
+			machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)), s -> ModContent.COMPRESSOR = s);
 	// Component Repair Bench (MOD-384) — restores worn rotors/wheels instead of recrafting them.
 	public static final BlockDef<ComponentRepairBenchBlock> COMPONENT_REPAIR_BENCH =
 			block("component_repair_bench", ComponentRepairBenchBlock::new,
-					machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)),
+					machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)),
 					s -> ModContent.COMPONENT_REPAIR_BENCH = s);
 	public static final BlockDef<CanningMachineBlock> CANNING_MACHINE =
 			block("canning_machine", CanningMachineBlock::new,
-					machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)), s -> ModContent.CANNING_MACHINE = s);
+					machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)), s -> ModContent.CANNING_MACHINE = s);
 	public static final BlockDef<SawmillBlock> SAWMILL = block("sawmill", SawmillBlock::new,
-			machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)), s -> ModContent.SAWMILL = s);
+			machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)), s -> ModContent.SAWMILL = s);
 	// MOD-275 — the first MV machine; a blueprint-driven auto-crafter.
 	public static final BlockDef<AssemblerBlock> ASSEMBLER = block("assembler", AssemblerBlock::new,
 			// MOD-275: the assembler has no lit model, so no lightLevel — a plain metal machine cube.
-			machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)), s -> ModContent.ASSEMBLER = s);
+			machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)), s -> ModContent.ASSEMBLER = s);
 	public static final BlockDef<PolymerizerBlock> POLYMERIZER = block("polymerizer", PolymerizerBlock::new,
-			machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)), s -> ModContent.POLYMERIZER = s);
+			machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)), s -> ModContent.POLYMERIZER = s);
 	public static final BlockDef<AlloySmelterBlock> ALLOY_SMELTER = block("alloy_smelter", AlloySmelterBlock::new,
 			// MOD-064: the smelter glows through its crucible windows while melting, so it lights like
 			// the other machines with a lit front texture.
-			machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)
+			machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)
 					.lightLevel(ModBlockProperties::litLight)), s -> ModContent.ALLOY_SMELTER = s);
 	public static final BlockDef<VulcanizerBlock> VULCANIZER = block("vulcanizer", VulcanizerBlock::new,
-			machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)
+			machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)
 					.lightLevel(ModBlockProperties::litLight)), s -> ModContent.VULCANIZER = s);
 	public static final BlockDef<GalvanicBathBlock> GALVANIC_BATH = block("galvanic_bath", GalvanicBathBlock::new,
-			machine(MapColor.COLOR_CYAN, p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)),
+			machine(MapColor.COLOR_CYAN, p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)),
 			s -> ModContent.GALVANIC_BATH = s);
 	public static final BlockDef<ElectricHeaterBlock> ELECTRIC_HEATER =
 			block("electric_heater", ElectricHeaterBlock::new,
 					// MOD-418: the heater's glow is a four-rung thermometer, not the boolean litLight the rest of
 					// the machine family uses — see HeaterGlow.
-					machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)
+					machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)
 							.lightLevel(ModBlockProperties::heaterLight)), s -> ModContent.ELECTRIC_HEATER = s);
 	// Industrial Workbench (MOD-062) — the Industrialist villager's job-site block.
 	public static final BlockDef<IndustrialWorkbenchBlock> INDUSTRIAL_WORKBENCH =
 			block("industrial_workbench", IndustrialWorkbenchBlock::new,
-					machine(p -> p.strength(2.5f, 6.0f).sound(SoundType.METAL)),
+					machine(p -> p.strength(2.5f, 6.0f).sound(LineSounds.METAL)),
 					s -> ModContent.INDUSTRIAL_WORKBENCH = s);
 	// Thermal Centrifuge (MOD-424): redstone-started, heated from below; doubles a dust a second time.
 	public static final BlockDef<ThermalCentrifugeBlock> THERMAL_CENTRIFUGE =
@@ -213,35 +213,35 @@ public final class ProcessingContent {
 					// MOD-424 — the centrifuge housing is an open frame around the rotor, so its getShape is inset
 					// (1..15) and noOcclusion is mandatory: a non-full shape must not cull its neighbours (R-PHY-05).
 					// It glows through those openings while the rotor is doing work, hence litLight.
-					machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)
+					machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)
 							.noOcclusion().lightLevel(ModBlockProperties::litLight)),
 					s -> ModContent.THERMAL_CENTRIFUGE = s);
 	// MOD-145 — the Recycler and the building block its poor slag compacts into.
 	public static final BlockDef<RecyclerBlock> RECYCLER = block("recycler", RecyclerBlock::new,
-			machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)), s -> ModContent.RECYCLER = s);
+			machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)), s -> ModContent.RECYCLER = s);
 	/** Two of these stacked become the player's workstation; alone it is just a casing (MOD-483). */
 	public static final BlockDef<WorkstationBlock> WORKSTATION = block("workstation", WorkstationBlock::new,
 			// MOD-483. No noOcclusion: the default state is a loose casing, a full cube, and R-PHY-05
 			// reads exactly that state. Pinned against pistons because one that shoved one half clear
 			// would leave the other standing as a casing — legal, but not what the player asked for.
 			machine(p -> LineBlockProps.pinnedAgainstPistons(p).strength(3.0f, 6.0f)
-					.sound(SoundType.METAL)), s -> ModContent.WORKSTATION = s);
+					.sound(LineSounds.METAL)), s -> ModContent.WORKSTATION = s);
 
 	/** Upgrade Table (MOD-482) — fits permanent upgrades onto powered tools. Two casings stacked. */
 	public static final BlockDef<UpgradeTableBlock> UPGRADE_TABLE = block("upgrade_table", UpgradeTableBlock::new,
-			machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)), s -> ModContent.UPGRADE_TABLE = s);
+			machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)), s -> ModContent.UPGRADE_TABLE = s);
 
 	/** This domain's blocks, in declaration order — collected since {@code beginBlocks()} above. */
 	// MOD-787 — breaks the block in front of it with the tool in its slot; faces any of six ways.
 	public static final BlockDef<BlockBreakerBlock> BLOCK_BREAKER =
 			block("block_breaker", BlockBreakerBlock::new,
-					machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)),
+					machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)),
 					s -> ModContent.BLOCK_BREAKER = s);
 
 	// MOD-810 - the second tier of the bench: same strength and sound as the first, not a villager workstation.
 	public static final BlockDef<AdvancedIndustrialWorkbenchBlock> ADVANCED_INDUSTRIAL_WORKBENCH =
 			block("advanced_industrial_workbench", AdvancedIndustrialWorkbenchBlock::new,
-					machine(p -> p.strength(2.5f, 6.0f).sound(SoundType.METAL)),
+					machine(p -> p.strength(2.5f, 6.0f).sound(LineSounds.METAL)),
 					s -> ModContent.ADVANCED_INDUSTRIAL_WORKBENCH = s);
 
 	// ---- settlement: the ALA towns (epic MOD-824) ----
@@ -250,7 +250,7 @@ public final class ProcessingContent {
 	// block's own destroy progress lets the owner through, see SettlementCoreBlock.
 	public static final BlockDef<SettlementCoreBlock> SETTLEMENT_CORE =
 			block("settlement_core", SettlementCoreBlock::new,
-					machine(p -> p.strength(-1.0f, 3_600_000.0f).sound(SoundType.METAL)
+					machine(p -> p.strength(-1.0f, 3_600_000.0f).sound(LineSounds.METAL)
 							.lightLevel(ModBlockProperties::litLight)),
 					s -> ModContent.SETTLEMENT_CORE = s);
 	// MOD-833 - the reception capsule beside the core: three blocks tall (MOD-850), a glass flask open at the front
@@ -259,54 +259,54 @@ public final class ProcessingContent {
 	// room.
 	public static final BlockDef<ReceptionCapsuleBlock> RECEPTION_CAPSULE =
 			block("reception_capsule", ReceptionCapsuleBlock::new,
-					machine(p -> p.strength(-1.0f, 3_600_000.0f).sound(SoundType.METAL).noOcclusion()),
+					machine(p -> p.strength(-1.0f, 3_600_000.0f).sound(LineSounds.METAL).noOcclusion()),
 					s -> ModContent.RECEPTION_CAPSULE = s);
 	// MOD-858 - the town dispatcher in the town hall: the restoration plan and the drones' material buffer. A machine
 	// casing (pickaxe, 3/6); in a town with an owner only the owner breaks it (TownDispatcherBlock).
 	public static final BlockDef<TownDispatcherBlock> TOWN_DISPATCHER =
 			block("town_dispatcher", TownDispatcherBlock::new,
-					machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)),
+					machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)),
 					s -> ModContent.TOWN_DISPATCHER = s);
 	// MOD-858 - a builder drone's nest on the town hall's roof: a grate on legs, not a full block.
 	public static final BlockDef<DroneNestBlock> DRONE_NEST =
 			block("drone_nest", DroneNestBlock::new,
-					machine(p -> p.strength(2.0f, 6.0f).sound(SoundType.METAL).noOcclusion()),
+					machine(p -> p.strength(2.0f, 6.0f).sound(LineSounds.METAL).noOcclusion()),
 					s -> ModContent.DRONE_NEST = s);
 	// MOD-876 - a house's wall inlet (EU in on its outer face only) and its charging bed (one low cell, not a cube).
 	public static final BlockDef<HouseInletBlock> HOUSE_INLET = block("house_inlet", HouseInletBlock::new,
-			machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)), s -> ModContent.HOUSE_INLET = s);
+			machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)), s -> ModContent.HOUSE_INLET = s);
 	public static final BlockDef<ChargingBedBlock> CHARGING_BED = block("charging_bed", ChargingBedBlock::new,
-			machine(p -> p.strength(2.0f, 6.0f).sound(SoundType.METAL).noOcclusion()),
+			machine(p -> p.strength(2.0f, 6.0f).sound(LineSounds.METAL).noOcclusion()),
 			s -> ModContent.CHARGING_BED = s);
 	// MOD-885 - the warehouse shelf (R157): the town warehouse's storage, a chest of 27 slots whose four bin cards show
 	// what it holds the most of. A full cube; its recessed front is the block breaker's case (WarehouseShelfBlock).
 	public static final BlockDef<WarehouseShelfBlock> WAREHOUSE_SHELF = block("warehouse_shelf",
-			WarehouseShelfBlock::new, machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)),
+			WarehouseShelfBlock::new, machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)),
 			s -> ModContent.WAREHOUSE_SHELF = s);
 
 	// MOD-950 - the quarry's frame parts beyond the MOD-927 building blocks: the controller head, a plain tower
 	// head, the bridge beam laid across the rails and the cart on it. Tempered iron's numbers, like the foundations;
 	// a dynamic shape, because a formed cell takes the designer's model in its cell from the world (QuarryFrameShapes).
 	public static final BlockDef<QuarryControllerBlock> QUARRY_CONTROLLER = block("quarry_controller",
-			QuarryControllerBlock::new, machine(p -> p.strength(5.0f, 6.0f).sound(SoundType.METAL).dynamicShape()),
+			QuarryControllerBlock::new, machine(p -> p.strength(5.0f, 6.0f).sound(LineSounds.METAL).dynamicShape()),
 			s -> ModContent.QUARRY_CONTROLLER = s);
 	public static final BlockDef<QuarryPartBlock> QUARRY_HEAD = block("quarry_head", QuarryPartBlock::new,
-			machine(p -> p.strength(5.0f, 6.0f).sound(SoundType.METAL).dynamicShape()),
+			machine(p -> p.strength(5.0f, 6.0f).sound(LineSounds.METAL).dynamicShape()),
 			s -> ModContent.QUARRY_HEAD = s);
 	public static final BlockDef<ConcreteRailBeamBlock> QUARRY_BRIDGE_BEAM = block("quarry_bridge_beam",
-			ConcreteRailBeamBlock::new, machine(p -> p.strength(5.0f, 6.0f).sound(SoundType.METAL).dynamicShape()),
+			ConcreteRailBeamBlock::new, machine(p -> p.strength(5.0f, 6.0f).sound(LineSounds.METAL).dynamicShape()),
 			s -> ModContent.QUARRY_BRIDGE_BEAM = s);
 	public static final BlockDef<QuarryPartBlock> QUARRY_CART = block("quarry_cart", QuarryPartBlock::new,
-			machine(p -> p.strength(5.0f, 6.0f).sound(SoundType.METAL).dynamicShape()),
+			machine(p -> p.strength(5.0f, 6.0f).sound(LineSounds.METAL).dynamicShape()),
 			s -> ModContent.QUARRY_CART = s);
 	// The invisible cells a formed frame puts where its model rises above its blocks; no item, no drop.
 	public static final BlockDef<QuarryShellBlock> QUARRY_SHELL = block("quarry_shell", QuarryShellBlock::new,
-			machine(p -> p.strength(5.0f, 6.0f).sound(SoundType.METAL).noOcclusion().dynamicShape()),
+			machine(p -> p.strength(5.0f, 6.0f).sound(LineSounds.METAL).noOcclusion().dynamicShape()),
 			s -> ModContent.QUARRY_SHELL = s,
 			hiddenFromPlayers("cell of a formed quarry frame above its blocks: the frame places it"));
 	// MOD-382 - the metal former: presses ingots into parts (gears) without the wooden core.
 	public static final BlockDef<MetalFormerBlock> METAL_FORMER = block("metal_former", MetalFormerBlock::new,
-			machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)), s -> ModContent.METAL_FORMER = s);
+			machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)), s -> ModContent.METAL_FORMER = s);
 
 	private static final List<BlockDef<?>> BLOCKS = endBlocks();
 

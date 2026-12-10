@@ -1,7 +1,5 @@
 package dev.alaindustrial.lifecycle;
 
-import dev.alaindustrial.item.fluid.OilBucketDispenseBehavior;
-import dev.alaindustrial.item.wearable.SuitDispenseBehavior;
 import java.util.List;
 
 /**
@@ -11,8 +9,8 @@ import java.util.List;
  * <p><b>Contract.</b> The steps run once, in list order, on the main thread, after every registry is
  * populated and {@code ModContent.verifyAllBound()} passed, before the first level loads — Fabric: at the
  * end of {@code onInitialize}; NeoForge/Forge: inside {@code FMLCommonSetupEvent.enqueueWork}. The
- * thread matters: {@code DispenserBlock.registerBehavior} writes a plain, unsynchronised map, and
- * NeoForge runs mod setup in parallel unless the work is enqueued.
+ * thread matters: a step that writes a plain, unsynchronised map must not race NeoForge's parallel mod
+ * setup, which is why the work is enqueued there.
  *
  * <p>Only direct calls belong here. A call bound to a loader event (a tick, a command registration, a
  * player joining) is a {@link ServerHookRoster} entry instead.
@@ -22,11 +20,12 @@ public final class CommonSetup {
 	/** One setup call; {@code name} is the class and method it calls, for the parity gate and the logs. */
 	public record Step(String name, Runnable run) {}
 
-	public static final List<Step> STEPS = List.of(
-			// MOD-238: dispenser support for the filled oil bucket (emptying is registered per item).
-			new Step("OilBucketDispenseBehavior.register", OilBucketDispenseBehavior::register),
-			// MOD-535: forgiving dispenser equipping for the shielding suit.
-			new Step("SuitDispenseBehavior.register", SuitDispenseBehavior::register));
+	/**
+	 * Empty on Minecraft 26.4: the two dispenser registrations it held (the oil bucket, MOD-238; the shielding suit,
+	 * MOD-535) are data now — an item names its dispense list through {@code Item.Properties.dispensed}, and the
+	 * suit's behaviour type is one entry of {@code ModDispenseBehaviors.TYPES}, replayed by every loader.
+	 */
+	public static final List<Step> STEPS = List.of();
 
 	private CommonSetup() {}
 }

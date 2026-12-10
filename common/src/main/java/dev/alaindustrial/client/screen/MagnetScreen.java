@@ -13,10 +13,11 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -73,22 +74,22 @@ public class MagnetScreen extends AbstractContainerScreen<MagnetMenu> {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(graphics, mouseX, mouseY, partialTick);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
 		int x = this.leftPos;
 		int y = this.topPos;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, WIDTH, HEIGHT, TEX_SIZE, TEX_SIZE);
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, WIDTH, HEIGHT, TEX_SIZE, TEX_SIZE);
 
 		ItemStack host = this.menu.host();
 		long capacity = ItemEnergy.shownCapacity(host);
 		int fill = capacity > 0 ? (int) Math.min(BAR_H, ItemEnergy.shownGet(host) * BAR_H / capacity) : 0;
 		if (fill > 0) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x + BAR_X, y + BAR_Y + BAR_H - fill,
+			graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x + BAR_X, y + BAR_Y + BAR_H - fill,
 					BAR_UV_X, BAR_H - fill, BAR_W, fill, TEX_SIZE, TEX_SIZE);
 		}
 
 		for (int i = this.menu.activeModuleSlots(); i < MagnetMenu.MAX_MODULE_SLOTS; i++) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x + MagnetMenu.MODULE_X,
+			graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x + MagnetMenu.MODULE_X,
 					y + MagnetMenu.MODULE_Y + i * MagnetMenu.STRIDE, LOCK_UV_X, 0, 16, 16, TEX_SIZE, TEX_SIZE);
 		}
 
@@ -108,13 +109,15 @@ public class MagnetScreen extends AbstractContainerScreen<MagnetMenu> {
 	}
 
 	private void icon(GuiGraphicsExtractor graphics, int button, int u, int v) {
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.leftPos + BUTTON_X + 2,
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, this.leftPos + BUTTON_X + 2,
 				this.topPos + BUTTON_Y[button] + 2, u, v, 16, 16, TEX_SIZE, TEX_SIZE);
 	}
 
 	@Override
-	public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractContents(graphics, mouseX, mouseY, partialTick);
+	public void extractContents(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
+		super.extractContents(graphics);
 		int x = this.leftPos;
 		int y = this.topPos;
 		ItemFilter filter = this.menu.filter();
@@ -143,8 +146,24 @@ public class MagnetScreen extends AbstractContainerScreen<MagnetMenu> {
 		}
 	}
 
+	/** The slots as widgets whose tooltips wait for {@link #extractTooltip}, so this screen's own come first. */
+	private List<OverlaySlotWidget> slotWidgets = List.of();
+
 	@Override
-	protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void updateSlotWidgets() {
+		this.slotWidgets = OverlaySlotWidget.build(this.menu.slots, slot -> true, this.minecraft, this.imageWidth,
+				this.leftPos, this.topPos, OverlaySlotWidget.NEVER_COVERED);
+		setSlotWidgets(List.<SlotWidget>copyOf(this.slotWidgets));
+	}
+
+	/** The frame, then this screen's tooltips in their own order (26.4 no longer has a tooltip hook). */
+	@Override
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
+		extractTooltip(graphics, graphics.mouseX(), graphics.mouseY());
+	}
+
+	private void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
 		ItemFilter filter = this.menu.filter();
 		int cell = filter == null ? -1 : cellAt(mouseX, mouseY);
 		if (cell >= 0) {
@@ -155,7 +174,7 @@ public class MagnetScreen extends AbstractContainerScreen<MagnetMenu> {
 			}
 			return;
 		}
-		super.extractTooltip(graphics, mouseX, mouseY);
+		OverlaySlotWidget.extractTooltips(slotWidgets, graphics);
 		ItemStack host = this.menu.host();
 		if (isHovering(BAR_X, BAR_Y, BAR_W, BAR_H, mouseX, mouseY)) {
 			graphics.setTooltipForNextFrame(this.font, Component.translatable("gui.alaindustrial.energy",
@@ -197,7 +216,8 @@ public class MagnetScreen extends AbstractContainerScreen<MagnetMenu> {
 					.withStyle(ChatFormatting.GRAY));
 			return;
 		}
-		Slot hoveredSlot = this.hoveredSlot;
+		SlotWidget hovered = getHoveredSlot();
+		Slot hoveredSlot = hovered == null ? null : hovered.slot();
 		if (hoveredSlot instanceof MagnetMenu.ModuleSlot && !hoveredSlot.hasItem()) {
 			tooltip(graphics, mouseX, mouseY, Component.translatable("gui.alaindustrial.magnet.slot_empty"),
 					Component.translatable("gui.alaindustrial.magnet.slot_empty.hint").withStyle(ChatFormatting.GRAY));

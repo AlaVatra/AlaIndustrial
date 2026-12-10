@@ -3,6 +3,7 @@ package dev.alaindustrial.block;
 import dev.alaindustrial.Config;
 import dev.alaindustrial.block.entity.CableBlockEntity;
 import dev.alaindustrial.compat.Invulnerability;
+import dev.alaindustrial.compat.LineSounds;
 import dev.alaindustrial.core.energy.CableType;
 import dev.alaindustrial.core.energy.EnergyHostRedirect;
 import dev.alaindustrial.core.energy.EnergyLookup;
@@ -471,7 +472,7 @@ public class CableBlock extends AbstractMachineBlock implements HasMachineToolti
 				if (!player.getAbilities().instabuild) {
 					stack.shrink(1);
 				}
-				serverLevel.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.9f, 1.1f);
+				serverLevel.playSound(null, pos, LineSounds.woodPlace(), SoundSource.BLOCKS, 0.9f, 1.1f);
 			}
 			return InteractionResult.SUCCESS;
 		}
@@ -523,7 +524,7 @@ public class CableBlock extends AbstractMachineBlock implements HasMachineToolti
 				if (!player.getAbilities().instabuild) {
 					Block.popResource(serverLevel, pos, drop);
 				}
-				serverLevel.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.9f, 0.9f);
+				serverLevel.playSound(null, pos, LineSounds.woodHit(), SoundSource.BLOCKS, 0.9f, 0.9f);
 			}
 			return InteractionResult.SUCCESS;
 		}

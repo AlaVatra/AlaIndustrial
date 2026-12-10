@@ -87,7 +87,7 @@ public class AdvancedIndustrialWorkbenchMenu extends AbstractCraftingMenu {
 		addSlot(new ResultSlot(player, grid, resultSlots, 0, 124, 35));
 		for (int y = 0; y < 3; y++) {
 			for (int x = 0; x < 3; x++) {
-				addSlot(new Slot(backing, x + y * 3, 30 + x * 18, 17 + y * 18));
+				addSlot(new Slot(backing, x + y * 3, 30 + x * 18, 17 + y * 18, Slot.Section.INPUT));
 			}
 		}
 		addStandardInventorySlots(inventory, 8, 84);

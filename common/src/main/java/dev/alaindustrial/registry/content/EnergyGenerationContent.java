@@ -55,6 +55,7 @@ import dev.alaindustrial.block.entity.ThermoelectricGeneratorBlockEntity;
 import dev.alaindustrial.block.entity.WaterMillBlockEntity;
 import dev.alaindustrial.block.entity.WindMillBlockEntity;
 import dev.alaindustrial.compat.LineBlockProps;
+import dev.alaindustrial.compat.LineSounds;
 import dev.alaindustrial.item.WithdrawnBlockItem;
 import dev.alaindustrial.item.energy.DieselGeneratorBlockItem;
 import dev.alaindustrial.item.energy.GeothermalGeneratorBlockItem;
@@ -83,7 +84,6 @@ import dev.alaindustrial.registry.CreativeTabContent.Sink;
 import dev.alaindustrial.registry.ModBlockProperties;
 import dev.alaindustrial.registry.ModContent;
 import java.util.List;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -108,19 +108,20 @@ public final class EnergyGenerationContent {
 	}
 
 	public static final BlockDef<GeneratorBlock> GENERATOR = block("generator", GeneratorBlock::new,
-			machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)
+			machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)
 					.lightLevel(ModBlockProperties::litLight)), s -> ModContent.GENERATOR = s);
 	public static final BlockDef<SolarPanelBlock> SOLAR_PANEL = block("solar_panel", SolarPanelBlock::new,
-			machine(MapColor.TERRACOTTA_CYAN, p -> p.strength(5.0f, 6.0f).sound(SoundType.GLASS).noOcclusion()),
+			machine(MapColor.TERRACOTTA_CYAN, p -> p.strength(5.0f, 6.0f).sound(LineSounds.GLASS).noOcclusion()),
 			s -> ModContent.SOLAR_PANEL = s);
 	public static final BlockDef<MoonlitSolarPanelBlock> MOONLIT_SOLAR_PANEL =
 			block("moonlit_solar_panel", MoonlitSolarPanelBlock::new,
-					machine(MapColor.TERRACOTTA_BLUE, p -> p.strength(5.0f, 6.0f).sound(SoundType.GLASS).noOcclusion()),
+					machine(MapColor.TERRACOTTA_BLUE,
+							p -> p.strength(5.0f, 6.0f).sound(LineSounds.GLASS).noOcclusion()),
 					s -> ModContent.MOONLIT_SOLAR_PANEL = s);
 	public static final BlockDef<DaylightSolarPanelBlock> DAYLIGHT_SOLAR_PANEL =
 			block("daylight_solar_panel", DaylightSolarPanelBlock::new,
 					machine(MapColor.TERRACOTTA_ORANGE,
-							p -> p.strength(5.0f, 6.0f).sound(SoundType.GLASS).noOcclusion()),
+							p -> p.strength(5.0f, 6.0f).sound(LineSounds.GLASS).noOcclusion()),
 					s -> ModContent.DAYLIGHT_SOLAR_PANEL = s);
 	/**
 	 * MOD-602, withdrawn by MOD-1031 — the Mirror Concentrator. Kept registered so old worlds load; it turns into
@@ -129,7 +130,7 @@ public final class EnergyGenerationContent {
 	 */
 	public static final BlockDef<RadiantSolarPanelBlock> RADIANT_SOLAR_PANEL =
 			block("radiant_solar_panel", RadiantSolarPanelBlock::new,
-					machine(MapColor.WARPED_HYPHAE, p -> p.strength(5.0f, 6.0f).sound(SoundType.METAL).noOcclusion()
+					machine(MapColor.WARPED_HYPHAE, p -> p.strength(5.0f, 6.0f).sound(LineSounds.METAL).noOcclusion()
 							.randomTicks()),
 					s -> ModContent.RADIANT_SOLAR_PANEL = s,
 					hiddenFromPlayers("withdrawn, MOD-1031: turns into the Reinforced Solar Panel"));
@@ -141,83 +142,84 @@ public final class EnergyGenerationContent {
 	public static final BlockDef<ConcentratorSectionBlock> CONCENTRATOR_SECTION =
 			block("concentrator_section", ConcentratorSectionBlock::new,
 					// A full cube drawn as the machine casing it turns into, so it occludes like one (R-PHY-05).
-					machine(p -> p.strength(5.0f, 6.0f).sound(SoundType.METAL).randomTicks()),
+					machine(p -> p.strength(5.0f, 6.0f).sound(LineSounds.METAL).randomTicks()),
 					s -> ModContent.CONCENTRATOR_SECTION = s,
 					hiddenFromPlayers("withdrawn, MOD-1031: turns into a machine casing"));
 
 	/** MOD-1031 — the day branch's third rung, grown from the daylight panel: a full block. */
 	public static final BlockDef<ReinforcedSolarPanelBlock> REINFORCED_SOLAR_PANEL =
 			block("reinforced_solar_panel", ReinforcedSolarPanelBlock::new,
-					machine(MapColor.TERRACOTTA_ORANGE, p -> p.strength(5.0f, 6.0f).sound(SoundType.METAL)),
+					machine(MapColor.TERRACOTTA_ORANGE, p -> p.strength(5.0f, 6.0f).sound(LineSounds.METAL)),
 					s -> ModContent.REINFORCED_SOLAR_PANEL = s);
 	/** MOD-1031 — the night branch's third rung, grown from the moonlit panel: a full block. */
 	public static final BlockDef<BronzeLunarPanelBlock> BRONZE_LUNAR_PANEL =
 			block("bronze_lunar_panel", BronzeLunarPanelBlock::new,
-					machine(MapColor.TERRACOTTA_BLUE, p -> p.strength(5.0f, 6.0f).sound(SoundType.METAL)),
+					machine(MapColor.TERRACOTTA_BLUE, p -> p.strength(5.0f, 6.0f).sound(LineSounds.METAL)),
 					s -> ModContent.BRONZE_LUNAR_PANEL = s);
 
 	// MOD-1031 — rungs T4 to T8 of both branches: ids, names and look fixed now, no function or recipe yet.
 	public static final BlockDef<PlannedSolarPanelBlock> ELECTRUM_SOLAR_PANEL =
 			block("electrum_solar_panel", PlannedSolarPanelBlock::new,
-			machine(MapColor.TERRACOTTA_ORANGE, p -> p.strength(5.0f, 6.0f).sound(SoundType.METAL)),
+			machine(MapColor.TERRACOTTA_ORANGE, p -> p.strength(5.0f, 6.0f).sound(LineSounds.METAL)),
 			s -> ModContent.ELECTRUM_SOLAR_PANEL = s, hiddenFromPlayers("planned tier, MOD-1031"));
 	public static final BlockDef<PlannedSolarPanelBlock> PALLADIUM_SOLAR_PANEL =
 			block("palladium_solar_panel", PlannedSolarPanelBlock::new,
-			machine(MapColor.TERRACOTTA_ORANGE, p -> p.strength(5.0f, 6.0f).sound(SoundType.METAL)),
+			machine(MapColor.TERRACOTTA_ORANGE, p -> p.strength(5.0f, 6.0f).sound(LineSounds.METAL)),
 			s -> ModContent.PALLADIUM_SOLAR_PANEL = s, hiddenFromPlayers("planned tier, MOD-1031"));
 	public static final BlockDef<PlannedSolarPanelBlock> HYBRID_SOLAR_PANEL =
 			block("hybrid_solar_panel", PlannedSolarPanelBlock::new,
-			machine(MapColor.TERRACOTTA_ORANGE, p -> p.strength(5.0f, 6.0f).sound(SoundType.METAL)),
+			machine(MapColor.TERRACOTTA_ORANGE, p -> p.strength(5.0f, 6.0f).sound(LineSounds.METAL)),
 			s -> ModContent.HYBRID_SOLAR_PANEL = s, hiddenFromPlayers("planned tier, MOD-1031"));
 	public static final BlockDef<PlannedSolarPanelBlock> QUANTUM_SOLAR_PANEL =
 			block("quantum_solar_panel", PlannedSolarPanelBlock::new,
-			machine(MapColor.TERRACOTTA_ORANGE, p -> p.strength(5.0f, 6.0f).sound(SoundType.METAL)),
+			machine(MapColor.TERRACOTTA_ORANGE, p -> p.strength(5.0f, 6.0f).sound(LineSounds.METAL)),
 			s -> ModContent.QUANTUM_SOLAR_PANEL = s, hiddenFromPlayers("planned tier, MOD-1031"));
 	public static final BlockDef<PlannedSolarPanelBlock> ULTIMATE_SOLAR_PANEL =
 			block("ultimate_solar_panel", PlannedSolarPanelBlock::new,
-			machine(MapColor.TERRACOTTA_ORANGE, p -> p.strength(5.0f, 6.0f).sound(SoundType.METAL)),
+			machine(MapColor.TERRACOTTA_ORANGE, p -> p.strength(5.0f, 6.0f).sound(LineSounds.METAL)),
 			s -> ModContent.ULTIMATE_SOLAR_PANEL = s, hiddenFromPlayers("planned tier, MOD-1031"));
 	public static final BlockDef<PlannedSolarPanelBlock> SILVER_LUNAR_PANEL =
 			block("silver_lunar_panel", PlannedSolarPanelBlock::new,
-			machine(MapColor.TERRACOTTA_BLUE, p -> p.strength(5.0f, 6.0f).sound(SoundType.METAL)),
+			machine(MapColor.TERRACOTTA_BLUE, p -> p.strength(5.0f, 6.0f).sound(LineSounds.METAL)),
 			s -> ModContent.SILVER_LUNAR_PANEL = s, hiddenFromPlayers("planned tier, MOD-1031"));
 	public static final BlockDef<PlannedSolarPanelBlock> PALLADIUM_LUNAR_PANEL =
 			block("palladium_lunar_panel", PlannedSolarPanelBlock::new,
-			machine(MapColor.TERRACOTTA_BLUE, p -> p.strength(5.0f, 6.0f).sound(SoundType.METAL)),
+			machine(MapColor.TERRACOTTA_BLUE, p -> p.strength(5.0f, 6.0f).sound(LineSounds.METAL)),
 			s -> ModContent.PALLADIUM_LUNAR_PANEL = s, hiddenFromPlayers("planned tier, MOD-1031"));
 	public static final BlockDef<PlannedSolarPanelBlock> HYBRID_LUNAR_PANEL =
 			block("hybrid_lunar_panel", PlannedSolarPanelBlock::new,
-			machine(MapColor.TERRACOTTA_BLUE, p -> p.strength(5.0f, 6.0f).sound(SoundType.METAL)),
+			machine(MapColor.TERRACOTTA_BLUE, p -> p.strength(5.0f, 6.0f).sound(LineSounds.METAL)),
 			s -> ModContent.HYBRID_LUNAR_PANEL = s, hiddenFromPlayers("planned tier, MOD-1031"));
 	public static final BlockDef<PlannedSolarPanelBlock> QUANTUM_LUNAR_PANEL =
 			block("quantum_lunar_panel", PlannedSolarPanelBlock::new,
-			machine(MapColor.TERRACOTTA_BLUE, p -> p.strength(5.0f, 6.0f).sound(SoundType.METAL)),
+			machine(MapColor.TERRACOTTA_BLUE, p -> p.strength(5.0f, 6.0f).sound(LineSounds.METAL)),
 			s -> ModContent.QUANTUM_LUNAR_PANEL = s, hiddenFromPlayers("planned tier, MOD-1031"));
 	public static final BlockDef<PlannedSolarPanelBlock> ULTIMATE_LUNAR_PANEL =
 			block("ultimate_lunar_panel", PlannedSolarPanelBlock::new,
-			machine(MapColor.TERRACOTTA_BLUE, p -> p.strength(5.0f, 6.0f).sound(SoundType.METAL)),
+			machine(MapColor.TERRACOTTA_BLUE, p -> p.strength(5.0f, 6.0f).sound(LineSounds.METAL)),
 			s -> ModContent.ULTIMATE_LUNAR_PANEL = s, hiddenFromPlayers("planned tier, MOD-1031"));
 
 	public static final BlockDef<GeothermalGeneratorBlock> GEOTHERMAL_GENERATOR =
 			block("geothermal_generator", GeothermalGeneratorBlock::new,
-					machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)
+					machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)
 							.lightLevel(ModBlockProperties::litLight)), s -> ModContent.GEOTHERMAL_GENERATOR = s);
 	public static final BlockDef<WaterMillBlock> WATER_MILL = block("water_mill", WaterMillBlock::new,
-			machine(MapColor.WOOD, p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)), s -> ModContent.WATER_MILL = s);
+			machine(MapColor.WOOD, p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)),
+			s -> ModContent.WATER_MILL = s);
 	public static final BlockDef<WindMillBlock> WIND_MILL = block("wind_mill", WindMillBlock::new,
-			machine(MapColor.WOOD, p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)), s -> ModContent.WIND_MILL = s);
+			machine(MapColor.WOOD, p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)), s -> ModContent.WIND_MILL = s);
 	public static final BlockDef<HighAltitudeWindMillBlock> HIGH_ALTITUDE_WIND_MILL =
 			block("high_altitude_wind_mill", HighAltitudeWindMillBlock::new,
-					machine(MapColor.COLOR_CYAN, p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)),
+					machine(MapColor.COLOR_CYAN, p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)),
 					s -> ModContent.HIGH_ALTITUDE_WIND_MILL = s);
 	public static final BlockDef<StormWindMillBlock> STORM_WIND_MILL = block("storm_wind_mill", StormWindMillBlock::new,
-			machine(MapColor.TERRACOTTA_BLUE, p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)),
+			machine(MapColor.TERRACOTTA_BLUE, p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)),
 			s -> ModContent.STORM_WIND_MILL = s);
 	public static final BlockDef<LightningRodGeneratorBlock> LIGHTNING_ROD_GENERATOR =
 			block("lightning_rod_generator", LightningRodGeneratorBlock::new,
 					// MOD-386: not a full cube (casing plate + mast), hence noOcclusion — R-PHY-05.
 					machine(p -> p.strength(3.0f, 6.0f)
-							.sound(SoundType.METAL).noOcclusion()), s -> ModContent.LIGHTNING_ROD_GENERATOR = s);
+							.sound(LineSounds.METAL).noOcclusion()), s -> ModContent.LIGHTNING_ROD_GENERATOR = s);
 	/**
 	 * MOD-479 — a technical block, not survival content: an inexhaustible EU source for test
 	 * stands. Filed with the generators because that is what it is to the energy network.
@@ -225,7 +227,7 @@ public final class EnergyGenerationContent {
 	public static final BlockDef<CreativeEnergySourceBlock> CREATIVE_ENERGY_SOURCE =
 			block("creative_energy_source", CreativeEnergySourceBlock::new,
 					// MOD-479: an ordinary machine block — breakable, explodable, drops itself.
-					machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)),
+					machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)),
 					s -> ModContent.CREATIVE_ENERGY_SOURCE = s);
 
 	/** MOD-763 — the mob wheel's drive: block entity, feeder slot and LV port of the 3×3×3 structure. */
@@ -253,13 +255,13 @@ public final class EnergyGenerationContent {
 	/** MOD-811 — EU from a hot face across from a cold one: a full metal cube with no facing, no fuel. */
 	public static final BlockDef<ThermoelectricGeneratorBlock> THERMOELECTRIC_GENERATOR =
 			block("thermoelectric_generator", ThermoelectricGeneratorBlock::new,
-					machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)),
+					machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)),
 					s -> ModContent.THERMOELECTRIC_GENERATOR = s);
 
 	/** MOD-261 — diesel, fuel oil and biofuel into EU: a lit machine cube that faces the player. */
 	public static final BlockDef<DieselGeneratorBlock> DIESEL_GENERATOR =
 			block("diesel_generator", DieselGeneratorBlock::new,
-					machine(p -> p.strength(3.0f, 6.0f).sound(SoundType.METAL)
+					machine(p -> p.strength(3.0f, 6.0f).sound(LineSounds.METAL)
 							.lightLevel(ModBlockProperties::litLight)), s -> ModContent.DIESEL_GENERATOR = s);
 
 	/** This domain's blocks, in declaration order — collected since {@code beginBlocks()} above. */
@@ -456,7 +458,7 @@ public final class EnergyGenerationContent {
 
 	private static BlockBehaviour.Properties mobWheelPart(BlockBehaviour.Properties p) {
 		return LineBlockProps.pinnedAgainstPistons(p).mapColor(MapColor.WOOD).strength(2.0f, 3.0f)
-				.sound(SoundType.WOOD).noOcclusion()
+				.sound(LineSounds.WOOD).noOcclusion()
 				.isSuffocating((state, level, pos) -> false);
 	}
 }

@@ -243,7 +243,7 @@ final class TodoClipboardStand {
 	private static void escape(ClientGameTestContext context) {
 		context.runOnClient(mc -> {
 			if (mc.gui.screen() != null) {
-				mc.gui.screen().keyPressed(new KeyEvent(InputConstants.KEY_ESCAPE, 0, 0));
+				mc.gui.screen().keyPressed(new KeyEvent(InputConstants.KEY_ESCAPE, 0, 0, false));
 			}
 		});
 		context.waitTicks(3);
