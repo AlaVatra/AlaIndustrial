@@ -61,20 +61,21 @@ for order in ([LINE_263, LINE_262], [LINE_262, LINE_263]):
     check("no count", "updates in this release" not in d, d)
     check("intro", d.startswith("The Mob Repeller finds its voice."), d)
     check("no html", "<img" not in d and "## " not in d, d)
-    check("links both", "v0.1.183-mc26.3+fabric" not in post["downloads"]
-          and "0.1.183-mc26.3+fabric" in post["downloads"] and "0.1.183-mc26.2+neoforge" in post["downloads"],
+    rows = post["downloads"].splitlines()
+    check("one row per line, each with CurseForge and its own GitHub release", len(rows) == 2
+          and all(mod.CF_FILES in row for row in rows)
+          and rows[0].endswith("/releases/tag/v0.1.183-mc26.3)") and rows[1].endswith("/releases/tag/v0.1.183-mc26.2)"),
           post["downloads"])
-    check("forge where the tree carried it", "0.1.183-mc26.3+forge" in post["downloads"]
-          and "mc26.2+forge" not in post["downloads"], post["downloads"])
+    check("forge where the tree carried it", "26.3** (Fabric, NeoForge, Forge)" in rows[0]
+          and "26.2** (Fabric, NeoForge)" in rows[1], post["downloads"])
     check("media leader", post["media_tag"] == "v0.1.183-mc26.3", post["media_tag"])
     check("url leader", post["url"].endswith("/releases/tag/v0.1.183-mc26.3"), post["url"])
 
 # MOD-962 stage 5: Forge follows the tagged tree, not the line number - both lines, or neither.
 post = mod.compose("0.1.183", [LINE_263, LINE_262], {LINE_263[0], LINE_262[0]})
-check("forge on both lines", "0.1.183-mc26.3+forge" in post["downloads"]
-      and "0.1.183-mc26.2+forge" in post["downloads"], post["downloads"])
+check("forge on both lines", post["downloads"].count("(Fabric, NeoForge, Forge)") == 2, post["downloads"])
 post = mod.compose("0.1.183", [LINE_263, LINE_262])
-check("no forge without a tree that carries it", "+forge" not in post["downloads"], post["downloads"])
+check("no forge without a tree that carries it", post["downloads"].count("(Fabric, NeoForge)") == 2, post["downloads"])
 
 # Wrapped lines must not break the "same entry on both lines" match.
 rewrapped = (LINE_262[0], LINE_262[1].replace("on all three\n  tiers.", "on all\n  three tiers."))

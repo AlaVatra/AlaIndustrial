@@ -2,13 +2,12 @@
 """Daily Telegram report on mod downloads, plus a health check of the pipeline.
 
 The figures come from data/stats.json, written by fetch-stats.py. The per-day
-numbers are its `daily` rows (MOD-749) — the very rows the guide site draws, so the
-two cannot disagree; the week sums and the rule that drops any day that is not
+numbers are the CurseForge slot of its `daily` rows (MOD-749) — the very rows the guide
+site draws; the week sums and the rule that drops any day that is not
 over yet follow docs/tools/wiki/guide_site.js. An older file without `daily` falls
 back to the snapshot differences (dailyFrom). The checks below — a skipped day, a
 counter that did not move — still look at the raw snapshots: smoothing must not hide
-a stalled source. If a number here disagrees with the number on the site, this
-script is wrong.
+a stalled source. The Modrinth slot of the file is frozen history and is not reported.
 
 Two things it verifies beyond the arithmetic:
 
@@ -91,7 +90,7 @@ def normalise_series(series):
 
     A row is [date, modrinth, curseforge]; the CurseForge slot may legitimately
     be null ("unknown for that day"). Anything else — a short row, a bad date, a
-    null where the Modrinth counter should be — is corruption, and a corrupt row
+    null in the frozen Modrinth slot — is corruption, and a corrupt row
     silently treated as zero would invent a download spike.
     """
     if not isinstance(series, list):
@@ -113,7 +112,7 @@ def normalise_series(series):
         except ValueError:
             dropped += 1
             continue
-        rows.append((date, modrinth, curseforge if is_number(curseforge) else None))
+        rows.append((date, curseforge if is_number(curseforge) else None))
     rows.sort(key=lambda item: item[0])
     return rows, dropped
 
@@ -122,29 +121,25 @@ def daily_from(rows):
     """Cumulative snapshots -> per-day figures (guide_site.js, dailyFrom()).
 
     A missing day is spread evenly across the gap, so a recovered collection does
-    not draw a fake spike. A day whose CurseForge slot is null counts Modrinth
-    alone and is marked partial.
+    not draw a fake spike. A day whose CurseForge slot is null has no figure: it
+    counts as 0 and is marked partial.
     """
     out = []
     for index in range(1, len(rows)):
-        date0, mr0, cf0 = rows[index - 1]
-        date1, mr1, cf1 = rows[index]
+        date0, cf0 = rows[index - 1]
+        date1, cf1 = rows[index]
         gap = max(1, js_round((parse_day(date1) - parse_day(date0)).days))
         partial = cf0 is None or cf1 is None
-        mr_delta = mr1 - mr0
         cf_delta = 0 if partial else cf1 - cf0
-        per = (mr_delta + cf_delta) / gap
+        per = cf_delta / gap
         for step in range(gap, 0, -1):
             out.append({
                 "date": (parse_day(date1) - datetime.timedelta(days=step - 1)).isoformat(),
                 "value": max(0, js_round(per)),
                 "spread": gap > 1,
                 "partial": partial,
-                # A source that fails to answer is not recorded as missing: the
-                # collector carries the previous total over. That is byte-for-byte
-                # what a genuinely quiet day looks like, so the two cannot be told
-                # apart — flag it and let the wording stay neutral.
-                "flat_modrinth": mr_delta == 0,
+                # CurseForge releases its counter in batches, so an unmoved counter is
+                # more often a delayed batch than a day without downloads: flag it.
                 "flat_curseforge": not partial and cf_delta == 0,
                 "gap": gap,
                 "from": date0,
@@ -153,7 +148,7 @@ def daily_from(rows):
 
 
 def daily_rows(data):
-    """{date: (value, CurseForge estimated?)} from the collector's `daily`, or None.
+    """{date: (CurseForge figure, estimated?)} from the collector's `daily`, or None.
 
     A row is [date, modrinth, curseforge or null, flags]; anything malformed makes the
     whole list untrusted and the report falls back to the snapshot differences."""
@@ -166,7 +161,7 @@ def daily_rows(data):
                 or not DATE_RE.match(row[0]) or not is_number(row[1])
                 or not (row[2] is None or is_number(row[2])) or not isinstance(row[3], str)):
             return None
-        out[row[0]] = (max(0, row[1] + (row[2] or 0)), "e" in row[3])
+        out[row[0]] = (max(0, row[2] or 0), "e" in row[3])
     return out
 
 
@@ -193,13 +188,6 @@ def clip(text: str, limit: int) -> str:
 def esc(value) -> str:
     """Escape a value for the HTML parse mode. Every substitution goes through it."""
     return (str(value).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
-
-
-def split_bar(percent, cells=10, left="\U0001F7E6", right="\U0001F7E8"):
-    """One shared bar for the loader split, the way the site draws it."""
-    filled = js_round(percent / 100.0 * cells)
-    filled = max(0, min(cells, filled))
-    return left * filled + right * (cells - filled)
 
 
 def build_report(data, today, site_result):
@@ -233,7 +221,7 @@ def build_report(data, today, site_result):
         if entry["date"] == day_iso:
             today_entry = entry
 
-    lines = ["\U0001F4CA <b>Ala Industrial</b> — downloads",
+    lines = ["\U0001F4CA <b>Ala Industrial</b> — CurseForge downloads",
              "<i>%s</i>" % esc(fmt_day(day)),
              ""]
 
@@ -257,33 +245,24 @@ def build_report(data, today, site_result):
         if today_entry["partial"]:
             if "estimate" not in marks:
                 marks.append("estimate")
-            problems.append("CurseForge has no figure for this day — Modrinth only")
-        if today_entry["flat_modrinth"]:
-            if "estimate" not in marks:
-                marks.append("estimate")
-            problems.append("Modrinth counter did not move: either a quiet day or a "
-                            "value carried over from the previous one")
+            problems.append("CurseForge has no figure for this day")
         if today_entry["flat_curseforge"]:
             if "estimate" not in marks:
                 marks.append("estimate")
             problems.append("CurseForge counter did not move: either a quiet day or a "
-                            "value carried over from the previous one")
+                            "batch CurseForge has not released yet")
         lines.append("\U0001F4E5 Day: <b>%s</b>%s" % (
             esc(number(today_entry["value"])),
             " <i>(%s)</i>" % esc(", ".join(marks)) if marks else ""))
 
-    # Totals. A missing counter is unknown, not zero: `totals.get(x) or 0` would
-    # print a confident 0 and quietly shrink the grand total.
-    modrinth = totals.get("modrinth") if is_number(totals.get("modrinth")) else None
+    # A missing counter is unknown, not zero: `totals.get(x) or 0` would print a
+    # confident 0.
     curseforge = totals.get("curseforge") if is_number(totals.get("curseforge")) else None
-    if modrinth is None:
-        problems.append("totals.modrinth is missing or not a number")
     if curseforge is None:
         problems.append("totals.curseforge is missing or not a number")
-    grand = (modrinth or 0) + (curseforge or 0)
 
     lines.append("\U0001F4E6 Total: <b>%s</b>" % (
-        esc(number(grand)) if (modrinth is not None or curseforge is not None) else "unknown"))
+        esc(number(curseforge)) if curseforge is not None else "unknown"))
 
     if days:
         week = sum(entry["value"] for entry in days[-7:])
@@ -301,47 +280,6 @@ def build_report(data, today, site_result):
                          % (arrow, esc(number(week)), sign, percent))
         else:
             lines.append("\U0001F4C5 Week: <b>%s</b>" % esc(number(week)))
-
-    lines.append("")
-
-    followers = totals.get("followers")
-    lines.append("\U0001F7E2 Modrinth: <b>%s</b>%s" % (
-        esc(number(modrinth)) if modrinth is not None else "unknown",
-        " · \U0001F465 %s" % esc(number(followers)) if is_number(followers) else ""))
-    if not is_number(followers):
-        problems.append("totals.followers is missing or not a number")
-    lines.append("\U0001F7E0 CurseForge: <b>%s</b>" % (
-        esc(number(curseforge)) if curseforge is not None else "unknown"))
-
-    loaders = totals.get("loaders")
-    if not isinstance(loaders, dict):
-        loaders = {}
-    fabric = loaders.get("fabric") if is_number(loaders.get("fabric")) else None
-    neoforge = loaders.get("neoforge") if is_number(loaders.get("neoforge")) else None
-    if fabric is None or neoforge is None:
-        problems.append("totals.loaders is incomplete")
-    else:
-        # Forge joins the split once it has downloads; files written before it have no key.
-        forge = loaders.get("forge") if is_number(loaders.get("forge")) else 0
-        loader_sum = fabric + neoforge + forge
-        if loader_sum:
-            fabric_pct = js_round(fabric / loader_sum * 100)
-            forge_pct = js_round(forge / loader_sum * 100)
-            lines.append("")
-            if forge:
-                fabric_cells = js_round(fabric_pct / 10.0)
-                forge_cells = min(10 - fabric_cells, js_round(forge_pct / 10.0))
-                lines.append("\U0001F7E6" * fabric_cells + "\U0001F7E8" * (10 - fabric_cells - forge_cells)
-                             + "\U0001F7EB" * forge_cells)
-            else:
-                lines.append(split_bar(fabric_pct))
-            lines.append("\U0001F7E6 Fabric: <b>%s</b> · %d%%"
-                         % (esc(number(fabric)), fabric_pct))
-            lines.append("\U0001F7E8 NeoForge: <b>%s</b> · %d%%"
-                         % (esc(number(neoforge)), 100 - fabric_pct - forge_pct))
-            if forge:
-                lines.append("\U0001F7EB Forge: <b>%s</b> · %d%%"
-                             % (esc(number(forge)), forge_pct))
 
     generated = data.get("generated")
     if not isinstance(generated, str) or not generated:

@@ -11,7 +11,7 @@ Usage:
       --forge v0.1.183-mc26.3 --forge v0.1.183-mc26.2 --out post.json
 
 `--forge TAG` names a line whose tagged tree carries forge/ and so shipped a Forge jar; the
-post links its +forge version. A line without it gets Fabric and NeoForge links only.
+post names Forge among that line's loaders. A line without it names Fabric and NeoForge only.
 
 Writes {"title", "url", "description", "downloads", "media_tag"} as JSON.
 """
@@ -24,7 +24,7 @@ import sys
 
 REPO = "AlaVatra/AlaIndustrial"
 CF_FILES = "https://www.curseforge.com/minecraft/mc-mods/ala-industrial/files"
-MODRINTH_VERSION = "https://modrinth.com/mod/ala-industrial/version/"
+GH_RELEASE = f"https://github.com/{REPO}/releases/tag/"
 EMBED_DESCRIPTION_LIMIT = 4096
 SHORTENED_NOTE = "_Shortened for Discord: the full notes are on the release page._"
 BOLD_LEAD = re.compile(r"\*\*(.+?)\*\*")
@@ -120,15 +120,13 @@ def compose(version: str, lines: list[tuple[str, str]], forge_tags: frozenset[st
 
     downloads = []
     for tag, _, _ in parsed:
-        mc = minecraft_of(tag)
-        mr = MODRINTH_VERSION + tag[1:]
-        forge = f" · [Forge]({mr}+forge)" if tag in forge_tags else ""
-        downloads.append(f"**Minecraft {mc}** — Modrinth [Fabric]({mr}+fabric) · "
-                         f"[NeoForge]({mr}+neoforge){forge} · [CurseForge]({CF_FILES})")
+        loaders = "Fabric, NeoForge, Forge" if tag in forge_tags else "Fabric, NeoForge"
+        downloads.append(f"**Minecraft {minecraft_of(tag)}** ({loaders}) — [CurseForge]({CF_FILES}) · "
+                         f"[GitHub]({GH_RELEASE}{tag})")
     minecrafts = " & ".join(minecraft_of(tag) for tag, _, _ in parsed)
     return {
         "title": f"Ala Industrial {version} — Minecraft {minecrafts}",
-        "url": f"https://github.com/{REPO}/releases/tag/{leader_tag}",
+        "url": GH_RELEASE + leader_tag,
         "description": description,
         "downloads": "\n".join(downloads),
         "media_tag": leader_tag,

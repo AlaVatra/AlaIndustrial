@@ -5,13 +5,15 @@ It runs as the first step of the Stats workflow, so the rules below are checked 
 the same morning they are relied upon. Every case here is a bug that actually
 reached the site (MOD-520, 2026-08-27):
 
-  * backfill() appended the current, still-growing day as if it were a closed one.
+  * a row for the current, still-growing day was stored as if it were a closed one.
     A dropped schedule then left that stub as "yesterday" and the chart drew a
     crash to 1 download instead of simply ending a day earlier.
   * the catch-up slot must not re-collect when the night run already succeeded:
     counters read at 06:43 would pour hours of TODAY into yesterday's bar.
   * a midday run must not rewrite yesterday either — until MOD-520 an accident
     prevented it (the stub row sat at the end of the file and took another branch).
+
+The Modrinth slot is frozen: its total is carried forward and no new day adds to it.
 
 Usage:  python .github/scripts/test-stats.py
 """
@@ -28,10 +30,12 @@ SCRIPT = pathlib.Path(__file__).with_name("fetch-stats.py")
 YESTERDAY = "2026-08-26"
 DAY_BEFORE = "2026-08-25"
 
-calls = {"modrinth": 0, "curseforge": 0, "history": 0}
+calls = {"curseforge": 0}
+FROZEN = {"followers": 8, "version": "0.1.246",
+          "loaders": {"fabric": 2350, "neoforge": 2330, "forge": 120}}
 
 
-def load(hour: int, history: dict | None = None):
+def load(hour: int):
     """A fresh copy of the collector with the clock frozen and the network faked."""
     spec = importlib.util.spec_from_file_location("fetch_stats_%d" % hour, SCRIPT)
     module = importlib.util.module_from_spec(spec)
@@ -44,33 +48,21 @@ def load(hour: int, history: dict | None = None):
 
     module.datetime.datetime = FrozenDateTime
 
-    def modrinth():
-        calls["modrinth"] += 1
-        return {"downloads": 4800, "followers": 8, "version": "0.1.119",
-                "loaders": {"fabric": 2350, "neoforge": 2330, "forge": 120}}
-
     def curseforge():
         calls["curseforge"] += 1
         return 4300, {"11": {"name": "v1 [Fabric]", "downloads": 4000},
                       "12": {"name": "v1 [NeoForge]", "downloads": 300}}, "curseforge-site"
 
-    def analytics():
-        calls["history"] += 1
-        # The current day always has a bucket of its own by the time any run reads it.
-        return dict(history if history is not None else {})
-
-    module.fetch_modrinth = modrinth
     module.fetch_curseforge = curseforge
-    module.fetch_modrinth_history = analytics
     return module
 
 
-def run(hour, series, extra=(), history=None):
-    module = load(hour, history)
+def run(hour, series, extra=(), daily=()):
+    module = load(hour)
     target = pathlib.Path(tempfile.mkdtemp()) / "stats.json"
     target.write_text(json.dumps({"generated": "2026-08-26T02:10:50Z",
-                                  "totals": {"modrinth": 4568, "curseforge": 4146},
-                                  "series": series}), encoding="utf-8")
+                                  "totals": {"modrinth": 4568, "curseforge": 4146, **FROZEN},
+                                  "series": series, "daily": list(daily)}), encoding="utf-8")
     for key in calls:
         calls[key] = 0
     sys.argv = ["fetch-stats.py", "--out", str(target)] + list(extra)
@@ -90,51 +82,69 @@ def check(name, condition, detail=""):
 def main() -> int:
     full = [[DAY_BEFORE, 4568, 4146], [YESTERDAY, 4725, 4229]]
     only_before = [[DAY_BEFORE, 4568, 4146]]
-    today_bucket = {YESTERDAY: 157, "2026-08-27": 4}
 
-    print("backfill never appends a day that is not over")
-    _, data, _ = run(2, list(only_before), history=today_bucket)
-    dates = [row[0] for row in data["series"]]
-    check("no row dated today", "2026-08-27" not in dates, str(dates))
-    check("series ends on yesterday", dates[-1] == YESTERDAY, str(dates[-1]))
+    print("a normal night: yesterday appended, Modrinth frozen, no row for today")
+    kept = [["2026-08-24", 70, 40, ""], [DAY_BEFORE, 61, 45, "g"]]
+    code, data, _ = run(2, [["2026-08-23", 4430, 4060], ["2026-08-24", 4500, 4100]] + only_before, daily=kept)
+    check("exit 0", code == 0)
+    check("series ends on yesterday, Modrinth carried",
+          data["series"][-1] == [YESTERDAY, 4568, 4300], str(data["series"][-1]))
+    check("totals: Modrinth frozen, CurseForge new",
+          (data["totals"]["modrinth"], data["totals"]["curseforge"]) == (4568, 4300), str(data["totals"]))
+    check("totals keep followers and version",
+          {k: data["totals"].get(k) for k in ("followers", "version")} == {"followers": 8, "version": "0.1.246"},
+          str(data["totals"]))
+    check("the format is unchanged", list(data) == ["generated", "totals", "series", "daily"], str(list(data)))
+    check("recorded Modrinth days and their flag are kept",
+          [(r[1], "g" in r[3]) for r in data["daily"][:2]] == [(70, False), (61, True)], str(data["daily"]))
+    check("the new day has no Modrinth downloads", data["daily"][-1][:3] == [YESTERDAY, 0, 154],
+          str(data["daily"][-1]))
+
+    print("the loader split is counted on CurseForge files, or not at all")
+    check("split and its source are written",
+          (data["totals"]["loaders"], data["totals"]["loaders_source"])
+          == ({"fabric": 4000, "neoforge": 300}, "curseforge"), str(data["totals"]))
+    split = load(6).loader_split
+    check("Forge is not read as NeoForge",
+          split({"1": {"name": "v1 [Forge]", "downloads": 5}, "2": {"name": "v1 [NeoForge]", "downloads": 7}})
+          == {"forge": 5, "neoforge": 7})
+    check("a file with no loader drops the split", split({"1": {"name": "v1", "downloads": 5}}) is None)
+    check("no per-file counters, no split", split(None) is None)
 
     print("--skip-if-current: yesterday complete -> no work at all")
     code, data, net = run(6, list(full), ["--skip-if-current"])
     check("exit 0", code == 0)
     check("series untouched", data["series"] == full, str(data["series"]))
-    check("no HTTP request made", net == {"modrinth": 0, "curseforge": 0, "history": 0}, str(net))
+    check("no HTTP request made", net == {"curseforge": 0}, str(net))
 
     print("--skip-if-current: yesterday missing -> collects")
     code, data, net = run(6, list(only_before), ["--skip-if-current"])
-    check("row appended", data["series"][-1] == [YESTERDAY, 4800, 4300], str(data["series"][-1]))
-    check("sources queried", net["modrinth"] == 1 and net["curseforge"] == 1, str(net))
-    check("loader split keeps every loader, Forge included",
-          data["totals"].get("loaders") == {"fabric": 2350, "neoforge": 2330, "forge": 120},
-          str(data["totals"].get("loaders")))
+    check("row appended", data["series"][-1] == [YESTERDAY, 4568, 4300], str(data["series"][-1]))
+    check("source queried", net == {"curseforge": 1}, str(net))
 
     print("--skip-if-current: yesterday has no CurseForge figure -> not 'in full'")
     _, data, _ = run(6, [[DAY_BEFORE, 4568, 4146], [YESTERDAY, 4700, None]], ["--skip-if-current"])
-    check("row completed", data["series"][-1] == [YESTERDAY, 4800, 4300], str(data["series"][-1]))
+    check("row completed", data["series"][-1] == [YESTERDAY, 4700, 4300], str(data["series"][-1]))
 
     print("--skip-if-current: a stray row dated today does not hide yesterday")
     _, _, net = run(6, full + [["2026-08-27", 4725, None]], ["--skip-if-current"])
-    check("still a no-op", net == {"modrinth": 0, "curseforge": 0, "history": 0}, str(net))
+    check("still a no-op", net == {"curseforge": 0}, str(net))
 
     print("rewriting yesterday is allowed in the morning window only")
     _, data, _ = run(0, list(full))
-    check("00:30 rewrites", data["series"][-1] == [YESTERDAY, 4800, 4300], str(data["series"][-1]))
+    check("00:30 rewrites", data["series"][-1] == [YESTERDAY, 4725, 4300], str(data["series"][-1]))
     _, data, _ = run(6, list(full))
-    check("06:30 rewrites", data["series"][-1] == [YESTERDAY, 4800, 4300], str(data["series"][-1]))
+    check("06:30 rewrites", data["series"][-1] == [YESTERDAY, 4725, 4300], str(data["series"][-1]))
     _, data, _ = run(15, list(full))
     check("15:30 leaves history alone", data["series"][-1] == [YESTERDAY, 4725, 4229],
           str(data["series"][-1]))
-    check("15:30 still refreshes the totals", data["totals"]["modrinth"] == 4800,
+    check("15:30 still refreshes the totals", data["totals"]["curseforge"] == 4300,
           str(data["totals"]))
     _, data, _ = run(15, list(full), ["--force"])
-    check("--force rewrites at any hour", data["series"][-1] == [YESTERDAY, 4800, 4300],
+    check("--force rewrites at any hour", data["series"][-1] == [YESTERDAY, 4725, 4300],
           str(data["series"][-1]))
 
-    print("a source that stalls past the timeout does not kill the run (2026-09-14)")
+    print("a source that stalls past the timeout records nothing and fails the run (2026-09-14, MOD-1063)")
     module = load(2)
 
     def stalled():
@@ -150,10 +160,25 @@ def main() -> int:
         code = module.main()
     except Exception as exc:  # the regression itself: the error escaped main()
         code = repr(exc)
-    check("exit 0", code == 0, str(code))
+    check("exit 1", code == 1, str(code))
     data = json.loads(target.read_text(encoding="utf-8"))
-    check("yesterday recorded, CurseForge carried over",
-          data["series"][-1] == [YESTERDAY, 4800, 4146], str(data["series"][-1]))
+    check("no row invented for yesterday", data["series"] == only_before, str(data["series"]))
+    healthy = load(6)
+    sys.argv = ["fetch-stats.py", "--out", str(target), "--skip-if-current"]
+    check("the catch-up run then collects the day",
+          healthy.main() == 0 and json.loads(target.read_text(encoding="utf-8"))["series"][-1]
+          == [YESTERDAY, 4568, 4300])
+    print("a total without per-file counters drops the old loader split")
+    fallback = load(2)
+    fallback.fetch_curseforge = lambda: (4400, None, "cfwidget")
+    sys.argv = ["fetch-stats.py", "--out", str(target)]
+    fallback.main()
+    totals = json.loads(target.read_text(encoding="utf-8"))["totals"]
+    check("no stale split next to a new total",
+          totals["curseforge"] == 4400 and "loaders" not in totals and "loaders_source" not in totals, str(totals))
+    target.write_text("{}", encoding="utf-8")
+    check("a failed first run records nothing",
+          module.main() == 1 and target.read_text(encoding="utf-8") == "{}")
 
     print("CurseForge batches are smoothed, the sum is kept (MOD-749, 2026-10-04)")
     module = load(2)
@@ -169,36 +194,23 @@ def main() -> int:
     check("unknown days stay unknown",
           module.smooth_batches([None, None, 50.0])[0][:2] == [None, None])
 
-    print("daily rows: exact Modrinth days, flags, no unclosed day")
+    print("daily rows: recorded Modrinth days, flags, no unclosed day")
     series = [["2026-10-01", 100, 1000], ["2026-10-02", 160, 1050],
               ["2026-10-04", 260, 1150], ["2026-10-05", 300, None]]
-    daily = module.build_daily(series, {"2026-10-02": 58}, "2026-10-05")
+    daily = module.build_daily(series, [["2026-10-02", 58, 50, ""]], "2026-10-05")
     dates = [row[0] for row in daily]
     check("dates", dates == ["2026-10-02", "2026-10-03", "2026-10-04"], str(dates))
-    check("analytics wins for Modrinth", daily[0][1] == 58, str(daily[0]))
+    check("the recorded Modrinth day wins", daily[0][1] == 58, str(daily[0]))
     check("gap shared for both", daily[1][1] == 50 and daily[1][2] == 50 and daily[1][3] == "eg",
           str(daily[1]))
     check("today never drawn", "2026-10-05" not in dates)
-    daily = module.build_daily(series, {}, "2026-10-06")
+    daily = module.build_daily(series, [], "2026-10-06")
     check("unknown CurseForge stays null", daily[-1][2] is None and daily[-1][3] == "", str(daily[-1]))
 
-    print("Modrinth analytics answer is parsed slice by slice (POST /v3/analytics)")
-    answer = {"metrics": [
-        [{"source_project": "ACLWFBlU", "metric_kind": "downloads", "downloads": 70}],
-        [],
-        [{"source_project": "ACLWFBlU", "metric_kind": "downloads", "downloads": 64},
-         {"source_project": "ACLWFBlU", "metric_kind": "views", "views": 300}],
-    ], "project_events": []}
-    parsed = module.parse_modrinth_history(answer, datetime.date(2026, 10, 1))
-    check("days from the start, empty slice is zero, other metrics ignored",
-          parsed == {"2026-10-01": 70, "2026-10-02": 0, "2026-10-03": 64}, str(parsed))
-    lead = module.parse_modrinth_history({"metrics": [[], []] + answer["metrics"]},
-                                         datetime.date(2026, 9, 29))
-    check("leading empty days dropped", min(lead) == "2026-10-01", str(lead))
-    hole = module.backfill([["2026-10-01", 100, 50], ["2026-10-04", 200, 80]],
-                           {"2026-09-30": 30, "2026-10-01": 70, "2026-10-02": 40}, "2026-10-05")
-    check("backfill restores only before the first snapshot",
-          [row[0] for row in hole] == ["2026-09-30", "2026-10-01", "2026-10-04"], str(hole))
+    frozen = [["2026-12-24", 900, 1000], ["2026-12-27", 900, 1090]]
+    daily = module.build_daily(frozen, [], "2026-12-28")
+    check("a gap in frozen days: Modrinth 0, only CurseForge is an estimate",
+          [row[1:] for row in daily] == [[0, 30, "e"]] * 3, str(daily))
 
     print("the CurseForge site source refuses a paging loop")
     import json as _json
