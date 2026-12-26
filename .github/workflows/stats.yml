@@ -1,6 +1,6 @@
 # Collect download statistics for the guide site once a day.
 #
-# Neither Modrinth nor CurseForge exposes a public day-by-day history, so the
+# CurseForge exposes no public day-by-day history, so the
 # history is this file: one cumulative snapshot per day in data/stats.json, which
 # the site turns into the chart on its front page.
 #
@@ -58,12 +58,8 @@ jobs:
       - name: Collect snapshot
         env:
           # Optional. Without it the script falls back to the keyless cfwidget
-          # mirror; the plain Modrinth totals need no key at all.
+          # mirror.
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
-          # Used only to recover the days that predate the first snapshot, via the
-          # Modrinth analytics endpoint. Without it the series simply starts
-          # with yesterday.
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
           # Which slot woke us up. Passed through env and never interpolated into
           # the script body: a ${{ }} inside `run:` becomes source code before bash
           # ever sees it.

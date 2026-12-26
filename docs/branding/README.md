@@ -17,10 +17,9 @@ size ≥ the requested one — see the [Fabric wiki spec](https://wiki.fabricmc.
 
 `src/main/resources/assets/alaindustrial/icon-{16,32,64,128,256,512}.png`
 
-## Publishing (Modrinth / CurseForge)
+## Publishing (CurseForge)
 
-`icon-512.png` (~234 KiB) fits within Modrinth's limit (≤256 KiB per project
-icon) and is suitable for direct upload when publishing the project.
+`icon-512.png` (~234 KiB) is suitable for direct upload when publishing the project.
 
 ## Regeneration
 

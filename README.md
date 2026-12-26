@@ -2,22 +2,21 @@
 
 # Ala Industrial
 
-An EU/FE technology mod for Minecraft Java Edition, available for **Fabric and NeoForge**.
+An EU/FE technology mod for Minecraft Java Edition, available for **Fabric, NeoForge and Forge**.
 Build power networks, automate processing, develop agriculture, and progress through industrial machines.
 
 ## Minecraft versions
 
 | Branch | Minecraft | Loaders |
 |---|---|---|
-| `main` | 26.3 | Fabric + NeoForge |
-| `mc/26.2` | 26.2 | Fabric + NeoForge |
+| `main` | 26.4 | Fabric + NeoForge |
+| `mc/26.3` | 26.3 | Fabric + NeoForge + Forge |
 
-Both game versions receive features and fixes. Download the file matching your Minecraft version
-and loader. Minecraft 26.3 builds using a beta NeoForge dependency are marked beta.
+Both game versions receive features and fixes. Files for Minecraft 26.2 stay available without updates. Download the file matching your Minecraft version
+and loader. NeoForge builds for Minecraft 26.4 are marked beta while NeoForge itself is in beta.
 The source on a branch may be ahead of the latest published file; tagged releases identify downloads.
 
 - [CurseForge](https://www.curseforge.com/minecraft/mc-mods/ala-industrial)
-- [Modrinth](https://modrinth.com/mod/ala-industrial)
 - [GitHub releases](https://github.com/AlaVatra/AlaIndustrial/releases)
 - [Player guide](https://wiki.alaindustrial.org/)
 
@@ -31,7 +30,7 @@ Use Java 25 and the included Gradle wrapper. Dependencies are pinned in `gradle.
 ./gradlew :neoforge:runClient
 ```
 
-Shared gameplay lives in `common/`; `fabric/` and `neoforge/` contain loader integration.
+Shared gameplay lives in `common/`; `fabric/`, `neoforge/` and `forge/` contain loader integration.
 See [build instructions](docs/BUILD.md), [contributing](CONTRIBUTING.md), and
 [version support](docs/BRANCHES.md). Report bugs with your Minecraft version, loader, mod version,
 reproduction steps, and relevant log output.

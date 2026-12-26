@@ -1,15 +1,15 @@
 # Installed into the PUBLIC repo at: .github/workflows/release.yml
 # Triggered by pushing a release tag `vX.Y.Z-mc26.4` or `vX.Y.Z-mc26.3` (MOD-1059, ADR-058: the pair is
 # 26.4 + 26.3; 26.2 is frozen and its tags keep their own copy of this file). Builds every loader of the line,
-# publishes one file per loader to CurseForge and one version per loader to Modrinth with a MARKDOWN
-# changelog, and creates one GitHub Release carrying every jar:
+# publishes one file per loader to CurseForge with a MARKDOWN changelog, and creates one GitHub Release
+# carrying every jar:
 #   * a tree that ships Forge — it carries the Forge module (forge/build.gradle and forge/src) and does not set
-#     forge_on_this_line=false: Fabric + NeoForge + Forge, six marketplace publications (26.3);
-#   * a tree that does not: Fabric + NeoForge, four (26.4: no Forge build of that game version yet, MOD-1059).
+#     forge_on_this_line=false: Fabric + NeoForge + Forge, three CurseForge files (26.3);
+#   * a tree that does not: Fabric + NeoForge, two (26.4: no Forge build of that game version yet, MOD-1059).
 #     Half a module (one of the two without the other) is refused, and so is a Forge jar the tree does not
 #     account for.
 # Uploaded by hand instead (MOD-1059): Forge alone (the publish_forge input / PUBLISH_FORGE variable), or every
-# marketplace file of a line (the by_hand input / BY_HAND_LINES variable, e.g. the first 26.4 release). The run still
+# CurseForge file of a line (the by_hand input / BY_HAND_LINES variable, e.g. the first 26.4 release). The run still
 # builds, tests and verifies every jar and creates the GitHub Release; publish-ids.json marks those files "by_hand".
 #
 # Why a direct API curl (not mc-publish/itsmeow) for CurseForge: mc-publish does
@@ -18,8 +18,6 @@
 # `jq --rawfile` (preserves newlines) + changelogType=markdown. mc-publish is kept
 # only for the GitHub Release. Each file's displayName carries its loader in
 # brackets, e.g. "... v0.1.5 [Fabric]" / "... v0.1.5 [NeoForge]" / "... [Forge]".
-# Modrinth uses separate version numbers per loader (`X.Y.Z+fabric`, `X.Y.Z+neoforge`,
-# `X.Y.Z+forge`) so Fabric API remains a Fabric-only required dependency.
 name: Release
 
 on:
@@ -49,7 +47,7 @@ on:
         default: ''
       publish_forge:
         description: >-
-          Publish the Forge jar to Modrinth and CurseForge (a tree with forge/ only). Untick it for a run whose
+          Publish the Forge jar to CurseForge (a tree with forge/ only). Untick it for a run whose
           Forge file is uploaded by hand: the jar is still built, checked and attached to the GitHub Release,
           and publish-ids.json marks it as uploaded by hand. A tag push has no inputs; there the repository
           variable PUBLISH_FORGE=false does the same. Either one set to false turns Forge off.
@@ -58,7 +56,7 @@ on:
         default: true
       by_hand:
         description: >-
-          Upload EVERY marketplace file of this run by hand (Fabric, NeoForge and Forge, Modrinth and CurseForge).
+          Upload EVERY CurseForge file of this run by hand (Fabric, NeoForge and Forge).
           The jars are still built, checked and attached to the GitHub Release, and publish-ids.json marks them as
           uploaded by hand. A tag push has no inputs; there the repository variable BY_HAND_LINES (Minecraft
           versions, e.g. "26.4") does the same for the tags of those lines. Either one turns the uploads off.
@@ -77,7 +75,6 @@ permissions:
 # pre-checks query state that already includes the first run's uploads.
 #
 # What this does and does not buy, precisely — do not read it as "no duplicates ever":
-#   * Modrinth: safe. The pre-check queries the official API for an exact version_number.
 #   * GitHub Release: safe. mc-publish updates an existing release, replacing assets by name.
 #   * CurseForge: BEST EFFORT ONLY. Its pre-check reads the third-party cfwidget index,
 #     which lags from minutes to hours, so a serialized second run can still miss a file
@@ -95,7 +92,7 @@ env:
   # releases cannot happen by editing individual upload steps. Emergency single-loader repairs should
   # use a separate, deliberate workflow. Two switches only move uploads to the owner's hands: Forge's (the
   # publish_forge input or the PUBLISH_FORGE repository variable) - its file by hand, the others from here; and a
-  # line's (the by_hand input or the BY_HAND_LINES repository variable) - every marketplace file of the run by hand.
+  # line's (the by_hand input or the BY_HAND_LINES repository variable) - every CurseForge file of the run by hand.
   PUBLISH_LOADERS: all
 
 jobs:
@@ -242,9 +239,9 @@ jobs:
               echo "by_hand=$BY_HAND" >> "$GITHUB_OUTPUT"
               echo "Release mode: every loader of the line (Forge on this line: $FORGE, published here: $PUBLISH_FORGE; every file by hand: $BY_HAND)"
               if [ "$BY_HAND" = true ]; then
-                echo "::notice::Marketplace uploads are switched off for Minecraft $MC in this run: upload every jar of the GitHub Release to Modrinth and CurseForge by hand"
+                echo "::notice::CurseForge uploads are switched off for Minecraft $MC in this run: upload every jar of the GitHub Release to CurseForge by hand"
               elif [ "$FORGE" = true ] && [ "$PUBLISH_FORGE" = false ]; then
-                echo "::notice::Forge is switched off for this run: upload the Forge jar of the GitHub Release to Modrinth and CurseForge by hand"
+                echo "::notice::Forge is switched off for this run: upload the Forge jar of the GitHub Release to CurseForge by hand"
               fi
               ;;
             *)
@@ -367,14 +364,6 @@ jobs:
             --neoforge "$NEOFORGE_JAR" \
             "${FORGE_ARGS[@]}" \
             --output release-manifest.json
-          # SHA-512 next to the SHA-256: Modrinth reports sha1 and sha512 for every file, so this
-          # is the hash a post-release check can compare a Modrinth file against.
-          jq --arg fabric "$(sha512sum "$FABRIC_JAR" | cut -d' ' -f1)" \
-             --arg neoforge "$(sha512sum "$NEOFORGE_JAR" | cut -d' ' -f1)" \
-             --arg forge "$([ -z "$FORGE_JAR" ] || sha512sum "$FORGE_JAR" | cut -d' ' -f1)" \
-             '.artifacts |= map(.sha512 = ({fabric: $fabric, neoforge: $neoforge, forge: $forge}[.loader]))' \
-             release-manifest.json > release-manifest.tmp
-          mv release-manifest.tmp release-manifest.json
           echo "version=$VERSION"          >> "$GITHUB_OUTPUT"
           echo "fabric_jar=$FABRIC_JAR"     >> "$GITHUB_OUTPUT"
           echo "neoforge_jar=$NEOFORGE_JAR" >> "$GITHUB_OUTPUT"
@@ -425,189 +414,6 @@ jobs:
             echo "forge_id=$FORGE_ID" >> "$GITHUB_OUTPUT"
           fi
 
-      # Modrinth project ACLWFBlU (slug: ala-industrial). We publish separate
-      # versions per loader because Modrinth dependencies are version-level, not
-      # file-level: Fabric requires Fabric API, NeoForge and Forge do not.
-      - name: Check Modrinth upload targets
-        id: modrinth
-        if: steps.mode.outputs.publish_any == 'true'
-        env:
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-          RELEASE_VERSION: ${{ steps.game.outputs.identity }}
-        run: |
-          [ -n "$MODRINTH_TOKEN" ] || { echo "::error::MODRINTH_TOKEN secret is missing or empty"; exit 1; }
-          VERSION="$RELEASE_VERSION"
-          versions=$(curl -sSf --retry 5 --retry-delay 15 --retry-all-errors --connect-timeout 20 --max-time 180 \
-            "https://api.modrinth.com/v2/project/ACLWFBlU/version" \
-            -H "User-Agent: AlaVatra/AlaIndustrial-release/1.0")
-          fabric_exists=$(printf '%s' "$versions" | jq -r --arg v "$VERSION+fabric" 'any(.[]; .version_number == $v)')
-          neoforge_exists=$(printf '%s' "$versions" | jq -r --arg v "$VERSION+neoforge" 'any(.[]; .version_number == $v)')
-          forge_exists=$(printf '%s' "$versions" | jq -r --arg v "$VERSION+forge" 'any(.[]; .version_number == $v)')
-          echo "fabric_exists=$fabric_exists" >> "$GITHUB_OUTPUT"
-          echo "neoforge_exists=$neoforge_exists" >> "$GITHUB_OUTPUT"
-          echo "forge_exists=$forge_exists" >> "$GITHUB_OUTPUT"
-          echo "Modrinth Fabric target $VERSION+fabric exists: $fabric_exists"
-          echo "Modrinth NeoForge target $VERSION+neoforge exists: $neoforge_exists"
-          echo "Modrinth Forge target $VERSION+forge exists: $forge_exists"
-
-      - name: Publish Fabric to Modrinth
-        id: mr_fabric
-        if: steps.mode.outputs.publish_fabric == 'true' && steps.modrinth.outputs.fabric_exists != 'true'
-        env:
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-          VERSION: ${{ steps.game.outputs.identity }}
-          MC: ${{ steps.game.outputs.minecraft }}
-          JAR: ${{ steps.meta.outputs.fabric_jar }}
-        run: |
-          data=$(jq -n \
-            --rawfile changelog CHANGELOG.md \
-            --arg project "ACLWFBlU" \
-            --arg mc "$MC" \
-            --arg version "$VERSION+fabric" \
-            --arg name "Ala Industrial $VERSION [Fabric]" \
-            '{
-              name: $name,
-              version_number: $version,
-              changelog: $changelog,
-              dependencies: [{project_id: "P7dR8mSH", dependency_type: "required"}],
-              game_versions: [$mc],
-              version_type: "release",
-              loaders: ["fabric"],
-              featured: false,
-              status: "listed",
-              project_id: $project,
-              file_parts: ["fabric_file"],
-              primary_file: "fabric_file",
-              environment: "client_and_server"
-            }')
-          # Retry up to 5x, surfacing the Modrinth error body on failure. curl runs without -f
-          # (which would hide the response body on an HTTP error); the status is checked below.
-          for attempt in 1 2 3 4 5; do
-            code=$(curl -sS --connect-timeout 20 --max-time 180 -o modrinth_resp.json -w '%{http_code}' -X POST \
-              "https://api.modrinth.com/v2/version" \
-              -H "Authorization: $MODRINTH_TOKEN" \
-              -H "User-Agent: AlaVatra/AlaIndustrial-release/1.0" \
-              --form-string "data=$data" \
-              -F "fabric_file=@$JAR")
-            if [ "$code" -ge 200 ] && [ "$code" -lt 300 ]; then
-              echo "Modrinth Fabric upload OK (HTTP $code)"
-              cat modrinth_resp.json
-              echo "id=$(jq -r '.id // empty' modrinth_resp.json)" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-            echo "::warning::Modrinth Fabric upload attempt $attempt failed with HTTP $code; body:"
-            cat modrinth_resp.json || true
-            [ "$attempt" -lt 5 ] && sleep 15
-          done
-          echo "::error::Modrinth Fabric upload failed after 5 attempts (last HTTP $code). Response body above."
-          exit 1
-
-      - name: Publish NeoForge to Modrinth
-        id: mr_neoforge
-        if: steps.mode.outputs.publish_neoforge == 'true' && steps.modrinth.outputs.neoforge_exists != 'true'
-        env:
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-          VERSION: ${{ steps.game.outputs.identity }}
-          MC: ${{ steps.game.outputs.minecraft }}
-          RELEASE_TYPE: ${{ steps.game.outputs.neoforge_type }}
-          JAR: ${{ steps.meta.outputs.neoforge_jar }}
-        run: |
-          data=$(jq -n \
-            --rawfile changelog CHANGELOG.md \
-            --arg project "ACLWFBlU" \
-            --arg mc "$MC" \
-            --arg release_type "$RELEASE_TYPE" \
-            --arg version "$VERSION+neoforge" \
-            --arg name "Ala Industrial $VERSION [NeoForge]" \
-            '{
-              name: $name,
-              version_number: $version,
-              changelog: $changelog,
-              dependencies: [],
-              game_versions: [$mc],
-              version_type: $release_type,
-              loaders: ["neoforge"],
-              featured: false,
-              status: "listed",
-              project_id: $project,
-              file_parts: ["neoforge_file"],
-              primary_file: "neoforge_file",
-              environment: "client_and_server"
-            }')
-          for attempt in 1 2 3 4 5; do
-            code=$(curl -sS --connect-timeout 20 --max-time 180 -o modrinth_resp.json -w '%{http_code}' -X POST \
-              "https://api.modrinth.com/v2/version" \
-              -H "Authorization: $MODRINTH_TOKEN" \
-              -H "User-Agent: AlaVatra/AlaIndustrial-release/1.0" \
-              --form-string "data=$data" \
-              -F "neoforge_file=@$JAR")
-            if [ "$code" -ge 200 ] && [ "$code" -lt 300 ]; then
-              echo "Modrinth NeoForge upload OK (HTTP $code)"
-              cat modrinth_resp.json
-              echo "id=$(jq -r '.id // empty' modrinth_resp.json)" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-            echo "::warning::Modrinth NeoForge upload attempt $attempt failed with HTTP $code; body:"
-            cat modrinth_resp.json || true
-            [ "$attempt" -lt 5 ] && sleep 15
-          done
-          echo "::error::Modrinth NeoForge upload failed after 5 attempts (last HTTP $code). Response body above."
-          exit 1
-
-      # Forge: any line whose tree carries forge/. No required dependency: the jar needs only Forge and Minecraft
-      # (forge/src/main/resources/META-INF/mods.toml).
-      - name: Publish Forge to Modrinth
-        id: mr_forge
-        if: steps.mode.outputs.publish_forge == 'true' && steps.modrinth.outputs.forge_exists != 'true'
-        env:
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-          VERSION: ${{ steps.game.outputs.identity }}
-          MC: ${{ steps.game.outputs.minecraft }}
-          RELEASE_TYPE: ${{ steps.game.outputs.forge_type }}
-          JAR: ${{ steps.meta.outputs.forge_jar }}
-        run: |
-          data=$(jq -n \
-            --rawfile changelog CHANGELOG.md \
-            --arg project "ACLWFBlU" \
-            --arg mc "$MC" \
-            --arg release_type "$RELEASE_TYPE" \
-            --arg version "$VERSION+forge" \
-            --arg name "Ala Industrial $VERSION [Forge]" \
-            '{
-              name: $name,
-              version_number: $version,
-              changelog: $changelog,
-              dependencies: [],
-              game_versions: [$mc],
-              version_type: $release_type,
-              loaders: ["forge"],
-              featured: false,
-              status: "listed",
-              project_id: $project,
-              file_parts: ["forge_file"],
-              primary_file: "forge_file",
-              environment: "client_and_server"
-            }')
-          for attempt in 1 2 3 4 5; do
-            code=$(curl -sS --connect-timeout 20 --max-time 180 -o modrinth_resp.json -w '%{http_code}' -X POST \
-              "https://api.modrinth.com/v2/version" \
-              -H "Authorization: $MODRINTH_TOKEN" \
-              -H "User-Agent: AlaVatra/AlaIndustrial-release/1.0" \
-              --form-string "data=$data" \
-              -F "forge_file=@$JAR")
-            if [ "$code" -ge 200 ] && [ "$code" -lt 300 ]; then
-              echo "Modrinth Forge upload OK (HTTP $code)"
-              cat modrinth_resp.json
-              echo "id=$(jq -r '.id // empty' modrinth_resp.json)" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-            echo "::warning::Modrinth Forge upload attempt $attempt failed with HTTP $code; body:"
-            cat modrinth_resp.json || true
-            [ "$attempt" -lt 5 ] && sleep 15
-          done
-          echo "::error::Modrinth Forge upload failed after 5 attempts (last HTTP $code). Response body above."
-          exit 1
-
       # Best-effort public index check before hitting the CurseForge upload API.
       # If cfwidget is unavailable we fail closed: a re-run could otherwise create
       # duplicate files because the upload API has no documented "list files" route.
@@ -622,8 +428,8 @@ jobs:
           # project ever published, so it grows with each release: at 171 files it reached 131 KiB
           # and crossed the kernel's 128 KiB limit for a single argument, killing the step with
           # "Argument list too long" (exit 126) before either upload could run — that is what
-          # stranded v0.1.84 with Modrinth published and CurseForge empty. A file has no such limit,
-          # so this scales no matter how many releases accumulate.
+          # stranded v0.1.84 with CurseForge empty. A file has no such limit, so this
+          # scales no matter how many releases accumulate.
           curl -sSf --retry 5 --retry-delay 15 --retry-all-errors --connect-timeout 20 --max-time 180 \
             "https://api.cfwidget.com/minecraft/mc-mods/1597723" \
             -H "User-Agent: AlaVatra/AlaIndustrial-release/1.0" \
@@ -644,9 +450,6 @@ jobs:
           print(f"forge_exists={str(has('Forge')).lower()}")
           PY
           cat cf_targets.env >> "$GITHUB_OUTPUT"
-          # Read the echo values back from OUR file, not from $GITHUB_OUTPUT: the Modrinth step
-          # writes keys of the same name earlier in the job, so grepping the shared file printed
-          # Modrinth's answer while CurseForge's own value sat further down.
           echo "CurseForge Fabric target $VERSION exists: $(grep '^fabric_exists=' cf_targets.env | cut -d= -f2)"
           echo "CurseForge NeoForge target $VERSION exists: $(grep '^neoforge_exists=' cf_targets.env | cut -d= -f2)"
           echo "CurseForge Forge target $VERSION exists: $(grep '^forge_exists=' cf_targets.env | cut -d= -f2)"
@@ -773,22 +576,16 @@ jobs:
           exit 1
 
       # A machine-readable record of what this run published, attached to the GitHub Release so
-      # a post-release check can ask each marketplace about exactly these files instead of
-      # scanning listings. Only public identifiers and hashes; nothing from a response body.
-      # A target skipped because it already existed is still named: Modrinth by looking its
-      # version up by version_number, CurseForge as "preexisting" (its upload token cannot list
-      # files). Never fails the release over bookkeeping: a missing id is written as null and
-      # the check falls back to the listing for that loader. A loader whose upload was switched off for a hand upload
-      # is recorded "by_hand" (no ids). A tree without forge/ records no forge keys.
+      # a post-release check can name exactly these files instead of scanning listings.
+      # Only public identifiers and hashes; nothing from a response body.
+      # A file skipped because it already existed is recorded as "preexisting" (the upload token
+      # cannot list files). A loader whose upload was switched off for a hand upload is recorded
+      # "by_hand" (no ids). A tree without forge/ records no forge keys.
       - name: Record publication ids
         env:
           TAG: ${{ steps.rel.outputs.tag }}
-          VERSION: ${{ steps.game.outputs.identity }}
-          MR_FABRIC_ID: ${{ steps.mr_fabric.outputs.id }}
-          MR_NEOFORGE_ID: ${{ steps.mr_neoforge.outputs.id }}
           CF_FABRIC_ID: ${{ steps.cf_fabric.outputs.file_id }}
           CF_NEOFORGE_ID: ${{ steps.cf_neoforge.outputs.file_id }}
-          MR_FORGE_ID: ${{ steps.mr_forge.outputs.id }}
           CF_FORGE_ID: ${{ steps.cf_forge.outputs.file_id }}
           PUBLISH_FABRIC: ${{ steps.mode.outputs.publish_fabric }}
           PUBLISH_NEOFORGE: ${{ steps.mode.outputs.publish_neoforge }}
@@ -797,41 +594,29 @@ jobs:
           NEOFORGE_JAR: ${{ steps.meta.outputs.neoforge_jar }}
           FORGE_JAR: ${{ steps.meta.outputs.forge_jar }}
         run: |
-          modrinth_id() {  # $1 = id from the upload step (empty when skipped), $2 = version_number
-            if [[ "$1" =~ ^[A-Za-z0-9]{8}$ ]]; then printf '%s' "$1"; return; fi
-            curl -sSf --retry 5 --retry-delay 10 --retry-all-errors --connect-timeout 20 --max-time 60 \
-              "https://api.modrinth.com/v2/project/ACLWFBlU/version" \
-              -H "User-Agent: AlaVatra/AlaIndustrial-release/1.0" \
-              | jq -r --arg v "$2" '[.[] | select(.version_number == $v) | .id][0] // empty' \
-              || true
-          }
           cf_entry() {  # $1 = file id from the upload step; empty = the step was skipped
             if [[ "$1" =~ ^[0-9]+$ ]]; then jq -n --argjson id "$1" '{fileId: $id}'
             else jq -n '{fileId: null, preexisting: true}'; fi
           }
-          # record <loader> <jar> <published here: true|false> <Modrinth id of the upload step> <CurseForge file id>
+          # record <loader> <jar> <published here: true|false> <CurseForge file id>
           record() {
-            local loader="$1" jar="$2" here="$3" id mr cf
+            local loader="$1" jar="$2" here="$3" cf
             if [ "$here" != true ]; then
               # Switched off for this run (the by_hand switch, or Forge's): its files are uploaded by hand, so nothing
               # here is evidence that they exist. by_hand tells the post-release check to look for those files.
-              mr="$(jq -n --arg v "$VERSION+$loader" '{id: null, version_number: $v, by_hand: true}')"
               cf="$(jq -n '{fileId: null, by_hand: true}')"
             else
-              id="$(modrinth_id "$4" "$VERSION+$loader")"
-              [[ -n "$id" ]] || echo "::warning::the Modrinth $loader version id could not be resolved; recorded as null"
-              mr="$(jq -n --arg id "$id" --arg v "$VERSION+$loader" '{id: (if $id == "" then null else $id end), version_number: $v}')"
-              cf="$(cf_entry "$5")"
+              cf="$(cf_entry "$4")"
             fi
-            jq --arg l "$loader" --argjson mr "$mr" --argjson cf "$cf" --arg sha "$(sha256sum "$jar" | cut -d' ' -f1)" \
-               '.modrinth[$l] = $mr | .curseforge[$l] = $cf | .sha256[$l] = $sha' publish-ids.json > publish-ids.tmp
+            jq --arg l "$loader" --argjson cf "$cf" --arg sha "$(sha256sum "$jar" | cut -d' ' -f1)" \
+               '.curseforge[$l] = $cf | .sha256[$l] = $sha' publish-ids.json > publish-ids.tmp
             mv publish-ids.tmp publish-ids.json
           }
-          jq -n --arg tag "$TAG" '{tag: $tag, modrinth: {}, curseforge: {}, sha256: {}}' > publish-ids.json
-          record fabric "$FABRIC_JAR" "$PUBLISH_FABRIC" "$MR_FABRIC_ID" "$CF_FABRIC_ID"
-          record neoforge "$NEOFORGE_JAR" "$PUBLISH_NEOFORGE" "$MR_NEOFORGE_ID" "$CF_NEOFORGE_ID"
+          jq -n --arg tag "$TAG" '{tag: $tag, curseforge: {}, sha256: {}}' > publish-ids.json
+          record fabric "$FABRIC_JAR" "$PUBLISH_FABRIC" "$CF_FABRIC_ID"
+          record neoforge "$NEOFORGE_JAR" "$PUBLISH_NEOFORGE" "$CF_NEOFORGE_ID"
           # A tree without forge/ (or a line with forge_on_this_line=false) records no forge keys.
-          [ -z "$FORGE_JAR" ] || record forge "$FORGE_JAR" "$PUBLISH_FORGE" "$MR_FORGE_ID" "$CF_FORGE_ID"
+          [ -z "$FORGE_JAR" ] || record forge "$FORGE_JAR" "$PUBLISH_FORGE" "$CF_FORGE_ID"
           cat publish-ids.json
 
       # One GitHub Release carrying every loader jar of the line. mc-publish renders Markdown

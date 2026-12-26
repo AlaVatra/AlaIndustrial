@@ -1,32 +1,31 @@
 #!/usr/bin/env python3
 """Collect daily download stats for the guide site (data/stats.json).
 
-Neither marketplace exposes a public day-by-day history, so the history is built
+CurseForge exposes no public day-by-day history, so the history is built
 here: one cumulative snapshot per day, and the site turns snapshots into daily
 figures. The run is scheduled just after midnight UTC and the row it writes is
 dated YESTERDAY — the counters it reads are exactly what that day closed with.
-Sources:
+Source: the counters CurseForge's own site serves for every file of the project,
+summed (MOD-749; keyless); then the official API when CURSEFORGE_API_KEY is set
+(header x-api-key, a Core API key from the CurseForge for Studios console — NOT the
+upload token); then the keyless cfwidget mirror. The per-file counters also go to
+data/curseforge-files.json, so a jump can be traced to a version.
 
-  * Modrinth  — public API, no key: project totals, followers and per-version
-                downloads (the latter give the Fabric / NeoForge / Forge split).
-  * CurseForge — the counters CurseForge's own site serves for every file of the
-                project, summed (MOD-749; keyless); then the official API when
-                CURSEFORGE_API_KEY is set (header x-api-key, a Core API key from the
-                CurseForge for Studios console — NOT the upload token); then the
-                keyless cfwidget mirror. The per-file counters also go to
-                data/curseforge-files.json, so a jump can be traced to a version.
+The file format still has a Modrinth slot in every row and in `totals`. It is frozen
+history: the last recorded total is carried forward unchanged, its new days are 0, and
+`followers` and `version` in `totals` keep their last recorded values. `loaders` is counted
+on the CurseForge files, and `loaders_source` says so.
 
 Besides the cumulative snapshots the file carries `daily` (MOD-749): the per-day
 figures the site and the Telegram report draw, computed here once so the two can
-never disagree. Modrinth days come from its analytics (exact calendar days);
-CurseForge has no day-by-day figure at all and releases its counter in batches —
+never disagree. CurseForge has no day-by-day figure at all and releases its counter in batches —
 a few days barely move, then one day catches them all up (2026-10-04: +514 after
 +64, +38, +31) — so its days are smoothed and marked as estimates. Totals and the
 sum over any stretch longer than a week are unchanged.
 
-A source that fails does not break the run: the previous known total is carried
-over, so the chart never shows a fake dip. The script exits non-zero only if it
-cannot produce any usable snapshot at all.
+A failed fetch records nothing and exits non-zero: the catch-up run collects the
+day, and a day nobody collected is shared over the gap, so the chart never shows a
+fake zero.
 
 Usage:  python .github/scripts/fetch-stats.py [--out data/stats.json]
 """
@@ -39,6 +38,7 @@ import json
 import math
 import os
 import pathlib
+import re
 import statistics
 import sys
 import urllib.request
@@ -60,8 +60,8 @@ SPIKE_LOOKBACK_DAYS = 7
 CF_FILES_KEEP_DAYS = 30
 CF_PAGE_SIZE = 50
 
-MODRINTH_ID = "ACLWFBlU"
 CURSEFORGE_ID = 1597723
+LOADER_TAG = re.compile(r"\[(Fabric|NeoForge|Forge)\]")
 UA = "Ma3auka/AlaIndustrial-stats (+https://github.com/AlaVatra/AlaIndustrial)"
 TIMEOUT = 30
 
@@ -77,113 +77,6 @@ def get_json(url: str, headers: dict | None = None):
     req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
     with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
         return json.load(resp)
-
-
-def fetch_modrinth() -> dict:
-    """Totals, followers and the loader split (summed over every version)."""
-    project = get_json(f"https://api.modrinth.com/v2/project/{MODRINTH_ID}")
-    versions = get_json(f"https://api.modrinth.com/v2/project/{MODRINTH_ID}/version")
-    loaders: dict[str, int] = {}
-    for version in versions:
-        for loader in version.get("loaders", []):
-            loaders[loader] = loaders.get(loader, 0) + version.get("downloads", 0)
-    return {
-        "downloads": int(project["downloads"]),
-        "followers": int(project.get("followers", 0)),
-        "version": (versions[0]["version_number"].split("+")[0] if versions else ""),
-        "loaders": loaders,
-    }
-
-
-def post_json(url: str, body: dict, headers: dict | None = None):
-    req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), method="POST",
-                                 headers={"User-Agent": UA, "Content-Type": "application/json",
-                                          **(headers or {})})
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
-        return json.load(resp)
-
-
-#: First day the analytics query asks for. Modrinth caps one answer at 1024 slices, so a
-#: daily query from here covers well past 2028.
-MODRINTH_HISTORY_START = datetime.date(2026, 1, 1)
-
-
-def fetch_modrinth_history() -> dict:
-    """Day-by-day Modrinth downloads, as {date: downloads} for closed UTC days.
-
-    Needs MODRINTH_TOKEN with the analytics scope. Modrinth's analytics overhaul replaced
-    the old GET /v3/analytics/downloads (404 since then — found 2026-10-05) with one
-    POST /v3/analytics: a time range cut into slices of `resolution.minutes`, the metrics
-    to return, and the projects. The answer's `metrics` is one list per slice, oldest
-    first; a slice with no downloads is an empty list.
-    """
-    token = os.environ.get("MODRINTH_TOKEN", "").strip()
-    if not token:
-        return {}
-    today = datetime.datetime.now(datetime.timezone.utc).date()
-    start = MODRINTH_HISTORY_START
-    body = {
-        "time_range": {"start": f"{start.isoformat()}T00:00:00Z",
-                       "end": f"{today.isoformat()}T00:00:00Z",
-                       "resolution": {"minutes": 1440}},
-        "return_metrics": {"project_downloads": {"bucket_by": []}},
-        "project_ids": [MODRINTH_ID],
-    }
-    data = post_json("https://api.modrinth.com/v3/analytics", body, {"Authorization": token})
-    slices = data.get("metrics") or []
-    rows = [row for slice_ in slices for row in slice_]
-    print(f"INFO  modrinth analytics answer: {len(slices)} slice(s), {len(rows)} row(s)"
-          + (f", first row {rows[0]}" if rows else ""))
-    return parse_modrinth_history(data, start)
-
-
-def parse_modrinth_history(data: dict, start: datetime.date) -> dict:
-    """{date: downloads} from a POST /v3/analytics answer whose slices start at `start`."""
-    out = {}
-    for index, slice_ in enumerate(data["metrics"]):
-        day = (start + datetime.timedelta(days=index)).isoformat()
-        # The query names one project, so every downloads row is ours. Filtering on
-        # source_project as well dropped them all: the answer spells the id in a form of
-        # its own (2026-10-05: 89 rows read, 0 kept).
-        downloads = sum(int(row.get("downloads", 0)) for row in slice_
-                        if row.get("metric_kind") == "downloads")
-        # The query starts on a fixed date long before the project existed: the empty
-        # days before its first download are not history, and restoring them would
-        # draw months of zeros at the start of the chart.
-        if out or downloads:
-            out[day] = downloads
-    return out
-
-
-def backfill(series: list, history: dict, today: str) -> list:
-    """Prepend days recovered from Modrinth analytics to the snapshot series.
-
-    CurseForge has no public history, so those days carry None in its slot: the site
-    counts Modrinth alone for them and marks the figure as partial. Inventing a
-    CurseForge number would look precise and be wrong.
-
-    Days from `today` onwards are skipped. Modrinth analytics already has a bucket
-    for the current day, holding the handful of downloads it has collected so far,
-    and restoring it would append a row that is not a closed day. On a normal
-    morning the next run overwrites that stub and nobody sees it — but when GitHub
-    drops a scheduled run (2026-08-27: neither Stats nor Stats report fired), the
-    stub becomes "yesterday" and the chart draws a crash to 1 download instead of
-    simply ending a day earlier, which is the honest symptom.
-    """
-    if not history:
-        return series
-    known = {row[0] for row in series}
-    # Only the days BEFORE the first snapshot. A hole in the middle of the series is a
-    # missed collection, which the site already shares over the gap; filling it from
-    # analytics would put a counter on a different basis between two snapshot counters
-    # and draw a jump on either side (MOD-749).
-    first = min(known) if known else today
-    restored, running = [], 0
-    for date in sorted(history):
-        running += history[date]
-        if date not in known and date < today and date < first:
-            restored.append([date, running, None])
-    return sorted(series + restored, key=lambda row: row[0])
 
 
 def fetch_curseforge_files() -> dict:
@@ -232,6 +125,24 @@ def fetch_curseforge() -> tuple[int, dict | None, str]:
         print(f"WARN  curseforge {message} — falling back", file=sys.stderr)
     data = get_json(f"https://api.cfwidget.com/{CURSEFORGE_ID}")
     return int(data["downloads"]["total"]), None, "cfwidget"
+
+
+def loader_split(files: dict | None) -> dict | None:
+    """{loader: downloads} from the "[Fabric]" tag every file's display name carries.
+
+    None when a file names no known loader: a split that does not add up to the total
+    would sit next to it on the site and contradict it."""
+    if not files:
+        return None
+    split: dict[str, int] = {}
+    for key, item in files.items():
+        tag = LOADER_TAG.search(item["name"])
+        if tag is None:
+            print(f"WARN  curseforge file {key} names no loader: {item['name']}", file=sys.stderr)
+            return None
+        loader = tag[1].lower()
+        split[loader] = split.get(loader, 0) + item["downloads"]
+    return split
 
 
 # ── per-day figures (MOD-749) ─────────────────────────────────────────────────
@@ -314,14 +225,15 @@ def _round_keeping_sum(values: list) -> list:
     return out
 
 
-def build_daily(series: list, history: dict, today: str) -> list:
+def build_daily(series: list, recorded: list, today: str) -> list:
     """[date, modrinth, curseforge or None, flags] per closed day, oldest first.
 
     flags: "e" = the CurseForge figure is an estimate (batch smoothed or shared over
     a missed snapshot), "g" = the Modrinth figure was shared over a missed snapshot.
-    A None CurseForge slot means "unknown that day" — the site counts Modrinth alone
-    and says so. Modrinth's analytics gives exact calendar days; it replaces the
-    snapshot difference wherever it has the (closed) day."""
+    A None CurseForge slot means "unknown that day". Modrinth is frozen: a day that is
+    already in `recorded` (the previous file's daily rows) keeps its figure and its "g",
+    and a new day gets the difference of the carried total, which is 0."""
+    kept = {row[0]: (row[1], "g" in row[3]) for row in recorded}
     mr = _spread(series, 1)
     cf = _spread(series, 2)
     cf_values, cf_moved = smooth_batches([row[1] for row in cf])
@@ -330,16 +242,13 @@ def build_daily(series: list, history: dict, today: str) -> list:
     for (date, mr_value, mr_gap), (_, _, cf_gap), cf_value, moved in zip(mr, cf, cf_values, cf_moved):
         if date >= today:
             continue
-        exact = history.get(date) if date < today else None
+        mr_day, mr_shared = kept.get(date, (max(0, _js_round(mr_value)), mr_gap and mr_value > 0))
         flags = ""
         if cf_value is not None and (moved or cf_gap):
             flags += "e"
-        if exact is None and mr_gap:
+        if mr_shared:
             flags += "g"
-        rows.append([date,
-                     int(exact) if exact is not None else max(0, _js_round(mr_value or 0)),
-                     None if cf_value is None else max(0, cf_value),
-                     flags])
+        rows.append([date, mr_day, None if cf_value is None else max(0, cf_value), flags])
     return rows
 
 
@@ -422,29 +331,16 @@ def main() -> int:
         print(f"OK    {day} already recorded in full — nothing to do")
         return 0
 
-    modrinth, cf_total, cf_files, cf_source, failures = None, None, None, None, []
-    try:
-        modrinth = fetch_modrinth()
-    except SOURCE_ERRORS as exc:
-        failures.append(f"modrinth: {exc}")
+    cf_total, cf_files, cf_source = None, None, None
     try:
         cf_total, cf_files, cf_source = fetch_curseforge()
     except SOURCE_ERRORS as exc:
-        failures.append(f"curseforge: {exc}")
-
-    for message in failures:
-        print(f"WARN  {message}", file=sys.stderr)
-    if modrinth is None and cf_total is None:
-        print("ERROR both sources failed — nothing to record", file=sys.stderr)
+        # Write nothing: a carried-over total would read as "0 downloads that day", and the
+        # catch-up run would take the row for a complete one. A missing day is collected by
+        # the catch-up, or shared over the gap by build_daily.
+        print(f"ERROR curseforge: {exc} - nothing recorded", file=sys.stderr)
         return 1
-    if last is None and (modrinth is None or cf_total is None):
-        # Nothing to carry over on the first run: a half-filled snapshot would skew
-        # the very start of the series.
-        print("ERROR first run needs both sources", file=sys.stderr)
-        return 1
-
-    mr_total = modrinth["downloads"] if modrinth else last[1]
-    cf_total = cf_total if cf_total is not None else last[2]
+    mr_total = last[1] if last else 0   # frozen: carried forward, never fetched
 
     if series and series[-1][0] == day:
         # Rewriting yesterday means replacing counters that closed at midnight with
@@ -453,8 +349,6 @@ def main() -> int:
         # yesterday's bar and starve today's. So the rewrite is allowed only inside
         # the early-morning window that the two scheduled slots live in (00:37 and
         # the 06:43 catch-up), or when the row is not complete yet, or on --force.
-        # Until MOD-520 an accident guarded this: backfill() left a row dated TODAY
-        # at the end of the file, so a midday run took the branch below instead.
         stale = series[-1][2] is None
         if args.force or stale or now.hour < REWRITE_WINDOW_HOUR:
             series[-1] = [day, mr_total, cf_total]   # re-run for the same day
@@ -469,31 +363,17 @@ def main() -> int:
     else:
         series.append([day, mr_total, cf_total])
 
-    # Restore the days that predate the first snapshot (once — later runs find them
-    # already present and change nothing).
-    history: dict = {}
-    try:
-        history = fetch_modrinth_history()
-        # Say what the analytics gave: an empty answer (a token without the analytics
-        # scope, a changed endpoint) is otherwise indistinguishable from success — the
-        # old endpoint returned 404 for weeks and only a WARN on backfill showed it.
-        print(f"INFO  modrinth analytics: {len(history)} day(s)"
-              + (f", {min(history)}..{max(history)}" if history else ""))
-        series = backfill(series, history, now.date().isoformat())
-    except SOURCE_ERRORS as exc:
-        print(f"WARN  backfill skipped: {exc}", file=sys.stderr)
-
     totals = dict(previous.get("totals", {}))
     totals.update({"modrinth": mr_total, "curseforge": cf_total})
     if cf_source:
         totals["curseforge_source"] = cf_source
-    if modrinth:
-        loaders = modrinth["loaders"]
-        totals["followers"] = modrinth["followers"]
-        totals["version"] = modrinth["version"]
-        totals["loaders"] = {"fabric": loaders.get("fabric", 0),
-                             "neoforge": loaders.get("neoforge", 0),
-                             "forge": loaders.get("forge", 0)}
+    split = loader_split(cf_files)
+    if split:
+        totals.update({"loaders": split, "loaders_source": "curseforge"})
+    else:
+        # An older split would not add up to the new total next to it.
+        totals.pop("loaders", None)
+        totals.pop("loaders_source", None)
 
     stamp = (datetime.datetime.now(datetime.timezone.utc)
              .replace(microsecond=0).isoformat().replace("+00:00", "Z"))
@@ -501,7 +381,7 @@ def main() -> int:
         "generated": stamp,
         "totals": totals,
         "series": series,
-        "daily": build_daily(series, history, now.date().isoformat()),
+        "daily": build_daily(series, previous.get("daily", []), now.date().isoformat()),
     }
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(dump(payload), encoding="utf-8")
@@ -514,9 +394,7 @@ def main() -> int:
     # run declines to touch the history (a midday run, a day already recorded), and a
     # log line quoting the fetched numbers would read as if they had been written.
     tail = series[-1]
-    tail_cf = tail[2] if tail[2] is not None else 0
-    print(f"OK    series reaches {tail[0]}: modrinth={tail[1]} curseforge={tail[2]} "
-          f"total={tail[1] + tail_cf} points={len(series)}")
+    print(f"OK    series reaches {tail[0]}: curseforge={tail[2]} points={len(series)}")
     return 0
 
 
