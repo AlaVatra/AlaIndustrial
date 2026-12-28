@@ -81,6 +81,9 @@ public final class GardenDroneScenarios {
 						.ticks(40),
 				RosterEntry.of(GardenDroneScenarios::fun20TakingFromOutputResumesTheHarvest,
 								"garden_drone_resumes_after_output_emptied")
+						.ticks(40),
+				RosterEntry.of(GardenDroneScenarios::fun21SameItemDropIntoEmptyOutputKeepsEveryStack,
+								"garden_drone_same_item_drop_keeps_every_stack")
 						.ticks(40));
 
 		private Roster() {}
@@ -870,6 +873,41 @@ public final class GardenDroneScenarios {
 			}
 			if (!stationHolds(station, Items.WHEAT)) {
 				helper.fail("the harvest after unloading did not reach the station's output slots");
+			}
+			helper.succeed();
+		});
+	}
+
+	/**
+	 * TC-DRONE-001-FUN21 — a crop whose loot is the same item in two stacks (potato: the base potato and
+	 * the bonus roll) lands whole in an EMPTY output. Ripe potatoes always drop at least two, so one
+	 * potato in the station means the second stack was voided (the harvest merged it into a copy of the
+	 * slot instead of the slot).
+	 *
+	 * @implements TC-DRONE-001-FUN21 — a same-item multi-stack drop is not truncated to its first stack
+	 */
+	public static void fun21SameItemDropIntoEmptyOutputKeepsEveryStack(GameTestHelper helper) {
+		withIsolatedZone(() -> {
+			GardenDroneStationBlockEntity station = place(helper);
+			charge(station);
+			helper.setBlock(PLOT, Blocks.FARMLAND);
+			helper.setBlock(PLOT.above(), Blocks.POTATOES.defaultBlockState()
+					.setValue(CropBlock.AGE, CropBlock.MAX_AGE));
+
+			AlaGameTestHelper.drive(station, helper, TICKS_PER_JOB);
+
+			if (at(helper, PLOT.above()).is(Blocks.POTATOES)) {
+				helper.fail("the ripe potato plant is still standing — the station did not harvest it");
+			}
+			int potatoes = 0;
+			for (int i = 0; i < GardenDroneStationBlockEntity.OUTPUT_SLOT_COUNT; i++) {
+				ItemStack stack = station.getItem(GardenDroneStationBlockEntity.OUTPUT_SLOT_START + i);
+				if (stack.is(Items.POTATO)) {
+					potatoes += stack.getCount();
+				}
+			}
+			if (potatoes < 2) {
+				helper.fail("a ripe potato plant dropped at least 2 potatoes, the station holds " + potatoes);
 			}
 			helper.succeed();
 		});

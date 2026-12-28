@@ -21,7 +21,27 @@
             {
               "type": "text",
               "title": "Primeros pasos",
-              "text": "1. Extrae el mineral del mod: empieza por el estaño.\n2. Coloca un panel solar, el generador más sencillo.\n3. Tiende un cable de cobre hasta él.\n4. Conecta tu primera máquina: el triturador.\n\nEncontrarás los detalles en las secciones Energía y Procesamiento."
+              "text": "Empieza por los bloques que no piden Circuito electrónico:\n1. Extrae estaño y cobre y fúndelos. También necesitarás hierro y redstone.\n2. Fabrica Cable de cobre y Engranajes de madera: hacen falta en los pasos siguientes.\n3. Construye un Molino de agua con su Rueda hidráulica o un Aerogenerador con su Rotor de madera.\n4. Fabrica Baterías y, con ellas, un Almacén de energía.\n5. Construye un Rompebloques y ponle un pico de piedra.\n\nEl Almacén de energía y el Rompebloques solo admiten tablones de roble."
+            },
+            {
+              "type": "text",
+              "title": "La primera energía",
+              "text": "Abre el generador y pon la rueda o el rotor en su ranura. Sin esa pieza no hay energía.\n\nMolino de agua: la rueda necesita agua en movimiento a un lado, encima o debajo. El agua quieta no cuenta.\nAerogenerador: cielo abierto y al menos 12 bloques sobre el nivel del mar. Cuanto más alto, mejor, hasta las nubes.\nDeja espacio libre delante.\n\nLleva un cable desde la parte trasera del generador hasta la cara azul del Almacén de energía. Lleva otro desde la cara roja hasta el Rompebloques, por cualquier cara menos la frontal."
+            },
+            {
+              "type": "text",
+              "title": "Circuito electrónico",
+              "text": "Casi todas las máquinas, el Panel solar y el Generador piden un Circuito electrónico: 4 lingotes de plata, 2 de níquel, 2 de cuarzo del Nether y una esmeralda. Para el cuarzo hay que ir al Nether.\n\nOtras formas de conseguir un circuito:\n• rara vez, en cofres de laboratorios abandonados, minas y mazmorras\n• un Industrial de nivel maestro puede venderlo por 5 esmeraldas"
+            },
+            {
+              "type": "text",
+              "title": "De dónde sacar esmeraldas",
+              "text": "Cualquier Industrial da una esmeralda por 3 Baterías cargadas. Cárgalas en el Almacén de energía. Algunos también compran estaño en bruto: 8 por una esmeralda.\n\n¿No hay ningún Industrial? Coloca una Mesa de trabajo industrial junto a un aldeano sin oficio."
+            },
+            {
+              "type": "text",
+              "title": "Después del circuito",
+              "text": "Construye un Triturador. También necesita una Carcasa de máquina: 8 placas de hierro, hechas con lingotes y el Martillo de forja.\n\nEl Triturador convierte un mineral en 2 polvos. Fúndelos en un horno y tendrás el doble de metal.\n\nEncontrarás los detalles en las secciones Energía y Procesamiento."
             }
           ]
         }
@@ -601,7 +621,7 @@
             {
               "type": "text",
               "title": "Panel solar",
-              "text": "La primera fuente de energía del mod: genera EU de día a cielo abierto; donde empieza toda la cadena energética."
+              "text": "Genera EU de día a cielo abierto y sin combustible. Para fabricarlo hace falta un Circuito electrónico."
             },
             {
               "type": "stats",

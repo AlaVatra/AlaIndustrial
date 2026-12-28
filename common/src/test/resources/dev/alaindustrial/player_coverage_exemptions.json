@@ -12,6 +12,13 @@
       ],
       "reason": "MOD-963, owner decision 2026-11-13: the mechanic is not yet open to the player, so it has no OKF spec and no book or wiki page yet. Remove the row when its spec is written."
     },
+    "creative_energy_sink": {
+      "surfaces": [
+        "blueprint",
+        "book"
+      ],
+      "reason": "MOD-1016: a creative-only tool that survival cannot obtain, like its pair creative_energy_source; the wiki keeps the page as a reference (gen_guide_book.BOOK_EXCLUDE). It has no blueprint: it stands at the end of a line and its window names every reading."
+    },
     "creative_energy_source": {
       "surfaces": [
         "book"

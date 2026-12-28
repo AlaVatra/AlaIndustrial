@@ -116,23 +116,9 @@ public class ReceptionCapsuleMenu extends MachineMenu {
 		return HOTBAR_Y;
 	}
 
-	/** EU in the buffer: two channels joined (see {@link ReceptionCapsuleBlockEntity.Channel}). */
-	@Override
-	public int getEnergy() {
-		return (int) Math.min(Integer.MAX_VALUE, ReceptionCapsuleBlockEntity.join(channel(Channel.ENERGY_HI),
-				channel(Channel.ENERGY)));
-	}
-
-	/** The buffer's size: two channels joined. */
-	@Override
-	public int getCapacity() {
-		return (int) Math.min(Integer.MAX_VALUE, ReceptionCapsuleBlockEntity.join(channel(Channel.CAPACITY_HI),
-				channel(Channel.CAPACITY)));
-	}
-
 	/** EU the next worker costs. */
 	public long getEuPrice() {
-		return ReceptionCapsuleBlockEntity.join(channel(Channel.PRICE_HI), channel(Channel.PRICE_LO));
+		return channel(Channel.EU_PRICE);
 	}
 
 	/** EU of the price the buffer does not hold yet. */

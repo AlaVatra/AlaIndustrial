@@ -52,20 +52,12 @@ public class EnergyCondenserBlockEntity extends MachineBlockEntity implements Me
 	public static final int OUTPUT_SLOT = 0;
 	private static final int[] NO_SLOTS = new int[0];
 	/**
-	 * Split base for the banked total. A {@code DataSlot} is a signed 16-bit channel, so the millions
-	 * this block deals in cannot cross it whole — they arrive negative. Splitting keeps the number
-	 * EXACT on the client, which matters because the screen prints it: a percentage alone was what made
-	 * the block look broken, since below the first tier it rounds to a stationary zero for minutes.
-	 */
-	public static final int BANK_RADIX = 30_000;
-	/**
-	 * GUI sync channels (MOD-712, BE-7): the base four, then the bank — its fill in permille, the tier it
-	 * is worth, progress to the next tier in permille, the stored EU split into two shorts' worth (low and
-	 * high {@code BANK_RADIX} digits) and the next threshold in thousands; all derived and read-only.
+	 * GUI sync channels (MOD-712, BE-7): the base four — ENERGY is the bank — then its fill in permille, the
+	 * tier it is worth, progress to the next tier in permille and the next threshold in EU; all read-only.
 	 */
 	public enum Channel {
 		ENERGY, CAPACITY, PROGRESS, MAX_PROGRESS,
-		FILL_PERMILLE, TIER, NEXT_PERMILLE, BANK_LO, BANK_HI, NEXT_THOUSANDS
+		FILL_PERMILLE, TIER, NEXT_PERMILLE, NEXT_THRESHOLD
 	}
 
 	/** Width of {@link #getDataAccess()}, which the menu's client stub sizes itself from (MOD-235). */
@@ -77,9 +69,7 @@ public class EnergyCondenserBlockEntity extends MachineBlockEntity implements Me
 				.read(Channel.FILL_PERMILLE, () -> fillPermille())
 				.read(Channel.TIER, () -> tierForBank())
 				.read(Channel.NEXT_PERMILLE, () -> progressToNextTierPermille())
-				.read(Channel.BANK_LO, () -> (int) (energy.getAmount() % BANK_RADIX))
-				.read(Channel.BANK_HI, () -> (int) (energy.getAmount() / BANK_RADIX))
-				.read(Channel.NEXT_THOUSANDS, () -> nextThresholdThousands())
+				.read(Channel.NEXT_THRESHOLD, () -> nextThresholdEu())
 				.build();
 	}
 
@@ -133,7 +123,7 @@ public class EnergyCondenserBlockEntity extends MachineBlockEntity implements Me
 	// No upgrade panel (NoUpgradePanel). A condenser is meant to sip what is left over; an overclocker in
 	// it would turn it into a pump on the grid — the exact opposite of the design.
 
-	/** Banked EU as permille — the GUI channel is 16-bit and 4 000 000 would arrive negative. */
+	/** Banked EU as permille. */
 	public int fillPermille() {
 		long cap = Math.max(1L, energy.getCapacity());
 		return (int) Math.min(1000L, energy.getAmount() * 1000L / cap);
@@ -176,18 +166,17 @@ public class EnergyCondenserBlockEntity extends MachineBlockEntity implements Me
 	}
 
 	/**
-	 * The threshold the bank is climbing toward, in thousands of EU — 0 once the top tier is reached.
+	 * The threshold the bank is climbing toward, in EU — 0 once the top tier is reached.
 	 *
-	 * <p>Thousands rather than raw EU because the channel is 16-bit and 4 000 000 does not fit; every
-	 * threshold is a round number of thousands, so nothing is lost. The screen needs this to print
+	 * <p>The screen needs this to print
 	 * "banked / target" — without the target, a raw bank figure says nothing about how close the player
 	 * is, which is the one question this GUI exists to answer.
 	 */
-	public int nextThresholdThousands() {
+	public int nextThresholdEu() {
 		return switch (tierForBank()) {
-			case 0 -> Config.clotThresholdI / 1000;
-			case 1 -> Config.clotThresholdII / 1000;
-			case 2 -> Config.clotThresholdIII / 1000;
+			case 0 -> Config.clotThresholdI;
+			case 1 -> Config.clotThresholdII;
+			case 2 -> Config.clotThresholdIII;
 			default -> 0;
 		};
 	}

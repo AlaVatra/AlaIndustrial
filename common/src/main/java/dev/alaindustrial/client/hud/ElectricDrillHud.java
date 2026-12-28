@@ -21,7 +21,7 @@ import dev.alaindustrial.client.AlaClientConfig;
  * otherwise it takes the top slot itself.
  *
  * <p>Loader-neutral: both loaders register {@link #render} exactly as they register the pack readout
- * (Fabric {@code HudElementRegistry}, NeoForge {@code RegisterGuiLayersEvent}).
+ * (Fabric {@code HudElementRegistry}, NeoForge {@code RegisterHudLayersEvent}).
  */
 public final class ElectricDrillHud {
 

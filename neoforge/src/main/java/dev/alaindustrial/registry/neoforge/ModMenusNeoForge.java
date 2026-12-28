@@ -8,7 +8,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
-import net.neoforged.neoforge.network.IContainerFactory;
+import net.neoforged.neoforge.network.ExtendedMenuSupplier;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -19,9 +19,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *
  * <p><b>Split constraint (verified 26.2 API):</b> the {@code DeferredRegister} and its
  * {@code register(modBus)} must live on the {@code neoforge} side. NeoForge builds a networked
- * {@code MenuType} via {@code IMenuTypeExtension.create(IContainerFactory)} — the loader replacement for
+ * {@code MenuType} via {@code IMenuTypeExtension.create(ExtendedMenuSupplier)} — the loader replacement for
  * the vanilla {@code new MenuType<>(factory, FeatureFlags)} the Fabric side uses. Since
- * {@code IContainerFactory<T> extends MenuType.MenuSupplier<T>} and ignores the extra buffer, the
+ * {@code ExtendedMenuSupplier<T> extends MenuType.MenuSupplier<T>} and ignores the extra buffer, the
  * manifest's 2-arg client factory plugs straight in.
  *
  * <p><b>Timing.</b> The {@code static} block queues every entry into {@link #MENUS} at class-load (when
@@ -52,7 +52,7 @@ public final class ModMenusNeoForge {
 	}
 
 	private static <T extends AbstractContainerMenu> DeferredHolder<MenuType<?>, MenuType<T>> register(
-			String name, IContainerFactory<T> factory) {
+			String name, ExtendedMenuSupplier<T> factory) {
 		return MENUS.register(name, () -> IMenuTypeExtension.create(factory));
 	}
 

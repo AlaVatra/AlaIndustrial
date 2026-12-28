@@ -1,5 +1,6 @@
 package dev.alaindustrial.registry.content;
 
+import static dev.alaindustrial.registry.content.ContentDeclarations.CREATIVE_ONLY_ITEM;
 import static dev.alaindustrial.registry.content.ContentDeclarations.beginBlocks;
 import static dev.alaindustrial.registry.content.ContentDeclarations.block;
 import static dev.alaindustrial.registry.content.ContentDeclarations.blockEntity;
@@ -7,14 +8,18 @@ import static dev.alaindustrial.registry.content.ContentDeclarations.blockItem;
 import static dev.alaindustrial.registry.content.ContentDeclarations.endBlocks;
 import static dev.alaindustrial.registry.content.ContentDeclarations.hint;
 import static dev.alaindustrial.registry.content.ContentDeclarations.machine;
+import static dev.alaindustrial.registry.content.ContentDeclarations.menu;
 import static dev.alaindustrial.registry.content.TabEntries.show;
 
 import dev.alaindustrial.block.CableBlock;
+import dev.alaindustrial.block.CreativeEnergySinkBlock;
 import dev.alaindustrial.block.TownRoadBlock;
 import dev.alaindustrial.block.entity.CableBlockEntity;
+import dev.alaindustrial.block.entity.CreativeEnergySinkBlockEntity;
 import dev.alaindustrial.block.entity.TownRoadBlockEntity;
 import dev.alaindustrial.compat.LineSounds;
 import dev.alaindustrial.core.energy.CableType;
+import dev.alaindustrial.menu.CreativeEnergySinkMenu;
 import dev.alaindustrial.registry.ContentManifest.BlockDef;
 import dev.alaindustrial.registry.ContentManifest.BlockEntityDef;
 import dev.alaindustrial.registry.ContentManifest.Domain;
@@ -82,6 +87,12 @@ public final class EnergyGridContent {
 			machine(MapColor.METAL, p -> p.strength(2.0f, 6.0f).sound(LineSounds.METAL)
 					.lightLevel(TownRoadBlock::lightOf)),
 			s -> ModContent.TOWN_ROAD = s);
+	// MOD-1016 - a bottomless consumer for test stands, the pair of the creative source. Unbreakable and without a
+	// drop, so a survival player who meets one on a map can neither take it nor destroy it.
+	public static final BlockDef<CreativeEnergySinkBlock> CREATIVE_ENERGY_SINK =
+			block("creative_energy_sink", CreativeEnergySinkBlock::new,
+					machine(p -> p.strength(-1.0f, 3_600_000.0f).sound(LineSounds.METAL).noLootTable()),
+					s -> ModContent.CREATIVE_ENERGY_SINK = s);
 
 	/** This domain's blocks, in declaration order — collected since {@code beginBlocks()} above. */
 	private static final List<BlockDef<?>> BLOCKS = endBlocks();
@@ -100,16 +111,22 @@ public final class EnergyGridContent {
 			blockItem("insulated_tin_cable", s -> ModContent.INSULATED_TIN_CABLE_ITEM = s),
 			blockItem("insulated_gold_cable", s -> ModContent.INSULATED_GOLD_CABLE_ITEM = s),
 			blockItem("insulated_electrum_cable", s -> ModContent.INSULATED_ELECTRUM_CABLE_ITEM = s),
-			blockItem("town_road", s -> ModContent.TOWN_ROAD_ITEM = s));
+			blockItem("town_road", s -> ModContent.TOWN_ROAD_ITEM = s),
+			blockItem("creative_energy_sink", "creative_energy_sink", CREATIVE_ONLY_ITEM,
+					s -> ModContent.CREATIVE_ENERGY_SINK_ITEM = s));
 
 	private static final List<BlockEntityDef<?>> BLOCK_ENTITIES = List.of(
 			blockEntity("copper_cable", CableBlockEntity.class, CableBlockEntity::new,
 					s -> ModContent.COPPER_CABLE_BE = s, COPPER_CABLE, TIN_CABLE, GOLD_CABLE, ELECTRUM_CABLE,
 					INSULATED_COPPER_CABLE, INSULATED_TIN_CABLE, INSULATED_GOLD_CABLE, INSULATED_ELECTRUM_CABLE),
 			blockEntity("town_road", TownRoadBlockEntity.class, TownRoadBlockEntity::new,
-					s -> ModContent.TOWN_ROAD_BE = s, TOWN_ROAD));
+					s -> ModContent.TOWN_ROAD_BE = s, TOWN_ROAD),
+			blockEntity("creative_energy_sink", CreativeEnergySinkBlockEntity.class, CreativeEnergySinkBlockEntity::new,
+					s -> ModContent.CREATIVE_ENERGY_SINK_BE = s, CREATIVE_ENERGY_SINK));
 
-	private static final List<MenuDef<?>> MENUS = List.of();
+	private static final List<MenuDef<?>> MENUS = List.of(
+			// MOD-1016 - the creative energy sink: the limit, the intake readouts, the reset.
+			menu("creative_energy_sink", CreativeEnergySinkMenu::new, s -> ModContent.CREATIVE_ENERGY_SINK_MENU = s));
 
 	/** Everything this domain declares; {@link dev.alaindustrial.registry.ContentManifest#DOMAINS} joins it in. */
 	public static final Domain DOMAIN = new Domain("EnergyGrid", BLOCKS, ITEMS, BLOCK_ENTITIES, MENUS);

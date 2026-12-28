@@ -52,30 +52,10 @@ public class CesuMenu extends MachineMenu {
 		});
 	}
 
-	/**
-	 * Stored EU. Overrides the base accessor because this buffer does not fit in a {@code DataSlot}'s
-	 * 16-bit short: channel 0 carries the raw value and would arrive negative, so the number is read
-	 * from the scaled channel instead (see {@link CesuBlockEntity#SYNC_SCALE}).
-	 */
-	@Override
-	public int getEnergy() {
-		return channel(CesuBlockEntity.Channel.ENERGY) * CesuBlockEntity.SYNC_SCALE;
-	}
-
-	/** Capacity — scaled for the same reason as {@link #getEnergy()}. */
-	@Override
-	public int getCapacity() {
-		return channel(CesuBlockEntity.Channel.CAPACITY) * CesuBlockEntity.SYNC_SCALE;
-	}
-
-	/**
-	 * Charge level as a percentage of capacity. Computed from the scaled channels directly rather than
-	 * from {@link #getEnergy()}/{@link #getCapacity()} so the two ×100 factors cancel instead of
-	 * risking an overflow in the multiplication.
-	 */
+	/** Charge level as a percentage of capacity. */
 	public int getChargePercent() {
-		int cap = channel(CesuBlockEntity.Channel.CAPACITY);
-		return cap > 0 ? channel(CesuBlockEntity.Channel.ENERGY) * 100 / cap : 0;
+		int cap = getCapacity();
+		return cap > 0 ? (int) (getEnergy() * 100L / cap) : 0;
 	}
 
 	/** Per-tick output cap (EU/t) this store can emit from its output face. */

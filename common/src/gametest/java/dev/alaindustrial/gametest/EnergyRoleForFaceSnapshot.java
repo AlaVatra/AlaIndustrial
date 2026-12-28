@@ -154,6 +154,8 @@ final class EnergyRoleForFaceSnapshot {
 					+ "alse] DUNSWE=BBBBBB",
 			"town_road[down=false,east=false,north=false,powered=false,riser=false,south=false,up=false"
 					+ ",west=false] DUNSWE=BBBBBB",
+			"creative_energy_sink[lit=true] DUNSWE=IIIIII",
+			"creative_energy_sink[lit=false] DUNSWE=IIIIII",
 			"macerator[facing=north,lit=true] DUNSWE=IINIII",
 			"macerator[facing=north,lit=false] DUNSWE=IINIII",
 			"macerator[facing=south,lit=true] DUNSWE=IIINII",

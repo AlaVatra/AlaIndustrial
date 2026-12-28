@@ -154,6 +154,40 @@ public abstract class MachineScreen<T extends MachineMenu> extends AbstractConta
 		}
 	}
 
+	/** Space a title keeps to each side border of the window. */
+	private static final int TITLE_MARGIN = 8;
+
+	/** Widest line of a {@link #sentenceTooltip}: the window's own width, less the tooltip's padding. */
+	private static final int TOOLTIP_WRAP = 170;
+
+	/**
+	 * The title and the inventory label. A title wider than the window — a long name in a long language — shrinks to
+	 * its width instead of running out over both borders; every other window is drawn by vanilla, unchanged.
+	 */
+	@Override
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
+		int room = this.imageWidth - 2 * TITLE_MARGIN;
+		int width = this.font.width(this.title);
+		if (width <= room) {
+			super.extractLabels(graphics);
+			return;
+		}
+		float scale = (float) room / width;
+		graphics.pose().pushMatrix();
+		// Lower by half of what the letters lost, so the smaller title keeps the row's middle.
+		graphics.pose().translate(TITLE_MARGIN, this.titleLabelY + (1.0F - scale) * this.font.lineHeight / 2.0F);
+		graphics.pose().scale(scale, scale);
+		graphics.text(this.font, this.title, 0, 0, GuiStyle.LABEL, false);
+		graphics.pose().popMatrix();
+		graphics.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY,
+				GuiStyle.LABEL, false);
+	}
+
+	/** A tooltip for a sentence: vanilla never breaks a line, so a long one is split here. */
+	protected void sentenceTooltip(GuiGraphicsExtractor graphics, Component text, int mouseX, int mouseY) {
+		graphics.setTooltipForNextFrame(this.font, this.font.split(text, TOOLTIP_WRAP), mouseX, mouseY);
+	}
+
 	// --- Rendering: subclass frame in the background, upgrade panel as a top overlay ---
 
 	@Override

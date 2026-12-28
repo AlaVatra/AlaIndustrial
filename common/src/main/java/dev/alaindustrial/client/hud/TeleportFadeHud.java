@@ -10,7 +10,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
  *
  * <p>Loader-neutral like the other overlays here: both loaders hand {@code render} exactly
  * {@code (GuiGraphicsExtractor, DeltaTracker)} (Fabric {@code HudElementRegistry}, NeoForge
- * {@code RegisterGuiLayersEvent}).
+ * {@code RegisterHudLayersEvent}).
  *
  * <p><b>Why this cannot strand a player behind a black screen.</b> It does not track a warmup — it
  * only knows the last darkness level the server sent and how long ago that was. Stop feeding it and

@@ -22,7 +22,7 @@ import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ExtractBlockOutlineRenderStateEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
@@ -228,9 +228,9 @@ public final class IndustrializationNeoForgeClient {
 		});
 
 		// In list order, which is drawing order: the readouts stay legible over the teleport fade. The
-		// drawing is loader-neutral; on 26.4 NeoForge's GuiLayer and Fabric's HudElement take only the
+		// drawing is loader-neutral; on 26.4 NeoForge's HudLayer and Fabric's HudElement take only the
 		// GuiGraphicsExtractor, so the frame's DeltaTracker is read from the client.
-		modBus.addListener((RegisterGuiLayersEvent event) -> {
+		modBus.addListener((RegisterHudLayersEvent event) -> {
 			for (ClientContentManifest.HudLayerDef def : ClientContentManifest.HUD_LAYERS) {
 				switch (def.placement()) {
 					case LAST -> event.registerAboveAll(Industrialization.id(def.id()),

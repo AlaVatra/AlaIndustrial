@@ -207,6 +207,11 @@ public final class AlaCommonScenarios {
 			if (id.getPath().equals("radiant_solar_panel") || id.getPath().equals("concentrator_section")) {
 				continue;
 			}
+			// MOD-1016: the creative energy sink is out of survival's reach — unbreakable, no loot table, like
+			// bedrock. Asserted in CreativeEnergySinkScenarios.notObtainableInSurvival.
+			if (id.getPath().equals("creative_energy_sink")) {
+				continue;
+			}
 			Block block = BuiltInRegistries.BLOCK.getValue(id);
 			// Liquid blocks (MOD-238 oil): like vanilla water/lava, the in-world block form of a fluid
 			// has no item and no loot — it is scooped with a bucket, never mined (LiquidBlock#getDrops
@@ -436,9 +441,10 @@ public final class AlaCommonScenarios {
 			// 2. A BlockItem is registered under the same id (waived for liquids, see above).
 			boolean hasItem = liquid || seedItemCrop || BuiltInRegistries.ITEM.containsKey(id);
 
-			// 3. The loot-table datapack resource exists (waived for liquids, see above).
-			boolean hasLoot = liquid;
-			if (!liquid && block.getLootTable().isPresent()) {
+			// 3. The loot-table datapack resource exists (waived for liquids, see above, and for the creative energy
+			// sink, which drops nothing by design, MOD-1016).
+			boolean hasLoot = liquid || id.getPath().equals("creative_energy_sink");
+			if (!hasLoot && block.getLootTable().isPresent()) {
 				Identifier lootId = block.getLootTable().get().identifier();
 				Identifier lootResource = Identifier.fromNamespaceAndPath(
 						lootId.getNamespace(), "loot_table/" + lootId.getPath() + ".json");

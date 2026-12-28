@@ -21,7 +21,27 @@
             {
               "type": "text",
               "title": "Những bước đầu",
-              "text": "1. Đào quặng của mod — bắt đầu với thiếc.\n2. Đặt một Tấm năng lượng mặt trời — máy phát điện đơn giản nhất.\n3. Nối một Cáp Đồng tới nó.\n4. Kết nối cỗ máy đầu tiên của bạn — Máy nghiền.\n\nChi tiết ở mục Năng lượng và Chế biến."
+              "text": "Hãy bắt đầu với những khối không cần Mạch điện tử:\n1. Đào thiếc và đồng rồi nung chảy. Bạn cũng cần sắt và redstone.\n2. Chế tạo Cáp Đồng và Bánh Răng Gỗ: các bước sau đều cần chúng.\n3. Làm Cối nước với Bánh xe nước, hoặc Tuabin gió với Rotor gỗ.\n4. Chế tạo Pin, rồi ghép thành Hộp pin.\n5. Làm Máy phá khối và đặt cuốc chim đá vào trong.\n\nHộp pin và Máy phá khối chỉ nhận ván gỗ sồi."
+            },
+            {
+              "type": "text",
+              "title": "Nguồn điện đầu tiên",
+              "text": "Mở cối hoặc tuabin rồi đặt bánh xe hoặc rotor vào ô. Thiếu bộ phận này thì không có điện.\n\nCối nước: bánh xe cần nước chảy ở bên cạnh, phía trên hoặc phía dưới. Nước đứng yên không tính.\nTuabin gió: trời quang, cao hơn mực nước biển ít nhất 12 khối. Càng cao càng tốt, cho đến tầng mây.\nHãy chừa khoảng trống phía trước.\n\nNối cáp từ mặt sau của cối hoặc tuabin tới mặt xanh của Hộp pin. Nối một cáp nữa từ mặt đỏ tới Máy phá khối, ở mặt nào cũng được trừ mặt trước."
+            },
+            {
+              "type": "text",
+              "title": "Mạch điện tử",
+              "text": "Hầu hết máy móc, Tấm năng lượng mặt trời và Máy phát điện đều cần Mạch điện tử: 4 thỏi bạc, 2 thỏi niken, 2 thạch anh Nether và một ngọc lục bảo. Bạn phải xuống Nether để lấy thạch anh.\n\nNhững cách khác để có mạch:\n• hiếm khi, trong rương ở phòng thí nghiệm bỏ hoang, hầm mỏ và ngục tối\n• Nhà công nghiệp cấp bậc thầy có thể bán với giá 5 ngọc lục bảo"
+            },
+            {
+              "type": "text",
+              "title": "Kiếm ngọc lục bảo ở đâu",
+              "text": "Nhà công nghiệp nào cũng đổi một ngọc lục bảo lấy 3 Pin đã sạc đầy. Hãy sạc trong Hộp pin. Một số người còn mua thiếc thô: 8 cái lấy một ngọc lục bảo.\n\nKhông có Nhà công nghiệp? Đặt Bàn chế tạo công nghiệp gần một dân làng chưa có nghề."
+            },
+            {
+              "type": "text",
+              "title": "Sau khi có mạch",
+              "text": "Hãy làm Máy nghiền. Máy còn cần Khung Máy: 8 tấm sắt, làm từ thỏi bằng Búa Rèn.\n\nMáy nghiền biến một quặng thành 2 bột. Nung bột trong lò và bạn có gấp đôi kim loại.\n\nChi tiết ở mục Năng lượng và Chế biến."
             }
           ]
         }
@@ -601,7 +621,7 @@
             {
               "type": "text",
               "title": "Tấm năng lượng mặt trời",
-              "text": "Nguồn điện đầu tiên của mod — tạo EU vào ban ngày dưới bầu trời quang; nơi cả chuỗi năng lượng bắt đầu."
+              "text": "Tạo EU vào ban ngày dưới bầu trời quang, không cần nhiên liệu. Muốn chế tạo phải có Mạch điện tử."
             },
             {
               "type": "stats",

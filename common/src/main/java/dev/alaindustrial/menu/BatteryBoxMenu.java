@@ -53,7 +53,7 @@ public class BatteryBoxMenu extends MachineMenu {
 	/** Charge level as a percentage of capacity. */
 	public int getChargePercent() {
 		int cap = getCapacity();
-		return cap > 0 ? getEnergy() * 100 / cap : 0;
+		return cap > 0 ? (int) (getEnergy() * 100L / cap) : 0;
 	}
 
 	/** Per-tick output cap (EU/t) this BatteryBox can emit from its output face. */

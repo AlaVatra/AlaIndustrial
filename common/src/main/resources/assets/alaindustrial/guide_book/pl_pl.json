@@ -21,7 +21,27 @@
             {
               "type": "text",
               "title": "Pierwsze kroki",
-              "text": "1. Wykop rudę z moda — zacznij od cyny.\n2. Postaw Panel słoneczny — najprostszy generator.\n3. Doprowadź do niego kabel miedziany.\n4. Podłącz pierwszą maszynę — Rozdrabniacz.\n\nSzczegóły znajdziesz w sekcjach Energia i Przetwarzanie."
+              "text": "Zacznij od bloków, które nie wymagają obwodu:\n1. Wykop cynę i miedź i przetop je. Przyda się też żelazo i redstone.\n2. Zrób Kabel miedziany i Drewniane koła zębate: są potrzebne w dalszych krokach.\n3. Zbuduj Młyn wodny i Koło wodne albo Wiatrak i Wirnik wiatraka.\n4. Zrób Baterie, a z nich Magazyn energii.\n5. Zbuduj blok Niszczarka bloków i włóż do niego kamienny kilof.\n\nMagazyn energii i Niszczarka bloków wymagają dębowych desek, inne nie pasują."
+            },
+            {
+              "type": "text",
+              "title": "Pierwszy prąd",
+              "text": "Otwórz młyn lub wiatrak i włóż koło albo wirnik do slotu. Bez tej części nie ma prądu.\n\nMłyn wodny: koło potrzebuje płynącej wody obok, nad lub pod sobą. Stojąca woda się nie liczy.\nWiatrak: otwarte niebo, co najmniej 12 bloków nad poziomem morza. Im wyżej, tym lepiej, aż do chmur.\nZostaw wolne miejsce z przodu.\n\nPoprowadź kabel od tyłu młyna lub wiatraka do niebieskiej ściany Magazynu energii. Drugi poprowadź od czerwonej ściany do Niszczarki bloków, z każdej strony oprócz przodu."
+            },
+            {
+              "type": "text",
+              "title": "Obwód elektroniczny",
+              "text": "Większość maszyn, Panel słoneczny i Generator wymagają części Obwód elektroniczny: 4 sztabki srebra, 2 sztabki niklu, 2 netherowe kwarce i szmaragd. Po kwarc trzeba iść do Netheru.\n\nInne sposoby na obwód:\n• rzadko, w skrzyniach w opuszczonych laboratoriach, kopalniach i lochach\n• Przemysłowiec na poziomie mistrza może go sprzedać za 5 szmaragdów"
+            },
+            {
+              "type": "text",
+              "title": "Skąd wziąć szmaragdy",
+              "text": "Każdy Przemysłowiec daje szmaragd za 3 naładowane Baterie. Naładuj je w Magazynie energii. Niektórzy kupują też surową cynę: 8 sztuk za szmaragd.\n\nNie ma Przemysłowca? Postaw Warsztat przemysłowy obok osadnika bez zawodu."
+            },
+            {
+              "type": "text",
+              "title": "Po obwodzie",
+              "text": "Zbuduj Rozdrabniacz. Potrzebna jest też Obudowa maszyny: 8 płyt żelaza, zrobionych ze sztabek za pomocą narzędzia Młot kowalski.\n\nRozdrabniacz robi z jednej rudy 2 pyły. Przetop je w piecu, a dostaniesz dwa razy więcej metalu.\n\nSzczegóły znajdziesz w sekcjach Energia i Przetwarzanie."
             }
           ]
         }
@@ -601,7 +621,7 @@
             {
               "type": "text",
               "title": "Panel słoneczny",
-              "text": "Pierwsze źródło mocy w modzie — wytwarza EU za dnia pod otwartym niebem; tu zaczyna się cały łańcuch energetyczny."
+              "text": "Wytwarza EU za dnia pod otwartym niebem, bez paliwa. Do wykonania potrzebny jest Obwód elektroniczny."
             },
             {
               "type": "stats",

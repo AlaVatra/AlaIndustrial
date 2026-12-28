@@ -1,0 +1,6 @@
+{
+ "parent": "alaindustrial:item/elevator_station",
+ "textures": {
+  "glass": "alaindustrial:block/elevator_glass_clear"
+ }
+}

@@ -21,7 +21,27 @@
             {
               "type": "text",
               "title": "First steps",
-              "text": "1. Mine the mod's ore — start with tin.\n2. Place a Solar Panel — the simplest generator.\n3. Run a copper cable to it.\n4. Hook up your first machine — the Macerator.\n\nDetails are in the Energy and Processing sections."
+              "text": "These steps need no circuit yet:\n1. Mine tin and copper and smelt them. You will also need iron and redstone.\n2. Craft Copper Cable and Wooden Gears: the next steps use them.\n3. Build a Water Mill with a Water Wheel, or a Wind Turbine with a Wooden Rotor.\n4. Craft Batteries, then a Battery Box from them.\n5. Build a Block Breaker and put a stone pickaxe in it.\n\nThe Battery Box and the Block Breaker take oak planks only."
+            },
+            {
+              "type": "text",
+              "title": "First power",
+              "text": "Open the mill or turbine and put the wheel or rotor in its slot. Without that part there is no power.\n\nWater Mill: the wheel needs flowing water beside, above or below it. Still water does not count.\nWind Turbine: open sky, at least 12 blocks above sea level. Higher is better, up to the clouds.\nLeave free space in front.\n\nRun cable from the back of the mill or turbine to the blue side of the Battery Box. Run another from the red side to the Block Breaker, to any side but the front."
+            },
+            {
+              "type": "text",
+              "title": "Electronic Circuit",
+              "text": "Most machines, the Solar Panel and the Generator need an Electronic Circuit: 4 silver ingots, 2 nickel ingots, 2 Nether Quartz and an emerald. For the quartz you have to go to the Nether.\n\nOther ways to get a circuit:\n• rarely, in chests of abandoned labs, mineshafts and dungeons\n• a Master level Industrialist may sell one for 5 emeralds"
+            },
+            {
+              "type": "text",
+              "title": "Where to get emeralds",
+              "text": "Every Industrialist gives an emerald for 3 fully charged Batteries. Charge them in the Battery Box. Some also buy raw tin: 8 for an emerald.\n\nNo Industrialist? Place an Industrial Workbench near a villager with no job."
+            },
+            {
+              "type": "text",
+              "title": "After the circuit",
+              "text": "Build a Macerator. It also needs a Machine Casing: 8 iron plates, made from ingots with a Forge Hammer.\n\nThe Macerator turns one ore into 2 dusts. Smelt them in a furnace and you get twice the metal.\n\nDetails are in the Energy and Processing sections."
             }
           ]
         }
@@ -601,7 +621,7 @@
             {
               "type": "text",
               "title": "Solar Panel",
-              "text": "The mod's first power source — generates EU by day under open sky; where the whole energy chain begins."
+              "text": "Generates EU by day under open sky, with no fuel. Crafting it takes an Electronic Circuit."
             },
             {
               "type": "stats",

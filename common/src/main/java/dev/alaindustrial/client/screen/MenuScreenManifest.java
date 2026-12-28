@@ -185,6 +185,7 @@ public final class MenuScreenManifest {
 			screen(() -> ModContent.REACTOR_TABLET_MENU.get(), ReactorTabletScreen::new),
 			screen(() -> ModContent.MONITOR_CORE_MENU.get(), MonitorCoreScreen::new),
 			screen(() -> ModContent.CREATIVE_ENERGY_SOURCE_MENU.get(), CreativeEnergySourceScreen::new),
+			screen(() -> ModContent.CREATIVE_ENERGY_SINK_MENU.get(), CreativeEnergySinkScreen::new),
 			screen(() -> ModContent.MAGNET_MENU.get(), MagnetScreen::new),
 			// MOD-641 — the item-pipe filter.
 			screen(() -> ModContent.ITEM_FILTER_MENU.get(), ItemFilterScreen::new),

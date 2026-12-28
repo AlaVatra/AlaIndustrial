@@ -118,7 +118,7 @@ public final class ContentManifest {
 	 * The client menu constructor {@code (int syncId, Inventory) -> Menu}. Our own public functional
 	 * interface — the vanilla {@code MenuType.MenuSupplier} is private, so it cannot be named here; each
 	 * loader adapts this to its own factory type ({@code MenuType.MenuSupplier} on Fabric,
-	 * {@code IContainerFactory} on NeoForge) by passing {@code factory::create}.
+	 * {@code ExtendedMenuSupplier} on NeoForge) by passing {@code factory::create}.
 	 *
 	 * @param <T> the menu class
 	 */

@@ -115,7 +115,7 @@ public abstract class MachineMenu extends AbstractContainerMenu {
 			addPlayerInventory(playerInventory);
 		}
 		addBatterySlot();
-		addDataSlots(data);
+		addDataSlots(new WideContainerData(data));
 	}
 
 	/** Client side: {@code stub} stands in for the block entity, which the client does not have. */

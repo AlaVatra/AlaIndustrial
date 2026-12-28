@@ -1,6 +1,7 @@
 package dev.alaindustrial.gametest;
 
 import dev.alaindustrial.Config;
+import dev.alaindustrial.block.entity.CreativeEnergySinkBlockEntity;
 import dev.alaindustrial.block.entity.MachineBlockEntity;
 import dev.alaindustrial.block.entity.MonitorCoreBlockEntity;
 import dev.alaindustrial.core.energy.PerTickDemand;
@@ -50,6 +51,7 @@ public final class PerTickDemandScenarios {
 		out.put(ModContent.WORKSTATION, be -> Config.workstationEuPerTick);
 		out.put(ModContent.MONITOR_CORE, be -> 2L * Config.monitorCoreIdleEuPerTick); // empty: tops up a reserve
 		out.put(ModContent.CRYSTAL_FARM_CONTROLLER, be -> 1L); // no seedbed yet: the floor
+		out.put(ModContent.CREATIVE_ENERGY_SINK, be -> CreativeEnergySinkBlockEntity.DEFAULT_LIMIT); // its limit
 		out.put(ModContent.PUMP, be -> 0L); // pays per bucket: unknown on purpose
 		out.put(ModContent.GARDEN_DRONE_STATION, be -> 0L); // pays per action: unknown on purpose
 		return out;

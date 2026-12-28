@@ -5,10 +5,11 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 
 /**
- * What a player sees around the items and blocks of one batch (MOD-961, MOD-905, MOD-811, MOD-977, MOD-940): the
- * hands in first person, a jetpack on the back, clipboards on a wall, a thermoelectric row, the battery box's ports.
- * Shot in {@link ScreensClientGameTest}'s world after its item frames; each stand lays its own pad south of the
- * screen rig.
+ * What a player sees around the items and blocks of one batch (MOD-961, MOD-905, MOD-811, MOD-977, MOD-940,
+ * MOD-1037, MOD-1059): water behind an elevator item, the hands in first person, a jetpack on the back, clipboards on a
+ * wall, a thermoelectric row, the battery box's ports, the view under oil, the energy sink's tooltips (MOD-1016).
+ * Shot in {@link ScreensClientGameTest}'s world after its item frames; each stand lays its own pad south of the screen
+ * rig.
  */
 final class PlayerViewStands {
 
@@ -35,10 +36,13 @@ final class PlayerViewStands {
 	}
 
 	static void shoot(ClientGameTestContext context, TestSingleplayerContext singleplayer) {
+		HeldElevatorStand.shoot(context, singleplayer);
 		FirstPersonHandStands.shoot(context, singleplayer);
 		TodoClipboardStand.shootWall(context, singleplayer);
 		JetpackMk2Stand.shoot(context, singleplayer);
 		ThermoelectricRowStand.shoot(context, singleplayer);
 		BatteryBoxPortsStand.shoot(context, singleplayer);
+		OilFogStand.shoot(context, singleplayer);
+		CreativeEnergySinkGuiStand.shoot(context);
 	}
 }

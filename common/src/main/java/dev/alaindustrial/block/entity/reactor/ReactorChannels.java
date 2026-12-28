@@ -8,7 +8,7 @@ import dev.alaindustrial.core.structure.RoomScan;
  * the room, the core, the coolant loop, the hazards, the heat marks and the room limits, then the listed
  * holes of a breached shell — {@link #HOLE_FIRST} onwards, three channels each, past the named ones.
  * The controller binds them in {@code ReactorControllerBlockEntity.createChannels}; the menu reads them
- * by name. A channel is a signed short on the wire, which is why several travel as a share or in hundreds.
+ * by name. The charge in EU is the base ENERGY.
  */
 public enum ReactorChannels {
 	ENERGY,
@@ -42,15 +42,6 @@ public enum ReactorChannels {
 	IDLE_REASON,
 	/** Charge in the reactor's buffer, 0…100 — what the gauge fills to. */
 	ENERGY_PERCENT,
-	/**
-	 * Charge in HUNDREDS of EU, not in EU.
-	 *
-	 * <p>{@code ContainerData} is replicated as signed 16-bit shorts, and this buffer holds 200 000:
-	 * sent raw it would arrive as a negative number and the readout would show nonsense at exactly the
-	 * moment the reactor was doing well. Hundreds keep the whole range inside 2000, and a hundred EU is
-	 * far below anything a player can read off a bar anyway.
-	 */
-	ENERGY_HUNDREDS,
 	/**
 	 * 1 while the sealed room is melting its own contents (MOD-469).
 	 *

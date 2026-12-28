@@ -363,9 +363,9 @@ public class ReactorControllerMenu extends MachineMenu {
 		return channel(ReactorChannels.ENERGY_PERCENT);
 	}
 
-	/** Charge in EU, rounded to the nearest hundred — see the channel's note on 16-bit sync. */
+	/** Charge in EU. */
 	public int getStoredEu() {
-		return channel(ReactorChannels.ENERGY_HUNDREDS) * 100;
+		return getEnergy();
 	}
 
 	/** Steam waiting to be exhausted, 0…100. A full loop is a stalled one. */

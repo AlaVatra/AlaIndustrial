@@ -1,6 +1,7 @@
 package dev.alaindustrial.block.entity.elevator;
 
 import dev.alaindustrial.block.entity.ElevatorWinchBlockEntity;
+import dev.alaindustrial.block.entity.machine.SyncChannels;
 import java.util.Arrays;
 import java.util.List;
 import net.minecraft.world.inventory.ContainerData;
@@ -14,8 +15,7 @@ import net.minecraft.world.level.Level;
  *
  * <p>The layout is fixed: a header ({@link #COUNT} .. {@link #FIRST}), then {@link #MAX_ROWS} rows of two values,
  * a {@link FloorState} and its number: the fare for a floor the cabin can go to or cannot pay for, the height of the
- * gap for a floor cut off by one. A shaft of more floors shows the {@link #MAX_ROWS} round the cabin's floor. A vanilla
- * data slot travels as a 16-bit short, so every number is clamped to one.
+ * gap for a floor cut off by one. A shaft of more floors shows the {@link #MAX_ROWS} round the cabin's floor.
  */
 public final class ElevatorPanel implements ContainerData {
 
@@ -114,8 +114,8 @@ public final class ElevatorPanel implements ContainerData {
 		values[COUNT] = floors.size();
 		values[HERE] = hereIndex;
 		values[PROBLEM] = shaft.problem().ordinal();
-		values[PROBLEM_AT] = clamp(shaft.gap());
-		values[ENERGY] = clamp(winch.getEnergyStorage().getAmount());
+		values[PROBLEM_AT] = shaft.gap();
+		values[ENERGY] = SyncChannels.clampInt(winch.getEnergyStorage().getAmount());
 		values[FIRST] = first;
 		// One count of the riders for every floor's fare and one gap search per floor (MOD-1030: the riders were
 		// counted, and the gap searched twice, for each of up to 32 floors every tick the panel is open).
@@ -135,11 +135,7 @@ public final class ElevatorPanel implements ContainerData {
 				state = winch.getEnergyStorage().getAmount() < value ? FloorState.NO_ENERGY : FloorState.OPEN;
 			}
 			values[stateSlot(row)] = state.ordinal();
-			values[valueSlot(row)] = clamp(value);
+			values[valueSlot(row)] = SyncChannels.clampInt(value);
 		}
-	}
-
-	private static int clamp(long value) {
-		return (int) Math.max(Short.MIN_VALUE, Math.min(Short.MAX_VALUE, value));
 	}
 }

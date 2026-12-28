@@ -622,6 +622,23 @@ tooltip.alaindustrial.hold_shift(<"Shift" {#FFFFFF}>) {#555555}
 "ℹ " {#AAAAAA} + tooltip.alaindustrial.core_barrel.purpose {#AAAAAA}
 == alaindustrial:cotton_fiber plain : none
 == alaindustrial:cotton_seeds plain : none
+== alaindustrial:creative_energy_sink plain
+-- plain eu
+"ℹ Takes in any amount of" {#AAAAAA}
+"EU and never fills up" {#AAAAAA}
+"▶ " {#FFC15A} + tooltip.alaindustrial.key.open_machine {#AAAAAA}
+-- shift eu
+"ℹ Takes in any amount of" {#AAAAAA}
+"EU and never fills up" {#AAAAAA}
+"▶ " {#FFC15A} + tooltip.alaindustrial.key.open_machine {#AAAAAA}
+-- plain no-eu
+"ℹ Takes in any amount of" {#AAAAAA}
+"EU and never fills up" {#AAAAAA}
+"▶ " {#FFC15A} + tooltip.alaindustrial.key.open_machine {#AAAAAA}
+-- shift no-eu
+"ℹ Takes in any amount of" {#AAAAAA}
+"EU and never fills up" {#AAAAAA}
+"▶ " {#FFC15A} + tooltip.alaindustrial.key.open_machine {#AAAAAA}
 == alaindustrial:creative_energy_source plain : none
 == alaindustrial:crystal_farm_controller plain : none
 == alaindustrial:crystal_farm_door plain : none

@@ -53,6 +53,8 @@ final class GeneratorRowZone implements DemoZone {
 		// when the generator behind it is the thing under test. One row in front of the line and two
 		// cells clear of the first generator, so it touches nothing of the row it is meant to drive.
 		w.set(2, 1, GEN_Z - 1, ModContent.CREATIVE_ENERGY_SOURCE.get());
+		// MOD-1016 — its pair beside it, touching it: the source feeds the sink, so both stand lit.
+		w.set(1, 1, GEN_Z - 1, ModContent.CREATIVE_ENERGY_SINK.get());
 
 		w.set(4, 1, GEN_Z, ModContent.GENERATOR.get());
 		w.fillSlot(4, 1, GEN_Z, 0, new ItemStack(Items.COAL, 64));

@@ -331,11 +331,11 @@ public class PumpBlockEntity extends MachineBlockEntity implements FluidPortHost
 	/**
 	 * GUI sync channels (MOD-712, BE-7): the base four, the tank level in permille, the permille's
 	 * denominator (1000, so the screen needs no constant of its own) and the fluid's registry id (MOD-099,
-	 * {@link IdMap#DEFAULT} = empty) — the screen derives the fluid's colour from the id: a packed ARGB is
-	 * 32 bits and would arrive truncated (lava's red came through as 0). All three are read-only.
+	 * {@link IdMap#DEFAULT} = empty) — the screen derives the fluid's colour from the id. All three are
+	 * read-only.
 	 *
-	 * Every channel is a signed short on the wire (see {@link SyncChannels}), so a tank travels as a
-	 * permille and a fluid as its registry id; the screen derives texture, tint and name from the id.
+	 * A tank travels as a permille and a fluid as its registry id (see {@link SyncChannels}); the
+	 * screen derives texture, tint and name from the id.
 	 */
 	public enum Channel { ENERGY, CAPACITY, PROGRESS, MAX_PROGRESS, LEVEL_PERMILLE, PERMILLE_MAX, FLUID_ID }
 

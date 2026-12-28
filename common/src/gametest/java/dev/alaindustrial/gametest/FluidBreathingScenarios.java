@@ -27,6 +27,8 @@ public final class FluidBreathingScenarios {
 		public static final List<RosterEntry> ENTRIES = List.of(
 				RosterEntry.of(FluidBreathingScenarios::airComesBackInDiesel,
 						"fluid_breathing_air_comes_back_in_diesel").ticks(60),
+				RosterEntry.of(FluidBreathingScenarios::airComesBackInHoney,
+						"fluid_breathing_air_comes_back_in_honey").ticks(60),
 				RosterEntry.of(FluidBreathingScenarios::airRunsOutInCrudeOil,
 						"fluid_breathing_air_runs_out_in_crude_oil").ticks(60));
 
@@ -49,11 +51,20 @@ public final class FluidBreathingScenarios {
 	 *     more than its maximum)
 	 */
 	public static void airComesBackInDiesel(GameTestHelper helper) {
-		Pig pig = submergedPig(helper, () -> ModContent.DIESEL_BLOCK.get());
+		assertAirComesBack(helper, "diesel", () -> ModContent.DIESEL_BLOCK.get());
+	}
+
+	/** @implements MOD-1059-BRE03 — a pig with its head in honey gets its air back, as in diesel */
+	public static void airComesBackInHoney(GameTestHelper helper) {
+		assertAirComesBack(helper, "honey", () -> ModContent.HONEY_BLOCK.get());
+	}
+
+	private static void assertAirComesBack(GameTestHelper helper, String fluid, Supplier<Block> liquid) {
+		Pig pig = submergedPig(helper, liquid);
 		helper.runAfterDelay(WAIT_TICKS, () -> {
 			int air = pig.getAirSupply();
 			helper.assertTrue(air > START_AIR && air <= pig.getMaxAirSupply(),
-					"a pig with its head in diesel must regain air: started at " + START_AIR + ", now " + air
+					"a pig with its head in " + fluid + " must regain air: started at " + START_AIR + ", now " + air
 							+ " (max " + pig.getMaxAirSupply() + ")");
 			helper.succeed();
 		});

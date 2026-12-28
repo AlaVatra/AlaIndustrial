@@ -409,7 +409,7 @@ public class ReactorControllerBlockEntity extends MachineBlockEntity implements 
 		if (output > 0) {
 			energy.setAmountUntracked(energy.getAmount() + output);
 			burnFuel(columns, output);
-			lastOutput = (int) Math.min(Short.MAX_VALUE, output);
+			lastOutput = SyncChannels.clampInt(output);
 			idleReason = ReactorIdleReason.RUNNING.ordinal();
 			// MOD-473: the first EU this core ever made. Fired here rather than on the outlet, because
 			// this is the tick the reaction actually paid out — a socket only ever hands on what it was
@@ -626,7 +626,7 @@ public class ReactorControllerBlockEntity extends MachineBlockEntity implements 
 			}
 			boiled += column.boil(wanted - boiled);
 		}
-		lastWater = (int) Math.min(Short.MAX_VALUE, boiled);
+		lastWater = SyncChannels.clampInt(boiled);
 		// MOD-473: the coolant loop did work for the first time. The step is "this room boiled water",
 		// not "steam left through the nozzle": the exhaust is a plain block entity with no owner and no
 		// way back to the reactor that filled it, so crediting a player there is not possible at all.
@@ -954,7 +954,6 @@ public class ReactorControllerBlockEntity extends MachineBlockEntity implements 
 				.read(ReactorChannels.IDLE_REASON, () -> idleReason)
 				.read(ReactorChannels.ENERGY_PERCENT, () -> energy.getCapacity() <= 0 ? 0
 						: (int) Math.min(100, energy.getAmount() * 100 / energy.getCapacity()))
-				.read(ReactorChannels.ENERGY_HUNDREDS, () -> (int) Math.min(Short.MAX_VALUE, energy.getAmount() / 100))
 				.read(ReactorChannels.MELTDOWN, () -> hazards.isMeltingDown() ? 1 : 0)
 				.read(ReactorChannels.BLAST_PERCENT, () -> blast.percentLeft())
 				.read(ReactorChannels.INSTABILITY, () -> room.isBare()
@@ -967,7 +966,7 @@ public class ReactorControllerBlockEntity extends MachineBlockEntity implements 
 				.read(ReactorChannels.ROOM_MIN_INNER, () -> ReactorConfig.reactorRoomMinInner)
 				.read(ReactorChannels.ROOM_MAX_INNER, () -> ReactorConfig.reactorRoomMaxInner)
 				.read(ReactorChannels.ROOM_MAX_GLASS, () -> ReactorConfig.reactorRoomMaxGlassPercent)
-				.read(ReactorChannels.HOLE_COUNT, () -> Math.min(Short.MAX_VALUE, room.readout().holeCount()))
+				.read(ReactorChannels.HOLE_COUNT, () -> room.readout().holeCount())
 				.tail(3 * RoomScan.MAX_LISTED_HOLES,
 						offset -> offset < room.readout().holeOffsetCount() ? room.readout().holeOffset(offset) : 0)
 				.build();

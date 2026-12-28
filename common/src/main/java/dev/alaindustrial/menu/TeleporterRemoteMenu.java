@@ -26,7 +26,7 @@ import net.minecraft.world.item.ItemStack;
  * <p><b>Why this menu holds no slots and no stack.</b> The remote is an item, and the mod's other
  * menus all belong to block entities — this is the first item-opened menu here. Rather than shipping
  * the stack through the open-packet (which needs a different API on each loader:
- * {@code ExtendedScreenHandlerFactory} on Fabric, {@code IContainerFactory} on NeoForge), the menu
+ * {@code ExtendedScreenHandlerFactory} on Fabric, {@code ExtendedMenuSupplier} on NeoForge), the menu
  * simply reads the remote out of the player's main hand on both sides. That is loader-neutral, and
  * it keeps the server authoritative: every action re-reads the live stack instead of trusting
  * anything the client remembered.

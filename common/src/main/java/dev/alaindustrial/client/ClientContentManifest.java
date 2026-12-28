@@ -546,7 +546,7 @@ public final class ClientContentManifest {
 	/**
 	 * Where a layer goes relative to what is already registered when it is added. The one value is the
 	 * translation each client made by hand before MOD-706, and it is NOT the same spot on both:
-	 * Fabric {@code HudElementRegistry.addLast} versus NeoForge {@code RegisterGuiLayersEvent.registerAboveAll}.
+	 * Fabric {@code HudElementRegistry.addLast} versus NeoForge {@code RegisterHudLayersEvent.registerAboveAll}.
 	 * Aligning the two is a product decision outside MOD-706; the field exists so a layer that needs
 	 * another placement says so here, not in one loader.
 	 */

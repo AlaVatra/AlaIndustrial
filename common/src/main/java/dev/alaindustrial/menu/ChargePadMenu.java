@@ -62,7 +62,7 @@ public class ChargePadMenu extends MachineMenu {
 	/** Station charge as a percentage of its buffer. */
 	public int getChargePercent() {
 		int cap = getCapacity();
-		return cap > 0 ? getEnergy() * 100 / cap : 0;
+		return cap > 0 ? (int) (getEnergy() * 100L / cap) : 0;
 	}
 
 	/** EU per tick currently flowing into whoever stands on the plate. */

@@ -21,7 +21,27 @@
             {
               "type": "text",
               "title": "Erste Schritte",
-              "text": "1. Baue das Erz des Mods ab — beginne mit Zinn.\n2. Platziere ein Solarpanel — den einfachsten Generator.\n3. Verlege ein Kupferkabel dorthin.\n4. Schließe deine erste Maschine an — den Brecher.\n\nDetails findest du in den Abschnitten Energie und Verarbeitung."
+              "text": "Beginne mit Blöcken, die keine Elektronische Schaltung brauchen:\n1. Baue Zinn und Kupfer ab und schmelze sie. Du brauchst auch Eisen und Redstone.\n2. Stelle Kupferkabel und Holzzahnräder her: Sie werden in den nächsten Schritten gebraucht.\n3. Baue eine Wassermühle mit Wasserrad oder eine Windturbine mit Windturbinenrotor.\n4. Stelle Batterien her und daraus einen Energiespeicher.\n5. Baue einen Blockbrecher und lege eine Steinspitzhacke hinein.\n\nEnergiespeicher und Blockbrecher brauchen Eichenholzbretter, kein anderes Holz."
+            },
+            {
+              "type": "text",
+              "title": "Der erste Strom",
+              "text": "Öffne den Generator und lege Rad oder Rotor in den Slot. Ohne dieses Teil gibt es keinen Strom.\n\nWassermühle: Das Rad braucht fließendes Wasser neben, über oder unter sich. Stehendes Wasser zählt nicht.\nWindturbine: freier Himmel, mindestens 12 Blöcke über dem Meeresspiegel. Höher ist besser, bis zu den Wolken.\nLass davor Platz frei.\n\nVerlege ein Kabel von der Rückseite des Generators zur blauen Seite des Energiespeichers. Ein zweites führt von der roten Seite zum Blockbrecher, an jede Seite außer vorne."
+            },
+            {
+              "type": "text",
+              "title": "Elektronische Schaltung",
+              "text": "Die meisten Maschinen, das Solarpanel und der Generator brauchen eine Elektronische Schaltung: 4 Silberbarren, 2 Nickelbarren, 2 Netherquarz und einen Smaragd. Für den Quarz musst du in den Nether.\n\nAndere Wege zur Schaltung:\n• selten in Truhen in verlassenen Laboren, Minen und Verliesen\n• ein Industrieller der Stufe Meister verkauft sie manchmal für 5 Smaragde"
+            },
+            {
+              "type": "text",
+              "title": "Woher Smaragde kommen",
+              "text": "Jeder Industrielle gibt dir einen Smaragd für 3 geladene Batterien. Lade sie im Energiespeicher. Manche kaufen auch rohes Zinn: 8 Stück für einen Smaragd.\n\nKein Industrieller da? Stelle eine Industrielle Werkbank neben einen Dorfbewohner ohne Beruf."
+            },
+            {
+              "type": "text",
+              "title": "Nach der Schaltung",
+              "text": "Baue einen Brecher. Er braucht auch ein Maschinengehäuse: 8 Eisenplatten, die du mit dem Schmiedehammer aus Barren machst.\n\nDer Brecher macht aus einem Erz 2 Staub. Schmelze ihn im Ofen und du bekommst doppelt so viel Metall.\n\nDetails findest du in den Abschnitten Energie und Verarbeitung."
             }
           ]
         }
@@ -601,7 +621,7 @@
             {
               "type": "text",
               "title": "Solarpanel",
-              "text": "Die erste Energiequelle des Mods — erzeugt EU tagsüber unter freiem Himmel; hier beginnt die gesamte Energiekette."
+              "text": "Erzeugt tagsüber unter freiem Himmel EU, ganz ohne Brennstoff. Für den Bau brauchst du eine Elektronische Schaltung."
             },
             {
               "type": "stats",

@@ -2,7 +2,6 @@ package dev.alaindustrial.block;
 
 import com.mojang.serialization.MapCodec;
 import dev.alaindustrial.block.entity.MonitorPanelBlockEntity;
-import dev.alaindustrial.compat.ServerDrops;
 import dev.alaindustrial.core.monitor.MonitorNetworkManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -46,9 +45,10 @@ import org.jetbrains.annotations.Nullable;
  * numbers appear on is the one the player faced when placing it, which is what lets a wrapped wall
  * read correctly from every side.
  *
- * <p>Choosing what a panel watches is the item frame's idiom, deliberately: right-click with an item
- * to set it, empty hand to take it back. One panel shows one kind of item — build another panel to
- * watch another kind, which is the whole growth mechanic of the wall.
+ * <p>Right-click with an item sets what a panel watches, a right-click on a set panel clears it. The panel
+ * keeps a SAMPLE of the item, never the item itself: nothing leaves the hand, so nothing is handed back on
+ * clearing or on breaking (MOD-1062: handing back a copy duplicated any item). One panel shows one kind of
+ * item — build another panel to watch another kind, which is the whole growth mechanic of the wall.
  */
 public class MonitorPanelBlock extends BaseEntityBlock {
 
@@ -196,11 +196,11 @@ public class MonitorPanelBlock extends BaseEntityBlock {
 	}
 
 	/**
-	 * Set the watched item.
+	 * Set the watched item: a one-item sample, the stack in the hand is not touched.
 	 *
 	 * <p>Returns {@code TRY_WITH_EMPTY_HAND} rather than {@code PASS} when the panel is already
-	 * filled: in 26.2 a {@code PASS} here does NOT fall through to {@link #useWithoutItem}, so taking
-	 * the filter back while holding anything at all would silently do nothing.
+	 * filled: in 26.2 a {@code PASS} here does NOT fall through to {@link #useWithoutItem}, so clearing
+	 * the panel while holding anything at all would silently do nothing.
 	 */
 	@Override
 	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
@@ -224,7 +224,7 @@ public class MonitorPanelBlock extends BaseEntityBlock {
 		return InteractionResult.SUCCESS;
 	}
 
-	/** Take the watched item back. */
+	/** Clear the panel. The sample was never taken from anyone, so no item is given (MOD-1062). */
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
 			Player player, BlockHitResult hit) {
@@ -242,11 +242,7 @@ public class MonitorPanelBlock extends BaseEntityBlock {
 		if (level.isClientSide()) {
 			return InteractionResult.SUCCESS;
 		}
-		ItemStack filter = panel.getFilter().copy();
 		panel.setFilter(ItemStack.EMPTY);
-		if (!player.getInventory().add(filter)) {
-			ServerDrops.drop(player, filter);
-		}
 		level.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 0.8f, 1.2f);
 		return InteractionResult.SUCCESS;
 	}

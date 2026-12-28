@@ -21,7 +21,27 @@
             {
               "type": "text",
               "title": "Eerste stappen",
-              "text": "1. Delf het erts van de mod — begin met tin.\n2. Plaats een Zonnepaneel — de eenvoudigste generator.\n3. Trek er een koperen kabel naartoe.\n4. Sluit je eerste machine aan — de Vermaler.\n\nMeer details vind je in de secties Energie en Verwerking."
+              "text": "Begin met blokken zonder Elektronisch circuit:\n1. Delf tin en koper en smelt ze. Je hebt ook ijzer en redstone nodig.\n2. Maak Koperen kabel en Houten tandwielen: die gebruik je in de volgende stappen.\n3. Bouw een Watermolen met een Waterrad, of een Windturbine met een Molenrotor.\n4. Maak Batterijen en daarmee een Energieopslag.\n5. Bouw een Blokbreker en leg er een stenen houweel in.\n\nVoor de Energieopslag en de Blokbreker heb je eikenhouten planken nodig, geen andere."
+            },
+            {
+              "type": "text",
+              "title": "De eerste stroom",
+              "text": "Open de molen en leg het rad of de rotor in het vak. Zonder dat onderdeel is er geen stroom.\n\nWatermolen: het rad heeft stromend water nodig naast, boven of onder zich. Stilstaand water telt niet.\nWindturbine: open hemel, minstens 12 blokken boven zeeniveau. Hoger is beter, tot aan de wolken.\nHoud de ruimte ervoor vrij.\n\nLeg een kabel van de achterkant van de molen naar de blauwe kant van de Energieopslag. Leg er nog een van de rode kant naar de Blokbreker, aan elke kant behalve de voorkant."
+            },
+            {
+              "type": "text",
+              "title": "Elektronisch circuit",
+              "text": "De meeste machines, het Zonnepaneel en de Generator hebben een Elektronisch circuit nodig: 4 zilverstaven, 2 nikkelstaven, 2 netherkwarts en een smaragd. Voor het kwarts moet je naar de Nether.\n\nAndere manieren om aan een circuit te komen:\n• zelden, in kisten in verlaten laboratoria, mijnschachten en kerkers\n• een Industrieel van niveau meester verkoopt er soms een voor 5 smaragden"
+            },
+            {
+              "type": "text",
+              "title": "Hoe je aan smaragden komt",
+              "text": "Elke Industrieel geeft een smaragd voor 3 geladen Batterijen. Laad ze op in de Energieopslag. Sommige kopen ook ruw tin: 8 voor een smaragd.\n\nGeen Industrieel? Zet een Industriële werkbank bij een dorpeling zonder beroep."
+            },
+            {
+              "type": "text",
+              "title": "Na het circuit",
+              "text": "Bouw een Vermaler. Die heeft ook een Machinebehuizing nodig: 8 ijzerplaten, gemaakt van staven met de Smeedhamer.\n\nDe Vermaler maakt van één erts 2 stof. Smelt dat in een oven en je krijgt twee keer zoveel metaal.\n\nMeer details vind je in de secties Energie en Verwerking."
             }
           ]
         }
@@ -601,7 +621,7 @@
             {
               "type": "text",
               "title": "Zonnepaneel",
-              "text": "De eerste stroombron van de mod — wekt overdag EU op onder open hemel; waar de hele energieketen begint."
+              "text": "Wekt overdag EU op onder open hemel, zonder brandstof. Voor het recept heb je een Elektronisch circuit nodig."
             },
             {
               "type": "stats",

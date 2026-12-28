@@ -147,6 +147,7 @@ public final class ShotRecorder {
         List<String> effectiveRules = rules.isEmpty() ? family.rules() : List.copyOf(rules);
         String effectiveChecks = checks == null || checks.isBlank() ? family.checks() : checks;
 
+        VisualWorld.awaitNoOverlay(context, name);
         context.runOnClient(mc -> mc.gui.toastManager().clear());
         context.waitTicks(1);
         Path path = context.takeScreenshot(name);

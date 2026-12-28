@@ -196,29 +196,7 @@ public class CesuBlockEntity extends MachineBlockEntity implements MenuProvider 
 		energy.setAmountUntracked(Math.min(getter.getOrDefault(ModDataComponents.STORED_ENERGY.get(), 0L), energy.getCapacity()));
 	}
 
-	/**
-	 * Scale for the two energy channels below: EU are divided by this before crossing the wire.
-	 *
-	 * <p><b>Why this exists.</b> A vanilla {@code DataSlot} serialises as a signed 16-bit short, so
-	 * anything above 32 767 arrives negative on the client. This buffer is 100 000 EU, and the raw
-	 * value landed as −31 072 (100 000 truncated to its low 16 bits) — the GUI read
-	 * "0 / −31072 EU (0%)". The Battery Box never hit this because 20 000 fits.
-	 *
-	 * <p>At ÷100 the capacity travels as 1 000, which leaves room up to ~3.2 million EU. The cost is
-	 * a 100 EU display granularity on a 100 000 EU buffer — a tenth of a percent, invisible next to a
-	 * block that moves 128 EU every tick.
-	 *
-	 * <p>The same class of bug already bit the solar panel's evolution bar and is why the Teleporter
-	 * sends permille instead of its 500 000 EU fund. The rule for this mod: never send a raw value
-	 * that can exceed a short — send a scaled projection and keep the exact number server-side.
-	 */
-	public static final int SYNC_SCALE = 100;
-
-	/**
-	 * GUI sync channels (MOD-712, BE-7): the base four — ENERGY and CAPACITY <b>scaled in place</b> by
-	 * {@link #SYNC_SCALE}, read-only, since 100 000 EU does not fit a channel's short and every reader goes
-	 * through {@code CesuMenu}, which multiplies the scale back — then the per-tick output cap (read-only).
-	 */
+	/** GUI sync channels (MOD-712, BE-7): the base four, then the per-tick output cap (read-only). */
 	public enum Channel { ENERGY, CAPACITY, PROGRESS, MAX_PROGRESS, OUTPUT_CAP }
 
 	/** Width of {@link #getDataAccess()}, which the menu's client stub sizes itself from (MOD-235). */
@@ -227,8 +205,6 @@ public class CesuBlockEntity extends MachineBlockEntity implements MenuProvider 
 	@Override
 	protected SyncChannels createChannels() {
 		return channels(Channel.class)
-				.override(Channel.ENERGY, () -> (int) (energy.getAmount() / SYNC_SCALE))
-				.override(Channel.CAPACITY, () -> (int) (energy.getCapacity() / SYNC_SCALE))
 				.read(Channel.OUTPUT_CAP, () -> SyncChannels.clampInt(energy.maxExtract))
 				.build();
 	}

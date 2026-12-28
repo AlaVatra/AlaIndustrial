@@ -76,6 +76,7 @@ public final class ScenarioRoster {
 			ConfigSyncScenarios.Roster.ENTRIES,
 			CookingTimeScenarios.Roster.ENTRIES,
 			CoreFluidScenarios.Roster.ENTRIES,
+			CreativeEnergySinkScenarios.Roster.ENTRIES,
 			CreativeEnergySourceScenarios.Roster.ENTRIES,
 			CreativeTabCoverageScenarios.Roster.ENTRIES,
 			CreativeTabSnapshotScenarios.Roster.ENTRIES,
@@ -172,6 +173,7 @@ public final class ScenarioRoster {
 			MagnetScenarios.Roster.ENTRIES,
 			MenuChannelValuesScenarios.Roster.ENTRIES,
 			MenuDataWidthScenarios.Roster.ENTRIES,
+			MenuWideChannelScenarios.Roster.ENTRIES,
 			MetalFamilyScenarios.Roster.ENTRIES,
 			MobBeaconScenarios.Roster.ENTRIES,
 			MobRepellerScenarios.Roster.ENTRIES,
@@ -182,6 +184,7 @@ public final class ScenarioRoster {
 			Mod353DiagnosticScenarios.Roster.ENTRIES,
 			MonitorNetworkScenarios.Roster.ENTRIES,
 			MonitorConnectorScenarios.Roster.ENTRIES,
+			MonitorPanelFilterScenarios.Roster.ENTRIES,
 			MuteChipScenarios.Roster.ENTRIES,
 			NetworkAnalyzerScenarios.Roster.ENTRIES,
 			OcclusionShapeScenarios.Roster.ENTRIES,
@@ -314,7 +317,11 @@ public final class ScenarioRoster {
 			WornComponentCueScenarios.Roster.ENTRIES,
 			ThermoelectricGeneratorScenarios.Roster.ENTRIES,
 			ThermoelectricRowScenarios.Roster.ENTRIES,
-			FluidBreathingScenarios.Roster.ENTRIES);
+			FluidBreathingScenarios.Roster.ENTRIES,
+			FluidPlayerScenarios.Roster.ENTRIES,
+			AlaCommandTreeScenarios.Roster.ENTRIES,
+			MenuClickSweepScenarios.Roster.ENTRIES,
+			ItemUseScenarios.Roster.ENTRIES);
 
 	/** Every entry, in declaration order. */
 	public static final List<RosterEntry> ALL = flatten(PARTS);

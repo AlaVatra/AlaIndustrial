@@ -230,8 +230,8 @@ public class GalvanicBathBlockEntity extends MachineBlockEntity implements Overc
 	 * GUI sync channels (MOD-712, BE-7): the base four, the tank fill in permille, the held fluid's
 	 * registry id and the idle reason ({@link GalvanicBathStatus} ordinal); all three read-only.
 	 *
-	 * Every channel is a signed short on the wire (see {@link SyncChannels}), so a tank travels as a
-	 * permille and a fluid as its registry id; the screen derives texture, tint and name from the id.
+	 * A tank travels as a permille and a fluid as its registry id (see {@link SyncChannels}); the
+	 * screen derives texture, tint and name from the id.
 	 */
 	public enum Channel { ENERGY, CAPACITY, PROGRESS, MAX_PROGRESS, LEVEL_PERMILLE, FLUID_ID, STATUS }
 

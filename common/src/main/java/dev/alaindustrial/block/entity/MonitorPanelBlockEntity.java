@@ -9,7 +9,6 @@ import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -31,6 +30,7 @@ import net.minecraft.world.level.storage.ValueOutput;
  */
 public class MonitorPanelBlockEntity extends BlockEntity {
 
+	/** A sample of the watched item, not a stored one: it is never dropped or given to a player (MOD-1062). */
 	private ItemStack filter = ItemStack.EMPTY;
 	private MonitorReadout readout = MonitorReadout.IDLE;
 	private long count;
@@ -158,23 +158,6 @@ public class MonitorPanelBlockEntity extends BlockEntity {
 			registered = false;
 		}
 		super.setRemoved();
-	}
-
-	/**
-	 * Hand the watched item back when the panel is broken.
-	 *
-	 * <p>In {@code preRemoveSideEffects} rather than the block's {@code affectNeighborsAfterRemoval}:
-	 * by the time the latter runs, 26.2 has already detached the block entity and the filter would be
-	 * gone with it.
-	 */
-	@Override
-	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
-		if (level instanceof ServerLevel serverLevel && !filter.isEmpty()) {
-			Containers.dropItemStack(serverLevel, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
-					filter.copy());
-			filter = ItemStack.EMPTY;
-		}
-		super.preRemoveSideEffects(pos, state);
 	}
 
 	@Override

@@ -613,16 +613,16 @@ public class QuarryControllerBlockEntity extends MachineBlockEntity
 				.read(Channel.WATER_PERMILLE,
 						() -> SyncChannels.permille(cooling.waterTank.amount, cooling.waterTank.capacity))
 				.read(Channel.REDSTONE, () -> redstoneMode.ordinal())
-				.read(Channel.WATER_MB, () -> short16(cooling.waterTank.amount))
+				.read(Channel.WATER_MB, () -> SyncChannels.clampInt(cooling.waterTank.amount))
 				.read(Channel.SPAN_X, () -> layout == null ? 0 : result.spanX())
 				.read(Channel.SPAN_Z, () -> layout == null ? 0 : result.spanZ())
 				.read(Channel.TIER, () -> layout == null ? 0 : result.tier())
 				.read(Channel.LAYER_Y, () -> layout == null ? 0 : layout.baseY() - Math.max(0, digger.layerShown() - 1))
 				.read(Channel.MINUTES_LEFT, this::minutesLeft)
-				.read(Channel.EXPERIENCE, () -> short16(extras.experience()))
-				.read(Channel.PROBLEM_X, () -> short16(result.x()))
-				.read(Channel.PROBLEM_Y, () -> short16(result.y()))
-				.read(Channel.PROBLEM_Z, () -> short16(result.z()))
+				.read(Channel.EXPERIENCE, () -> extras.experience())
+				.read(Channel.PROBLEM_X, () -> result.x())
+				.read(Channel.PROBLEM_Y, () -> result.y())
+				.read(Channel.PROBLEM_Z, () -> result.z())
 				.read(Channel.PROJECTION_SHOWN, () -> projectionShown ? 1 : 0)
 				.read(Channel.PROJECTION_ALONG, () -> projectionAlong)
 				.read(Channel.PROJECTION_ACROSS, () -> projectionAcross)
@@ -667,7 +667,7 @@ public class QuarryControllerBlockEntity extends MachineBlockEntity
 		// Four cells a tile: the tile's travel and rope are shared by them.
 		double perCell = host.scaleDrillTicks(Math.max(1, Config.quarryStoneDrillTicks))
 				+ host.scaleMoveTicks(Math.max(1, 20 / Math.max(1, Config.quarryTravelBlocksPerSecond))) / 4.0D;
-		return short16(Math.round(cells * perCell / 1200.0D));
+		return SyncChannels.clampInt(Math.round(cells * perCell / 1200.0D));
 	}
 
 	// --- the frame ghost (Quarry 1.0) ---
@@ -716,11 +716,6 @@ public class QuarryControllerBlockEntity extends MachineBlockEntity
 
 	public int projectionTurn() {
 		return projectionTurn;
-	}
-
-	/** {@code value} clamped into the signed 16 bits a menu channel carries (SyncChannels). */
-	private static int short16(long value) {
-		return (int) Math.max(Short.MIN_VALUE, Math.min(Short.MAX_VALUE, value));
 	}
 
 	/** The drilling ticks of {@code ticks} after the bit and the chips in now: for gametests. */

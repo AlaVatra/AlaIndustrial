@@ -274,7 +274,7 @@ public class FluidTank implements FluidPort, EnergyPort.Participant {
 	}
 
 	/**
-	 * What {@link #fluidSyncId()} reports for an empty (or unrepresentable) tank — the vanilla
+	 * What {@link #fluidSyncId()} reports for an empty tank — the vanilla
 	 * {@link IdMap#DEFAULT}. Screens compare against it to decide whether to draw a fluid at all, so the
 	 * sentinel and the method that emits it are deliberately one declaration: before MOD-556 each machine
 	 * held its own copy of both, and a copy of a sentinel is a copy that can drift from its producer.
@@ -284,18 +284,9 @@ public class FluidTank implements FluidPort, EnergyPort.Participant {
 	/**
 	 * The {@link BuiltInRegistries#FLUID} registry id of the stored fluid ({@link IdMap#DEFAULT} when the
 	 * tank is empty), for a client to resolve the fluid type over a {@code ContainerData} channel.
-	 *
-	 * <p>Ids above {@link Short#MAX_VALUE} report as empty rather than as their truncated low 16 bits,
-	 * which a channel's short encoding would otherwise resolve to an unrelated fluid — a wrongly-labelled
-	 * tank is worse than an unlabelled one. Only reachable in a pack with &gt;32767 registered fluids;
-	 * the tank itself is unaffected either way.
 	 */
 	public int fluidSyncId() {
-		if (fluid.isEmpty()) {
-			return FLUID_ID_NONE;
-		}
-		int id = BuiltInRegistries.FLUID.getId(fluid.fluid());
-		return id > Short.MAX_VALUE ? FLUID_ID_NONE : id;
+		return fluid.isEmpty() ? FLUID_ID_NONE : BuiltInRegistries.FLUID.getId(fluid.fluid());
 	}
 
 	/** Registry id of {@code fluid} for persistence (e.g. {@code "minecraft:water"}), or {@code ""}. */

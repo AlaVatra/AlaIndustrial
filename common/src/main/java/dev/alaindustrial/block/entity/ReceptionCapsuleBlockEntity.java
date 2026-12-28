@@ -88,12 +88,6 @@ public final class ReceptionCapsuleBlockEntity extends MachineBlockEntity implem
 	/** Update-tag only: the owner of the capsule's town, so a client knows whose pickaxe cracks it. Never saved. */
 	private static final String KEY_CLIENT_OWNER = "SettlementOwner";
 
-	/** Two short channels carry one value: 15 bits each (MOD-833, see {@link Channel}). */
-	private static final int HALF_BITS = 15;
-	private static final int HALF_MASK = (1 << HALF_BITS) - 1;
-	/** The largest value two channels carry. */
-	public static final long CHANNEL_PAIR_MAX = (1L << (2 * HALF_BITS)) - 1;
-
 	/** The number of the capsule's town in {@link SettlementRegistry}; 0 until the capsule finds one. */
 	private int settlementId;
 	/** The dead worker chosen to come back (R39), or null — a new worker. Saved. */
@@ -419,18 +413,15 @@ public final class ReceptionCapsuleBlockEntity extends MachineBlockEntity implem
 	// --- screen ---
 
 	/**
-	 * GUI channels (MOD-712, BE-7). The base four — ENERGY and CAPACITY carrying their low 15 bits, read-only,
-	 * PROGRESS and MAX_PROGRESS the restoration in per mille with at least one percent once it started
-	 * ({@link ReceptionCapsuleRules#shownProgress}, MOD-847) — then the high 15 bits of both and the EU price in two
-	 * halves the same way: a channel syncs a short, and an operator may set a price whose buffer passes 32 767 (the
-	 * menu joins the halves back). Then why the capsule stands still, the town's workers and limit, how many of each
-	 * material the next worker costs, how many of the town's dead wait to come back, and the one chosen — its letter
-	 * (0: a new worker) and its three digits; last, the limit by the town's homes the screen shows the workers
-	 * against (owner's round 1 of 0.1.219). All computed here, so a server that retuned the price shows its own
-	 * numbers.
+	 * GUI channels (MOD-712, BE-7). The base four — PROGRESS and MAX_PROGRESS the restoration in per mille with at
+	 * least one percent once it started ({@link ReceptionCapsuleRules#shownProgress}, MOD-847) — then the EU price,
+	 * why the capsule stands still, the town's workers and limit, how many of each material the next worker costs,
+	 * how many of the town's dead wait to come back, and the one chosen — its letter (0: a new worker) and its
+	 * three digits; last, the limit by the town's homes the screen shows the workers against (owner's round 1 of
+	 * 0.1.219). All computed here, so a server that retuned the price shows its own numbers.
 	 */
 	public enum Channel {
-		ENERGY, CAPACITY, PROGRESS, MAX_PROGRESS, ENERGY_HI, CAPACITY_HI, PRICE_LO, PRICE_HI, VERDICT, LIVING, LIMIT,
+		ENERGY, CAPACITY, PROGRESS, MAX_PROGRESS, EU_PRICE, VERDICT, LIVING, LIMIT,
 		NEED_CIRCUITS, NEED_RUBBER, NEED_COPPER_PLATES, AWAITING, CHOICE_LETTER, CHOICE_DIGITS, HOUSED_LIMIT
 	}
 
@@ -440,50 +431,21 @@ public final class ReceptionCapsuleBlockEntity extends MachineBlockEntity implem
 	@Override
 	protected SyncChannels createChannels() {
 		return channels(Channel.class)
-				.override(Channel.ENERGY, () -> low(energy.getAmount()))
-				.override(Channel.CAPACITY, () -> low(energy.getCapacity()))
 				.override(Channel.PROGRESS, () -> ReceptionCapsuleRules.shownProgress(progress,
 						ReceptionCapsuleRules.restoreTicks()))
 				.override(Channel.MAX_PROGRESS, () -> ReceptionCapsuleRules.SHOWN_SCALE)
-				.read(Channel.ENERGY_HI, () -> high(energy.getAmount()))
-				.read(Channel.CAPACITY_HI, () -> high(energy.getCapacity()))
-				.read(Channel.PRICE_LO, () -> low(ReceptionCapsuleRules.euPrice(returning != null)))
-				.read(Channel.PRICE_HI, () -> high(ReceptionCapsuleRules.euPrice(returning != null)))
+				.read(Channel.EU_PRICE, () -> SyncChannels.clampInt(ReceptionCapsuleRules.euPrice(returning != null)))
 				.read(Channel.VERDICT, () -> verdict.ordinal())
-				.read(Channel.LIVING, () -> shortValue(living))
-				.read(Channel.LIMIT, () -> shortValue(limit))
+				.read(Channel.LIVING, () -> living)
+				.read(Channel.LIMIT, () -> limit)
 				.read(Channel.NEED_CIRCUITS, () -> Material.CIRCUIT.price(returning != null))
 				.read(Channel.NEED_RUBBER, () -> Material.RUBBER.price(returning != null))
 				.read(Channel.NEED_COPPER_PLATES, () -> Material.COPPER_PLATE.price(returning != null))
-				.read(Channel.AWAITING, () -> shortValue(awaiting))
+				.read(Channel.AWAITING, () -> awaiting)
 				.read(Channel.CHOICE_LETTER, () -> returning == null ? 0 : returning.index() / 1000 + 1)
 				.read(Channel.CHOICE_DIGITS, () -> returning == null ? 0 : returning.digits())
-				.read(Channel.HOUSED_LIMIT, () -> shortValue(housedLimit))
+				.read(Channel.HOUSED_LIMIT, () -> housedLimit)
 				.build();
-	}
-
-	/** The low 15 bits of {@code value}, clamped into what two channels carry. */
-	static int low(long value) {
-		return (int) (clampPair(value) & HALF_MASK);
-	}
-
-	/** The high 15 bits of {@code value}, clamped into what two channels carry. */
-	static int high(long value) {
-		return (int) ((clampPair(value) >> HALF_BITS) & HALF_MASK);
-	}
-
-	/** The value two channels carried: {@code high} and {@code low} joined back. */
-	public static long join(int high, int low) {
-		return ((long) (high & HALF_MASK) << HALF_BITS) | (low & HALF_MASK);
-	}
-
-	private static long clampPair(long value) {
-		return Math.max(0L, Math.min(CHANNEL_PAIR_MAX, value));
-	}
-
-	/** A channel carries a short ({@link SyncChannels}); a count past it reads as the largest one. */
-	private static int shortValue(int value) {
-		return Math.max(0, Math.min(Short.MAX_VALUE, value));
 	}
 
 	/** Opens the screen for a member of the capsule's town (anybody before it is woken); a stranger is told (R98). */

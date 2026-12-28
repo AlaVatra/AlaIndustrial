@@ -19,10 +19,10 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>An index past the declared channels reads 0 and ignores a write, as the hand-written switches did.
  *
- * <p><b>Every channel must fit a signed 16-bit short.</b> {@code ClientboundContainerSetDataPacket} writes
- * each value with {@code writeShort}, so anything outside {@code -32768..32767} arrives truncated to its
- * low 16 bits. That is why a tank level travels as a {@link #permille}, a fluid as its registry id, and a
- * colour never: a packed ARGB is 32 bits (lava's red once arrived as 0).
+ * <p><b>A channel carries a whole {@code int}</b> (MOD-1061): declare the real value and clamp a {@code long} with
+ * {@link #clampInt}. The vanilla packet writes a data slot as a signed short, and the menu deals with that in one
+ * place: {@code WideContainerData} sends each channel as two halves and joins them on the client. Do not scale or
+ * split a value here for the wire's sake.
  */
 public final class SyncChannels {
 
@@ -71,8 +71,7 @@ public final class SyncChannels {
 
 	/**
 	 * How full a tank is, in permille of {@code capacity}: 0 only when empty, at least 1 otherwise (a drop
-	 * of fluid still draws a line), at most 1000. A channel syncs a {@code short}, so a raw mB amount would
-	 * arrive truncated — this is why a tank level travels as a permille.
+	 * of fluid still draws a line), at most 1000. This is all a gauge needs, and it holds still between refills.
 	 */
 	public static int permille(long amount, long capacity) {
 		return amount <= 0 ? 0 : Math.max(1, (int) Math.min(amount * 1000L / capacity, 1000));
@@ -125,7 +124,7 @@ public final class SyncChannels {
 
 		/**
 		 * Re-bind an already bound channel as a read-only one: a machine whose base channel means something
-		 * else (the CESU sends its energy in hundreds, the lightning rod a fixed bar length).
+		 * else (the lightning rod sends a fixed bar length).
 		 */
 		public Builder<C> override(C channel, IntSupplier reader) {
 			if (readers[channel.ordinal()] == null) {

@@ -833,7 +833,6 @@ public final class ReactorConsoleGuiStand {
 			menu.injectTestChannel(ReactorChannels.STEAM_PERCENT.ordinal(), steam);
 			menu.injectTestChannel(ReactorChannels.IDLE_REASON.ordinal(), idle.ordinal());
 			menu.injectTestChannel(ReactorChannels.ENERGY_PERCENT.ordinal(), stored);
-			menu.injectTestChannel(ReactorChannels.ENERGY_HUNDREDS.ordinal(), CAPACITY * stored / 100 / 100);
 			menu.injectTestChannel(ReactorChannels.MELTDOWN.ordinal(), meltdown ? 1 : 0);
 			menu.injectTestChannel(ReactorChannels.BLAST_PERCENT.ordinal(), blast);
 			menu.injectTestChannel(ReactorChannels.INSTABILITY.ordinal(), instability);

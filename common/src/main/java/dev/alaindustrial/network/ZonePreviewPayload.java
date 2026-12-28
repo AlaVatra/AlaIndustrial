@@ -52,8 +52,13 @@ public record ZonePreviewPayload(ResourceKey<Level> dimension, BlockPos pos, dou
 	 */
 	public static void send(Player player, Level level, BlockPos pos, double reach, boolean toggle) {
 		if (player instanceof ServerPlayer serverPlayer && level instanceof ServerLevel serverLevel) {
-			NetworkDispatcher.get().sendToPlayer(serverPlayer,
-					new ZonePreviewPayload(serverLevel.dimension(), pos, reach, toggle));
+			// The opened screen announces the zone on its own, not as a reply to a press, so it must ask first:
+			// NeoForge throws for a connection that never negotiated the channel, which every gametest mock is.
+			NetworkDispatcher dispatcher = NetworkDispatcher.get();
+			if (dispatcher.canSendToPlayer(serverPlayer, TYPE)) {
+				dispatcher.sendToPlayer(serverPlayer,
+						new ZonePreviewPayload(serverLevel.dimension(), pos, reach, toggle));
+			}
 		}
 	}
 

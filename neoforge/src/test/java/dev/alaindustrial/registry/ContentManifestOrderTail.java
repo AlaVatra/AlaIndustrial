@@ -30,6 +30,7 @@ final class ContentManifestOrderTail {
 			"menu mob_wheel_controller",
 			"menu thermoelectric_generator",
 			"menu diesel_generator",
+			"menu creative_energy_sink",
 			"menu macerator",
 			"menu electric_furnace",
 			"menu iron_furnace",

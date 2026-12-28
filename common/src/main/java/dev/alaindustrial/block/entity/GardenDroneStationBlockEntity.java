@@ -609,10 +609,10 @@ public final class GardenDroneStationBlockEntity extends MachineBlockEntity impl
 			for (int i = 0; i < OUTPUT_SLOT_COUNT && !remaining.isEmpty(); i++) {
 				ItemStack slot = scratch[i];
 				if (slot.isEmpty()) {
+					scratch[i] = remaining.copy(); // same object as the slot, or a 2nd stack is lost
 					if (!simulate) {
-						items.set(OUTPUT_SLOT_START + i, remaining.copy());
+						items.set(OUTPUT_SLOT_START + i, scratch[i]);
 					}
-					scratch[i] = remaining.copy();
 					remaining = ItemStack.EMPTY;
 				} else if (ItemStack.isSameItemSameComponents(slot, remaining)) {
 					int room = slot.getMaxStackSize() - slot.getCount();

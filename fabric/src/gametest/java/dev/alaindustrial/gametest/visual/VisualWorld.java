@@ -30,6 +30,9 @@ public final class VisualWorld {
     /** Ceiling for {@link #awaitContainerScreen}; see its javadoc for why this is not the default. */
     private static final int AWAIT_CONTAINER_SCREEN_TIMEOUT_TICKS = 600;
 
+    /** Ceiling for {@link #awaitNoOverlay}: a full resource reload plus the splash's fade. */
+    private static final int AWAIT_NO_OVERLAY_TIMEOUT_TICKS = 600;
+
     /** Noon: the sun is up, shadows are short, nothing is mid-transition. */
     public static final int FIXED_TIME = 6000;
 
@@ -108,6 +111,24 @@ public final class VisualWorld {
             throw new AssertionError("[VISUAL] no container screen appeared for " + what
                     + " — the menu never opened (wrong block, player out of reach, or the screen is not "
                     + "registered for this menu type)", e);
+        }
+    }
+
+    /**
+     * Waits until no full-screen overlay (the resource-reload splash) covers the screen, before frame
+     * {@code name} is taken.
+     *
+     * <p>A language switch reloads the resource packs, and the red loading splash goes on fading for about a
+     * second after the reload future is done. A stand that waited two ticks photographed the splash instead of
+     * its screen: eleven frames of one green run were plain red (MOD-1059). Such a frame is not blank and has no
+     * missing texture, so no other gate of {@link ShotRecorder} notices it.
+     */
+    public static void awaitNoOverlay(ClientGameTestContext context, String name) {
+        try {
+            context.waitFor(mc -> mc.gui.overlay() == null, AWAIT_NO_OVERLAY_TIMEOUT_TICKS);
+        } catch (RuntimeException | AssertionError e) {
+            throw new AssertionError("[VISUAL] the loading overlay never left the screen before frame '" + name
+                    + "' — the frame would show the splash, not its subject", e);
         }
     }
 

@@ -210,11 +210,11 @@ public class ScreensClientGameTest implements FabricClientGameTest {
             new Screen("electric_mob_trap", "electric_mob_trap", "Electric Mob Trap"),
             // MOD-905: the to-do clipboard - hung on a block, written and half done (see TodoClipboardStand).
             new Screen("todo_clipboard", "todo_clipboard", "To-do Clipboard"),
-            // MOD-479: the creative energy source. Shot in its placed state — switched on at the
-            // default output, slot empty — because that is the state the stand can produce with a
-            // right click and nothing else, and it already carries every control the panel owns:
-            // the switch, the three presets, the readout, the slider and the charge slot.
+            // MOD-479, MOD-1016: the creative energy source and its pair, the sink. Shot as placed — switched on at
+            // the default number, nothing in the slot and nothing coming in — because a right click alone gives
+            // that state, and it already carries every control of the two panels.
             new Screen("creative_energy_source", "creative_energy_source", "Creative Energy Source"),
+            new Screen("creative_energy_sink", "creative_energy_sink", "Creative Energy Sink"),
             // MOD-482: the upgrade table, a two-block bench. Only the ASSEMBLED table opens its menu — a
             // loose casing passes the click through so a second casing can be placed on it — so the rig
             // stacks two casings (see placeScreenBlock). Shot as a bare frame with empty slots: the
@@ -230,7 +230,7 @@ public class ScreensClientGameTest implements FabricClientGameTest {
      */
     private static final List<String> LOCALE_SWEEP =
             List.of("alloy_smelter", "garden_drone_station", "teleporter_station", "gold_chest", "vulcanizer",
-                    "todo_clipboard");
+                    "todo_clipboard", "creative_energy_sink", "creative_energy_source", "thermoelectric_generator");
 
     private static final String LONG_LOCALE = "ru_ru";
 
