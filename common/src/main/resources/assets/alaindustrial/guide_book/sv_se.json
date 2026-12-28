@@ -21,7 +21,27 @@
             {
               "type": "text",
               "title": "Första stegen",
-              "text": "1. Bryt moddens malm — börja med tenn.\n2. Placera en solpanel — den enklaste generatorn.\n3. Dra en kopparkabel till den.\n4. Koppla in din första maskin — krossaren.\n\nDetaljer finns i sektionerna Energi och Bearbetning."
+              "text": "Börja med block som inte kräver någon Elektronisk krets:\n1. Bryt tenn och koppar och smält dem. Du behöver också järn och redstone.\n2. Tillverka Kopparkabel och Träkugghjul: de används i nästa steg.\n3. Bygg en Vattenkvarn med ett Vattenhjul, eller en Vindkvarn med en Trärotor.\n4. Tillverka Batterier och sedan ett Energilager av dem.\n5. Bygg en Blockbrytare och lägg en stenhacka i den.\n\nEnergilager och Blockbrytare kräver just ekplankor."
+            },
+            {
+              "type": "text",
+              "title": "Den första strömmen",
+              "text": "Öppna kvarnen och lägg hjulet eller rotorn i dess plats. Utan den delen blir det ingen ström.\n\nVattenkvarn: hjulet behöver rinnande vatten bredvid, över eller under sig. Stillastående vatten räknas inte.\nVindkvarn: öppen himmel, minst 12 block över havsnivån. Högre är bättre, upp till molnen.\nLämna plats framför.\n\nDra en kabel från kvarnens baksida till den blå sidan av Energilagret. Dra en till från den röda sidan till Blockbrytaren, på vilken sida som helst utom framsidan."
+            },
+            {
+              "type": "text",
+              "title": "Elektronisk krets",
+              "text": "De flesta maskiner, Solpanel och Generator kräver en Elektronisk krets: 4 silvertackor, 2 nickeltackor, 2 netherkvarts och en smaragd. För kvartsen måste du till Nether.\n\nAndra sätt att få en krets:\n• sällsynt, i kistor i övergivna laboratorier, gruvschakt och fängelsehålor\n• en Industrialist på mästarnivå kan sälja en för 5 smaragder"
+            },
+            {
+              "type": "text",
+              "title": "Så får du smaragder",
+              "text": "Varje Industrialist ger en smaragd för 3 laddade Batterier. Ladda dem i Energilagret. Vissa köper också råtenn: 8 för en smaragd.\n\nIngen Industrialist? Ställ en Industriell arbetsbänk nära en bybo utan yrke."
+            },
+            {
+              "type": "text",
+              "title": "Efter kretsen",
+              "text": "Bygg en Krossare. Den kräver också ett Maskinhölje: 8 järnplåtar, gjorda av tackor med en Smideshammare.\n\nKrossaren gör 2 stoft av en malm. Smält dem i en ugn så får du dubbelt så mycket metall.\n\nDetaljer finns i sektionerna Energi och Bearbetning."
             }
           ]
         }
@@ -601,7 +621,7 @@
             {
               "type": "text",
               "title": "Solpanel",
-              "text": "Moddens första kraftkälla — genererar EU på dagen under öppen himmel; där hela energikedjan börjar."
+              "text": "Genererar EU på dagen under öppen himmel, utan bränsle. Tillverkningen kräver en Elektronisk krets."
             },
             {
               "type": "stats",

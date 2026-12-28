@@ -31,9 +31,6 @@ import net.minecraft.world.MenuProvider;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.ContainerLevelAccess;
-import net.minecraft.world.inventory.ContainerSynchronizer;
-import net.minecraft.world.inventory.RemoteSlot;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -48,14 +45,13 @@ import net.minecraft.world.level.block.entity.BlockEntity;
  * buffer half charged — against a reviewed reference. A channel that moves, a swapped pair or a changed
  * derivation shows up as a different value on its index.
  *
- * <p>The values then travel the way vanilla syncs them: into the menu's CLIENT constructor's stub, one
- * {@code setData} per channel. The reference records what that menu's shared getters ({@code getEnergy},
- * {@code getCapacity}, {@code getProgress}, {@code getMaxProgress}) make of them — the CESU, for one, sends
- * its energy in hundreds and scales it back in its menu — and every machine-specific getter of the menu
- * (its public no-argument {@code get*}/{@code is*} methods returning {@code int}, {@code long} or
- * {@code boolean}, declared below {@link MachineMenu}, read reflectively in name order): the pump's tank
- * level, the fluid machines' permille and fluid ids, the statuses, the reactor console's tabs. So the client
- * half of the contract is pinned too.
+ * <p>The values then travel the way vanilla syncs them: into the menu's CLIENT constructor's stub, every data
+ * slot of the server menu cut to 16 bits ({@link MenuWire}, MOD-1061). The reference records what that menu's
+ * shared getters ({@code getEnergy}, {@code getCapacity}, {@code getProgress}, {@code getMaxProgress}) make of
+ * them, and every machine-specific getter of the menu (its public no-argument {@code get*}/{@code is*} methods
+ * returning {@code int}, {@code long} or {@code boolean}, declared below {@link MachineMenu}, read reflectively
+ * in name order): the pump's tank level, the fluid machines' permille and fluid ids, the statuses, the reactor
+ * console's tabs. So the client half of the contract is pinned too.
  *
  * <p>The SERVER half is asserted, not recorded: each machine's server menu is built and its own data
  * slots are read the way vanilla reads them for the initial sync
@@ -222,9 +218,7 @@ public final class MenuChannelValuesScenarios {
 	private static boolean observe(String what, MachineMenu stub, MachineMenu server, ContainerData data,
 			List<String> lines, List<String> failures) {
 		values(what, data, lines);
-		for (int i = 0; i < data.getCount(); i++) {
-			stub.setData(i, data.get(i));
-		}
+		MenuWire.open(server, stub);
 		lines.add(what + " getters: energy=" + stub.getEnergy() + " capacity=" + stub.getCapacity()
 				+ " progress=" + stub.getProgress() + "/" + stub.getMaxProgress());
 		menuGetters(what, stub, lines, failures);
@@ -238,7 +232,13 @@ public final class MenuChannelValuesScenarios {
 		for (int i = 0; i < projected.length; i++) {
 			projected[i] = data.get(i);
 		}
-		int[] synced = syncedDataSlots(server);
+		int[] synced = MenuWire.channels(server);
+		int[] arrived = MenuWire.channels(stub);
+		if (!Arrays.equals(projected, arrived)) {
+			failures.add(what + ": the client menu got " + Arrays.toString(arrived)
+					+ " for the block entity's channels " + Arrays.toString(projected));
+			return false;
+		}
 		if (!Arrays.equals(projected, synced)) {
 			failures.add(what + ": the server menu's data slots " + Arrays.toString(synced)
 					+ " are not the block entity's channels " + Arrays.toString(projected));
@@ -252,33 +252,6 @@ public final class MenuChannelValuesScenarios {
 			return false;
 		}
 		return true;
-	}
-
-	/** What the menu would send a joining viewer as its data slots: vanilla's {@code sendInitialData}. */
-	private static int[] syncedDataSlots(AbstractContainerMenu menu) {
-		int[][] sent = new int[1][];
-		menu.setSynchronizer(new ContainerSynchronizer() {
-			@Override
-			public void sendInitialData(AbstractContainerMenu m, List<ItemStack> items, ItemStack carried,
-					int[] dataSlots) {
-				sent[0] = dataSlots.clone();
-			}
-
-			@Override
-			public void sendSlotChange(AbstractContainerMenu m, int slot, ItemStack stack) {}
-
-			@Override
-			public void sendCarriedChange(AbstractContainerMenu m, ItemStack stack) {}
-
-			@Override
-			public void sendDataChange(AbstractContainerMenu m, int slot, int value) {}
-
-			@Override
-			public RemoteSlot createSlot() {
-				return RemoteSlot.PLACEHOLDER;
-			}
-		});
-		return sent[0] == null ? new int[0] : sent[0];
 	}
 
 	/** The menu's machine-specific getters, in name order, a few per line; nothing when it has none. */

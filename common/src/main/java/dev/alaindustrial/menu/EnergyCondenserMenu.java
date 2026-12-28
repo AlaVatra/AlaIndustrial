@@ -46,7 +46,6 @@ public class EnergyCondenserMenu extends MachineMenu {
 				clientStub(1, EnergyCondenserBlockEntity.DATA_COUNT), ModContent.ENERGY_CONDENSER.get());
 	}
 
-
 	@Override
 	protected void addMachineSlots() {
 		// Take-only: the condenser's product appears here, nothing may be put in.
@@ -86,21 +85,19 @@ public class EnergyCondenserMenu extends MachineMenu {
 		return HOTBAR_Y;
 	}
 
-	/** Bank fill, 0..1000 — permille because the sync channel is 16-bit and the bank is millions. */
+	/** Bank fill, 0..1000. */
 	public int fillPermille() {
 		return channel(EnergyCondenserBlockEntity.Channel.FILL_PERMILLE);
 	}
 
-	/** Banked EU, reassembled from the two channels it had to be split across to survive 16 bits. */
+	/** Banked EU. */
 	public long bankedEu() {
-		return (long) channel(EnergyCondenserBlockEntity.Channel.BANK_HI)
-				* EnergyCondenserBlockEntity.BANK_RADIX
-				+ channel(EnergyCondenserBlockEntity.Channel.BANK_LO);
+		return getEnergy();
 	}
 
 	/** EU the bank is climbing toward; 0 once the top tier is reached. */
 	public long nextThresholdEu() {
-		return channel(EnergyCondenserBlockEntity.Channel.NEXT_THOUSANDS) * 1000L;
+		return channel(EnergyCondenserBlockEntity.Channel.NEXT_THRESHOLD);
 	}
 
 	/** Clot tier the bank is worth right now: 0 when it is still below the first threshold. */

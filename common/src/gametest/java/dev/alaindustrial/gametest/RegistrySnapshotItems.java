@@ -120,6 +120,7 @@ final class RegistrySnapshotItems {
 			"item core_barrel class=Item stack=64 damage=0 rarity=COMMON fireproof=no",
 			"item cotton_fiber class=Item stack=64 damage=0 rarity=COMMON fireproof=no",
 			"item cotton_seeds class=Item stack=64 damage=0 rarity=COMMON fireproof=no",
+			"item creative_energy_sink class=BlockItem stack=64 damage=0 rarity=EPIC fireproof=no",
 			"item creative_energy_source class=BlockItem stack=64 damage=0 rarity=EPIC fireproof=no",
 			"item crystal_farm_controller class=BlockItem stack=64 damage=0 rarity=COMMON fireproof=no",
 			"item crystal_farm_door class=BlockItem stack=64 damage=0 rarity=COMMON fireproof=no",

@@ -286,11 +286,9 @@ public class FermenterBlockEntity extends MachineBlockEntity
 	/**
 	 * GUI sync channels (MOD-712, BE-7): the base four, the water and biofuel gauges in permille with
 	 * their fluids' registry ids, and the idle reason ({@link FermenterStatus} ordinal); all read-only.
-	 * A fluid id above {@link Short#MAX_VALUE} reports as empty rather than as its truncated low 16 bits,
-	 * which would resolve to an unrelated fluid.
 	 *
-	 * Every channel is a signed short on the wire (see {@link SyncChannels}), so a tank travels as a
-	 * permille and a fluid as its registry id; the screen derives texture, tint and name from the id.
+	 * A tank travels as a permille and a fluid as its registry id (see {@link SyncChannels}); the
+	 * screen derives texture, tint and name from the id.
 	 */
 	public enum Channel {
 		ENERGY, CAPACITY, PROGRESS, MAX_PROGRESS,

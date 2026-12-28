@@ -41,7 +41,7 @@ public class ElevatorPanelMenu extends AbstractContainerMenu {
 		this.access = winch.getLevel() == null ? ContainerLevelAccess.NULL
 				: ContainerLevelAccess.create(winch.getLevel(), station);
 		this.data = new ElevatorPanel(winch, here);
-		addDataSlots(data);
+		addDataSlots(new WideContainerData(data));
 	}
 
 	/** Client side: vanilla fills the data from the server's copy. */
@@ -51,7 +51,7 @@ public class ElevatorPanelMenu extends AbstractContainerMenu {
 		this.here = Integer.MIN_VALUE;
 		this.access = ContainerLevelAccess.NULL;
 		this.data = new SimpleContainerData(ElevatorPanel.SIZE);
-		addDataSlots(data);
+		addDataSlots(new WideContainerData(data));
 	}
 
 	/** How many floors the shaft has. */

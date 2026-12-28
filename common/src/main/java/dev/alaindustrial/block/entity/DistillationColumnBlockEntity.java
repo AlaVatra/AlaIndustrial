@@ -391,8 +391,8 @@ public class DistillationColumnBlockEntity extends MachineBlockEntity implements
 	 * registry ids, the {@link DistillationColumnStatus} ordinal, the heat in permille, the fouling
 	 * (0..100) and the section flag (round 2); all read-only.
 	 *
-	 * Every channel is a signed short on the wire (see {@link SyncChannels}), so a tank travels as a
-	 * permille and a fluid as its registry id; the screen derives texture, tint and name from the id.
+	 * A tank travels as a permille and a fluid as its registry id (see {@link SyncChannels}); the
+	 * screen derives texture, tint and name from the id.
 	 */
 	public enum Channel {
 		ENERGY, CAPACITY, PROGRESS, MAX_PROGRESS,

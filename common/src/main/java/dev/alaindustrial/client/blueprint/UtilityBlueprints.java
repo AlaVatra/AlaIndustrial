@@ -30,15 +30,15 @@ public final class UtilityBlueprints {
 	private static final String SILENT_PLATE = MOD + "silent_piezo_plate";
 
 	/**
-	 * The small beacon alone, dark; a cable from a generator lighting it (good); the medium beacon made from
-	 * the small one at the crafting table, then the large one from the medium. Indices: 0 beacon, 1 cable,
-	 * 2 generator; 0 the table.
+	 * The small beacon alone on a stone, dark; a cable from a generator in place of the stone lighting it from
+	 * below, the one side that takes power (good); the medium beacon made from the small one at the crafting
+	 * table, then the large one from the medium. Indices: 0 beacon, 1 stone or cable, 2 generator; 0 the table.
 	 */
 	public static final BlueprintDef MOB_BEACONS = new BlueprintDef("mob_beacons",
 			List.of(BEACON, BEACON_MV, BEACON_HV),
 			List.of(
-					new Step(List.of(beacon(false)), 0, 1, -1, -1, Verdict.NONE),
-					new Step(List.of(beacon(true), cableOf(COPPER_CABLE, 1, 0, 0, "west", "east"), generatorAt(2)),
+					new Step(List.of(beacon(false), stone(0, 0, 0)), 0, 1, -1, -1, Verdict.NONE),
+					new Step(List.of(beacon(true), cableOf(COPPER_CABLE, 0, 0, 0, "up", "east"), generatorAt(1)),
 							0, 1, 2, 0, Verdict.GOOD),
 					new Step(List.of(at(TABLE, 0, 0, 0)), 0, 2, List.of(), Verdict.NONE,
 							motions(0, "+" + BEACON, "+" + MOD + "energy_crystal", "+minecraft:glowstone",
@@ -90,8 +90,9 @@ public final class UtilityBlueprints {
 	private UtilityBlueprints() {
 	}
 
+	/** The small beacon one block up, on what stands under it; {@code lightsUp} lights it during the step. */
 	private static Placement beacon(boolean lightsUp) {
-		return new Placement(BEACON, 0, 0, 0, Map.of("lit", "false"), lightsUp ? Map.of("lit", "true") : Map.of());
+		return new Placement(BEACON, 0, 1, 0, Map.of("lit", "false"), lightsUp ? Map.of("lit", "true") : Map.of());
 	}
 
 	/**

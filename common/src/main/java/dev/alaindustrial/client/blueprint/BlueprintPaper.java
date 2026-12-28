@@ -67,16 +67,17 @@ final class BlueprintPaper {
 		g.centeredText(font, Integer.toString(number), x + 1, y - 3, INK);
 	}
 
-	/** The title block in the lower right corner: the mod's name and the sheet number. */
+	/** The title block in the lower right corner: the mod's name and the sheet number, as wide as its longer line. */
 	static void titleBlock(GuiGraphicsExtractor g, Font font, int width, int bottom, Component sheetOf) {
-		int w = 150;
+		Component name = Component.translatable("blueprint.alaindustrial.ui.title_block");
+		int w = Math.max(150, Math.max(font.width(name), font.width(sheetOf)) + 10);
 		int h = 26;
 		int x = width - 14 - w;
 		int y = bottom - h;
 		g.fill(x, y, x + w, y + h, PAPER_DARK);
 		g.outline(x, y, w, h, INK);
 		g.fill(x, y + 13, x + w, y + 14, INK_FAINT);
-		g.text(font, Component.translatable("blueprint.alaindustrial.ui.title_block"), x + 5, y + 3, INK, false);
+		g.text(font, name, x + 5, y + 3, INK, false);
 		g.text(font, sheetOf, x + 5, y + 16, INK, false);
 	}
 }

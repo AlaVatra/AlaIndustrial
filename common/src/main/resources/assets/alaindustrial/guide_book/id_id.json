@@ -21,7 +21,27 @@
             {
               "type": "text",
               "title": "Langkah Pertama",
-              "text": "1. Tambang bijih mod ini — mulai dari timah.\n2. Letakkan Panel Surya — generator paling sederhana.\n3. Sambungkan kabel tembaga ke sana.\n4. Pasang mesin pertamamu — Penggiling.\n\nDetail ada di bagian Energi dan Pemrosesan."
+              "text": "Mulai dari blok yang tidak butuh Sirkuit Elektronik:\n1. Tambang timah dan tembaga, lalu lebur. Kamu juga perlu besi dan redstone.\n2. Buat Kabel Tembaga dan Roda Gigi Kayu: keduanya dipakai di langkah berikutnya.\n3. Buat Kincir Air dengan Roda air, atau Kincir Angin dengan Rotor Kayu.\n4. Buat Baterai, lalu rakit menjadi Kotak Baterai.\n5. Buat Penghancur Blok dan masukkan beliung batu ke dalamnya.\n\nKotak Baterai dan Penghancur Blok hanya menerima papan ek."
+            },
+            {
+              "type": "text",
+              "title": "Energi pertama",
+              "text": "Buka kincir dan taruh roda atau rotor di slotnya. Tanpa bagian itu tidak ada energi.\n\nKincir Air: rodanya butuh air mengalir di samping, atas, atau bawahnya. Air diam tidak dihitung.\nKincir Angin: langit terbuka, minimal 12 blok di atas permukaan laut. Makin tinggi makin baik, sampai ke awan.\nSisakan ruang kosong di depannya.\n\nPasang kabel dari belakang kincir ke sisi biru Kotak Baterai. Pasang satu lagi dari sisi merahnya ke Penghancur Blok, di sisi mana pun kecuali depan."
+            },
+            {
+              "type": "text",
+              "title": "Sirkuit Elektronik",
+              "text": "Sebagian besar mesin, Panel Surya, dan Generator butuh Sirkuit Elektronik: 4 batangan perak, 2 batangan nikel, 2 kuarsa Nether, dan satu zamrud. Untuk kuarsa kamu harus pergi ke Nether.\n\nCara lain mendapat sirkuit:\n• jarang, di peti laboratorium terbengkalai, tambang, dan dungeon\n• Industrialis tingkat empu mungkin menjualnya seharga 5 zamrud"
+            },
+            {
+              "type": "text",
+              "title": "Cara mendapat zamrud",
+              "text": "Setiap Industrialis memberi satu zamrud untuk 3 Baterai penuh. Isi dayanya di Kotak Baterai. Sebagian juga membeli timah mentah: 8 untuk satu zamrud.\n\nTidak ada Industrialis? Taruh Meja Kerja Industri di dekat penduduk desa tanpa pekerjaan."
+            },
+            {
+              "type": "text",
+              "title": "Setelah sirkuit",
+              "text": "Buat Penggiling. Mesin ini juga butuh Rangka Mesin: 8 pelat besi, dibuat dari batangan dengan Palu Tempa.\n\nPenggiling mengubah satu bijih menjadi 2 serbuk. Lebur di tungku dan kamu mendapat logam dua kali lipat.\n\nDetail ada di bagian Energi dan Pemrosesan."
             }
           ]
         }
@@ -601,7 +621,7 @@
             {
               "type": "text",
               "title": "Panel Surya",
-              "text": "Sumber daya pertama mod ini — menghasilkan EU pada siang hari di bawah langit terbuka; tempat seluruh rantai energi dimulai."
+              "text": "Menghasilkan EU pada siang hari di bawah langit terbuka, tanpa bahan bakar. Pembuatannya butuh Sirkuit Elektronik."
             },
             {
               "type": "stats",

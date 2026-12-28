@@ -25,16 +25,15 @@ class ReactorChannelsTest {
 	void theNamedChannelsKeepTheirIndices() {
 		assertEquals(4, ReactorChannels.STATUS.ordinal());
 		assertEquals(11, ReactorChannels.HEAT_PERCENT.ordinal());
-		assertEquals(20, ReactorChannels.ENERGY_HUNDREDS.ordinal());
-		assertEquals(24, ReactorChannels.COOLANT_SHARE.ordinal());
-		assertEquals(27, ReactorChannels.BOX_WEST.ordinal());
-		assertEquals(32, ReactorChannels.HOLE_COUNT.ordinal());
+		assertEquals(23, ReactorChannels.COOLANT_SHARE.ordinal());
+		assertEquals(26, ReactorChannels.BOX_WEST.ordinal());
+		assertEquals(31, ReactorChannels.HOLE_COUNT.ordinal());
 	}
 
 	@Test
 	void theHolesFollowTheNamedChannelsThreeEach() {
-		assertEquals(33, ReactorChannels.HOLE_FIRST);
-		assertEquals(33 + 3 * RoomScan.MAX_LISTED_HOLES, ReactorChannels.COUNT);
-		assertEquals(69, ReactorChannels.COUNT);
+		assertEquals(32, ReactorChannels.HOLE_FIRST);
+		assertEquals(32 + 3 * RoomScan.MAX_LISTED_HOLES, ReactorChannels.COUNT);
+		assertEquals(68, ReactorChannels.COUNT);
 	}
 }

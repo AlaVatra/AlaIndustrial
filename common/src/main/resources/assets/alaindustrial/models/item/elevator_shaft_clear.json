@@ -1,0 +1,6 @@
+{
+ "parent": "alaindustrial:block/elevator_shaft_single",
+ "textures": {
+  "glass": "alaindustrial:block/elevator_glass_clear"
+ }
+}

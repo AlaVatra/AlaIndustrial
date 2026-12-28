@@ -12,6 +12,7 @@ import dev.alaindustrial.menu.ChargePadMenu;
 import dev.alaindustrial.menu.ComponentRepairBenchMenu;
 import dev.alaindustrial.menu.CompressorMenu;
 import dev.alaindustrial.menu.MetalFormerMenu;
+import dev.alaindustrial.menu.CreativeEnergySinkMenu;
 import dev.alaindustrial.menu.CreativeEnergySourceMenu;
 import dev.alaindustrial.menu.DaylightSolarPanelMenu;
 import dev.alaindustrial.menu.DiamondChestMenu;
@@ -170,6 +171,8 @@ public final class ModContent {
 	public static Supplier<Block> LIGHTNING_ROD_GENERATOR = unbound("LIGHTNING_ROD_GENERATOR");
 	/** MOD-479 — the creative energy source (a QA instrument, not survival content). */
 	public static Supplier<Block> CREATIVE_ENERGY_SOURCE = unbound("CREATIVE_ENERGY_SOURCE");
+	/** MOD-1016 — the creative energy sink, the pair of the creative source. */
+	public static Supplier<Block> CREATIVE_ENERGY_SINK = unbound("CREATIVE_ENERGY_SINK");
 	/** MOD-763 — the mob wheel: drive, frame post, running wheel, gate and the invisible assembled cell. */
 	public static Supplier<Block> MOB_WHEEL_CONTROLLER = unbound("MOB_WHEEL_CONTROLLER");
 	public static Supplier<Block> MOB_WHEEL_FRAME = unbound("MOB_WHEEL_FRAME");
@@ -999,6 +1002,7 @@ public final class ModContent {
 	public static Supplier<BlockItem> LIGHTNING_ROD_GENERATOR_ITEM = unbound("LIGHTNING_ROD_GENERATOR_ITEM");
 	public static Supplier<BlockItem> CREATIVE_ENERGY_SOURCE_ITEM =
 			unbound("CREATIVE_ENERGY_SOURCE_ITEM");
+	public static Supplier<BlockItem> CREATIVE_ENERGY_SINK_ITEM = unbound("CREATIVE_ENERGY_SINK_ITEM");
 	public static Supplier<BlockItem> SOLAR_PANEL_ITEM = unbound("SOLAR_PANEL_ITEM");
 	public static Supplier<BlockItem> MOONLIT_SOLAR_PANEL_ITEM = unbound("MOONLIT_SOLAR_PANEL_ITEM");
 	public static Supplier<BlockItem> DAYLIGHT_SOLAR_PANEL_ITEM = unbound("DAYLIGHT_SOLAR_PANEL_ITEM");
@@ -1294,6 +1298,7 @@ public final class ModContent {
 			unbound("LIGHTNING_ROD_GENERATOR_BE");
 	public static Supplier<BlockEntityType<?>> CREATIVE_ENERGY_SOURCE_BE =
 			unbound("CREATIVE_ENERGY_SOURCE_BE");
+	public static Supplier<BlockEntityType<?>> CREATIVE_ENERGY_SINK_BE = unbound("CREATIVE_ENERGY_SINK_BE");
 	public static Supplier<BlockEntityType<?>> SOLAR_PANEL_BE = unbound("SOLAR_PANEL_BE");
 	public static Supplier<BlockEntityType<?>> MOONLIT_SOLAR_PANEL_BE = unbound("MOONLIT_SOLAR_PANEL_BE");
 	public static Supplier<BlockEntityType<?>> DAYLIGHT_SOLAR_PANEL_BE = unbound("DAYLIGHT_SOLAR_PANEL_BE");
@@ -1501,6 +1506,8 @@ public final class ModContent {
 			unbound("LIGHTNING_ROD_GENERATOR_MENU");
 	public static Supplier<MenuType<CreativeEnergySourceMenu>> CREATIVE_ENERGY_SOURCE_MENU =
 			unbound("CREATIVE_ENERGY_SOURCE_MENU");
+	public static Supplier<MenuType<CreativeEnergySinkMenu>> CREATIVE_ENERGY_SINK_MENU =
+			unbound("CREATIVE_ENERGY_SINK_MENU");
 	/** Electromagnet screen (MOD-592): module slots and the filter cells. */
 	public static Supplier<MenuType<dev.alaindustrial.menu.MagnetMenu>> MAGNET_MENU = unbound("MAGNET_MENU");
 	/** Item-pipe filter screen (MOD-641): nine sample cells, in the hand or on a pipe face. */

@@ -419,8 +419,7 @@ public class CreativeEnergySourceScreen extends MachineScreen<CreativeEnergySour
 	@Override
 	protected void controlTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
 		if (over(mouseX, mouseY, SLIDER_X, SLIDER_Y, SLIDER_W, SLIDER_H)) {
-			graphics.setTooltipForNextFrame(this.font,
-					Component.translatable("gui.alaindustrial.creative_energy_source.output.tip"),
+			sentenceTooltip(graphics, Component.translatable("gui.alaindustrial.creative_energy_source.output.tip"),
 					mouseX, mouseY);
 		}
 	}

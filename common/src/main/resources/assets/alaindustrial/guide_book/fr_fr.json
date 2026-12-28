@@ -21,7 +21,27 @@
             {
               "type": "text",
               "title": "Premiers pas",
-              "text": "1. Extrayez le minerai du mod — commencez par l’étain.\n2. Placez un panneau solaire — le générateur le plus simple.\n3. Reliez-y un câble en cuivre.\n4. Branchez votre première machine — le broyeur.\n\nLes détails sont dans les sections Énergie et Traitement."
+              "text": "Commencez par les blocs qui ne demandent pas de Circuit électronique :\n1. Extrayez de l’étain et du cuivre, puis fondez-les. Il faudra aussi du fer et de la redstone.\n2. Fabriquez du Câble en cuivre et des Engrenages en bois : les étapes suivantes en ont besoin.\n3. Construisez un Moulin à eau avec sa Roue à eau, ou un Moulin à vent avec son Rotor en bois.\n4. Fabriquez des Batteries, puis un Coffre à batteries.\n5. Construisez un Casseur de blocs et placez-y une pioche en pierre.\n\nLe Coffre à batteries et le Casseur de blocs n’acceptent que des planches de chêne."
+            },
+            {
+              "type": "text",
+              "title": "Le premier courant",
+              "text": "Ouvrez le moulin et mettez la roue ou le rotor dans son emplacement. Sans cette pièce, pas d’énergie.\n\nMoulin à eau : la roue a besoin d’eau courante à côté, au-dessus ou au-dessous d’elle. L’eau immobile ne compte pas.\nMoulin à vent : ciel dégagé, au moins 12 blocs au-dessus du niveau de la mer. Plus haut, c’est mieux, jusqu’aux nuages.\nLaissez de la place devant.\n\nTirez un câble de l’arrière du moulin à la face bleue du Coffre à batteries. Tirez-en un autre de la face rouge au Casseur de blocs, sur n’importe quelle face sauf l’avant."
+            },
+            {
+              "type": "text",
+              "title": "Circuit électronique",
+              "text": "La plupart des machines, le Panneau solaire et le Générateur demandent un Circuit électronique : 4 lingots d’argent, 2 lingots de nickel, 2 quartz du Nether et une émeraude. Pour le quartz, il faut aller dans le Nether.\n\nAutres moyens d’obtenir un circuit :\n• rarement, dans les coffres des laboratoires abandonnés, des mines et des donjons\n• un Industriel de niveau maître peut en vendre un pour 5 émeraudes"
+            },
+            {
+              "type": "text",
+              "title": "Où trouver des émeraudes",
+              "text": "Tout Industriel donne une émeraude contre 3 Batteries chargées. Chargez-les dans le Coffre à batteries. Certains achètent aussi l’étain brut : 8 pour une émeraude.\n\nPas d’Industriel ? Placez un Établi industriel près d’un villageois sans métier."
+            },
+            {
+              "type": "text",
+              "title": "Après le circuit",
+              "text": "Construisez un Broyeur. Il faut aussi un Châssis de machine : 8 plaques de fer, faites avec des lingots et le Marteau de forge.\n\nLe Broyeur transforme un minerai en 2 poudres. Fondez-les dans un four et vous obtenez deux fois plus de métal.\n\nLes détails sont dans les sections Énergie et Traitement."
             }
           ]
         }
@@ -601,7 +621,7 @@
             {
               "type": "text",
               "title": "Panneau solaire",
-              "text": "La première source d’énergie du mod — génère des EU le jour à ciel ouvert ; là où commence toute la chaîne énergétique."
+              "text": "Produit des EU le jour à ciel ouvert, sans combustible. Sa fabrication demande un Circuit électronique."
             },
             {
               "type": "stats",

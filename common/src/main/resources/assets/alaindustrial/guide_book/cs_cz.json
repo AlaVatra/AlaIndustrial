@@ -21,7 +21,27 @@
             {
               "type": "text",
               "title": "První kroky",
-              "text": "1. Vytěž rudu z modu — začni cínem.\n2. Postav Solární panel — nejjednodušší generátor.\n3. Veď k němu měděný kabel.\n4. Připoj svůj první stroj — Drtič.\n\nPodrobnosti najdeš v oddílech Energie a Zpracování."
+              "text": "Začni bloky, které nepotřebují Elektronický obvod:\n1. Vytěž cín a měď a přetav je. Budeš potřebovat i železo a redstone.\n2. Vyrob Měděný kabel a Dřevěná ozubená kola: hodí se v dalších krocích.\n3. Postav Vodní mlýn a vyrob Vodní kolo, nebo Větrnou turbínu a Dřevěný rotor.\n4. Vyrob Baterie a z nich Bateriovou skříň.\n5. Postav Drtič bloků a vlož do něj kamenný krumpáč.\n\nBateriová skříň a Drtič bloků chtějí jen dubová prkna."
+            },
+            {
+              "type": "text",
+              "title": "První proud",
+              "text": "Otevři mlýn nebo turbínu a vlož kolo nebo rotor do slotu. Bez této části proud nebude.\n\nVodní mlýn: kolo potřebuje tekoucí vodu vedle sebe, nad sebou nebo pod sebou. Stojatá voda se nepočítá.\nVětrná turbína: otevřené nebe, aspoň 12 bloků nad hladinou moře. Čím výš, tím lépe, až k mrakům.\nNech vpředu volné místo.\n\nVeď kabel ze zadní strany mlýna nebo turbíny k modré straně Bateriové skříně. Druhý veď z červené strany k Drtiči bloků, na kteroukoli stranu kromě přední."
+            },
+            {
+              "type": "text",
+              "title": "Elektronický obvod",
+              "text": "Většina strojů, Solární panel i Generátor potřebují Elektronický obvod: 4 stříbrné ingoty, 2 niklové ingoty, 2 netherové křemeny a smaragd. Pro křemen musíš do Netheru.\n\nJak jinak získat obvod:\n• vzácně v truhlách v opuštěných laboratořích, dolech a kobkách\n• Průmyslník na úrovni mistr ho může prodat za 5 smaragdů"
+            },
+            {
+              "type": "text",
+              "title": "Kde vzít smaragdy",
+              "text": "Každý Průmyslník dá smaragd za 3 nabité Baterie. Nabij je v Bateriové skříni. Někteří kupují i vytěžený cín: 8 kusů za smaragd.\n\nŽádný Průmyslník? Postav Průmyslový pracovní stůl k vesničanovi bez povolání."
+            },
+            {
+              "type": "text",
+              "title": "Po obvodu",
+              "text": "Postav Drtič. Potřebuje i Plášť stroje: 8 železných plátů, které vyrobíš z ingotů pomocí Kovářského kladiva.\n\nDrtič udělá z jedné rudy 2 prachy. Přetav je v peci a máš dvakrát víc kovu.\n\nPodrobnosti najdeš v oddílech Energie a Zpracování."
             }
           ]
         }
@@ -601,7 +621,7 @@
             {
               "type": "text",
               "title": "Solární panel",
-              "text": "První zdroj energie v modu — vyrábí EU ve dne pod širým nebem; tady začíná celý energetický řetězec."
+              "text": "Vyrábí EU ve dne pod širým nebem, bez paliva. K výrobě je potřeba Elektronický obvod."
             },
             {
               "type": "stats",

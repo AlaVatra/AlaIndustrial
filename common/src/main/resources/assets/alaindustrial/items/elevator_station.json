@@ -1,6 +1,29 @@
 {
 	"model": {
-		"type": "minecraft:model",
-		"model": "alaindustrial:item/elevator_station"
+		"type": "minecraft:select",
+		"property": "minecraft:display_context",
+		"cases": [
+			{
+				"when": "gui",
+				"model": {
+					"type": "minecraft:model",
+					"model": "alaindustrial:item/elevator_station"
+				}
+			},
+			{
+				"when": [
+					"firstperson_righthand",
+					"firstperson_lefthand"
+				],
+				"model": {
+					"type": "minecraft:model",
+					"model": "alaindustrial:item/elevator_station"
+				}
+			}
+		],
+		"fallback": {
+			"type": "minecraft:model",
+			"model": "alaindustrial:item/elevator_station_clear"
+		}
 	}
 }

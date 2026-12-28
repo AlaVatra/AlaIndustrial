@@ -21,7 +21,27 @@
             {
               "type": "text",
               "title": "İlk adımlar",
-              "text": "1. Modun cevherini kazın — kalayla başlayın.\n2. Bir Güneş Paneli yerleştirin — en basit jeneratör.\n3. Ona bir bakır kablo çekin.\n4. İlk makinenizi bağlayın — Öğütücü.\n\nAyrıntılar Enerji ve İşleme bölümlerinde."
+              "text": "Elektronik Devre istemeyen bloklarla başlayın:\n1. Kalay ve bakır kazıp eritin. Demir ve redstone da gerekecek.\n2. Bakır Kablo ve Ahşap Dişli üretin: sonraki adımlarda lazım olacak.\n3. Su çarkı ile bir Su Değirmeni ya da Ahşap Rotor ile bir Rüzgar Türbini kurun.\n4. Pil üretin, pillerden de bir Enerji Deposu yapın.\n5. Bir Blok Kırıcı yapın ve içine taş kazma koyun.\n\nEnerji Deposu ve Blok Kırıcı yalnızca meşe tahtası ile yapılır."
+            },
+            {
+              "type": "text",
+              "title": "İlk enerji",
+              "text": "Değirmeni ya da türbini açın, çarkı veya rotoru yuvasına koyun. Bu parça olmadan enerji üretilmez.\n\nSu Değirmeni: çarkın yanında, üstünde veya altında akan su olmalı. Durgun su sayılmaz.\nRüzgar Türbini: açık gökyüzü ve deniz seviyesinden en az 12 blok yukarısı gerekir. Bulutlara kadar ne kadar yüksekse o kadar iyi.\nÖn tarafta boş yer bırakın.\n\nÜretecin arkasından Enerji Deposu bloğunun mavi yüzüne kablo çekin. Kırmızı yüzden de Blok Kırıcı bloğuna, ön yüz dışında herhangi bir yüzüne çekin."
+            },
+            {
+              "type": "text",
+              "title": "Elektronik Devre",
+              "text": "Makinelerin çoğu, Güneş Paneli ve Jeneratör bir Elektronik Devre ister: 4 gümüş külçesi, 2 nikel külçesi, 2 Nether kuvarsı ve bir zümrüt. Kuvars için Nether'a gitmeniz gerekir.\n\nDevre bulmanın başka yolları:\n• nadiren terk edilmiş laboratuvar, maden ve zindan sandıklarında\n• usta seviyesindeki bir Sanayici 5 zümrüte satabilir"
+            },
+            {
+              "type": "text",
+              "title": "Zümrüt nereden bulunur",
+              "text": "Her Sanayici 3 dolu Pil karşılığında bir zümrüt verir. Pilleri Enerji Deposu içinde doldurun. Bazıları ham kalay da alır: 8 tanesi bir zümrüt.\n\nSanayici yok mu? İşsiz bir köylünün yanına Endüstriyel Tezgah koyun."
+            },
+            {
+              "type": "text",
+              "title": "Devreden sonra",
+              "text": "Bir Öğütücü yapın. Bir de Makine Gövdesi gerekir: 8 demir levhası, külçelerden Demirci Çekici ile yapılır.\n\nÖğütücü bir cevherden 2 toz çıkarır. Tozları fırında eritin, iki kat metal alın.\n\nAyrıntılar Enerji ve İşleme bölümlerinde."
             }
           ]
         }
@@ -601,7 +621,7 @@
             {
               "type": "text",
               "title": "Güneş Paneli",
-              "text": "Modun ilk güç kaynağı — açık gökyüzü altında gündüzleri EU üretir; tüm enerji zincirinin başladığı yer."
+              "text": "Gündüz açık gökyüzü altında yakıtsız EU üretir. Üretimi için Elektronik Devre gerekir."
             },
             {
               "type": "stats",

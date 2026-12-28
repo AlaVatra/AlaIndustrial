@@ -35,6 +35,7 @@ final class BlockEntitySlotLayoutSnapshot {
 			"component_repair_bench: size=7 upgrades=2 battery=6 menu=yes overclockable=yes batteryFed=yes",
 			"compressor: size=7 upgrades=2 battery=6 menu=yes overclockable=yes batteryFed=yes",
 			"copper_cable: size=- upgrades=- battery=- menu=no overclockable=no batteryFed=no",
+			"creative_energy_sink: size=0 upgrades=- battery=- menu=yes overclockable=no batteryFed=no",
 			"creative_energy_source: size=1 upgrades=- battery=- menu=yes overclockable=no batteryFed=no",
 			"crystal_farm_controller: size=- upgrades=- battery=- menu=no overclockable=no batteryFed=no",
 			"daylight_solar_panel: size=5 upgrades=1 battery=- menu=yes overclockable=no batteryFed=no",

@@ -4,12 +4,13 @@ import dev.alaindustrial.Config;
 import dev.alaindustrial.block.HorizontalMachineBlock;
 import dev.alaindustrial.block.entity.CesuBlockEntity;
 import dev.alaindustrial.item.energy.ItemEnergy;
+import dev.alaindustrial.menu.CesuMenu;
 import dev.alaindustrial.registry.ModContent;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -23,9 +24,8 @@ import net.minecraft.world.level.block.state.BlockState;
  *
  * <p><b>CESU-01 is the regression guard for a bug that actually shipped to the dev client.</b> A
  * vanilla {@code DataSlot} serialises as a signed 16-bit short, and this block's 100 000 EU buffer
- * arrived client-side as −31 072, so the GUI read "0 / −31072 EU (0%)". Set
- * {@link CesuBlockEntity#SYNC_SCALE} back to 1 and this test goes red immediately — that is what makes
- * it a guard rather than decoration.
+ * arrived client-side as −31 072, so the GUI read "0 / −31072 EU (0%)". Since MOD-1061 the menu sends
+ * every channel in two halves; bind the bare channels in {@code MachineMenu} again and this goes red.
  */
 public final class CesuScenarios {
 
@@ -67,11 +67,17 @@ public final class CesuScenarios {
 		return helper.getBlockEntity(STORE, CesuBlockEntity.class);
 	}
 
+	/** What the player's screen reads of {@code be}, its menu's numbers having crossed the 16-bit wire. */
+	private static CesuMenu opened(GameTestHelper helper, CesuBlockEntity be) {
+		Inventory inventory = AlaGameTestHelper.mockPlayerInLevel(helper).getInventory();
+		CesuMenu client = new CesuMenu(1, inventory);
+		MenuWire.open(be.createMenu(1, inventory, inventory.player), client);
+		return client;
+	}
+
 	/**
-	 * CESU-01 — every sync channel survives the 16-bit wire, at an empty AND a full buffer.
-	 *
-	 * <p>Checks the full-buffer case explicitly: capacity is constant, but stored EU only exceeds a
-	 * short once the block is actually full, which is exactly the state the player saw broken.
+	 * CESU-01 — the capacity survives the 16-bit wire, at an empty AND a full buffer, and so does the full
+	 * charge, which is exactly the state the player saw broken.
 	 *
 	 * @implements TC-CESU-001-FUN01 — no sync channel overflows the 16-bit wire. Regression guard for
 	 *     the shipped bug where the 100 000 EU buffer read "0 / −31072 EU (0%)" in the GUI.
@@ -81,49 +87,34 @@ public final class CesuScenarios {
 		if (be == null) {
 			return;
 		}
-		for (long charge : new long[] { 0L, Config.cesuBuffer / 2L, Config.cesuBuffer }) {
+		for (long charge : new long[] { 0L, Config.cesuBuffer }) {
 			be.getEnergyStorage().setAmountUntracked(charge);
-			ContainerData data = be.getDataAccess();
-			for (int channel = 0; channel < data.getCount(); channel++) {
-				int value = data.get(channel);
-				if ((short) value != value) {
-					helper.fail("sync-channel-overflow: charge=" + charge + " channel=" + channel
-							+ " value=" + value + " arrives as " + (short) value + " (short-encoded wire)");
-					return;
-				}
+			CesuMenu menu = opened(helper, be);
+			if (menu.getEnergy() != charge || menu.getCapacity() != Config.cesuBuffer) {
+				helper.fail("sync-channel-overflow: the screen reads " + menu.getEnergy() + " / " + menu.getCapacity()
+						+ " EU, the store holds " + charge + " / " + Config.cesuBuffer);
+				return;
 			}
 		}
 		helper.succeed();
 	}
 
 	/**
-	 * CESU-02 — the scaled channels still describe the real buffer.
+	 * CESU-02 — a part charge reads to the last EU: until MOD-1061 the screen knew it only in steps of 100.
 	 *
-	 * <p>Without this, CESU-01 could be satisfied by sending zeroes: a channel that is always 0 fits a
-	 * short perfectly and tells the player nothing. This pins the round trip (raw EU → scaled channel →
-	 * ×scale) to within one scale step.
-	 *
-	 * @implements TC-CESU-001-FUN02 — the scaled channels still describe the real buffer, so FUN01
-	 *     cannot be satisfied by sending zeroes.
+	 * @implements TC-CESU-001-FUN02 — the channels describe the real buffer exactly, at a charge that is no
+	 *     round number.
 	 */
 	public static void cesu02ScaledChannelsMatchBuffer(GameTestHelper helper) {
 		CesuBlockEntity be = place(helper);
 		if (be == null) {
 			return;
 		}
-		long charge = Config.cesuBuffer * 3L / 4L;
+		long charge = Config.cesuBuffer * 3L / 4L + 37L;
 		be.getEnergyStorage().setAmountUntracked(charge);
-		ContainerData data = be.getDataAccess();
-
-		long readCapacity = (long) data.get(CesuBlockEntity.Channel.CAPACITY.ordinal()) * CesuBlockEntity.SYNC_SCALE;
-		long readEnergy = (long) data.get(CesuBlockEntity.Channel.ENERGY.ordinal()) * CesuBlockEntity.SYNC_SCALE;
-
-		if (Math.abs(readCapacity - Config.cesuBuffer) >= CesuBlockEntity.SYNC_SCALE) {
-			helper.fail("capacity channel wrong: read " + readCapacity + ", expected ~" + Config.cesuBuffer);
-			return;
-		}
-		if (Math.abs(readEnergy - charge) >= CesuBlockEntity.SYNC_SCALE) {
-			helper.fail("energy channel wrong: read " + readEnergy + ", expected ~" + charge);
+		int read = opened(helper, be).getEnergy();
+		if (read != charge) {
+			helper.fail("energy channel wrong: the screen reads " + read + " EU, the store holds " + charge);
 			return;
 		}
 		helper.succeed();

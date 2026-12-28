@@ -51,7 +51,7 @@ public class MonitorCoreMenu extends AbstractContainerMenu {
 		rack.startOpen(playerInventory.player);
 		addRackSlots();
 		addPlayerSlots(playerInventory);
-		addDataSlots(data);
+		addDataSlots(new WideContainerData(data));
 	}
 
 	/** Client side: the same shape, backed by stubs until the server syncs. */

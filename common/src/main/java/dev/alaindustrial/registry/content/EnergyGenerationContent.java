@@ -423,6 +423,8 @@ public final class EnergyGenerationContent {
 		show(out, ModContent.STORM_WIND_MILL_ITEM);
 		// MOD-479 — a QA instrument with no recipe: the creative tab is the only way to it.
 		show(out, ModContent.CREATIVE_ENERGY_SOURCE_ITEM);
+		// MOD-1016 — its pair from the grid domain, shown beside it: a tester takes both.
+		show(out, ModContent.CREATIVE_ENERGY_SINK_ITEM);
 		// --- shaped: the panels draw a flat GUI sprite of their own, the rod is a mast.
 		show(out, ModContent.SOLAR_PANEL_ITEM);
 		show(out, ModContent.DAYLIGHT_SOLAR_PANEL_ITEM);

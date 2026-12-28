@@ -21,7 +21,27 @@
             {
               "type": "text",
               "title": "Primi passi",
-              "text": "1. Estrai il minerale della mod — inizia con lo stagno.\n2. Piazza un Pannello solare — il generatore più semplice.\n3. Collegaci un cavo di rame.\n4. Aggancia la tua prima macchina — il Trituratore.\n\nI dettagli sono nelle sezioni Energia e Lavorazione."
+              "text": "Inizia dai blocchi che non richiedono un Circuito elettronico:\n1. Estrai stagno e rame e fondili. Ti serviranno anche ferro e redstone.\n2. Fabbrica Cavo di rame e Ingranaggi in legno: servono nei passi successivi.\n3. Costruisci un Mulino ad acqua con la Ruota idraulica o una Turbina eolica con il Rotore in legno.\n4. Fabbrica delle Batterie e con esse un Deposito di energia.\n5. Costruisci uno Spaccablocchi e mettici un piccone di pietra.\n\nIl Deposito di energia e lo Spaccablocchi accettano solo assi di quercia."
+            },
+            {
+              "type": "text",
+              "title": "La prima energia",
+              "text": "Apri il generatore e metti la ruota o il rotore nel suo slot. Senza quel pezzo non c'è energia.\n\nMulino ad acqua: la ruota vuole acqua corrente di lato, sopra o sotto. L'acqua ferma non conta.\nTurbina eolica: cielo aperto, almeno 12 blocchi sopra il livello del mare. Più in alto è meglio, fino alle nuvole.\nLascia spazio libero davanti.\n\nPorta un cavo dal retro del generatore al lato blu del Deposito di energia. Portane un altro dal lato rosso allo Spaccablocchi, su qualsiasi lato tranne quello frontale."
+            },
+            {
+              "type": "text",
+              "title": "Circuito elettronico",
+              "text": "Quasi tutte le macchine, il Pannello solare e il Generatore richiedono un Circuito elettronico: 4 lingotti d'argento, 2 di nichel, 2 quarzi del Nether e uno smeraldo. Per il quarzo devi andare nel Nether.\n\nAltri modi per avere un circuito:\n• di rado, nelle casse di laboratori abbandonati, miniere e segrete\n• un Industriale di livello mastro può venderlo per 5 smeraldi"
+            },
+            {
+              "type": "text",
+              "title": "Dove trovare smeraldi",
+              "text": "Ogni Industriale dà uno smeraldo per 3 Batterie cariche. Caricale nel Deposito di energia. Alcuni comprano anche stagno grezzo: 8 per uno smeraldo.\n\nNessun Industriale? Metti un Banco da lavoro industriale vicino a un villico senza lavoro."
+            },
+            {
+              "type": "text",
+              "title": "Dopo il circuito",
+              "text": "Costruisci un Trituratore. Serve anche un Telaio della macchina: 8 piastre di ferro, fatte con i lingotti e il Martello da fucina.\n\nIl Trituratore trasforma un minerale in 2 polveri. Fondile in una fornace e avrai il doppio del metallo.\n\nI dettagli sono nelle sezioni Energia e Lavorazione."
             }
           ]
         }
@@ -601,7 +621,7 @@
             {
               "type": "text",
               "title": "Pannello solare",
-              "text": "La prima fonte di energia della mod — genera EU di giorno sotto cielo aperto; dove inizia l'intera catena energetica."
+              "text": "Genera EU di giorno a cielo aperto, senza combustibile. Per fabbricarlo serve un Circuito elettronico."
             },
             {
               "type": "stats",

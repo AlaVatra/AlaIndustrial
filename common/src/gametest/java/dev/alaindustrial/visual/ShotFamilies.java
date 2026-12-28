@@ -311,6 +311,12 @@ public final class ShotFamilies {
                     "Jetpack Mk2 tooltip (MOD-977): the name, charge and stat lines inside the tooltip box, "
                             + "none clipped at the screen edge; drained (_empty) it is no taller than the drained "
                             + "tier-one tooltip (_tier_one), and only _shift adds the how-to lines, one per row")},
+            new Object[] {"held_elevator_", new Family(ShotGroup.ITEM, List.of("R-VIS-04", "R-VIS-05"),
+                    "Water behind an elevator item (MOD-1037): in the _world_water frames the pool shows through "
+                            + "the item's glass as it does beside the item, with Improved Transparency off (_classic) "
+                            + "and on (_improved); _classic_tinted_water is the old glass, kept as the control, and "
+                            + "hides it; _drained is the empty basin, _none the pool without the item; "
+                            + "_third_person and _first_person show it in the hand")},
             // ── First-person hands ──────────────────────────────────────────────────────────
             new Object[] {"hand_", new Family(ShotGroup.ITEM, List.of("R-VIS-05"),
                     "First person, an item in use or held up: both hands and the item where a player expects "
@@ -340,6 +346,10 @@ public final class ShotFamilies {
                             + "campfire and whose cold face shows through ice, and a bare one with the idle casing "
                             + "(the LV machine frame around a thermopile window) - each face its own texture, none "
                             + "rotated")},
+            new Object[] {"world_fog_", new Family(ShotGroup.WORLD, List.of("R-VIS-04"),
+                    "The view with the eyes under a fluid (MOD-1059): in oil the fog is nearly black, the lamp two "
+                            + "blocks away shows and the far one does not, no sky or clouds through it; in water the "
+                            + "vanilla blue view, both lamps visible, no trace of the oil's fog")},
             new Object[] {"world_battery_box_ports", new Family(ShotGroup.WORLD, List.of("R-VIS-04"),
                     "Battery box ports (MOD-940): the input face's socket with a blue core, the output face's "
                             + "with a red one, told apart at a glance; the socket is not stretched or turned "

@@ -22,7 +22,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -251,10 +250,7 @@ public final class ChargePadBlockEntity extends MachineBlockEntity implements Me
 	 * thin supply line: a station fed by copper cable delivers less, so the wait it reports grows instead
 	 * of promising the 128 EU/t ceiling it cannot reach.
 	 *
-	 * <p>Everything is clamped into signed 16 bits, because {@code ContainerData} ships each channel as a
-	 * short: a value above 32767 arrives NEGATIVE on the client rather than merely wrong. Charge and
-	 * capacity fit by construction (the buffer is 20 000), the rate is capped at 128 by config, but the
-	 * estimate is a quotient and a nearly-idle station can push it arbitrarily high.
+	 * <p>The estimate is a quotient, and a nearly idle station can push it arbitrarily high, so it is capped.
 	 */
 	private void updateReadout(PlayerEuDistributor.Result payout, int settled) {
 		rateEuPerTick = settled > 0 ? (int) (payout.movedEu() / settled) : 0;
