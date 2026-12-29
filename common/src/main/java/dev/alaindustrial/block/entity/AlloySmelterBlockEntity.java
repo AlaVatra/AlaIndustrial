@@ -1,13 +1,16 @@
 package dev.alaindustrial.block.entity;
 
 import dev.alaindustrial.Config;
+import dev.alaindustrial.advancement.JournalMilestone;
 import dev.alaindustrial.core.energy.EnergyTier;
 import dev.alaindustrial.core.machine.MachineRates;
 import dev.alaindustrial.menu.AlloySmelterMenu;
 import dev.alaindustrial.recipe.AlloyRecipeInput;
 import dev.alaindustrial.recipe.AlloyingRecipe;
 import dev.alaindustrial.registry.ModContent;
+import dev.alaindustrial.registry.ModCriteria;
 import dev.alaindustrial.registry.ModRecipes;
+import dev.alaindustrial.registry.ModTags;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -107,6 +110,9 @@ public final class AlloySmelterBlockEntity extends MachineBlockEntity implements
 							List.of(items.get(INPUT_SLOT_0), items.get(INPUT_SLOT_1), items.get(INPUT_SLOT_2)),
 							assignment);
 					addOutput(OUTPUT_SLOT, result);
+					if (result.is(ModTags.Items.C_INGOTS)) {
+						ModCriteria.fireJournalMilestone(level, getOwner(), JournalMilestone.ALLOY_SMELTED);
+					}
 				});
 	}
 

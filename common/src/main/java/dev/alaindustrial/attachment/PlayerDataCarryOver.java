@@ -124,6 +124,14 @@ public final class PlayerDataCarryOver {
 		return at;
 	}
 
+	/**
+	 * Whether the player's loaded data still waits for {@link #applyOnJoin}. A value written now would be overwritten
+	 * by it, so whoever records something that must not be lost waits too (MOD-1049).
+	 */
+	public static boolean isPending(ServerPlayer player) {
+		return pending(player) != null;
+	}
+
 	/** A {@code ServerHookRoster.PLAYER_JOIN} entry: fills the loader's store from what {@link #read} found. */
 	public static void applyOnJoin(ServerPlayer player) {
 		if (pending(player) == null) {

@@ -45,6 +45,11 @@ neoForge {
         client {
             client()
             gameDirectory = this.mkdir(this.file('runs/client'))
+            // MOD-1059 — hands the client to an unattended player; parts are named in PlayTestScript.
+            if (project.findProperty('playtest') != null) {
+                systemProperty('alaindustrial.playtest', project.findProperty('playtest').toString())
+                systemProperty('alaindustrial.playtest.server', (project.findProperty('playtestServer') ?: '127.0.0.1:25565').toString())
+            }
         }
         // MOD-294 — straight into the demo polygon: quick-plays the existing save "AlaDemo" from
         // runs/demo/saves. Creates no world: the first entry into AlaDemo is a plain runClient

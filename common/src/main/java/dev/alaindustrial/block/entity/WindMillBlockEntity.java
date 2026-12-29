@@ -72,7 +72,8 @@ import net.minecraft.world.level.storage.ValueOutput;
  * MOD-051), {@code calm}/{@code breeze} (clear), {@code gale} (rain), {@code storm} (thunder).
  * Priority of failure reasons: rotor → sky → obstruction → interference → weather.
  */
-public class WindMillBlockEntity extends AbstractGeneratorBlockEntity implements MenuProvider {
+public class WindMillBlockEntity extends AbstractGeneratorBlockEntity
+		implements MenuProvider, FreePowerSource {
 	/** Slot indices shared with the menu. */
 	public static final int ROTOR_SLOT = 0;
 	public static final int CHIP_SLOT = 1;

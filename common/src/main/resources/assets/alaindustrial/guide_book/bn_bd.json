@@ -6386,6 +6386,18 @@
           ]
         },
         {
+          "id": "engineer_journal",
+          "title": "প্রকৌশলীর জার্নাল",
+          "icon": "minecraft:writable_book",
+          "pages": [
+            {
+              "type": "text",
+              "title": "প্রকৌশলীর জার্নাল",
+              "text": "প্রোফাইলের জার্নাল ট্যাব আপনাকে প্রথম গিয়ার থেকে MV পর্যন্ত নিয়ে যায়। প্রতিটি ধাপ বলে কী করতে হবে ও কেন। প্রথমটি বাদে প্রতিটি শেষ করা অধ্যায় পুরস্কার দেয়।"
+            }
+          ]
+        },
+        {
           "id": "industrial_light",
           "title": "ইন্ডাস্ট্রিয়াল বাতি",
           "icon": "alaindustrial:industrial_light",

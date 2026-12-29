@@ -6386,6 +6386,18 @@
           ]
         },
         {
+          "id": "engineer_journal",
+          "title": "エンジニアの日誌",
+          "icon": "minecraft:writable_book",
+          "pages": [
+            {
+              "type": "text",
+              "title": "エンジニアの日誌",
+              "text": "プロフィールの「日誌」タブは、最初の歯車からMVまで案内する。各項目には、することとその理由が書いてある。最初の章を除き、章を完了するたびに報酬がもらえる。"
+            }
+          ]
+        },
+        {
           "id": "industrial_light",
           "title": "工業用ライト",
           "icon": "alaindustrial:industrial_light",

@@ -23,6 +23,7 @@ import dev.alaindustrial.entity.SoulVesselKills;
 import dev.alaindustrial.item.energy.LowChargeWarning;
 import dev.alaindustrial.item.fluid.VanillaBucketDeposit;
 import dev.alaindustrial.item.wearable.JetpackLight;
+import dev.alaindustrial.journal.JournalService;
 import dev.alaindustrial.network.ConfigSync;
 import dev.alaindustrial.settlement.record.RecordNumberLedger;
 import dev.alaindustrial.settlement.shift.ShiftWorkerRenumbering;
@@ -158,7 +159,10 @@ public final class ServerHookRoster {
 			// MOD-827: the player's record is taken in this world, so no shift worker is given it later.
 			RecordNumberLedger::notePlayerOnJoin,
 			// MOD-769: a player who left in a moving elevator cabin is set down on it, not left in the shaft's air.
-			ElevatorRescue::onPlayerJoin);
+			ElevatorRescue::onPlayerJoin,
+			// MOD-1049: the Engineer's Journal catches up with the player's advancements and pays what closed; after
+			// the carry-over, which puts the saved journal in place.
+			JournalService::refresh);
 
 	/**
 	 * A server level unloaded. MOD-401: one sweep over everything that holds per-level state instead of

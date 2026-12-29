@@ -3,7 +3,6 @@ package dev.alaindustrial.gametest;
 import static dev.alaindustrial.gametest.AlaGameTestHelper.drive;
 
 import dev.alaindustrial.Config;
-import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.block.entity.ElectricHeaterBlockEntity;
 import dev.alaindustrial.block.entity.GeneratorBlockEntity;
 import dev.alaindustrial.block.entity.VulcanizerBlockEntity;
@@ -15,7 +14,6 @@ import dev.alaindustrial.registry.ModContent;
 import dev.alaindustrial.skill.SkillSlot;
 import java.util.Arrays;
 import java.util.List;
-import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.RegistryAccess;
@@ -25,7 +23,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import dev.alaindustrial.block.ElectricHeaterBlock;
 import dev.alaindustrial.block.HeaterGlow;
@@ -668,33 +665,27 @@ public final class VulcanizerScenarios {
 		helper.succeed();
 	}
 
-	/** The existing inventory trigger still awards rubber_production for machine-made rubber. */
+	/**
+	 * The deed counts, not the item (MOD-1048): the operation awards the machine's owner, and rubber that merely
+	 * lands in an inventory, say out of a loot chest, awards nobody.
+	 */
 	public static void fun03RubberProductionAdvancement(GameTestHelper helper) {
+		ServerPlayer owner = AlaGameTestHelper.survivalPlayer(helper);
+		ServerPlayer finder = AlaGameTestHelper.survivalPlayer(helper);
+		finder.getInventory().add(new ItemStack(ModContent.RUBBER.get()));
+		finder.inventoryMenu.broadcastChanges();
+		ReactorAdvancementScenarios.assertNotEarned(helper, finder, "rubber_production", "for rubber found, not made");
+
 		passiveHeat(helper, Blocks.CAMPFIRE);
 		VulcanizerBlockEntity be = placeMachine(helper);
+		be.setOwner(owner.getUUID(), owner.getName().getString());
 		be.getEnergyStorage().setAmountUntracked(AMPLE_EU);
 		stock(be, 1);
+		drive(be, helper, 1);
+		ReactorAdvancementScenarios.assertNotEarned(helper, owner, "rubber_production", "before the operation ended");
 		drive(be, helper, operationTicks());
 		assertOutput(helper, be, 1);
-
-		ServerPlayer player = AlaGameTestHelper.mockPlayerInLevel(helper);
-		player.setGameMode(GameType.SURVIVAL);
-		AdvancementHolder advancement = helper.getLevel().getServer().getAdvancements()
-				.get(Industrialization.id("rubber_production"));
-		if (advancement == null) {
-			helper.fail("advancement alaindustrial:rubber_production is not loaded");
-			return;
-		}
-		if (player.getAdvancements().getOrStartProgress(advancement).isDone()) {
-			helper.fail("rubber_production was awarded before the player received rubber");
-			return;
-		}
-		player.getInventory().add(be.getItem(VulcanizerBlockEntity.OUTPUT_SLOT).copy());
-		player.inventoryMenu.broadcastChanges();
-		if (!player.getAdvancements().getOrStartProgress(advancement).isDone()) {
-			helper.fail("receiving Vulcanizer rubber did not award rubber_production");
-			return;
-		}
+		ReactorAdvancementScenarios.assertEarned(helper, owner, "rubber_production");
 		helper.succeed();
 	}
 

@@ -6386,6 +6386,18 @@
           ]
         },
         {
+          "id": "engineer_journal",
+          "title": "Ingenjörens loggbok",
+          "icon": "minecraft:writable_book",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Ingenjörens loggbok",
+              "text": "Fliken Loggbok i Profilen tar dig från första kugghjulet till MV. Punkterna säger vad du ska göra och varför. Varje stängt kapitel utom det första ger en belöning."
+            }
+          ]
+        },
+        {
           "id": "industrial_light",
           "title": "Industrilampa",
           "icon": "alaindustrial:industrial_light",

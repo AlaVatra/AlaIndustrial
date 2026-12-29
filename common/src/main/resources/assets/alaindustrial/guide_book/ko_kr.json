@@ -6386,6 +6386,18 @@
           ]
         },
         {
+          "id": "engineer_journal",
+          "title": "엔지니어의 일지",
+          "icon": "minecraft:writable_book",
+          "pages": [
+            {
+              "type": "text",
+              "title": "엔지니어의 일지",
+              "text": "프로필의 일지 탭은 첫 톱니바퀴부터 MV까지 안내합니다. 각 항목은 할 일과 이유를 알려 줍니다. 첫 장을 뺀 모든 장은 완료하면 보상을 줍니다."
+            }
+          ]
+        },
+        {
           "id": "industrial_light",
           "title": "산업용 조명",
           "icon": "alaindustrial:industrial_light",

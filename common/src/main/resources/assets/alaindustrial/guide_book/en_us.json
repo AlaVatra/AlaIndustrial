@@ -6386,6 +6386,18 @@
           ]
         },
         {
+          "id": "engineer_journal",
+          "title": "Engineer's Journal",
+          "icon": "minecraft:writable_book",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Engineer's Journal",
+              "text": "The Journal tab in the Profile takes you from your first gear to MV. Its items say what to do and why. Every closed chapter but the first gives a reward."
+            }
+          ]
+        },
+        {
           "id": "industrial_light",
           "title": "Industrial Light",
           "icon": "alaindustrial:industrial_light",

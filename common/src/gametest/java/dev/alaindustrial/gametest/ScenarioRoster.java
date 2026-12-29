@@ -25,6 +25,8 @@ public final class ScenarioRoster {
 			AdvancedCircuitScenarios.Roster.ENTRIES,
 			AdvancedWorkbenchScenarios.Roster.ENTRIES,
 			AdvancementCriteriaScenarios.Roster.ENTRIES,
+			JournalAdvancementScenarios.Roster.ENTRIES,
+			JournalProgressScenarios.Roster.ENTRIES,
 			AlaCommonScenarios.Roster.ENTRIES,
 			AlaTownScenarios.Roster.ENTRIES,
 			AlaTownTerrainScenarios.Roster.ENTRIES,

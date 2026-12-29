@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import dev.alaindustrial.junit.StopEphemeralServerBeforeFmlTeardown;
+import dev.alaindustrial.journal.JournalProgress;
 import dev.alaindustrial.skill.PlayerSkills;
 import dev.alaindustrial.stats.PlayerModStats;
 import java.lang.reflect.Field;
@@ -89,12 +90,14 @@ class NeoForgeAttachmentDefinitionTest {
 	}
 
 	/**
-	 * @implements MOD-708-ATT02 — both player attachments keep their id, MapCodec save form, copy on death
+	 * @implements MOD-708-ATT02 — every player attachment keeps their id, MapCodec save form, copy on death
 	 *     and owner-only sync on NeoForge
 	 */
 	@Test
 	void playerAttachmentsKeepTheirDefinition() throws ReflectiveOperationException {
 		assertDefinition("player_stats", PlayerModStats.EMPTY, PlayerModStats.MAP_CODEC, PlayerModStats.STREAM_CODEC);
 		assertDefinition("player_skills", PlayerSkills.EMPTY, PlayerSkills.MAP_CODEC, PlayerSkills.STREAM_CODEC);
+		assertDefinition("player_journal", JournalProgress.EMPTY, JournalProgress.MAP_CODEC,
+				JournalProgress.STREAM_CODEC);
 	}
 }

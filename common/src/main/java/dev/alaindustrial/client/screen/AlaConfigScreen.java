@@ -70,6 +70,9 @@ public final class AlaConfigScreen extends Screen {
 				draft.energyHudEnabled(), value -> draft = draft.withEnergyHudEnabled(value));
 		addToggle(bx + half + 4, row, half, "config.alaindustrial.hud.electric_drill",
 				draft.drillHudEnabled(), value -> draft = draft.withDrillHudEnabled(value));
+		row += ROW;
+		addToggle(bx, row, buttonWidth, "config.alaindustrial.journal",
+				draft.showJournal(), value -> draft = draft.withShowJournal(value));
 
 		int footerY = y + PANEL_HEIGHT - 26;
 		int w = (buttonWidth - 16) / 3;
@@ -102,8 +105,8 @@ public final class AlaConfigScreen extends Screen {
 		graphics.text(this.font, Component.translatable("config.alaindustrial.category.network_overlay"),
 				x + 16, y + 17, TEXT_DIM, false);
 		graphics.text(this.font, Component.translatable("config.alaindustrial.category.tooltips"),
-				x + 16, y + 135, TEXT_DIM, false);
-		int colorY = y + 91;
+				x + 16, y + 114, TEXT_DIM, false);
+		int colorY = y + 70;
 		int colorX = x + 16 + panelWidth - 32 - 20;
 		graphics.fill(colorX, colorY, colorX + 20, colorY + 20, draft.networkOverlayColor());
 		graphics.outline(colorX, colorY, 20, 20, BORDER);

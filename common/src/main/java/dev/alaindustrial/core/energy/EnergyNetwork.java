@@ -431,7 +431,7 @@ public final class EnergyNetwork implements GraphNetwork<EnergyNetwork, BlockPos
 	 * analyzer's {@code NetworkTraverser} and the direct push (MOD-691). Narrowed to the machine subclass it
 	 * answered "not a store" for any block extending the energy base directly, whatever that block declared.
 	 */
-	private boolean isStorageSink(BlockPos pos) {
+	boolean isStorageSink(BlockPos pos) {
 		return topology.level().getBlockEntity(pos) instanceof StorageEndpoint be && be.isEnergyStorageSink();
 	}
 

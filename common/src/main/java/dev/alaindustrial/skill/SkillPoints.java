@@ -1,6 +1,7 @@
 package dev.alaindustrial.skill;
 
 import dev.alaindustrial.Config;
+import dev.alaindustrial.journal.JournalState;
 import dev.alaindustrial.stats.LevelMath;
 import dev.alaindustrial.stats.PlayerModStats;
 
@@ -55,8 +56,16 @@ public final class SkillPoints {
 		return Math.max(fromXp, stats.highestLevelReached());
 	}
 
-	/** Points earned, straight from career stats — the form both the screen and the server use. */
+	/** Points earned by level alone, straight from career stats. */
 	public static int earned(PlayerModStats stats) {
 		return forLevel(level(stats));
+	}
+
+	/**
+	 * Everything the player may spend: points by level plus those the Engineer's Journal gave (MOD-1052). A separate
+	 * addend, so the journal can neither raise a level nor be capped by one.
+	 */
+	public static int earned(PlayerModStats stats, JournalState journal) {
+		return earned(stats) + journal.fragments();
 	}
 }

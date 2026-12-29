@@ -6386,6 +6386,18 @@
           ]
         },
         {
+          "id": "engineer_journal",
+          "title": "अभियंता का जर्नल",
+          "icon": "minecraft:writable_book",
+          "pages": [
+            {
+              "type": "text",
+              "title": "अभियंता का जर्नल",
+              "text": "प्रोफ़ाइल का जर्नल टैब आपको पहले गियर से MV तक ले जाता है। हर बिंदु बताता है कि क्या करना है और क्यों। पहले को छोड़कर हर पूरा अध्याय इनाम देता है।"
+            }
+          ]
+        },
+        {
           "id": "industrial_light",
           "title": "औद्योगिक बल्ब",
           "icon": "alaindustrial:industrial_light",

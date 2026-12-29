@@ -6386,6 +6386,18 @@
           ]
         },
         {
+          "id": "engineer_journal",
+          "title": "บันทึกของวิศวกร",
+          "icon": "minecraft:writable_book",
+          "pages": [
+            {
+              "type": "text",
+              "title": "บันทึกของวิศวกร",
+              "text": "แท็บบันทึกในโปรไฟล์พาคุณจากเฟืองชิ้นแรกไปถึง MV แต่ละข้อบอกว่าต้องทำอะไรและเพราะอะไร ทุกบทที่ปิดได้ให้รางวัล ยกเว้นบทแรก"
+            }
+          ]
+        },
+        {
           "id": "industrial_light",
           "title": "ไฟอุตสาหกรรม",
           "icon": "alaindustrial:industrial_light",

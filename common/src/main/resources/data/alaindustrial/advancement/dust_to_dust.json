@@ -7,8 +7,8 @@
   },
   "criteria": {
     "iron_dust": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": { "items": [{ "items": "alaindustrial:iron_dust" }] }
+      "trigger": "alaindustrial:journal_milestone",
+      "conditions": { "milestone": "ore_crushed" }
     }
   },
   "requirements": [["iron_dust"]]

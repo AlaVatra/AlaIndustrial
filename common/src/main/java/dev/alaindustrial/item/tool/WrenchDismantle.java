@@ -1,6 +1,8 @@
 package dev.alaindustrial.item.tool;
 
 import dev.alaindustrial.Industrialization;
+import dev.alaindustrial.advancement.JournalMilestone;
+import dev.alaindustrial.registry.ModCriteria;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
@@ -44,6 +46,7 @@ public final class WrenchDismantle {
 		// Short metallic click — "a bolt came loose". Vanilla sound: the mod ships no wrench audio, and a
 		// fabricated .ogg is not something this task should invent.
 		level.playSound(null, pos, SoundEvents.COPPER_BULB_TURN_OFF, SoundSource.BLOCKS, 0.8F, 0.9F);
+		ModCriteria.JOURNAL_MILESTONE.get().trigger(player, JournalMilestone.WRENCH_WORK);
 		return true;
 	}
 

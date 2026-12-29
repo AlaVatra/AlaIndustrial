@@ -1,5 +1,5 @@
 {
-  "parent": "alaindustrial:first_circuit",
+  "parent": "alaindustrial:first_wire",
   "display": {
     "icon": {
       "id": "alaindustrial:wind_mill"

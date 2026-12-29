@@ -48,7 +48,8 @@ import org.jspecify.annotations.Nullable;
  * <p>Sync channels: 0 energy, 1 capacity, 2 driven-side count (the wheel renderer's speed input),
  * 3 mode, 4 current production in EU/t (MOD-348, shown in the GUI status row), 5 the drive cells (MOD-1003).
  */
-public class WaterMillBlockEntity extends AbstractGeneratorBlockEntity implements MenuProvider, PartRuntime.Source {
+public class WaterMillBlockEntity extends AbstractGeneratorBlockEntity
+		implements MenuProvider, FreePowerSource, PartRuntime.Source {
 	public static final int WHEEL_SLOT = 0;
 	/** Machine-slot count (indices before the upgrade block) — the client menu stub sizes its container from this (MOD-439). */
 	public static final int SLOT_COUNT = 1;

@@ -1,12 +1,15 @@
 package dev.alaindustrial.block.entity;
 
 import dev.alaindustrial.Config;
+import dev.alaindustrial.advancement.JournalMilestone;
 import dev.alaindustrial.core.energy.EnergyTier;
 import dev.alaindustrial.menu.MaceratorMenu;
 import dev.alaindustrial.recipe.AlaProcessingRecipe;
 import dev.alaindustrial.recipe.ProcessingRecipeInput;
 import dev.alaindustrial.registry.ModContent;
+import dev.alaindustrial.registry.ModCriteria;
 import dev.alaindustrial.registry.ModRecipes;
+import dev.alaindustrial.registry.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.MenuProvider;
@@ -16,6 +19,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -44,6 +48,13 @@ public final class MaceratorBlockEntity extends AbstractProcessingMachineBlockEn
 	protected RecipeSolution resolveInput(ServerLevel level, ItemStack input) {
 		AlaProcessingRecipe recipe = lookupKind(recipeCheck, level, input);
 		return recipe != null ? RecipeSolution.of(recipe) : RecipeSolution.empty();
+	}
+
+	@Override
+	protected void onOperationInput(Level level, ItemStack input) {
+		if (input.is(ModTags.Items.C_RAW_MATERIALS) || input.is(ModTags.Items.C_ORES)) {
+			ModCriteria.fireJournalMilestone(level, getOwner(), JournalMilestone.ORE_CRUSHED);
+		}
 	}
 
 	@Override

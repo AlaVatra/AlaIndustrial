@@ -1,0 +1,31 @@
+{
+  "parent": "alaindustrial:advanced_circuit",
+  "display": {
+    "icon": {
+      "id": "alaindustrial:advanced_machine_casing"
+    },
+    "title": {
+      "translate": "advancements.alaindustrial.advanced_casing.title"
+    },
+    "description": {
+      "translate": "advancements.alaindustrial.advanced_casing.description"
+    }
+  },
+  "criteria": {
+    "advanced_machine_casing": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "alaindustrial:advanced_machine_casing"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "advanced_machine_casing"
+    ]
+  ]
+}

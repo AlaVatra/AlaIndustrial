@@ -1,6 +1,7 @@
 package dev.alaindustrial.block.entity;
 
 import dev.alaindustrial.Config;
+import dev.alaindustrial.advancement.JournalMilestone;
 import dev.alaindustrial.block.entity.machine.SyncChannels;
 import dev.alaindustrial.core.energy.EnergyTier;
 import dev.alaindustrial.core.heat.HeatConsumer;
@@ -10,6 +11,7 @@ import dev.alaindustrial.menu.VulcanizerMenu;
 import dev.alaindustrial.recipe.AlaProcessingRecipe;
 import dev.alaindustrial.recipe.ProcessingRecipeInput;
 import dev.alaindustrial.registry.ModContent;
+import dev.alaindustrial.registry.ModCriteria;
 import dev.alaindustrial.registry.ModRecipes;
 import dev.alaindustrial.registry.ModTags;
 import java.util.List;
@@ -88,10 +90,9 @@ public final class VulcanizerBlockEntity extends MachineBlockEntity
 				heatSource = HeatSource.NONE;
 			}
 		} else if (progress != 0 || cycleHeatLevel != 0) {
-			// An abandoned batch loses BOTH its progress and the heat tier it was priced at. The shared
-			// cycle would clear the progress on its own, but the captured tier is this machine's own
-			// PERSISTED field, so the whole abandonment is stated here, in one place, and dirties the
-			// block entity once.
+			// An abandoned batch loses BOTH its progress and the heat tier it was priced at. The shared cycle would
+			// clear the progress on its own, but the captured tier is this machine's own PERSISTED field, so the
+			// whole abandonment is stated here, in one place, and dirties the block entity once.
 			progress = 0;
 			cycleHeatLevel = 0;
 			setChanged();
@@ -115,6 +116,7 @@ public final class VulcanizerBlockEntity extends MachineBlockEntity
 					recipe.consume(List.of(items.get(RAW_RUBBER_SLOT), items.get(SULFUR_SLOT)));
 					addOutput(OUTPUT_SLOT, committedResult);
 					cycleHeatLevel = 0;
+					ModCriteria.fireJournalMilestone(level, getOwner(), JournalMilestone.RUBBER_VULCANIZED);
 				});
 	}
 

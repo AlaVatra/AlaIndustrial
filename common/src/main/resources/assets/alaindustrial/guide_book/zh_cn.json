@@ -6386,6 +6386,18 @@
           ]
         },
         {
+          "id": "engineer_journal",
+          "title": "工程师日志",
+          "icon": "minecraft:writable_book",
+          "pages": [
+            {
+              "type": "text",
+              "title": "工程师日志",
+              "text": "档案中的日志标签页带你从第一个齿轮走到 MV。每个条目都写明要做什么和为什么。除第一章外，每完成一章都有奖励。"
+            }
+          ]
+        },
+        {
           "id": "industrial_light",
           "title": "工业灯",
           "icon": "alaindustrial:industrial_light",

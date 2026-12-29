@@ -53,7 +53,8 @@ import org.jspecify.annotations.Nullable;
  * {@link #speedPercent()}, {@link #staminaPermille()}, {@link #occupantNetworkId()} and {@link #status()}. An
  * open screen gets the menu channels of {@link Channel}.
  */
-public class MobWheelBlockEntity extends AbstractGeneratorBlockEntity implements MenuProvider, NoUpgradePanel {
+public class MobWheelBlockEntity extends AbstractGeneratorBlockEntity
+		implements MenuProvider, NoUpgradePanel, FreePowerSource {
 	public static final int FEED_SLOT = 0;
 	/** Machine-slot count; no upgrade panel is appended (the drive takes no chips, D4). */
 	public static final int SLOT_COUNT = 1;

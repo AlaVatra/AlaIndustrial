@@ -1,6 +1,7 @@
 package dev.alaindustrial.block.entity;
 
 import dev.alaindustrial.Config;
+import dev.alaindustrial.advancement.JournalMilestone;
 import dev.alaindustrial.block.HorizontalMachineBlock;
 import dev.alaindustrial.block.entity.machine.SyncChannels;
 import dev.alaindustrial.core.energy.DirectAdjacencyDistributor;
@@ -11,6 +12,7 @@ import dev.alaindustrial.item.energy.ItemEnergy;
 import dev.alaindustrial.skill.SkillEnergy;
 import dev.alaindustrial.menu.CesuMenu;
 import dev.alaindustrial.registry.ModContent;
+import dev.alaindustrial.registry.ModCriteria;
 import dev.alaindustrial.registry.ModDataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -59,6 +61,9 @@ public class CesuBlockEntity extends MachineBlockEntity implements MenuProvider 
 		DirectAdjacencyDistributor.distribute(level, pos, this, true);
 		chargeItem();
 		dischargeItem();
+		if (energy.getAmount() > 0) {
+			ModCriteria.fireJournalMilestone(level, getOwner(), JournalMilestone.MV_STORAGE_CHARGED);
+		}
 		// A store keeps pushing every tick (a neighbour may appear with no wake event), so never sleeps.
 		return 0;
 	}

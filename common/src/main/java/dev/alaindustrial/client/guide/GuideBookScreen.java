@@ -20,6 +20,7 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Util;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The Guide Book reader (MOD-067, phase D). Full-screen, client-only {@link Screen}: a left column of
@@ -43,6 +44,7 @@ public final class GuideBookScreen extends Screen {
 	private static final String WIKI_BASE = "https://wiki.alaindustrial.org/";
 
 	private final Book book;
+	private final @Nullable Screen parent;
 	private int tab = 0;
 	private int entry = -1;       // -1 = entry-list mode
 	private int page = 0;         // reflowed screen-page index in entry mode
@@ -63,13 +65,19 @@ public final class GuideBookScreen extends Screen {
 	// The archive record the rows were laid out with (MOD-513); null = the pending mark was drawn.
 	private String recordShown;
 
-	public GuideBookScreen() {
+	/** Opens at one entry (MOD-1051), as {@link GuidePlace} finds it; closing goes back to {@code parent}. */
+	GuideBookScreen(String tabId, String entryId, @Nullable Screen parent) {
 		super(Component.translatable("item.alaindustrial.guide_book"));
 		this.book = GuideContent.load();
-		// Land straight on the Welcome page (the first tab is a single-entry intro) instead of a list.
-		if (!book.tabs.isEmpty() && book.tabs.get(0).entries.size() == 1) {
-			this.entry = 0;
-		}
+		this.parent = parent;
+		GuidePlace place = GuidePlace.of(book.tabs, tabId, entryId);
+		this.tab = place.tab();
+		this.entry = place.entry();
+	}
+
+	@Override
+	public void onClose() {
+		this.minecraft.gui.setScreen(parent);
 	}
 
 	/**
@@ -235,8 +243,7 @@ public final class GuideBookScreen extends Screen {
 
 	private void selectTab(int i) {
 		tab = i;
-		// A single-entry tab (the intro tabs) opens its one entry directly; multi-entry tabs show a list.
-		entry = book.tabs.get(i).entries.size() == 1 ? 0 : -1;
+		entry = GuidePlace.start(book.tabs, i).entry();
 		page = 0;
 		listOffset = 0;
 		tabColumn.followSelection();

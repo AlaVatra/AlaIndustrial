@@ -101,6 +101,8 @@ public final class ModKeyMappings {
 	 * Consume any pending press of either toggle key: flip that overlay, persist the choice, and say so
 	 * in the action bar (an overlay may be off-screen-empty when the matching gear isn't held/worn, so
 	 * without the message a press would look like it did nothing).
+	 *
+	 * <p>size-justified: a flat list, one short block per key; there is nothing to share between them.
 	 */
 	public static void handleInput() {
 		Player player = Minecraft.getInstance().player;
@@ -158,8 +160,9 @@ public final class ModKeyMappings {
 			// nothing — BlueprintHold polls the key itself, inside screens too
 		}
 		dev.alaindustrial.client.blueprint.BlueprintHold.tick();
-		// MOD-133: re-anchor the inventory profile button to leftPos/topPos (shifts when the recipe
-		// book opens without re-firing screen init). Both loaders drive handleInput() each client tick.
+		// Both loaders drive handleInput() each client tick, so the profile's other per-tick work rides on it: the
+		// inventory button's anchor (MOD-133) and the chapter toast (MOD-1053).
 		dev.alaindustrial.client.dashboard.InventoryProfileButton.tick();
+		dev.alaindustrial.client.journal.JournalToasts.tick();
 	}
 }

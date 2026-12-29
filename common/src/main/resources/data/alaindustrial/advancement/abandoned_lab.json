@@ -1,0 +1,69 @@
+{
+  "parent": "alaindustrial:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:chest"
+    },
+    "title": {
+      "translate": "advancements.alaindustrial.abandoned_lab.title"
+    },
+    "description": {
+      "translate": "advancements.alaindustrial.abandoned_lab.description"
+    }
+  },
+  "criteria": {
+    "archive": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "alaindustrial:chests/abandoned_lab/archive"
+      }
+    },
+    "collapse": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "alaindustrial:chests/abandoned_lab/collapse"
+      }
+    },
+    "common": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "alaindustrial:chests/abandoned_lab/common"
+      }
+    },
+    "flooded": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "alaindustrial:chests/abandoned_lab/flooded"
+      }
+    },
+    "hermit": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "alaindustrial:chests/abandoned_lab/hermit"
+      }
+    },
+    "reactor": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "alaindustrial:chests/abandoned_lab/reactor"
+      }
+    },
+    "workshop": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "alaindustrial:chests/abandoned_lab/workshop"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "archive",
+      "collapse",
+      "common",
+      "flooded",
+      "hermit",
+      "reactor",
+      "workshop"
+    ]
+  ]
+}

@@ -6386,6 +6386,18 @@
           ]
         },
         {
+          "id": "engineer_journal",
+          "title": "Dziennik inżyniera",
+          "icon": "minecraft:writable_book",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Dziennik inżyniera",
+              "text": "Karta Dziennik w Profilu prowadzi od pierwszego koła zębatego do MV. Punkty mówią, co zrobić i dlaczego. Każdy zamknięty rozdział oprócz pierwszego daje nagrodę."
+            }
+          ]
+        },
+        {
           "id": "industrial_light",
           "title": "Żarówka przemysłowa",
           "icon": "alaindustrial:industrial_light",

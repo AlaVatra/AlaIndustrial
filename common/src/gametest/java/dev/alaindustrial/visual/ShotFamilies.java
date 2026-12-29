@@ -212,6 +212,12 @@ public final class ShotFamilies {
                             + "cross and a wrapped hint each, clipped to the card; on «Buffer» the 27 slots; on "
                             + "«Materials» item icons with «have/need»; on «Journal» wrapped lines; all text inside "
                             + "the frame; the player's inventory below and no light line under the hotbar")},
+            new Object[] {"gui_journal_", new Family(ShotGroup.GUI, List.of("R-GUI-03", "R-GUI-17"),
+                    "Engineer's Journal (MOD-1050, MOD-1053): chapters on the left with their own count and never a "
+                            + "percentage of the whole, closed ones ticked, the next one a dark silhouette, the rest "
+                            + "???; on the right the trail with larger copper milestones, done items green with a "
+                            + "tick, the chosen one framed; the card has at most three lines per text; the profile "
+                            + "tab ends with one Next line; no text leaves its frame or is cut")},
             new Object[] {"gui_skill_tree_", new Family(ShotGroup.GUI, List.of("R-GUI-03"),
                     "Skill wheel (MOD-483): the four branch captions stay pinned in their corners with "
                             + "their icons, no label crosses a node or the profile column, the board is "

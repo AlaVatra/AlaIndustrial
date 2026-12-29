@@ -132,6 +132,16 @@ public final class ShotRecorder {
      *               frame's family
      */
     public static Path capture(String name, ShotGroup group, String menuId, List<String> rules, String checks) {
+        return capture(name, group, menuId, rules, checks, false);
+    }
+
+    /** {@link #capture(String)} for a frame of a toast: whatever toasts are up stay in it. */
+    public static Path captureWithToasts(String name) {
+        return capture(name, null, null, List.of(), "", true);
+    }
+
+    private static Path capture(String name, ShotGroup group, String menuId, List<String> rules, String checks,
+            boolean keepToasts) {
         if (context == null) {
             throw new IllegalStateException("ShotRecorder.begin(context) was never called — the run would "
                     + "produce screenshots with no manifest behind them");
@@ -148,7 +158,9 @@ public final class ShotRecorder {
         String effectiveChecks = checks == null || checks.isBlank() ? family.checks() : checks;
 
         VisualWorld.awaitNoOverlay(context, name);
-        context.runOnClient(mc -> mc.gui.toastManager().clear());
+        if (!keepToasts) {
+            context.runOnClient(mc -> mc.gui.toastManager().clear());
+        }
         context.waitTicks(1);
         Path path = context.takeScreenshot(name);
 

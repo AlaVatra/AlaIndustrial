@@ -1,0 +1,27 @@
+{
+  "parent": "alaindustrial:machine_casing",
+  "display": {
+    "icon": {
+      "id": "alaindustrial:wrench"
+    },
+    "title": {
+      "translate": "advancements.alaindustrial.wrench_work.title"
+    },
+    "description": {
+      "translate": "advancements.alaindustrial.wrench_work.description"
+    }
+  },
+  "criteria": {
+    "wrench_work": {
+      "trigger": "alaindustrial:journal_milestone",
+      "conditions": {
+        "milestone": "wrench_work"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wrench_work"
+    ]
+  ]
+}

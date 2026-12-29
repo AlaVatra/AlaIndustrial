@@ -2,6 +2,7 @@ package dev.alaindustrial.client;
 
 import dev.alaindustrial.client.guide.ArchiveRecordClient;
 import dev.alaindustrial.client.hud.TeleportFadeHud;
+import dev.alaindustrial.client.journal.JournalToasts;
 import dev.alaindustrial.client.render.HallSchematicOverlay;
 import dev.alaindustrial.client.render.HousePlacementPreview;
 import dev.alaindustrial.client.render.NetworkOverlayRenderer;
@@ -34,5 +35,6 @@ public final class ClientDisconnectReset {
 		HallSchematicOverlay.clear(); // MOD-857, round 2
 		HousePlacementPreview.clear(); // MOD-877
 		ObstructionHighlight.clear(); // MOD-890
+		JournalToasts.reset(); // MOD-1053
 	}
 }

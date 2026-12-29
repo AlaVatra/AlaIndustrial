@@ -3,6 +3,9 @@ package dev.alaindustrial.registry;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import dev.alaindustrial.attachment.PlayerAttachmentAccessor;
+import dev.alaindustrial.journal.JournalClientCache;
+import dev.alaindustrial.journal.JournalProgress;
+import dev.alaindustrial.journal.JournalStore;
 import dev.alaindustrial.skill.PlayerSkills;
 import dev.alaindustrial.skill.SkillClientCache;
 import dev.alaindustrial.skill.SkillStore;
@@ -97,6 +100,15 @@ public final class ModPlayerAttachments {
 			"player_skills", PlayerSkills.EMPTY, PlayerSkills.CODEC, PlayerSkills.MAP_CODEC,
 			PlayerSkills.STREAM_CODEC, true, true, SkillStore::bind, SkillClientCache::bind);
 
+	/**
+	 * MOD-1049: the Engineer's Journal, closed items and chapters. It must survive death: a closed chapter is also the
+	 * record that its reward was paid.
+	 */
+	public static final PlayerAttachmentDef<JournalProgress> PLAYER_JOURNAL = new PlayerAttachmentDef<>(
+			"player_journal", JournalProgress.EMPTY, JournalProgress.CODEC, JournalProgress.MAP_CODEC,
+			JournalProgress.STREAM_CODEC, true, true, JournalStore::bind, JournalClientCache::bind);
+
 	/** Every player attachment, in registration order. */
-	public static final List<PlayerAttachmentDef<?>> PLAYER_ATTACHMENTS = List.of(PLAYER_STATS, PLAYER_SKILLS);
+	public static final List<PlayerAttachmentDef<?>> PLAYER_ATTACHMENTS =
+			List.of(PLAYER_STATS, PLAYER_SKILLS, PLAYER_JOURNAL);
 }

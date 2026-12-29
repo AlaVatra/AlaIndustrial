@@ -6386,6 +6386,18 @@
           ]
         },
         {
+          "id": "engineer_journal",
+          "title": "Nhật ký kỹ sư",
+          "icon": "minecraft:writable_book",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Nhật ký kỹ sư",
+              "text": "Thẻ Nhật ký trong Hồ sơ đưa bạn từ bánh răng đầu tiên đến MV. Mỗi mục cho biết phải làm gì và vì sao. Mỗi chương đã đóng, trừ chương đầu, đều có phần thưởng."
+            }
+          ]
+        },
+        {
           "id": "industrial_light",
           "title": "Đèn Công Nghiệp",
           "icon": "alaindustrial:industrial_light",

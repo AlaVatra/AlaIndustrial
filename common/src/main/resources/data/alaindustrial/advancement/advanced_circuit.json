@@ -1,0 +1,32 @@
+{
+  "parent": "alaindustrial:rubber_production",
+  "display": {
+    "icon": {
+      "id": "alaindustrial:advanced_circuit"
+    },
+    "title": {
+      "translate": "advancements.alaindustrial.advanced_circuit.title"
+    },
+    "description": {
+      "translate": "advancements.alaindustrial.advanced_circuit.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "advanced_circuit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "alaindustrial:advanced_circuit"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "advanced_circuit"
+    ]
+  ]
+}
