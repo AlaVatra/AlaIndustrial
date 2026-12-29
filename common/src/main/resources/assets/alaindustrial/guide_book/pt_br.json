@@ -6386,6 +6386,18 @@
           ]
         },
         {
+          "id": "engineer_journal",
+          "title": "Diário do engenheiro",
+          "icon": "minecraft:writable_book",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Diário do engenheiro",
+              "text": "A aba Diário do Perfil leva você da primeira engrenagem até o MV. Os itens dizem o que fazer e por quê. Cada capítulo encerrado, menos o primeiro, dá uma recompensa."
+            }
+          ]
+        },
+        {
           "id": "industrial_light",
           "title": "Lâmpada Industrial",
           "icon": "alaindustrial:industrial_light",

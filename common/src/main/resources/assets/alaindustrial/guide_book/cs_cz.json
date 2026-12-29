@@ -6386,6 +6386,18 @@
           ]
         },
         {
+          "id": "engineer_journal",
+          "title": "Deník inženýra",
+          "icon": "minecraft:writable_book",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Deník inženýra",
+              "text": "Karta Deník v Profilu tě provede od prvního ozubeného kola k MV. Body říkají, co udělat a proč. Každá uzavřená kapitola kromě první dává odměnu."
+            }
+          ]
+        },
+        {
           "id": "industrial_light",
           "title": "Průmyslová žárovka",
           "icon": "alaindustrial:industrial_light",

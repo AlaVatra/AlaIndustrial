@@ -7,7 +7,6 @@ import dev.alaindustrial.skill.SkillBranch;
 import dev.alaindustrial.skill.SkillBuild;
 import dev.alaindustrial.skill.SkillClientCache;
 import dev.alaindustrial.skill.SkillEffects;
-import dev.alaindustrial.skill.SkillPoints;
 import dev.alaindustrial.skill.SkillSlot;
 import dev.alaindustrial.stats.LevelMath;
 import dev.alaindustrial.stats.PlayerModStats;
@@ -177,7 +176,7 @@ public final class SkillTreeScreen extends Screen {
 		super.extractBackground(g, mouseX, mouseY, partialTick);
 		SkillBuild build = SkillClientCache.current();
 		PlayerModStats stats = PlayerStatsClientCache.current();
-		int points = SkillPoints.forLevel(MasteryReadout.level(stats.euUsefulConsumedTotal(),
+		int points = MasteryReadout.fragments(MasteryReadout.level(stats.euUsefulConsumedTotal(),
 				stats.euProducedTotal(), stats.highestLevelReached()));
 
 		SkillTexture.nineSlice(g, SkillTexture.PANEL_U, 0, SkillTexture.PIECE,
@@ -553,7 +552,7 @@ public final class SkillTreeScreen extends Screen {
 	private void buy(SkillWheelLayout.Placed node) {
 		SkillBuild build = SkillClientCache.current();
 		PlayerModStats stats = PlayerStatsClientCache.current();
-		int points = SkillPoints.forLevel(MasteryReadout.level(stats.euUsefulConsumedTotal(),
+		int points = MasteryReadout.fragments(MasteryReadout.level(stats.euUsefulConsumedTotal(),
 				stats.euProducedTotal(), stats.highestLevelReached()));
 		if (!build.canBuy(node.branch(), node.slot(), points)) {
 			// A refused click used to be silent, which reads as a broken screen rather than a refusal.

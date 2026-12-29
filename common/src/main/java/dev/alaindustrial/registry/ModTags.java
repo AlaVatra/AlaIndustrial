@@ -279,6 +279,14 @@ public final class ModTags {
 
 		public static final TagKey<Item> FIBER = key("fiber");
 
+		/** Every raw metal of the pack ({@code c:raw_materials}): what counts as ore for the journal (MOD-1048). */
+		public static final TagKey<Item> C_RAW_MATERIALS =
+				TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "raw_materials"));
+
+		/** Every ore block item of the pack ({@code c:ores}). */
+		public static final TagKey<Item> C_ORES =
+				TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "ores"));
+
 		/**
 		 * The conventional umbrella ingot tag ({@code c:ingots}), aggregating every metal ingot in the
 		 * pack — ours and other mods'.
@@ -286,7 +294,8 @@ public final class ModTags {
 		 * <p>Used by the Alloy Smelter's menu (MOD-064) as the <i>client-side</i> approximation of "this
 		 * could be an alloy component". The authoritative rule needs the recipe manager and therefore the
 		 * server; without something for the client to predict with, every drag into an input slot would
-		 * flicker. Deliberately not used server-side, where the real recipe check runs.
+		 * flicker. No recipe is ever chosen by it: on the server it only tells the journal that an alloy came out as an
+		 * ingot (MOD-1048).
 		 */
 		public static final TagKey<Item> C_INGOTS =
 				TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "ingots"));

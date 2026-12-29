@@ -1,0 +1,31 @@
+{
+  "parent": "alaindustrial:root",
+  "display": {
+    "icon": {
+      "id": "alaindustrial:wooden_gear"
+    },
+    "title": {
+      "translate": "advancements.alaindustrial.wooden_gear.title"
+    },
+    "description": {
+      "translate": "advancements.alaindustrial.wooden_gear.description"
+    }
+  },
+  "criteria": {
+    "wooden_gear": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "alaindustrial:wooden_gear"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wooden_gear"
+    ]
+  ]
+}

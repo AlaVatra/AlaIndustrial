@@ -1,5 +1,6 @@
 package dev.alaindustrial.gametest;
 
+import dev.alaindustrial.client.playtest.PlayTestScript;
 import dev.alaindustrial.compat.L3Chunks;
 import dev.alaindustrial.gametest.visual.ShotRecorder;
 import dev.alaindustrial.gametest.visual.VisualWorld;
@@ -88,8 +89,8 @@ public class GuiClientGameTest implements FabricClientGameTest {
 
     @Override
     public void runTest(ClientGameTestContext context) {
-        if (PlayerViewStands.ONLY) {
-            return; // -Pplayerviewonly: ScreensClientGameTest shoots those frames alone
+        if (PlayerViewStands.ONLY || PlayTestScript.requested()) {
+            return; // -Pplayerviewonly: ScreensClientGameTest shoots those frames alone; -Pplaytest likewise
         }
         // MOD-362 — consistent world settings: the same seed and generator on every machine, so a frame
         // can eventually be compared against something other than itself.
@@ -112,6 +113,11 @@ public class GuiClientGameTest implements FabricClientGameTest {
             }
             if (System.getProperty("alaindustrial.quarryguionly") != null) {
                 QuarryControllerGuiStand.shootStates(context);
+                ShotRecorder.finish();
+                return;
+            }
+            if (System.getProperty("alaindustrial.journalonly") != null) {
+                JournalGuiStand.shoot(context, singleplayer);
                 ShotRecorder.finish();
                 return;
             }
@@ -164,6 +170,9 @@ public class GuiClientGameTest implements FabricClientGameTest {
 
             // ── MOD-483: the skill wheel. Not a menu, so ScreensClientGameTest never sees it ──
             SkillTreeGuiStand.shootSkillTree(context);
+
+            // ── MOD-1050, MOD-1053: the profile's journal tab, its line, its toast and its switch ──
+            JournalGuiStand.shoot(context, singleplayer);
 
             // ── MOD-854: the shift worker's card, three tabs and two dead records. Not a menu either ──
             ShiftWorkerCardGuiStand.shootCards(context);

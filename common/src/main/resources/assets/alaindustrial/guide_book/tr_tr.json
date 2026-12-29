@@ -6386,6 +6386,18 @@
           ]
         },
         {
+          "id": "engineer_journal",
+          "title": "Mühendisin Günlüğü",
+          "icon": "minecraft:writable_book",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Mühendisin Günlüğü",
+              "text": "Profildeki Günlük sekmesi seni ilk dişliden MV'ye götürür. Maddeler ne yapılacağını ve nedenini söyler. İlki dışında kapanan her bölüm ödül verir."
+            }
+          ]
+        },
+        {
           "id": "industrial_light",
           "title": "Endüstriyel Lamba",
           "icon": "alaindustrial:industrial_light",

@@ -15,6 +15,7 @@
     "TrapDoorBlockAccessor",
     "FenceGateBlockAccessor",
     "ServerPlayerDataCarryOverMixin",
+    "PlayerAdvancementsJournalMixin",
     "BlockStateBlockEntityByStateMixin"
   ],
   "client": [

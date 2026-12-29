@@ -39,5 +39,6 @@ public final class NeoForgeGameTestBootstrap {
 		modBus.addListener((RegisterCapabilitiesEvent event) -> ForeignWaterItemStandIn.register(event));
 		ForeignMaterialStandIn.register(modBus);
 		ScenarioRosterNeoForge.init(modBus); // MOD-717: roster bodies into TEST_FUNCTION
+		PlayTestNeoForge.init(); // MOD-1059: the unattended player, only with -Pplaytest
 	}
 }

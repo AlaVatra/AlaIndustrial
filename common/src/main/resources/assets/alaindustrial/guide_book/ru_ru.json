@@ -6386,6 +6386,18 @@
           ]
         },
         {
+          "id": "engineer_journal",
+          "title": "Журнал инженера",
+          "icon": "minecraft:writable_book",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Журнал инженера",
+              "text": "Вкладка «Журнал» в профиле ведёт от первой шестерни до MV. Пункты говорят, что сделать и зачем. За каждую закрытую главу, кроме первой, дают награду."
+            }
+          ]
+        },
+        {
           "id": "industrial_light",
           "title": "Индустриальная лампочка",
           "icon": "alaindustrial:industrial_light",

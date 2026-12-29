@@ -1,0 +1,27 @@
+{
+  "parent": "alaindustrial:advanced_casing",
+  "display": {
+    "icon": {
+      "id": "alaindustrial:assembler"
+    },
+    "title": {
+      "translate": "advancements.alaindustrial.assembler_work.title"
+    },
+    "description": {
+      "translate": "advancements.alaindustrial.assembler_work.description"
+    }
+  },
+  "criteria": {
+    "assembler_worked": {
+      "trigger": "alaindustrial:journal_milestone",
+      "conditions": {
+        "milestone": "assembler_worked"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "assembler_worked"
+    ]
+  ]
+}

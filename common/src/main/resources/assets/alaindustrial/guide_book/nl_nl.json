@@ -6386,6 +6386,18 @@
           ]
         },
         {
+          "id": "engineer_journal",
+          "title": "Logboek van de ingenieur",
+          "icon": "minecraft:writable_book",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Logboek van de ingenieur",
+              "text": "Het tabblad Logboek in het Profiel brengt je van je eerste tandwiel naar MV. De punten zeggen wat je moet doen en waarom. Elk gesloten hoofdstuk behalve het eerste geeft een beloning."
+            }
+          ]
+        },
+        {
           "id": "industrial_light",
           "title": "Industrieel lampje",
           "icon": "alaindustrial:industrial_light",

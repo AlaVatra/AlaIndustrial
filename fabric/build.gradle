@@ -162,8 +162,14 @@ loom {
             if (project.findProperty("overlayonly") != null) vmArg("-Dalaindustrial.overlayonly=1")
             if (project.findProperty("quarryonly") != null) vmArg("-Dalaindustrial.quarryonly=1")
             if (project.findProperty("quarryguionly") != null) vmArg("-Dalaindustrial.quarryguionly=1")
+            if (project.findProperty("journalonly") != null) vmArg("-Dalaindustrial.journalonly=1")
             if (project.findProperty("rootprobe") != null) vmArg("-Dalaindustrial.rootprobe=1")
             if (project.findProperty("playerviewonly") != null) vmArg("-Dalaindustrial.playerviewonly=1")
+            // MOD-1059 — an unattended player instead of the frame catalogue; parts are named in PlayTestScript.
+            if (project.findProperty("playtest") != null) {
+                vmArg("-Dalaindustrial.playtest=${project.findProperty("playtest")}")
+                vmArg("-Dalaindustrial.playtest.server=${project.findProperty("playtestServer") ?: "127.0.0.1:25565"}")
+            }
             if (project.findProperty("guionly") != null) {
                 vmArg("-Dalaindustrial.guionly=1")
             }

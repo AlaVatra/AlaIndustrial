@@ -1,0 +1,31 @@
+{
+  "parent": "alaindustrial:ore_hunter",
+  "display": {
+    "icon": {
+      "id": "alaindustrial:sulfur_dust"
+    },
+    "title": {
+      "translate": "advancements.alaindustrial.sulfur.title"
+    },
+    "description": {
+      "translate": "advancements.alaindustrial.sulfur.description"
+    }
+  },
+  "criteria": {
+    "sulfur_dust": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "alaindustrial:sulfur_dust"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sulfur_dust"
+    ]
+  ]
+}

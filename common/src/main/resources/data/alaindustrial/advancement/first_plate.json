@@ -1,0 +1,31 @@
+{
+  "parent": "alaindustrial:root",
+  "display": {
+    "icon": {
+      "id": "alaindustrial:iron_plate"
+    },
+    "title": {
+      "translate": "advancements.alaindustrial.first_plate.title"
+    },
+    "description": {
+      "translate": "advancements.alaindustrial.first_plate.description"
+    }
+  },
+  "criteria": {
+    "plate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:plates"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "plate"
+    ]
+  ]
+}

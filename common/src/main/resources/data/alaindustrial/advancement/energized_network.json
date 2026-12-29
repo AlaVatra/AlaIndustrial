@@ -1,5 +1,5 @@
 {
-  "parent": "alaindustrial:first_generator",
+  "parent": "alaindustrial:first_wire",
   "display": {
     "icon": { "id": "alaindustrial:copper_cable" },
     "title": { "translate": "advancements.alaindustrial.energized_network.title" },

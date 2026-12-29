@@ -108,7 +108,8 @@ dependencies {
     // linking Config on the L1 test classpath needs Gson at runtime even though the balance tests
     // only read static fields. Gson is a transitive of Minecraft (MC 26.2 bundles 2.14.0); the L1
     // suite runs without the Minecraft jar, so pin it explicitly here (MOD-022 Phase 1).
-    testRuntimeOnly(libs.gson)
+    // On the compile classpath too since MOD-1049: JournalWorld reads the shipped recipes and advancements.
+    testImplementation(libs.gson)
     // Config.loadFrom logs via Industrialization.LOGGER (SLF4J). Exercising loadFrom in the L1 suite
     // (MOD-100 config file tests) loads Industrialization, so SLF4J must be on the test classpath; like
     // Gson it is a Minecraft transitive absent from the MC-free L1 run, so pin it explicitly.
@@ -381,6 +382,8 @@ pitest {
                      'dev.alaindustrial.advancement.GeothermalStation',
                      // MOD-261: the diesel chain's step names and its million (DieselMilestoneTest).
                      'dev.alaindustrial.advancement.DieselMilestone',
+                     // MOD-1048: the Engineer's Journal's deed names (JournalMilestoneTest).
+                     'dev.alaindustrial.advancement.JournalMilestone',
                      // MOD-638: the soot roll of a burnt-out oil fire — one comparison, Minecraft-free so
                      // SootDepositTest can pin both ends of the chance and the exclusive boundary.
                      'dev.alaindustrial.block.SootDeposit',
@@ -472,6 +475,8 @@ pitest {
                      'dev.alaindustrial.block.entity.BatteryFed',
                      // MOD-712: the no-upgrade-panel marker, members-less like BatteryFed.
                      'dev.alaindustrial.block.entity.NoUpgradePanel',
+                     // MOD-1048: the "burns nothing" generator marker, members-less like NoUpgradePanel.
+                     'dev.alaindustrial.block.entity.FreePowerSource',
                      // MOD-712 (BE-7): the base GUI channel names, a constants-only enum (NO_MUTABLE_BYTECODE).
                      'dev.alaindustrial.block.entity.machine.MachineChannels',
                      // MOD-712 (BE-7): the channel builder, Minecraft-free on purpose; SyncChannelsTest.
@@ -698,7 +703,14 @@ pitest {
                      'dev.alaindustrial.settlement.shift.Profession',
                      // MOD-938: the floor that keeps WTHIT's fluid bar off an empty scissor, Minecraft- and
                      // WTHIT-free on purpose; L1 suite TankBarRatioTest.
-                     'dev.alaindustrial.compat.wthit.TankBarRatio'
+                     'dev.alaindustrial.compat.wthit.TankBarRatio',
+                     // MOD-1049: the Engineer's Journal, its content, state and rules; L1 suites JournalRulesTest and
+                     // JournalManifestTest. The attachment form, the stores and the service are excluded below.
+                     'dev.alaindustrial.journal.*',
+                     // MOD-1053: when a closed chapter is news to the player (JournalChapterWatchTest).
+                     'dev.alaindustrial.client.journal.JournalChapterWatch',
+                     // MOD-1051: where a link into the guide book lands; L1 suite GuidePlaceTest.
+                     'dev.alaindustrial.client.guide.GuidePlace'
             ]
     // The MC-coupled classes are excluded from MUTATION (the bytecode PIT rewrites). But PIT's
     // JUnit discovery also walks every class under `targetTests` via reflection to find @Test
@@ -712,6 +724,11 @@ pitest {
     // (HudSmootherTest, LevelMathTest, GuidePaginatorTest, TemperedGearRollTest) invisible to PIT.
     targetTests = ['dev.alaindustrial.*Test']
     excludedClasses = [
+            // MOD-1049: the journal's Minecraft side. Progress is codecs, the store is a seam over the
+            // attachment, and the service takes a ServerPlayer; the L2 suite JournalProgressScenarios runs them.
+            'dev.alaindustrial.journal.JournalProgress',
+            'dev.alaindustrial.journal.JournalStore',
+            'dev.alaindustrial.journal.JournalService',
             // MOD-962: the two setup lists are method references into Minecraft-coupled classes (dispenser
             // behaviours, fog, item models); each loader replays them, loader_parity_check holds the parity,
             // and L1 cannot invoke a single entry without the Minecraft jar.

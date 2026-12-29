@@ -6386,6 +6386,18 @@
           ]
         },
         {
+          "id": "engineer_journal",
+          "title": "Jurnal Insinyur",
+          "icon": "minecraft:writable_book",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Jurnal Insinyur",
+              "text": "Tab Jurnal di Profil menuntunmu dari roda gigi pertama sampai MV. Setiap butir menyebut apa yang harus dilakukan dan alasannya. Setiap bab yang ditutup memberi hadiah, kecuali yang pertama."
+            }
+          ]
+        },
+        {
           "id": "industrial_light",
           "title": "Lampu Industri",
           "icon": "alaindustrial:industrial_light",

@@ -1,6 +1,9 @@
 package dev.alaindustrial.gametest;
 
 import dev.alaindustrial.attachment.PlayerDataCarryOver;
+import dev.alaindustrial.journal.JournalProgress;
+import dev.alaindustrial.journal.JournalState;
+import dev.alaindustrial.journal.JournalStore;
 import dev.alaindustrial.registry.ModPlayerAttachments;
 import dev.alaindustrial.registry.ModPlayerAttachments.PlayerAttachmentDef;
 import dev.alaindustrial.skill.PlayerSkills;
@@ -15,6 +18,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -165,20 +169,25 @@ public final class PlayerDataCarryOverScenarios {
 		byGenerator.put(Identifier.parse("alaindustrial:solar_panel"), 250L);
 		return all(new PlayerModStats(1_000L, 700L, 5, byGenerator, 360L, 55L),
 				new PlayerSkills(SkillBuild.EMPTY.with(SkillBranch.ENERGY, SkillSlot.IN)
-						.with(SkillBranch.ENERGY, SkillSlot.A1).with(SkillBranch.MECH, SkillSlot.IN)));
+						.with(SkillBranch.ENERGY, SkillSlot.A1).with(SkillBranch.MECH, SkillSlot.IN)),
+				// One id of each kind is a newer build's: a loader switch must not lose what it cannot read.
+				new JournalState(Set.of("wooden_gear", "from_a_newer_build"), Set.of("record", "newer_chapter")));
 	}
 
 	/** Other non-default values: what the player had earlier. */
 	private static Map<PlayerAttachmentDef<?>, Object> earlyProgress() {
 		return all(new PlayerModStats(10L, 7L, 1, Map.of(Identifier.parse("alaindustrial:generator"), 10L), 3L, 0L),
-				new PlayerSkills(SkillBuild.EMPTY.with(SkillBranch.AGRO, SkillSlot.IN)));
+				new PlayerSkills(SkillBuild.EMPTY.with(SkillBranch.AGRO, SkillSlot.IN)),
+				new JournalState(Set.of("wooden_gear"), Set.of()));
 	}
 
 	/** One value per entry; fails loudly when an entry is added without a value here. */
-	private static Map<PlayerAttachmentDef<?>, Object> all(PlayerModStats stats, PlayerSkills skills) {
+	private static Map<PlayerAttachmentDef<?>, Object> all(PlayerModStats stats, PlayerSkills skills,
+			JournalState journal) {
 		Map<PlayerAttachmentDef<?>, Object> values = new LinkedHashMap<>();
 		values.put(ModPlayerAttachments.PLAYER_STATS, stats);
 		values.put(ModPlayerAttachments.PLAYER_SKILLS, skills);
+		values.put(ModPlayerAttachments.PLAYER_JOURNAL, new JournalProgress(journal));
 		if (!values.keySet().equals(new HashSet<>(ModPlayerAttachments.PLAYER_ATTACHMENTS))) {
 			throw new IllegalStateException("PLAYER_ATTACHMENTS has an entry this test gives no value");
 		}
@@ -188,6 +197,7 @@ public final class PlayerDataCarryOverScenarios {
 	private static void setAll(ServerPlayer player, Map<PlayerAttachmentDef<?>, Object> values) {
 		PlayerStatsStore.set(player, (PlayerModStats) values.get(ModPlayerAttachments.PLAYER_STATS));
 		SkillStore.set(player, (PlayerSkills) values.get(ModPlayerAttachments.PLAYER_SKILLS));
+		JournalStore.set(player, ((JournalProgress) values.get(ModPlayerAttachments.PLAYER_JOURNAL)).state());
 	}
 
 	/** The first store that does not hold its expected value, or null. */
@@ -200,17 +210,21 @@ public final class PlayerDataCarryOverScenarios {
 		if (!skills.equals(values.get(ModPlayerAttachments.PLAYER_SKILLS))) {
 			return "player_skills is " + skills + ", expected " + values.get(ModPlayerAttachments.PLAYER_SKILLS);
 		}
+		Object journal = new JournalProgress(JournalStore.get(player));
+		if (!journal.equals(values.get(ModPlayerAttachments.PLAYER_JOURNAL))) {
+			return "player_journal is " + journal + ", expected " + values.get(ModPlayerAttachments.PLAYER_JOURNAL);
+		}
 		return null;
 	}
 
-	private static CompoundTag save(ServerPlayer player) {
+	static CompoundTag save(ServerPlayer player) {
 		TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING,
 				player.level().registryAccess());
 		player.saveWithoutId(output);
 		return output.buildResult();
 	}
 
-	private static void load(ServerPlayer player, CompoundTag tag) {
+	static void load(ServerPlayer player, CompoundTag tag) {
 		player.load(TagValueInput.create(ProblemReporter.DISCARDING, player.level().registryAccess(), tag));
 	}
 

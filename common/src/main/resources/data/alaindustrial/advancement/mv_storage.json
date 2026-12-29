@@ -1,0 +1,28 @@
+{
+  "parent": "alaindustrial:advanced_casing",
+  "display": {
+    "icon": {
+      "id": "alaindustrial:cesu"
+    },
+    "title": {
+      "translate": "advancements.alaindustrial.mv_storage.title"
+    },
+    "description": {
+      "translate": "advancements.alaindustrial.mv_storage.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "mv_storage_charged": {
+      "trigger": "alaindustrial:journal_milestone",
+      "conditions": {
+        "milestone": "mv_storage_charged"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mv_storage_charged"
+    ]
+  ]
+}

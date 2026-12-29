@@ -129,6 +129,21 @@ public final class EnergyNetworkDiagnostics {
 		return out;
 	}
 
+	/** Did a tick committed at or after {@code since} hand EU out of {@code cable} into the block at {@code host}? */
+	public boolean gaveTo(BlockPos cable, BlockPos host, long since) {
+		return network.handedSince(cable, host, since);
+	}
+
+	/** Did a tick committed at or after {@code since} draw EU out of any energy store of this network? */
+	public boolean storeGave(long since) {
+		for (EnergyTopologyCache.Endpoint ep : network.producerEndpoints()) {
+			if (network.handedSince(ep.pos(), ep.pos().relative(ep.side()), since) && network.isStorageSink(ep.pos())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	/**
 	 * Producers — generators and stores alike — that put EU into a cable on the network's last tick
 	 * (MOD-665). Empty when that tick is also when the network last ran; callers check freshness.

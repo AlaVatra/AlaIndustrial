@@ -1,6 +1,8 @@
 package dev.alaindustrial.client.guide;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Client-only entry point for opening the Guide Book screen, called from
@@ -19,6 +21,14 @@ public final class GuideBookClientAccess {
 	}
 
 	public static void open() {
-		Minecraft.getInstance().setScreenAndShow(new GuideBookScreen());
+		Minecraft.getInstance().setScreenAndShow(new GuideBookScreen("", "", null));
+	}
+
+	/**
+	 * Opens the book at one entry; closing it returns to {@code parent} (MOD-1051). The ids are those of the generated
+	 * book: {@code ("energy", "water_mill")}. An unknown entry opens its tab's list, an unknown tab the first page.
+	 */
+	public static void openAt(String tabId, String entryId, @Nullable Screen parent) {
+		Minecraft.getInstance().gui.setScreen(new GuideBookScreen(tabId, entryId, parent));
 	}
 }

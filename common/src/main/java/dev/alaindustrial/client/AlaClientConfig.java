@@ -45,6 +45,8 @@ public final class AlaClientConfig {
 	/** Held-drill charge readout (MOD-079). On by default; toggled in-game with its own key (default J),
 	 * independent of the pack readout so each can be bound and shown separately. */
 	public static boolean drillHudEnabled = true;
+	/** The Engineer's Journal: its tab in the profile, the "Next" line and the chapter toast (MOD-1053). */
+	public static boolean showJournal = true;
 	/**
 	 * How far the world is dimmed behind a root inspection, in percent (MOD-584). The wash is what
 	 * makes the underground shape readable against a lit surface, so it cannot be 0: a fully
@@ -75,7 +77,7 @@ public final class AlaClientConfig {
 	public static Snapshot snapshot() {
 		return new Snapshot(networkOverlayEnabled, networkOverlayFlowDots,
 				networkOverlayColor, networkOverlayAlpha, alwaysDetailedTooltips, showEuNumbers, energyHudEnabled,
-				drillHudEnabled);
+				drillHudEnabled, showJournal);
 	}
 
 	public static void apply(Snapshot snapshot) {
@@ -87,6 +89,7 @@ public final class AlaClientConfig {
 		showEuNumbers = snapshot.showEuNumbers();
 		energyHudEnabled = snapshot.energyHudEnabled();
 		drillHudEnabled = snapshot.drillHudEnabled();
+		showJournal = snapshot.showJournal();
 		save();
 	}
 
@@ -120,6 +123,7 @@ public final class AlaClientConfig {
 					showEuNumbers = GsonHelper.getAsBoolean(o, "showEuNumbers", showEuNumbers);
 					energyHudEnabled = GsonHelper.getAsBoolean(o, "energyHudEnabled", energyHudEnabled);
 					drillHudEnabled = GsonHelper.getAsBoolean(o, "drillHudEnabled", drillHudEnabled);
+					showJournal = GsonHelper.getAsBoolean(o, "showJournal", showJournal);
 					rootInspectionDim = clamp(GsonHelper.getAsInt(o, "rootInspectionDim", rootInspectionDim), 10, 95);
 					upgradePanelDX = GsonHelper.getAsInt(o, "upgradePanelDX", upgradePanelDX);
 					upgradePanelDY = GsonHelper.getAsInt(o, "upgradePanelDY", upgradePanelDY);
@@ -158,6 +162,7 @@ public final class AlaClientConfig {
 		o.addProperty("showEuNumbers", snapshot.showEuNumbers());
 		o.addProperty("energyHudEnabled", snapshot.energyHudEnabled());
 		o.addProperty("drillHudEnabled", snapshot.drillHudEnabled());
+		o.addProperty("showJournal", snapshot.showJournal());
 		o.addProperty("rootInspectionDim", rootInspectionDim);
 		o.addProperty("upgradePanelDX", upgradePanelDX);
 		o.addProperty("upgradePanelDY", upgradePanelDY);
@@ -229,54 +234,66 @@ public final class AlaClientConfig {
 			boolean alwaysDetailedTooltips,
 			boolean showEuNumbers,
 			boolean energyHudEnabled,
-			boolean drillHudEnabled) {
+			boolean drillHudEnabled,
+			boolean showJournal) {
 		public static Snapshot defaults() {
-			return new Snapshot(true, true, DEFAULT_NETWORK_COLOR, DEFAULT_NETWORK_ALPHA, false, true, true, true);
+			return new Snapshot(true, true, DEFAULT_NETWORK_COLOR, DEFAULT_NETWORK_ALPHA, false, true, true, true,
+					true);
 		}
 
 		public Snapshot withNetworkOverlayEnabled(boolean value) {
 			return new Snapshot(value, networkOverlayFlowDots, networkOverlayColor,
-					networkOverlayAlpha, alwaysDetailedTooltips, showEuNumbers, energyHudEnabled, drillHudEnabled);
+					networkOverlayAlpha, alwaysDetailedTooltips, showEuNumbers, energyHudEnabled, drillHudEnabled,
+					showJournal);
 		}
 
 
 		public Snapshot withNetworkOverlayFlowDots(boolean value) {
 			return new Snapshot(networkOverlayEnabled, value, networkOverlayColor,
-					networkOverlayAlpha, alwaysDetailedTooltips, showEuNumbers, energyHudEnabled, drillHudEnabled);
+					networkOverlayAlpha, alwaysDetailedTooltips, showEuNumbers, energyHudEnabled, drillHudEnabled,
+					showJournal);
 		}
 
 		public Snapshot withNetworkOverlayColor(int value) {
 			return new Snapshot(networkOverlayEnabled, networkOverlayFlowDots, value,
-					networkOverlayAlpha, alwaysDetailedTooltips, showEuNumbers, energyHudEnabled, drillHudEnabled);
+					networkOverlayAlpha, alwaysDetailedTooltips, showEuNumbers, energyHudEnabled, drillHudEnabled,
+					showJournal);
 		}
 
 		public Snapshot withNetworkOverlayAlpha(int value) {
 			return new Snapshot(networkOverlayEnabled, networkOverlayFlowDots,
 					networkOverlayColor, clamp(value, 0, 255), alwaysDetailedTooltips, showEuNumbers, energyHudEnabled,
-					drillHudEnabled);
+					drillHudEnabled, showJournal);
 		}
 
 		public Snapshot withAlwaysDetailedTooltips(boolean value) {
 			return new Snapshot(networkOverlayEnabled, networkOverlayFlowDots,
-					networkOverlayColor, networkOverlayAlpha, value, showEuNumbers, energyHudEnabled, drillHudEnabled);
+					networkOverlayColor, networkOverlayAlpha, value, showEuNumbers, energyHudEnabled, drillHudEnabled,
+					showJournal);
 		}
 
 		public Snapshot withShowEuNumbers(boolean value) {
 			return new Snapshot(networkOverlayEnabled, networkOverlayFlowDots,
 					networkOverlayColor, networkOverlayAlpha, alwaysDetailedTooltips, value, energyHudEnabled,
-					drillHudEnabled);
+					drillHudEnabled, showJournal);
 		}
 
 		public Snapshot withEnergyHudEnabled(boolean value) {
 			return new Snapshot(networkOverlayEnabled, networkOverlayFlowDots,
 					networkOverlayColor, networkOverlayAlpha, alwaysDetailedTooltips, showEuNumbers, value,
-					drillHudEnabled);
+					drillHudEnabled, showJournal);
 		}
 
 		public Snapshot withDrillHudEnabled(boolean value) {
 			return new Snapshot(networkOverlayEnabled, networkOverlayFlowDots,
 					networkOverlayColor, networkOverlayAlpha, alwaysDetailedTooltips, showEuNumbers, energyHudEnabled,
-					value);
+					value, showJournal);
+		}
+
+		public Snapshot withShowJournal(boolean value) {
+			return new Snapshot(networkOverlayEnabled, networkOverlayFlowDots,
+					networkOverlayColor, networkOverlayAlpha, alwaysDetailedTooltips, showEuNumbers, energyHudEnabled,
+					drillHudEnabled, value);
 		}
 	}
 }

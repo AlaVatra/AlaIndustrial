@@ -3,6 +3,7 @@ package dev.alaindustrial.block.entity;
 import dev.alaindustrial.Config;
 import dev.alaindustrial.block.entity.machine.BatteryDrawer;
 import dev.alaindustrial.block.entity.machine.ChannelBridge;
+import dev.alaindustrial.block.entity.machine.JournalPower;
 import dev.alaindustrial.block.entity.machine.MachineChannels;
 import dev.alaindustrial.block.entity.machine.MachineInventory;
 import dev.alaindustrial.block.entity.machine.MachineTelemetry;
@@ -85,6 +86,9 @@ public abstract class MachineBlockEntity extends EnergyBlockEntity implements Wo
 
 	/** Who placed this machine (MOD-133), under {@code Owner}/{@code OwnerName}; see {@link #tracksOwner()}. */
 	private final OwnerRecord owner = new OwnerRecord();
+
+	/** Where this machine's EU came from, for the Engineer's Journal (MOD-1048). */
+	private final JournalPower journalPower = new JournalPower();
 
 	/** The upgrade panel's chips and what they do (MOD-080/125/392, MOD-712 BE-1); its slots live in {@link #items}. */
 	private final UpgradePanel upgrades;
@@ -174,6 +178,7 @@ public abstract class MachineBlockEntity extends EnergyBlockEntity implements Wo
 	protected final void completeOperation(Level level, long euCost) {
 		recordItemProcessed();
 		creditUsefulWork(level, euCost);
+		journalPower.operationDone(level, this);
 	}
 
 	/** One operation tick's energy, Mechanic skills included (MOD-483, MOD-712 D4): see {@link OperationEnergy}. */
@@ -296,6 +301,13 @@ public abstract class MachineBlockEntity extends EnergyBlockEntity implements Wo
 	@Override
 	protected void beforeServerTick() {
 		StatsCounterGate.sync(energy, hasUpgradeSlots(), this::hasStatsChip);
+		journalPower.beforeTick(this);
+	}
+
+	@Override
+	protected void onEnergyTransactionCommitted() {
+		super.onEnergyTransactionCommitted();
+		journalPower.bufferChanged();
 	}
 
 	/**

@@ -5,6 +5,7 @@ import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.block.WorkstationBlock;
 import dev.alaindustrial.block.WorkstationPart;
 import dev.alaindustrial.block.entity.WorkstationBlockEntity;
+import dev.alaindustrial.journal.JournalStore;
 import dev.alaindustrial.skill.PlayerSkills;
 import dev.alaindustrial.skill.SkillBranch;
 import dev.alaindustrial.skill.SkillBuild;
@@ -128,7 +129,7 @@ public record SkillActionPayload(BlockPos station, String branch, String slot)
 		if (branch == null || slot == null) {
 			return;
 		}
-		int points = SkillPoints.earned(PlayerStatsStore.get(player));
+		int points = SkillPoints.earned(PlayerStatsStore.get(player), JournalStore.get(player));
 		SkillBuild build = SkillStore.build(player);
 		if (!build.canBuy(branch, slot, points)) {
 			return;

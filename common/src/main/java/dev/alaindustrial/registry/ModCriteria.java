@@ -5,6 +5,8 @@ import dev.alaindustrial.advancement.DieselMilestone;
 import dev.alaindustrial.advancement.DieselMilestoneTrigger;
 import dev.alaindustrial.advancement.GeothermalMilestone;
 import dev.alaindustrial.advancement.GeothermalMilestoneTrigger;
+import dev.alaindustrial.advancement.JournalMilestone;
+import dev.alaindustrial.advancement.JournalMilestoneTrigger;
 import dev.alaindustrial.advancement.MutationCompletedTrigger;
 import dev.alaindustrial.advancement.NetworkEnergizedTrigger;
 import dev.alaindustrial.advancement.ReactorMilestone;
@@ -14,6 +16,7 @@ import dev.alaindustrial.core.energy.NetworkManager;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import net.minecraft.advancements.triggers.CriterionTrigger;
@@ -26,6 +29,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -77,6 +81,9 @@ public final class ModCriteria {
 	/** The diesel chain's criterion (MOD-261). */
 	public static Supplier<DieselMilestoneTrigger> DIESEL_MILESTONE = unbound("DIESEL_MILESTONE");
 
+	/** The Engineer's Journal's criterion (MOD-1048). */
+	public static Supplier<JournalMilestoneTrigger> JOURNAL_MILESTONE = unbound("JOURNAL_MILESTONE");
+
 	/** Every criterion, in one shared registration order. Both loaders replay this list. */
 	public static final List<CriterionDef<?>> TRIGGERS = List.of(
 			new CriterionDef<>("network_energized", NetworkEnergizedTrigger::new, t -> NETWORK_ENERGIZED = t),
@@ -84,7 +91,8 @@ public final class ModCriteria {
 			new CriterionDef<>("reactor_milestone", ReactorMilestoneTrigger::new, t -> REACTOR_MILESTONE = t),
 			new CriterionDef<>("geothermal_milestone", GeothermalMilestoneTrigger::new,
 					t -> GEOTHERMAL_MILESTONE = t),
-			new CriterionDef<>("diesel_milestone", DieselMilestoneTrigger::new, t -> DIESEL_MILESTONE = t));
+			new CriterionDef<>("diesel_milestone", DieselMilestoneTrigger::new, t -> DIESEL_MILESTONE = t),
+			new CriterionDef<>("journal_milestone", JournalMilestoneTrigger::new, t -> JOURNAL_MILESTONE = t));
 
 	/**
 	 * Fabric registration: the {@code TRIGGER_TYPES} registry stays writable during init, so every entry of
@@ -156,6 +164,26 @@ public final class ModCriteria {
 		ServerPlayer player = level.getServer().getPlayerList().getPlayer(owner);
 		if (player != null) {
 			DIESEL_MILESTONE.get().trigger(player, milestone);
+		}
+	}
+
+	/**
+	 * Credits {@code owner} with a deed of the Engineer's Journal, if they are online (MOD-1048): the rule of
+	 * {@link #fireGeothermalMilestone}, for the same reason.
+	 */
+	public static void fireJournalMilestone(Level level, @Nullable UUID owner, JournalMilestone milestone) {
+		fireJournalMilestone(level, owner, milestone, () -> true);
+	}
+
+	/** The same, when only {@code proof} can tell whether the deed was done; see the trigger for when it is asked. */
+	public static void fireJournalMilestone(Level level, @Nullable UUID owner, JournalMilestone milestone,
+			BooleanSupplier proof) {
+		if (owner == null || !(level instanceof ServerLevel server)) {
+			return;
+		}
+		ServerPlayer player = server.getServer().getPlayerList().getPlayer(owner);
+		if (player != null) {
+			JOURNAL_MILESTONE.get().trigger(player, milestone, proof);
 		}
 	}
 

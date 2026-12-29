@@ -1,0 +1,27 @@
+{
+  "parent": "alaindustrial:dust_to_dust",
+  "display": {
+    "icon": {
+      "id": "alaindustrial:bronze_ingot"
+    },
+    "title": {
+      "translate": "advancements.alaindustrial.first_alloy.title"
+    },
+    "description": {
+      "translate": "advancements.alaindustrial.first_alloy.description"
+    }
+  },
+  "criteria": {
+    "alloy_smelted": {
+      "trigger": "alaindustrial:journal_milestone",
+      "conditions": {
+        "milestone": "alloy_smelted"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "alloy_smelted"
+    ]
+  ]
+}

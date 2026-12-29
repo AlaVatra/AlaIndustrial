@@ -7,8 +7,8 @@
   },
   "criteria": {
     "rubber": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": { "items": [ { "items": "alaindustrial:rubber" } ] }
+      "trigger": "alaindustrial:journal_milestone",
+      "conditions": { "milestone": "rubber_vulcanized" }
     }
   },
   "requirements": [["rubber"]]

@@ -6386,6 +6386,18 @@
           ]
         },
         {
+          "id": "engineer_journal",
+          "title": "Journal de l'ingénieur",
+          "icon": "minecraft:writable_book",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Journal de l'ingénieur",
+              "text": "L’onglet Journal du Profil vous mène du premier engrenage au MV. Ses points disent quoi faire et pourquoi. Chaque chapitre clos, sauf le premier, donne une récompense."
+            }
+          ]
+        },
+        {
           "id": "industrial_light",
           "title": "Ampoule industrielle",
           "icon": "alaindustrial:industrial_light",

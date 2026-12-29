@@ -31,6 +31,7 @@ public final class ForgeGameTestBootstrap {
 		// The client class is touched only on the physical client.
 		if (FMLEnvironment.dist == Dist.CLIENT) {
 			ForgeClientAudit.install();
+			PlayTestForge.install();
 		}
 	}
 }

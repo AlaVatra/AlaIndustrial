@@ -2,6 +2,7 @@ package dev.alaindustrial.block.entity;
 
 import dev.alaindustrial.Config;
 import dev.alaindustrial.Industrialization;
+import dev.alaindustrial.advancement.JournalMilestone;
 import dev.alaindustrial.block.HorizontalMachineBlock;
 import dev.alaindustrial.block.entity.machine.WornComponentVoice;
 import dev.alaindustrial.core.machine.WornCueKind;
@@ -10,6 +11,7 @@ import dev.alaindustrial.core.energy.EnergyRole;
 import dev.alaindustrial.core.energy.EnergyTier;
 import dev.alaindustrial.core.machine.ComponentTier;
 import dev.alaindustrial.core.machine.ComponentWear;
+import dev.alaindustrial.registry.ModCriteria;
 import dev.alaindustrial.stats.PlayerStatsTracker;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -281,6 +283,9 @@ public abstract class AbstractGeneratorBlockEntity extends MachineBlockEntity {
 				long credited = Math.min(room, (long) made);
 				energy.produceInternal(credited);
 				onCredited(level, credited);
+				if (this instanceof FreePowerSource) {
+					ModCriteria.fireJournalMilestone(level, getOwner(), JournalMilestone.FREE_POWER);
+				}
 				changed = true;
 				// MOD-133: attribute the EU actually credited (not `made` before the cap) to the owner —
 				// career statistics + per-generator breakdown. No-op without an owner or off-server; the

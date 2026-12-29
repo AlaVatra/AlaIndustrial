@@ -1,0 +1,31 @@
+{
+  "parent": "alaindustrial:first_wire",
+  "display": {
+    "icon": {
+      "id": "alaindustrial:gold_cable"
+    },
+    "title": {
+      "translate": "advancements.alaindustrial.gold_cable.title"
+    },
+    "description": {
+      "translate": "advancements.alaindustrial.gold_cable.description"
+    }
+  },
+  "criteria": {
+    "gold_cable": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "alaindustrial:gold_cable"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gold_cable"
+    ]
+  ]
+}

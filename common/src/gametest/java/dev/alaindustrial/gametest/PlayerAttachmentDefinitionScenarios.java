@@ -1,6 +1,7 @@
 package dev.alaindustrial.gametest;
 
 import dev.alaindustrial.Industrialization;
+import dev.alaindustrial.journal.JournalProgress;
 import dev.alaindustrial.skill.PlayerSkills;
 import dev.alaindustrial.stats.PlayerModStats;
 import java.util.ArrayList;
@@ -47,7 +48,7 @@ public final class PlayerAttachmentDefinitionScenarios {
 	}
 
 	/**
-	 * Both attachments keep their definition: starting from {@code EMPTY}, persisted through the record's
+	 * Every attachment keeps its definition: starting from {@code EMPTY}, persisted through the record's
 	 * {@code form} codec, copied on death and synced to the owner only through {@code STREAM_CODEC}.
 	 */
 	public static void attachmentsKeepTheirDefinition(GameTestHelper helper, Probe probe, SaveForm form) {
@@ -56,6 +57,9 @@ public final class PlayerAttachmentDefinitionScenarios {
 				form == SaveForm.CODEC ? PlayerModStats.CODEC : PlayerModStats.MAP_CODEC, PlayerModStats.STREAM_CODEC);
 		check(problems, probe, "player_skills", PlayerSkills.EMPTY,
 				form == SaveForm.CODEC ? PlayerSkills.CODEC : PlayerSkills.MAP_CODEC, PlayerSkills.STREAM_CODEC);
+		check(problems, probe, "player_journal", JournalProgress.EMPTY,
+				form == SaveForm.CODEC ? JournalProgress.CODEC : JournalProgress.MAP_CODEC,
+				JournalProgress.STREAM_CODEC);
 		if (!problems.isEmpty()) {
 			helper.fail("MOD-708: " + String.join("; ", problems));
 			return;

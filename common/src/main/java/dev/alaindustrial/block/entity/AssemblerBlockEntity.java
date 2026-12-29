@@ -1,6 +1,7 @@
 package dev.alaindustrial.block.entity;
 
 import dev.alaindustrial.Config;
+import dev.alaindustrial.advancement.JournalMilestone;
 import dev.alaindustrial.block.entity.machine.SyncChannels;
 import dev.alaindustrial.core.energy.EnergyTier;
 import dev.alaindustrial.core.machine.AssemblyRefusal;
@@ -10,6 +11,7 @@ import dev.alaindustrial.item.assembler.AssemblyPlanner;
 import dev.alaindustrial.item.assembler.BlueprintPattern;
 import dev.alaindustrial.menu.AssemblerMenu;
 import dev.alaindustrial.registry.ModContent;
+import dev.alaindustrial.registry.ModCriteria;
 import dev.alaindustrial.storage.StorageCluster;
 import java.util.List;
 import java.util.Optional;
@@ -219,6 +221,7 @@ public class AssemblerBlockEntity extends MachineBlockEntity implements Overcloc
 		}
 		plan.commit(items);
 		completeOperation(server, (long) euPerTick * maxProgress); // MOD-125/MOD-440 counter, MOD-133 XP
+		ModCriteria.fireJournalMilestone(server, getOwner(), JournalMilestone.ASSEMBLER_WORKED);
 		progress = 0;
 		activeSlot = -1;
 		setStatus(AssemblerStatus.READY);

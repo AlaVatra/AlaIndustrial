@@ -6386,6 +6386,18 @@
           ]
         },
         {
+          "id": "engineer_journal",
+          "title": "Diario dell'ingegnere",
+          "icon": "minecraft:writable_book",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Diario dell'ingegnere",
+              "text": "La scheda Diario del Profilo ti porta dal primo ingranaggio all’MV. I suoi punti dicono cosa fare e perché. Ogni capitolo chiuso, tranne il primo, dà una ricompensa."
+            }
+          ]
+        },
+        {
           "id": "industrial_light",
           "title": "Lampadina industriale",
           "icon": "alaindustrial:industrial_light",

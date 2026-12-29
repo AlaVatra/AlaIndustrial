@@ -6386,6 +6386,18 @@
           ]
         },
         {
+          "id": "engineer_journal",
+          "title": "工程師日誌",
+          "icon": "minecraft:writable_book",
+          "pages": [
+            {
+              "type": "text",
+              "title": "工程師日誌",
+              "text": "檔案中的日誌分頁帶你從第一個齒輪走到 MV。每個條目都寫明要做什麼和為什麼。除第一章外，每完成一章都有獎勵。"
+            }
+          ]
+        },
+        {
           "id": "industrial_light",
           "title": "工業燈",
           "icon": "alaindustrial:industrial_light",

@@ -1,0 +1,50 @@
+{
+  "parent": "alaindustrial:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:bell"
+    },
+    "title": {
+      "translate": "advancements.alaindustrial.ala_town.title"
+    },
+    "description": {
+      "translate": "advancements.alaindustrial.ala_town.description"
+    }
+  },
+  "criteria": {
+    "desert": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "alaindustrial:ala_town_desert"
+            }
+          }
+        }
+      }
+    },
+    "plains": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "alaindustrial:ala_town_plains"
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "desert",
+      "plains"
+    ]
+  ]
+}

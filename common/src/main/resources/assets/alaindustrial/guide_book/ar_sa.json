@@ -6386,6 +6386,18 @@
           ]
         },
         {
+          "id": "engineer_journal",
+          "title": "سجل المهندس",
+          "icon": "minecraft:writable_book",
+          "pages": [
+            {
+              "type": "text",
+              "title": "سجل المهندس",
+              "text": "تبويب السجل في الملف يأخذك من أول ترس إلى MV. تخبرك بنوده بما عليك فعله ولماذا. كل فصل يغلق يمنح مكافأة، عدا الأول."
+            }
+          ]
+        },
+        {
           "id": "industrial_light",
           "title": "مصباح صناعي",
           "icon": "alaindustrial:industrial_light",

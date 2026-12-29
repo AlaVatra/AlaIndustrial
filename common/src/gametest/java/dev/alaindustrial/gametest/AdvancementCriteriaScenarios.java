@@ -8,6 +8,7 @@ import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.JsonOps;
 import dev.alaindustrial.Industrialization;
 import dev.alaindustrial.advancement.GeothermalMilestoneTrigger;
+import dev.alaindustrial.advancement.JournalMilestoneTrigger;
 import dev.alaindustrial.advancement.MutationCompletedTrigger;
 import dev.alaindustrial.advancement.NetworkEnergizedTrigger;
 import dev.alaindustrial.advancement.ReactorMilestone;
@@ -178,6 +179,9 @@ public final class AdvancementCriteriaScenarios {
 		problems.addAll(roundTrip(ops, "geothermal_milestone", GeothermalMilestoneTrigger.TriggerInstance.CODEC,
 				GeothermalMilestoneTrigger.TriggerInstance::player, ",\"milestone\":\"station\"",
 				"\"milestone\":\"station\""));
+		problems.addAll(roundTrip(ops, "journal_milestone", JournalMilestoneTrigger.TriggerInstance.CODEC,
+				JournalMilestoneTrigger.TriggerInstance::player, ",\"milestone\":\"night_shift\"",
+				"\"milestone\":\"night_shift\""));
 		if (!problems.isEmpty()) {
 			helper.fail(String.join("; ", problems));
 			return;

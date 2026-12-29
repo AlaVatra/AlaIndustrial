@@ -1,0 +1,35 @@
+{
+  "parent": "alaindustrial:advanced_casing",
+  "display": {
+    "icon": {
+      "id": "alaindustrial:jetpack_mk2"
+    },
+    "title": {
+      "translate": "advancements.alaindustrial.mv_goal.title"
+    },
+    "description": {
+      "translate": "advancements.alaindustrial.mv_goal.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "mv_goal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "alaindustrial:jetpack_mk2",
+              "alaindustrial:escalator_drive_mv"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mv_goal"
+    ]
+  ]
+}

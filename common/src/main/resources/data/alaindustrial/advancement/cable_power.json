@@ -1,0 +1,27 @@
+{
+  "parent": "alaindustrial:first_wire",
+  "display": {
+    "icon": {
+      "id": "alaindustrial:block_breaker"
+    },
+    "title": {
+      "translate": "advancements.alaindustrial.cable_power.title"
+    },
+    "description": {
+      "translate": "advancements.alaindustrial.cable_power.description"
+    }
+  },
+  "criteria": {
+    "cable_power": {
+      "trigger": "alaindustrial:journal_milestone",
+      "conditions": {
+        "milestone": "cable_power"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cable_power"
+    ]
+  ]
+}

@@ -6386,6 +6386,18 @@
           ]
         },
         {
+          "id": "engineer_journal",
+          "title": "Diario del ingeniero",
+          "icon": "minecraft:writable_book",
+          "pages": [
+            {
+              "type": "text",
+              "title": "Diario del ingeniero",
+              "text": "La pestaña Diario del Perfil te lleva del primer engranaje a MV. Sus puntos dicen qué hacer y por qué. Cada capítulo cerrado, salvo el primero, da una recompensa."
+            }
+          ]
+        },
+        {
           "id": "industrial_light",
           "title": "Bombilla industrial",
           "icon": "alaindustrial:industrial_light",

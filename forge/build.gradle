@@ -134,6 +134,12 @@ minecraft {
             mixinConfigs.each { args "--mixin.config=${it}" }
         }
         register('client') {
+            // MOD-1059: hands the client to an unattended player; parts are named in PlayTestScript.
+            if (project.hasProperty('playtest')) {
+                systemProperty 'alaindustrial.playtest', project.property('playtest').toString()
+                systemProperty 'alaindustrial.playtest.server',
+                        (project.findProperty('playtestServer') ?: '127.0.0.1:25565').toString()
+            }
             if (clientAudit) {
                 args '--quickPlaySingleplayer', auditWorld
                 systemProperty 'alaindustrial.forgeClientAudit', 'true'

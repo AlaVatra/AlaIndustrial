@@ -171,6 +171,10 @@ public abstract class AbstractProcessingMachineBlockEntity extends MachineBlockE
 	 */
 	protected abstract RecipeSolution resolveInput(ServerLevel level, ItemStack input);
 
+	/** An operation just finished on {@code input}, not yet taken from its slot (MOD-1048). Does nothing here. */
+	protected void onOperationInput(Level level, ItemStack input) {
+	}
+
 	@Override
 	protected final int onServerTick(Level level, BlockPos pos, BlockState state) {
 		ItemStack input = items.get(INPUT_SLOT);
@@ -204,6 +208,7 @@ public abstract class AbstractProcessingMachineBlockEntity extends MachineBlockE
 				.readyExceptEnergy(readyExceptEnergy)
 				.jobIntact(solution.hasRecipe())
 				.run(level, () -> {
+					onOperationInput(level, input);
 					items.get(INPUT_SLOT).shrink(solution.inputCount());
 					addOutput(OUTPUT_SLOT, solution.result());
 					// MOD-537: a stacking bonus merges into the same output slot; a different item cannot

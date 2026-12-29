@@ -782,6 +782,7 @@ final class RegistrySnapshot {
 			"sound_event worn_rotor_creak",
 			"trigger_type diesel_milestone",
 			"trigger_type geothermal_milestone",
+			"trigger_type journal_milestone",
 			"trigger_type mutation_completed",
 			"trigger_type network_energized",
 			"trigger_type reactor_milestone");

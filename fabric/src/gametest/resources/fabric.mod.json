@@ -18,6 +18,7 @@
       "dev.alaindustrial.gametest.FluidModelManifestTest",
       "dev.alaindustrial.gametest.GuiClientGameTest",
       "dev.alaindustrial.gametest.KeyMappingDefaultsClientGameTest",
+      "dev.alaindustrial.gametest.PlayTestClientGameTest",
       "dev.alaindustrial.gametest.ScreensClientGameTest"
     ],
     "fabric-gametest": [

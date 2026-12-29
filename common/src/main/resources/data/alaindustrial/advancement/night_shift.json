@@ -1,0 +1,28 @@
+{
+  "parent": "alaindustrial:first_storage",
+  "display": {
+    "icon": {
+      "id": "minecraft:clock"
+    },
+    "title": {
+      "translate": "advancements.alaindustrial.night_shift.title"
+    },
+    "description": {
+      "translate": "advancements.alaindustrial.night_shift.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "night_shift": {
+      "trigger": "alaindustrial:journal_milestone",
+      "conditions": {
+        "milestone": "night_shift"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "night_shift"
+    ]
+  ]
+}

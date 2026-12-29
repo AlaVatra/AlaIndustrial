@@ -1,6 +1,8 @@
 package dev.alaindustrial.client.skill;
 
 import dev.alaindustrial.client.ServerBalance;
+import dev.alaindustrial.journal.JournalClientCache;
+import dev.alaindustrial.skill.SkillPoints;
 import dev.alaindustrial.stats.LevelMath;
 
 /**
@@ -31,6 +33,11 @@ public final class MasteryReadout {
 		int fromXp = LevelMath.levelForXp(xp(euUsefulConsumedTotal, euProducedTotal),
 				ServerBalance.xpLevelOneCost(), ServerBalance.levelXpMultiplier());
 		return Math.max(Math.max(1, highestLevelReached), fromXp);
+	}
+
+	/** Ala-Fragments the player has earned: one per level gained, plus those of the Engineer's Journal (MOD-1052). */
+	public static int fragments(int level) {
+		return SkillPoints.forLevel(level) + JournalClientCache.current().fragments();
 	}
 
 	/** How far the bar toward the next level is filled, in {@code [0, 1]}. */
